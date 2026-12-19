@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "2c57946b3264e52d060c5421e7f08eb7ee6f59f44e4772cd0edbe942a0252162",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nA previous version had these problems; fix them: [\"E_54: The source value is only [\\\"sensitive\\\"]. The description keeps the literal quote but adds the gloss \\\"yaani chhoone par ya nazuk mehsoos hone wala\\\". The phrase \\\"chhoone par\\\" (on touching) adds a touch-related meaning that the record does not state.\", \"E_53: \\\"yeh dard meri consultation ki wajah se related hai\\\" uses the unexplained English words \\\"consultation\\\" and \\\"related\\\". Everyday Roman Urdu would be something like \\\"jis wajah se main mashwara lene aayi hoon us se juda hai\\\".\", \"E_55: \\\"baayen (left) taraf\\\" adds a redundant English word in parentheses.\", \"E_209: \\\"vaccinations\\\" and \\\"up to date\\\" are English, though each is followed by an Urdu explanation.\"]\nRecord: {\"case_id\": \"test:76788\", \"age\": 76, \"sex\": \"F\", \"facts\": [{\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_209\", \"question\": \"Are your vaccinations up to date?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"ear(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"3\"]}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797718579.549379,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":9205,\"stop_reason\":\"end_turn\",\"session_id\":\"c0972a05-9fd8-4b2b-8b2c-da2d14504cf7\",\"total_cost_usd\":0.018500000000000003,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2419,\"cache_read_input_tokens\":0,\"output_tokens\":882,\"output_tokens_details\":{\"thinking_tokens\":526},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2419,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":882,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2419,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2419},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":882,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2419,\"webSearchRequests\":0,\"costUSD\":0.018500000000000003,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":526,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Main 76 saal ki khatoon hoon. Pichle 4 hafton mein mulk se bahar safar karne ke sawal par jo likha gaya hai woh \\\\\\\"N\\\\\\\" hai. Mere hifazati teeke waqt ke mutabiq pure hain. Mujhe dard hai jo us wajah se juda hai jis ke liye main mashwara lene aayi hoon. Dard ki kaifiyat batane ke sawal par jawab \\\\\\\"sensitive\\\\\\\" likha hai. Yeh dard mere baayen kaan mein hai. Dard kitna tez hai, is sawal ka jawab 7 hai. Dard kisi aur jagah tak phailta hai ya nahi, is sawal ka jawab hai ke kahin nahi phailta. Dard bilkul theek kis jagah hai, yeh kitni sahi tarah batayi ja sakti hai, is sawal ka jawab 7 hai. Dard kitni jaldi shuru hua, is sawal ka jawab 3 hai.\\\"}\",\"ttft_ms\":6377,\"type\":\"result\",\"duration_ms\":12083,\"uuid\":\"4c30b25f-27cc-4051-9b1e-76045e6cfd2f\",\"ttft_stream_ms\":1341,\"time_to_request_ms\":428,\"time_to_request_phases_ms\":{\"other\":6,\"system_prompt\":1,\"resume_other\":1,\"process_user_input\":1,\"input_attachments\":2,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":389,\"tool_schema_build\":2,\"message_normalization\":6,\"client_creation\":2,\"request_build\":14},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":19,\"time_to_request_cpu_ms\":221,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":3,\"major_faults\":0},\"first_content_frame_ms\":1341,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Main 76 saal ki khatoon hoon. Pichle 4 hafton mein mulk se bahar safar karne ke sawal par jo likha gaya hai woh \"N\" hai. Mere hifazati teeke waqt ke mutabiq pure hain. Mujhe dard hai jo us wajah se juda hai jis ke liye main mashwara lene aayi hoon. Dard ki kaifiyat batane ke sawal par jawab \"sensitive\" likha hai. Yeh dard mere baayen kaan mein hai. Dard kitna tez hai, is sawal ka jawab 7 hai. Dard kisi aur jagah tak phailta hai ya nahi, is sawal ka jawab hai ke kahin nahi phailta. Dard bilkul theek kis jagah hai, yeh kitni sahi tarah batayi ja sakti hai, is sawal ka jawab 7 hai. Dard kitni jaldi shuru hua, is sawal ka jawab 3 hai."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2419,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 882,
+    "output_tokens_details": {
+      "thinking_tokens": 526
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2419,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 882,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2419,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2419
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.018500000000000003,
+  "seconds": 12.892252958001336
+}

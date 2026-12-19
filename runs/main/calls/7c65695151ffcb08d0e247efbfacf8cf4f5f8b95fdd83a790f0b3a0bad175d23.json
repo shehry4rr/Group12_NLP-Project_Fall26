@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "7c65695151ffcb08d0e247efbfacf8cf4f5f8b95fdd83a790f0b3a0bad175d23",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 42-year-old man. I have a hard time opening or lifting one or both of my eyelids. I see two images of a single object, either overlapping or side by side (double vision). I have difficulty with pronouncing words or speaking (either one). I have trouble swallowing, or I feel discomfort or a blockage when I swallow. I am having shortness of breath or trouble breathing in a significant way. I feel weakness in both arms and/or both legs. My muscle weakness symptoms get worse with tiredness and/or stress. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906395.6316319,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2372,\"stop_reason\":\"end_turn\",\"session_id\":\"edc1e17c-0e56-4b4e-a625-10098a9409f3\",\"total_cost_usd\":0.006546000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":903,\"cache_read_input_tokens\":0,\"output_tokens\":293,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":903,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":293,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":903,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":903},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":293,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":903,\"webSearchRequests\":0,\"costUSD\":0.006546000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 42-year-old male.\\\\n\\\\nPresent findings:\\\\n- Difficulty opening or lifting one or both eyelids: present.\\\\n- Double vision (two images of a single object, overlapping or side by side): present.\\\\n- Difficulty pronouncing words or speaking (either one): present.\\\\n- Trouble swallowing, or discomfort/blockage sensation when swallowing: present.\\\\n- Shortness of breath or trouble breathing in a significant way: present.\\\\n- Weakness in both arms and/or both legs: present.\\\\n- Muscle weakness symptoms worsen with tiredness and/or stress: present (aggravating factors: tiredness, stress).\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nUnknown: All other findings not mentioned are unknown.\\\"}\",\"ttft_ms\":2421,\"type\":\"result\",\"duration_ms\":2439,\"uuid\":\"aa484fac-45ec-4daf-9cbc-d31bb6af0a9f\",\"ttft_stream_ms\":760,\"time_to_request_ms\":67,\"first_content_frame_ms\":760,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 42-year-old male.\n\nPresent findings:\n- Difficulty opening or lifting one or both eyelids: present.\n- Double vision (two images of a single object, overlapping or side by side): present.\n- Difficulty pronouncing words or speaking (either one): present.\n- Trouble swallowing, or discomfort/blockage sensation when swallowing: present.\n- Shortness of breath or trouble breathing in a significant way: present.\n- Weakness in both arms and/or both legs: present.\n- Muscle weakness symptoms worsen with tiredness and/or stress: present (aggravating factors: tiredness, stress).\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\n\nUnknown: All other findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 903,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 293,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 903,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 293,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 903,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 903
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006546000000000001,
+  "seconds": 3.740147042000899
+}

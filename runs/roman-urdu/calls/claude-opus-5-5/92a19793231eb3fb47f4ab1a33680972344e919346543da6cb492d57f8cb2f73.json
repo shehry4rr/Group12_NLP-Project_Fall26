@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "92a19793231eb3fb47f4ab1a33680972344e919346543da6cb492d57f8cb2f73",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Meri umar 59 saal hai aur main mard hoon. Mujhe osteoporosis hai, yani haddiyon ke kamzor aur bhurbhura hone ki bimari, aur meri is ka ilaaj ho raha hai. Mujhe metastatic cancer hai, yani aisa cancer jo jism mein apni asal jagah se doosri jagahon par phail chuka hai. Mujhe khansi hai aur khansi ke shadeed daure bhi parte hain. Pichle 4 hafton mein main mulk se bahar safar kar chuka hoon, North America gaya tha. Mujhe dard hai aur yehi dard meri doctor ko dikhane ki wajah hai. Dard harkat karne se barh jata hai aur gehri saans andar kheenchne se bhi barh jata hai. Dard ko main in alfaaz mein bayan karta hoon: dil tor dene wala (heartbreaking), haunting (peecha na chorne wala, satane wala), chhuri ke war jaisa (a knife stroke), violent (bohat zordar) aur sharp (tez, chubhne wala). Dard seene ke left side mein, left chhati (breast) mein aur seene ke peeche wale hisse (back of chest) ke right side mein hota hai. Sawal 'How intense is the pain?' ka jawab 6 hai. Dard peeche seene ki deewar ke right aur left, dono taraf phailta hai. Sawal 'How precisely is the pain located?' ka jawab 9 hai. Sawal 'How fast did the pain appear?' ka jawab bhi 9 hai.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797719352.8147268,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":1554,\"stop_reason\":\"end_turn\",\"session_id\":\"ddafb000-b6bc-4850-819d-97b1398deb48\",\"total_cost_usd\":0.016596,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1946,\"cache_read_input_tokens\":0,\"output_tokens\":51,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1946,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":51,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1946,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1946},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":51,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1946,\"webSearchRequests\":0,\"costUSD\":0.016596,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Spontaneous rib fracture\\\", \\\"Pulmonary embolism\\\", \\\"Spontaneous pneumothorax\\\"]}\",\"ttft_ms\":1997,\"type\":\"result\",\"duration_ms\":3766,\"uuid\":\"4065089b-ac28-451a-a820-7fe58d082699\",\"ttft_stream_ms\":1603,\"time_to_request_ms\":451,\"time_to_request_phases_ms\":{\"other\":6,\"system_prompt\":1,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":430,\"tool_schema_build\":1,\"message_normalization\":1,\"client_creation\":2,\"request_build\":2},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":1,\"time_to_request_cpu_ms\":138,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":3,\"major_faults\":0},\"first_content_frame_ms\":1604,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Spontaneous rib fracture",
+      "Pulmonary embolism",
+      "Spontaneous pneumothorax"
+    ]
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1946,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 51,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1946,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 51,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1946,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1946
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.016596,
+  "seconds": 4.861353290998522
+}

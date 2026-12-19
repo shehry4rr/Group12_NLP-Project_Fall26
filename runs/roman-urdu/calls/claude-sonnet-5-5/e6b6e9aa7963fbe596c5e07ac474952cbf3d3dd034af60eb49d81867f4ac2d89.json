@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "e6b6e9aa7963fbe596c5e07ac474952cbf3d3dd034af60eb49d81867f4ac2d89",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:44637\", \"age\": 68, \"sex\": \"M\", \"facts\": [{\"id\": \"E_109\", \"question\": \"Have you ever had deep vein thrombosis (DVT)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_151\", \"question\": \"Do you have swelling in one or more areas of your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"calf(R)\", \"calf(L)\"]}, {\"id\": \"E_196\", \"question\": \"Have you had surgery within the last month?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"North America\"]}, {\"id\": \"E_220\", \"question\": \"Do you have pain that is increased when you breathe in deeply?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_34\", \"question\": \"Do you have an active cancer?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"a knife stroke\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"side of the chest(R)\", \"side of the chest(L)\", \"scapula(R)\", \"scapula(L)\", \"posterior chest wall(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"side of the chest(R)\", \"side of the chest(L)\", \"scapula(R)\", \"scapula(L)\", \"posterior chest wall(R)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"4\"]}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797718007.967502,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":8779,\"stop_reason\":\"end_turn\",\"session_id\":\"33a06bde-fc98-4e98-910d-ccc96b255741\",\"total_cost_usd\":0.016314,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2450,\"cache_read_input_tokens\":0,\"output_tokens\":651,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2450,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":651,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2450,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2450},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":651,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2450,\"webSearchRequests\":0,\"costUSD\":0.016314,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 68 saal hai aur main mard hoon. Mujhe pehle kabhi DVT (deep vein thrombosis, yani taangon ki gehri rag mein khoon ka jam jana) ho chuka hai. Mere jism mein ek ya zyada jagahon par soojan hai, aur yeh soojan dono pindliyon par hai, seedhi (right) pindli par bhi aur ulti (left) pindli par bhi. Pichle ek mahine ke andar mera operation hua hai. Pichle 4 hafton mein main mulk se bahar safar kar chuka hoon, aur woh jagah North America thi. Mujhe active cancer hai. Mujhe dard hai jo meri consult karne ki wajah se related hai, aur jab main gehri saans andar khainchta hoon to yeh dard barh jata hai. Dard chhuri ke war jaisa hai aur tez (sharp) hai. Dard seene ke seedhe side par, seene ke ulte side par, seedhe kandhe ke shoulder blade (kandhe ki peeche wali chapti haddi) par, ulte shoulder blade par, aur seedhi taraf peeth ki taraf seene ki deewar par hai. Jab poocha gaya ke dard kitna shadeed hai to jawab 6 tha. Jab poocha gaya ke dard kisi aur jagah tak phailta hai to jawab yehi jagahen thin: seene ka seedha side, seene ka ulta side, seedha shoulder blade, ulta shoulder blade, aur seedhi taraf peeth ki taraf seene ki deewar. Jab poocha gaya ke dard ki jagah kitni sahi tareeqe se batai ja sakti hai to jawab 5 tha. Jab poocha gaya ke dard kitni tezi se shuru hua to jawab 4 tha.\\\"}\",\"ttft_ms\":8983,\"type\":\"result\",\"duration_ms\":11070,\"uuid\":\"6c873a6b-bfba-493d-84b8-06b44129d877\",\"ttft_stream_ms\":1095,\"time_to_request_ms\":216,\"time_to_request_phases_ms\":{\"other\":7,\"system_prompt\":2,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":2,\"tool_pool_refresh\":0,\"init_message\":1,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":192,\"tool_schema_build\":1,\"message_normalization\":1,\"client_creation\":2,\"request_build\":2},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":1,\"time_to_request_cpu_ms\":160,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":2,\"cpu_ms\":4,\"major_faults\":0},\"first_content_frame_ms\":1095,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 68 saal hai aur main mard hoon. Mujhe pehle kabhi DVT (deep vein thrombosis, yani taangon ki gehri rag mein khoon ka jam jana) ho chuka hai. Mere jism mein ek ya zyada jagahon par soojan hai, aur yeh soojan dono pindliyon par hai, seedhi (right) pindli par bhi aur ulti (left) pindli par bhi. Pichle ek mahine ke andar mera operation hua hai. Pichle 4 hafton mein main mulk se bahar safar kar chuka hoon, aur woh jagah North America thi. Mujhe active cancer hai. Mujhe dard hai jo meri consult karne ki wajah se related hai, aur jab main gehri saans andar khainchta hoon to yeh dard barh jata hai. Dard chhuri ke war jaisa hai aur tez (sharp) hai. Dard seene ke seedhe side par, seene ke ulte side par, seedhe kandhe ke shoulder blade (kandhe ki peeche wali chapti haddi) par, ulte shoulder blade par, aur seedhi taraf peeth ki taraf seene ki deewar par hai. Jab poocha gaya ke dard kitna shadeed hai to jawab 6 tha. Jab poocha gaya ke dard kisi aur jagah tak phailta hai to jawab yehi jagahen thin: seene ka seedha side, seene ka ulta side, seedha shoulder blade, ulta shoulder blade, aur seedhi taraf peeth ki taraf seene ki deewar. Jab poocha gaya ke dard ki jagah kitni sahi tareeqe se batai ja sakti hai to jawab 5 tha. Jab poocha gaya ke dard kitni tezi se shuru hua to jawab 4 tha."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2450,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 651,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2450,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 651,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2450,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2450
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.016314,
+  "seconds": 11.883675041997776
+}

@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "9990707a65ff790bced2c4c32f917840ddcbf89a900a5d2c870e4b003574c541",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: I'm a man, 42 years old. I get an itch in my nose or in the back of my throat. My nose is blocked up or runs clear fluid (it could be either). I've got a cough. My home is in a big city. Compared with the general population, I'm more prone to developing common allergies. For the question 'Have you traveled out of the country in the last 4 weeks?', the recorded response was 'N', and I don't have a stated meaning for that code. Nothing else is known beyond what I've listed.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906738.668201,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":1473,\"stop_reason\":\"end_turn\",\"session_id\":\"11588a9d-c88e-4b10-872f-6850e435e7b2\",\"total_cost_usd\":0.005788,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1341,\"cache_read_input_tokens\":0,\"output_tokens\":42,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1341,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":42,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1341,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1341},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":42,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1341,\"webSearchRequests\":0,\"costUSD\":0.005788,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Allergic sinusitis\\\", \\\"URTI\\\", \\\"Acute rhinosinusitis\\\"]}\",\"ttft_ms\":1542,\"type\":\"result\",\"duration_ms\":1568,\"uuid\":\"ae5f9929-a386-4048-a9c7-5830cc857ed4\",\"ttft_stream_ms\":1378,\"time_to_request_ms\":96,\"first_content_frame_ms\":1379,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Allergic sinusitis",
+      "URTI",
+      "Acute rhinosinusitis"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1341,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 42,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1341,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 42,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1341,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1341
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.005788,
+  "seconds": 2.8600757910026005
+}

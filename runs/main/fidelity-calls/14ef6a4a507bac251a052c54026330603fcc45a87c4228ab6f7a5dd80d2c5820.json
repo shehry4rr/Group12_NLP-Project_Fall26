@@ -1,0 +1,186 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "14ef6a4a507bac251a052c54026330603fcc45a87c4228ab6f7a5dd80d2c5820",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:47084\", \"age\": 10, \"sex\": \"M\", \"facts\": [{\"id\": \"E_129\", \"question\": \"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"pink\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"biceps(R)\", \"mouth\", \"thyroid cartilage\", \"cervical spine\", \"thoracic spine\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"Y\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_155\", \"question\": \"Do you feel your heart is beating fast (racing), irregularly (missing a beat) or do you feel palpitations?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_187\", \"question\": \"Did you eat dark-fleshed fish (such as tuna) or Swiss cheese before the reaction occurred?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_82\", \"question\": \"Do you feel lightheaded and dizzy or do you feel like you are about to faint?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_92\", \"question\": \"Did your cheeks suddenly turn red?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite2\": \"I am a 10-year-old male. I have skin trouble that I think is connected to why I am being seen. The rash is pink. It involves my right biceps (the front of my upper arm), my mouth, the front of my neck at the thyroid cartilage (voice box), my cervical spine (neck) area, and my thoracic spine (upper and middle back) area. The lesions do not peel off. The rash is not swollen (recorded as 0). The pain from the rash is rated 2, and the itching is rated 8. The lesion or lesions are larger than 1 cm. My cheeks suddenly went red. I also have nausea, or feel like I am going to vomit. I have a racing heart, a heartbeat that misses beats, or palpitations. I am having significant trouble breathing or shortness of breath. I feel lightheaded and dizzy, or as if I might faint. Before the reaction started, I ate dark-fleshed fish (such as tuna) or Swiss cheese. I have not traveled out of the country in the last 4 weeks.\", \"rewrite1\": \"I am a 10-year-old boy. I have sores, redness, or other skin problems that I think are connected to why I am seeing the doctor. The rash is pink. The answer recorded for whether the lesions peel off was \\\"N,\\\" and the answer recorded for whether the rash is swollen was \\\"0.\\\" The affected places are the front of my right upper arm (the right biceps), my mouth, the Adam's apple area at the front of the neck (thyroid cartilage), my neck spine area (cervical spine), and my upper and middle back spine area (thoracic spine). The pain from the rash was rated 2. The answer recorded for whether the lesion or lesions are larger than 1 centimeter was \\\"Y.\\\" The itching was rated 8. I feel sick to my stomach, as if I might throw up. I feel my heart beating fast, skipping a beat, or pounding. Before the reaction, I ate dark-fleshed fish (such as tuna) or Swiss cheese. The answer recorded for whether I traveled out of the country in the last 4 weeks was \\\"N.\\\" I have significant shortness of breath or difficulty breathing. I feel lightheaded and dizzy, as if I might faint. My cheeks suddenly turned red.\", \"normalized1\": \"Demographics: 10-year-old male.\\n\\nPresent findings:\\n- Skin complaint: sores, redness, or other skin problems, which the patient thinks are connected to the reason for the visit.\\n- Rash color: pink.\\n- Lesion distribution/locations: front of right upper arm (right biceps), mouth, thyroid cartilage (Adam's apple) area, cervical spine area, and thoracic spine area (upper and middle back).\\n- Rash pain intensity: 2.\\n- Lesions larger than 1 cm: yes (recorded as Y).\\n- Itching severity: 8.\\n- Nausea: feels sick to the stomach or like might throw up.\\n- Palpitations: heart racing, skipping a beat, or pounding.\\n- Dyspnea: significant shortness of breath or difficulty breathing.\\n- Lightheadedness: lightheaded and dizzy, or like about to faint.\\n- Facial flushing: cheeks suddenly turned red.\\n- Pre-reaction dietary exposure: ate dark-fleshed fish (such as tuna) or Swiss cheese before the reaction.\\n\\nAbsent findings:\\n- Lesions peel off: no (recorded as N).\\n- Rash swollen: no (recorded as 0).\\n- Travel outside the country in the last 4 weeks: no (recorded as N).\\n\\nUnknown: All other findings not mentioned remain unknown.\", \"normalized2\": \"Demographics: 10-year-old male.\\n\\nPresent findings:\\n- Skin problem (sores, redness, or other problems) that the patient believes is related to the reason for the visit.\\n- Rash color: pink.\\n- Rash locations: right biceps (front of upper arm muscle), mouth, front of neck at the thyroid cartilage, cervical spine area, and thoracic spine area (upper and middle back).\\n- Rash pain intensity: 2.\\n- Lesion(s) larger than 1 cm: yes (Y).\\n- Itching severity: 8.\\n- Nausea or feeling like vomiting: present.\\n- Racing heart, skipped beats, or palpitations: present.\\n- Ate dark-fleshed fish (such as tuna) or Swiss cheese before the reaction started: present.\\n- Significant difficulty breathing or shortness of breath: present.\\n- Lightheadedness, dizziness, or feeling of possibly fainting: present.\\n- Cheeks suddenly went red: present.\\n\\nAbsent findings:\\n- Lesions peel off: no (N).\\n- Travel out of the country in the last 4 weeks: no (N).\\n\\nOther recorded responses:\\n- Rash swelling: recorded response is 0.\\n\\nUnknown: All findings not mentioned above are unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909166.2341812,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":19086,\"stop_reason\":\"end_turn\",\"session_id\":\"bbb11ef5-3032-4b44-884f-6557d41b1a0e\",\"total_cost_usd\":0.067296,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3301,\"cache_read_input_tokens\":0,\"output_tokens\":2044,\"output_tokens_details\":{\"thinking_tokens\":1250},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3301,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2044,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3301,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3301},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":2044,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3301,\"webSearchRequests\":0,\"costUSD\":0.067296,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1250,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_148\\\",\\\"E_155\\\",\\\"E_187\\\",\\\"E_204\\\",\\\"E_66\\\",\\\"E_82\\\",\\\"E_92\\\"],\\\"changed_ids\\\":[\\\"E_132\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_132: the source records only the value '0' for swelling, with no documented scale or code. The text turns this into 'The rash is not swollen', which is an interpretation the source does not support.\\\"]},\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_155\\\",\\\"E_187\\\",\\\"E_204\\\",\\\"E_66\\\",\\\"E_92\\\"],\\\"changed_ids\\\":[\\\"E_148\\\",\\\"E_82\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_148: the source says 'nauseous OR feel like vomiting'. The text says 'feel sick to my stomach, as if I might throw up', which joins the two options and loses the OR scope.\\\",\\\"E_82: the source says 'lightheaded and dizzy OR about to faint'. The text says 'lightheaded and dizzy, as if I might faint', which joins the alternatives and loses the OR scope.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_148\\\",\\\"E_155\\\",\\\"E_187\\\",\\\"E_204\\\",\\\"E_66\\\",\\\"E_82\\\",\\\"E_92\\\"],\\\"changed_ids\\\":[\\\"E_132\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_132: the undocumented value '0' is presented as 'Rash swollen: no' and listed under absent findings. This infers a meaning for an undocumented code or scale.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_148\\\",\\\"E_155\\\",\\\"E_187\\\",\\\"E_204\\\",\\\"E_66\\\",\\\"E_92\\\"],\\\"changed_ids\\\":[\\\"E_82\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_82: the source says 'lightheaded AND dizzy, or about to faint'. The text says 'Lightheadedness, dizziness, or feeling of possibly fainting', which changes the AND between lightheaded and dizzy into an OR.\\\"]}}}\",\"ttft_ms\":13545,\"type\":\"result\",\"duration_ms\":19148,\"uuid\":\"90054c82-2efc-488f-934e-8a47b4c80d18\",\"ttft_stream_ms\":2517,\"time_to_request_ms\":58,\"first_content_frame_ms\":2517,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_155",
+          "E_187",
+          "E_204",
+          "E_66",
+          "E_82",
+          "E_92"
+        ],
+        "changed_ids": [
+          "E_132"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_132: the source records only the value '0' for swelling, with no documented scale or code. The text turns this into 'The rash is not swollen', which is an interpretation the source does not support."
+        ]
+      },
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_155",
+          "E_187",
+          "E_204",
+          "E_66",
+          "E_92"
+        ],
+        "changed_ids": [
+          "E_148",
+          "E_82"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_148: the source says 'nauseous OR feel like vomiting'. The text says 'feel sick to my stomach, as if I might throw up', which joins the two options and loses the OR scope.",
+          "E_82: the source says 'lightheaded and dizzy OR about to faint'. The text says 'lightheaded and dizzy, as if I might faint', which joins the alternatives and loses the OR scope."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_155",
+          "E_187",
+          "E_204",
+          "E_66",
+          "E_82",
+          "E_92"
+        ],
+        "changed_ids": [
+          "E_132"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_132: the undocumented value '0' is presented as 'Rash swollen: no' and listed under absent findings. This infers a meaning for an undocumented code or scale."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_155",
+          "E_187",
+          "E_204",
+          "E_66",
+          "E_92"
+        ],
+        "changed_ids": [
+          "E_82"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_82: the source says 'lightheaded AND dizzy, or about to faint'. The text says 'Lightheadedness, dizziness, or feeling of possibly fainting', which changes the AND between lightheaded and dizzy into an OR."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3301,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2044,
+    "output_tokens_details": {
+      "thinking_tokens": 1250
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3301,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2044,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3301,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3301
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.067296,
+  "seconds": 20.238847665998037
+}

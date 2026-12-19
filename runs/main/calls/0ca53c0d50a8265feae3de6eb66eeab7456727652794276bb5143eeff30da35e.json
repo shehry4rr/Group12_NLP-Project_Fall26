@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "0ca53c0d50a8265feae3de6eb66eeab7456727652794276bb5143eeff30da35e",
+  "prompt": "Render the supplied synthetic fact record in three English descriptions. Return JSON with exactly string fields clinical, patient1, patient2. Clinical uses medical wording; patient1 and patient2 use different everyday first-person descriptions. Every recorded fact and demographic must appear in each description. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:35276\", \"age\": 78, \"sex\": \"F\", \"facts\": [{\"id\": \"E_20\", \"question\": \"Do you have Rheumatoid Arthritis?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_227\", \"question\": \"Are you immunosuppressed?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_77\", \"question\": \"Do you have a cough that produces colored or more abundant sputum than usual?\", \"type\": \"B\", \"value\": \"present\"}]}\nCorrect these failed descriptions while preserving the complete source record. {\"clinical\": \"78-year-old female. Documented as having rheumatoid arthritis. Cough is present. Is immunosuppressed: present. Shortness of breath or difficulty breathing in a significant way is present. Cough that produces colored or more abundant sputum than usual is present. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded value is the literal code 'N'.\", \"patient1\": \"I am a 78-year-old woman. I have rheumatoid arthritis, a long-term condition where the immune system causes joint problems. I have a cough. My immune system is weakened (I am immunosuppressed). I am having shortness of breath or difficulty breathing in a significant way. My cough brings up colored sputum (mucus from the lungs) or more sputum than usual. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was the code 'N'.\", \"patient2\": \"I'm a woman, 78 years old. I have rheumatoid arthritis, which is an autoimmune joint disease. I've got a cough. My body's defenses are suppressed, meaning I am immunosuppressed. I'm short of breath or finding it hard to breathe in a significant way. I cough up phlegm that is colored or more plentiful than normal. For the question 'Have you traveled out of the country in the last 4 weeks?', the answer on record is the letter 'N'.\"}\nAudit feedback: {\"clinical\": {\"equivalent\": true, \"lay_style\": true, \"issues\": [], \"style_issues\": []}, \"patient1\": {\"equivalent\": true, \"lay_style\": true, \"issues\": [], \"style_issues\": []}, \"patient2\": {\"equivalent\": true, \"lay_style\": false, \"issues\": [], \"style_issues\": [\"E_20: the explanation of rheumatoid arthritis, 'an autoimmune joint disease', uses the unexplained medical term 'autoimmune'.\"]}}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905150.7189682,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3352,\"stop_reason\":\"end_turn\",\"session_id\":\"b70f7790-54c3-4eeb-894b-d22b91fa5688\",\"total_cost_usd\":0.014339999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2379,\"cache_read_input_tokens\":0,\"output_tokens\":482,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2379,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":482,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2379,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2379},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":482,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2379,\"webSearchRequests\":0,\"costUSD\":0.014339999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\": \\\"78-year-old female. Documented as having rheumatoid arthritis. Cough is present. Is immunosuppressed: present. Shortness of breath or difficulty breathing in a significant way is present. Cough that produces colored or more abundant sputum than usual is present. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded value is the literal code 'N'.\\\", \\\"patient1\\\": \\\"I am a 78-year-old woman. I have rheumatoid arthritis, a long-term condition where the immune system causes joint problems. I have a cough. My immune system is weakened (I am immunosuppressed). I am having shortness of breath or difficulty breathing in a significant way. My cough brings up colored sputum (mucus from the lungs) or more sputum than usual. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was the code 'N'.\\\", \\\"patient2\\\": \\\"I'm a woman, 78 years old. I have rheumatoid arthritis, which is a condition where the body's own defenses mistakenly attack the joints. I've got a cough. My body's defenses are weakened, meaning I am immunosuppressed. I'm short of breath or finding it hard to breathe in a significant way. I cough up phlegm that is colored or more plentiful than normal. For the question 'Have you traveled out of the country in the last 4 weeks?', the answer on record is the letter 'N'.\\\"}\",\"ttft_ms\":3524,\"type\":\"result\",\"duration_ms\":3548,\"uuid\":\"38289867-da5d-471b-8a62-d97abf2f03e4\",\"ttft_stream_ms\":1310,\"time_to_request_ms\":195,\"first_content_frame_ms\":1311,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "78-year-old female. Documented as having rheumatoid arthritis. Cough is present. Is immunosuppressed: present. Shortness of breath or difficulty breathing in a significant way is present. Cough that produces colored or more abundant sputum than usual is present. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded value is the literal code 'N'.",
+    "patient1": "I am a 78-year-old woman. I have rheumatoid arthritis, a long-term condition where the immune system causes joint problems. I have a cough. My immune system is weakened (I am immunosuppressed). I am having shortness of breath or difficulty breathing in a significant way. My cough brings up colored sputum (mucus from the lungs) or more sputum than usual. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was the code 'N'.",
+    "patient2": "I'm a woman, 78 years old. I have rheumatoid arthritis, which is a condition where the body's own defenses mistakenly attack the joints. I've got a cough. My body's defenses are weakened, meaning I am immunosuppressed. I'm short of breath or finding it hard to breathe in a significant way. I cough up phlegm that is colored or more plentiful than normal. For the question 'Have you traveled out of the country in the last 4 weeks?', the answer on record is the letter 'N'."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2379,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 482,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2379,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 482,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2379,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2379
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.014339999999999999,
+  "seconds": 4.829858124998282
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "bcb72db11e32887092ee21cb711b02c5af6aed87c5e63b507479514c40df92d2",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a 55-year-old female. I have some skin problems, such as lesions or redness, that I think are connected to why I'm seeking care. The rash is yellow. My response to the question 'Do your lesions peel off?' was N. My response to 'Is the rash swollen?' was 1. The rash is on the upper middle part of my belly (epigastric area). My response to 'How intense is the pain caused by the rash?' was 0. My response to 'Is the lesion (or are the lesions) larger than 1cm?' was Y. My response to 'How severe is the itching?' was 4. I feel sick to my stomach or like throwing up. Over the past 3 months I have lost weight without meaning to. My stools are pale and my urine is dark. I have a cough. My response to 'Have you traveled out of the country in the last 4 weeks?' was N. Relatives in my family have been diagnosed with pancreatic cancer (cancer of the pancreas, a gland behind the stomach). I have had diarrhea or more frequent bowel movements. I have pain connected to the reason I'm consulting, and it is a cramp. I feel it in my left flank (left side of the body between the ribs and hip), the left upper belly just below the ribs (left hypochondrium), my belly in general, and the upper middle belly (epigastric). My response to 'How intense is the pain?' was 3. The pain spreads to the spine in my upper/middle back (thoracic spine). My response to 'How precisely is the pain located?' was 4. My response to 'How fast did the pain appear?' was 3. I have chronic pancreatitis (ongoing inflammation of the pancreas). I am significantly overweight compared with other people of my height. I am constantly fatigued or I have sleep that doesn't leave me rested.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906191.7945228,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3924,\"stop_reason\":\"end_turn\",\"session_id\":\"b64b0e31-0a0a-48a7-83a4-bd0ccd073f0f\",\"total_cost_usd\":0.010286,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1273,\"cache_read_input_tokens\":0,\"output_tokens\":519,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1273,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":519,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1273,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1273},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":519,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1273,\"webSearchRequests\":0,\"costUSD\":0.010286,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 55-year-old female.\\\\n\\\\nChief concern: Skin problems (lesions or redness) that the patient believes are connected to the reason for seeking care.\\\\n\\\\nPRESENT findings:\\\\n- Skin rash/lesions: yellow; located on the epigastric area (upper middle abdomen); larger than 1 cm (Y); swelling rated 1 (scale not specified); itching severity 4 (scale not specified); rash pain intensity 0 (scale not specified).\\\\n- Nausea or feeling like vomiting.\\\\n- Unintentional weight loss over the past 3 months.\\\\n- Pale stools.\\\\n- Dark urine.\\\\n- Cough.\\\\n- Diarrhea or increased frequency of bowel movements.\\\\n- Pain related to the reason for consultation: cramp-type; locations: left flank, left hypochondrium, generalized abdomen, epigastric area; intensity 3 (scale not specified); radiates to the thoracic spine (upper/middle back); precision of location 4 (scale not specified); speed of onset 3 (scale not specified).\\\\n- Chronic pancreatitis.\\\\n- Significantly overweight compared with others of the same height.\\\\n- Constant fatigue or non-restorative sleep.\\\\n- Family history: relatives diagnosed with pancreatic cancer.\\\\n\\\\nABSENT findings:\\\\n- Lesions peeling off (answered N).\\\\n- Travel outside the country in the last 4 weeks (answered N).\\\\n\\\\nUNKNOWN: All findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":3964,\"type\":\"result\",\"duration_ms\":3986,\"uuid\":\"e89b2fa9-8562-4f68-b147-a391522c1864\",\"ttft_stream_ms\":863,\"time_to_request_ms\":60,\"first_content_frame_ms\":863,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 55-year-old female.\n\nChief concern: Skin problems (lesions or redness) that the patient believes are connected to the reason for seeking care.\n\nPRESENT findings:\n- Skin rash/lesions: yellow; located on the epigastric area (upper middle abdomen); larger than 1 cm (Y); swelling rated 1 (scale not specified); itching severity 4 (scale not specified); rash pain intensity 0 (scale not specified).\n- Nausea or feeling like vomiting.\n- Unintentional weight loss over the past 3 months.\n- Pale stools.\n- Dark urine.\n- Cough.\n- Diarrhea or increased frequency of bowel movements.\n- Pain related to the reason for consultation: cramp-type; locations: left flank, left hypochondrium, generalized abdomen, epigastric area; intensity 3 (scale not specified); radiates to the thoracic spine (upper/middle back); precision of location 4 (scale not specified); speed of onset 3 (scale not specified).\n- Chronic pancreatitis.\n- Significantly overweight compared with others of the same height.\n- Constant fatigue or non-restorative sleep.\n- Family history: relatives diagnosed with pancreatic cancer.\n\nABSENT findings:\n- Lesions peeling off (answered N).\n- Travel outside the country in the last 4 weeks (answered N).\n\nUNKNOWN: All findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1273,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 519,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1273,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 519,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1273,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1273
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.010286,
+  "seconds": 5.271355167002184
+}

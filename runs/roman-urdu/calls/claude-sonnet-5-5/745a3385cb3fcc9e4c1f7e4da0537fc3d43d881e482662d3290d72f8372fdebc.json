@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "745a3385cb3fcc9e4c1f7e4da0537fc3d43d881e482662d3290d72f8372fdebc",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Meri umar 21 saal hai aur main mard hoon. Mujhe dil ki dhadkan ka masla hai: ya to dil tez tez (bhaagta hua) dhadakta mehsoos hota hai, ya be-tarteeb dhadakta hai (ek dhadkan chhoot jaati hai), ya phir dhadkan ka khud ehsaas hota hai (palpitations, yaani dil ka zor se dhadakna mehsoos hona). Main ghabrahat (anxiety) mehsoos karta hoon. Pichle 4 hafton mein mulk se bahar safar karne ke sawal par recorded jawab 'N' hai. Main regularly chai ya coffee peeta hoon. Mujhe apni consult ki wajah se jura koi dard hai. Dard ki qisam yeh likhi gayi hai: 'tedious' (yaani thakane ya ukta dene wala), chaqu ke war jaisa, aur kheenchne jaisa. Dard sar ke sab se upar wale hisse mein hai. Dard kitna shadeed hai, is sawal ka jawab 2 hai. Dard kisi aur jagah nahin phailta (jawab 'nowhere' hai). Dard kitni sahi jagah par mehsoos hota hai, is sawal ka jawab 4 hai. Dard kitni jaldi shuru hua, is sawal ka jawab 8 hai. Main regularly aisi dawaiyan ya nashe leta hoon jo jism aur dimagh ko tez aur jaagta rakhte hain (stimulants). Mujhe saans phoolne ya saans lene mein wazeh mushkil ka saamna hai, in dono mein se koi ek. Mujhe sar halka aur chakkar jaisa lagta hai, ya aisa lagta hai ke main abhi behosh ho jaaunga.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797719050.4051058,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":1149,\"stop_reason\":\"end_turn\",\"session_id\":\"aa99f0cc-36c8-433c-874d-6d6f6ff27b4f\",\"total_cost_usd\":0.008546,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2043,\"cache_read_input_tokens\":0,\"output_tokens\":37,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2043,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":37,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2043,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2043},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":37,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2043,\"webSearchRequests\":0,\"costUSD\":0.008546,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"PSVT\\\", \\\"Panic attack\\\", \\\"Atrial fibrillation\\\"]}\",\"ttft_ms\":1490,\"type\":\"result\",\"duration_ms\":7170,\"uuid\":\"a97678b7-fdf8-4108-b382-6ebc34087fab\",\"ttft_stream_ms\":1338,\"time_to_request_ms\":361,\"time_to_request_phases_ms\":{\"other\":13,\"system_prompt\":4,\"resume_other\":1,\"process_user_input\":3,\"input_attachments\":7,\"input_hooks\":3,\"tool_pool_refresh\":1,\"init_message\":1,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":1,\"autocompact\":1,\"query_setup\":0,\"model_gates\":317,\"tool_schema_build\":1,\"message_normalization\":1,\"client_creation\":3,\"request_build\":3},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":38,\"time_to_request_cpu_ms\":208,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":3,\"cpu_ms\":7,\"major_faults\":0},\"first_content_frame_ms\":1339,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "PSVT",
+      "Panic attack",
+      "Atrial fibrillation"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2043,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 37,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2043,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 37,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2043,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2043
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008546,
+  "seconds": 8.13147704199946
+}

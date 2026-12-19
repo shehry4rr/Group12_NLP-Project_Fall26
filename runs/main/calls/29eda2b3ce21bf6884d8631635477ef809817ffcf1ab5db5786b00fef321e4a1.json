@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "29eda2b3ce21bf6884d8631635477ef809817ffcf1ab5db5786b00fef321e4a1",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: 28-year-old female. Positive for the following recorded items: she thinks she is pregnant or is currently pregnant; a burning sensation that starts in the stomach then goes up into the throat, which can be associated with a bitter taste in the mouth; cough; recent hematemesis or vomit resembling coffee beans; symptoms that worsen after eating; pain related to the reason for consulting; significant overweight compared with people of the same height; cigarette smoking; hiatal hernia. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded value was the literal code 'N'. Pain characterized as: sensitive, a knife stroke, tugging, sickening, scary. Pain locations: lower chest, upper chest, hypochondrium (R), hypochondrium (L), epigastric. In response to 'How intense is the pain?', the recorded answer was 6. Pain radiates to the upper chest. In response to 'How precisely is the pain located?', the recorded answer was 5. In response to 'How fast did the pain appear?', the recorded answer was 0.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793907054.6065972,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2436,\"stop_reason\":\"end_turn\",\"session_id\":\"f22218fd-cb20-4e20-856b-1d156efa896e\",\"total_cost_usd\":0.006604,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1545,\"cache_read_input_tokens\":0,\"output_tokens\":42,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1545,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":42,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1545,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1545},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":42,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1545,\"webSearchRequests\":0,\"costUSD\":0.006604,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"GERD\\\", \\\"Boerhaave\\\", \\\"Possible NSTEMI / STEMI\\\"]}\",\"ttft_ms\":2491,\"type\":\"result\",\"duration_ms\":2509,\"uuid\":\"50a6f39c-ac0a-4d14-a935-a22194834de7\",\"ttft_stream_ms\":2314,\"time_to_request_ms\":72,\"first_content_frame_ms\":2314,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "GERD",
+      "Boerhaave",
+      "Possible NSTEMI / STEMI"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1545,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 42,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1545,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 42,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1545,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1545
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006604,
+  "seconds": 3.811019708009553
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "434f652deb1facb58137290aa5d4901248c207146f7eac2a940b33df44047b87",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 58-year-old man. I have asthma (a long-term lung condition that causes wheezing and breathing trouble), or I have had to use a bronchodilator (a type of medicine that opens up the airways, often taken through an inhaler) in the past. I vomited after coughing. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N', and I am not sure what that code means. My vaccinations are up to date. I have been in contact with someone who has had pertussis (whooping cough, a contagious infection that causes severe coughing). I am significantly overweight compared to other people my height.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906074.761482,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2781,\"stop_reason\":\"end_turn\",\"session_id\":\"c1111d08-5279-44d9-96f1-fd5f18c8cff4\",\"total_cost_usd\":0.006518,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":896,\"cache_read_input_tokens\":0,\"output_tokens\":293,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":896,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":293,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":896,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":896},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":293,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":896,\"webSearchRequests\":0,\"costUSD\":0.006518,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 58-year-old male.\\\\n\\\\nFindings:\\\\n- Asthma or past bronchodilator use: present (patient describes asthma as a long-term lung condition causing wheezing and breathing trouble; also reports having had to use a bronchodilator in the past; stated as 'asthma ... or' past bronchodilator use).\\\\n- Post-tussive vomiting (vomited after coughing): present.\\\\n- Travel out of the country in the last 4 weeks: recorded answer was the letter 'N'; the patient is unsure what the code means. Status unknown/uncertain (the code 'N' is not interpreted).\\\\n- Vaccinations up to date: present.\\\\n- Contact with someone who has had pertussis (whooping cough): present.\\\\n- Significantly overweight compared to others of the same height: present.\\\\n\\\\nAll other findings: unknown (not mentioned).\\\"}\",\"ttft_ms\":2813,\"type\":\"result\",\"duration_ms\":2828,\"uuid\":\"f7a073ea-753a-4f60-8472-cee6230e6f5b\",\"ttft_stream_ms\":724,\"time_to_request_ms\":47,\"first_content_frame_ms\":724,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 58-year-old male.\n\nFindings:\n- Asthma or past bronchodilator use: present (patient describes asthma as a long-term lung condition causing wheezing and breathing trouble; also reports having had to use a bronchodilator in the past; stated as 'asthma ... or' past bronchodilator use).\n- Post-tussive vomiting (vomited after coughing): present.\n- Travel out of the country in the last 4 weeks: recorded answer was the letter 'N'; the patient is unsure what the code means. Status unknown/uncertain (the code 'N' is not interpreted).\n- Vaccinations up to date: present.\n- Contact with someone who has had pertussis (whooping cough): present.\n- Significantly overweight compared to others of the same height: present.\n\nAll other findings: unknown (not mentioned)."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 896,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 293,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 896,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 293,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 896,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 896
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006518,
+  "seconds": 4.169197291994351
+}

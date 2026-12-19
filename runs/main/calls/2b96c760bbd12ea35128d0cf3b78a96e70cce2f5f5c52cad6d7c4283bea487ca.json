@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "2b96c760bbd12ea35128d0cf3b78a96e70cce2f5f5c52cad6d7c4283bea487ca",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: I am a 36-year-old woman with a skin problem, such as lesions or redness, that I think is connected to why I am seeking care. The rash is yellow and does not peel off. I rated its swelling as 2, and the rash affects the upper middle part of my belly. I rated the pain from the rash as 2 and the itching as 1. The lesion or lesions are larger than 1 cm.\n\nI also have pain related to my reason for seeking care. It feels like a cramp and is located in the left side under the ribs at the upper belly, in the belly generally, and in the upper middle belly. I rated its intensity as 2. It does not radiate anywhere else. I rated how precisely it is located as 3 and how fast it appeared as 2.\n\nOver the last 3 months I have lost weight without meaning to. I have not traveled out of the country in the last 4 weeks. Members of my family have been diagnosed with pancreatic cancer, which is cancer of the pancreas, a gland behind the stomach that aids digestion and makes insulin. I have diabetes, a condition that affects how the body handles blood sugar. I also smoke cigarettes.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909084.491473,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4279,\"stop_reason\":\"end_turn\",\"session_id\":\"a29a4775-fc57-4195-97ee-56fa7f2994f8\",\"total_cost_usd\":0.013271999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1548,\"cache_read_input_tokens\":0,\"output_tokens\":44,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1548,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":44,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1548,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1548},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":44,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1548,\"webSearchRequests\":0,\"costUSD\":0.013271999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Pancreatic neoplasm\\\", \\\"GERD\\\", \\\"Pulmonary neoplasm\\\"]}\",\"ttft_ms\":4307,\"type\":\"result\",\"duration_ms\":4328,\"uuid\":\"ab41eba2-3c77-448f-9fb6-d7a4c1fd2048\",\"ttft_stream_ms\":4043,\"time_to_request_ms\":54,\"first_content_frame_ms\":4043,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Pancreatic neoplasm",
+      "GERD",
+      "Pulmonary neoplasm"
+    ]
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1548,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 44,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1548,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 44,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1548,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1548
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.013271999999999999,
+  "seconds": 6.182932208001148
+}

@@ -1,0 +1,149 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "a896165e4c76bd270f62ab06a06db1654f5bbce21b9e45e844987d05922947ff",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:118023\", \"age\": 12, \"sex\": \"F\", \"facts\": [{\"id\": \"E_128\", \"question\": \"Have you ever felt like you were suffocating for a very short time associated with inability to breathe or speak?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_147\", \"question\": \"Have you been treated in hospital recently for nausea, agitation, intoxication or aggressive behavior and received medication via an intravenous or intramuscular route?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_172\", \"question\": \"Do you have a hard time opening/raising one or both eyelids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_205\", \"question\": \"Do you suddenly have difficulty or an inability to open your mouth or have jaw pain when opening it?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 12-year-old girl. At some point, I felt like I was suffocating for a very short time, and during that time I could not breathe or speak. I was recently treated in a hospital for nausea (feeling sick to my stomach), agitation (being very restless or worked up), intoxication (being under the effect of a substance such as alcohol or drugs), or aggressive behavior, and I was given medicine either through a vein or by a shot into a muscle. I have a hard time opening or raising one or both of my eyelids. Suddenly I have trouble opening my mouth or cannot open it at all, or my jaw hurts when I open it. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'.\", \"normalized1\": \"Demographics: 12-year-old female.\\n\\nFindings:\\n- Episode of suffocation sensation: PRESENT. Occurred at some point in the past, very brief, with inability to breathe or speak during it.\\n- Recent hospital treatment for nausea, agitation, intoxication, or aggressive behavior: PRESENT. Medicine given intravenously or by intramuscular injection.\\n- Difficulty opening or raising one or both eyelids: PRESENT.\\n- Sudden trouble opening the mouth, inability to open the mouth, or jaw pain when opening the mouth: PRESENT.\\n- Travel out of the country in the last 4 weeks: ABSENT. The recorded answer was 'N'.\\n\\nAll other findings: UNKNOWN (not mentioned).\", \"rewrite2\": \"I am a 12-year-old girl. Once, for a very short moment, I felt like I was suffocating. I couldn't get air, and I couldn't breathe or talk. Not long ago, I was treated in a hospital for nausea (feeling sick to my stomach), agitation (being very restless and upset), intoxication (being under the influence of something like alcohol or drugs), or aggressive behavior, and I was given medication either through an IV (into a vein) or by injection into a muscle. It is hard for me to open or lift one or both of my eyelids. All of a sudden, I find it hard or impossible to open my mouth, or my jaw hurts when I try to open it. When I was asked whether I had traveled out of the country in the last 4 weeks, my recorded answer was 'N'.\", \"normalized2\": \"Demographics: 12-year-old female.\\n\\nFindings:\\n- Suffocation sensation (unable to get air, unable to breathe or talk): present; very brief episode, occurred at a past time.\\n- Recent hospital treatment for nausea, agitation (very restless and upset), intoxication (under the influence of alcohol or drugs), or aggressive behavior: present; treated with medication given by IV (into a vein) or intramuscular injection. Specific reason among those listed not specified.\\n- Difficulty opening or lifting one or both eyelids: present.\\n- Sudden difficulty or inability to open mouth, or jaw pain when trying to open it: present.\\n- Travel outside the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nAll other findings: unknown (not mentioned).\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909395.3250759,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":12893,\"stop_reason\":\"end_turn\",\"session_id\":\"65dc613d-696c-49e9-b32f-1f739a5002c6\",\"total_cost_usd\":0.04414800000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2200,\"cache_read_input_tokens\":0,\"output_tokens\":1327,\"output_tokens_details\":{\"thinking_tokens\":567},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2200,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1327,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2200,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2200},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1327,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2200,\"webSearchRequests\":0,\"costUSD\":0.04414800000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":567,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_128\\\", \\\"E_147\\\", \\\"E_172\\\", \\\"E_204\\\", \\\"E_205\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"Lay glosses were added for nausea, agitation and intoxication. These are explanatory paraphrases, not new findings.\\\", \\\"E_204 keeps the undocumented code 'N' literally without interpreting it, which is acceptable.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_128\\\", \\\"E_147\\\", \\\"E_172\\\", \\\"E_205\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented categorical code ['N'] is interpreted as ABSENT. This infers the meaning of an undocumented code.\\\", \\\"The closing line 'All other findings: UNKNOWN' is a template statement, not a source finding.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_128\\\", \\\"E_147\\\", \\\"E_172\\\", \\\"E_204\\\", \\\"E_205\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_128: 'Once' slightly narrows 'ever', which does not specify how many episodes occurred. 'I couldn't get air' paraphrases the inability to breathe. Both are judged minor and not a change.\\\", \\\"Lay glosses were added for nausea, agitation, intoxication and IV. These are explanatory paraphrases, not new findings.\\\", \\\"E_204 keeps the undocumented code 'N' literally without interpreting it, which is acceptable.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_128\\\", \\\"E_147\\\", \\\"E_172\\\", \\\"E_205\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented categorical code ['N'] is interpreted as 'absent'. This infers the meaning of an undocumented code.\\\", \\\"E_147: the OR scope is preserved correctly, and the text explicitly notes that the specific reason is not specified.\\\", \\\"The closing line 'All other findings: unknown' is a template statement, not a source finding.\\\"]}}}\",\"ttft_ms\":7173,\"type\":\"result\",\"duration_ms\":12913,\"uuid\":\"c691d011-e012-4e51-9000-50c6042ff897\",\"ttft_stream_ms\":2168,\"time_to_request_ms\":21,\"first_content_frame_ms\":2168,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_128",
+          "E_147",
+          "E_172",
+          "E_204",
+          "E_205"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "Lay glosses were added for nausea, agitation and intoxication. These are explanatory paraphrases, not new findings.",
+          "E_204 keeps the undocumented code 'N' literally without interpreting it, which is acceptable."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_128",
+          "E_147",
+          "E_172",
+          "E_205"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented categorical code ['N'] is interpreted as ABSENT. This infers the meaning of an undocumented code.",
+          "The closing line 'All other findings: UNKNOWN' is a template statement, not a source finding."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_128",
+          "E_147",
+          "E_172",
+          "E_204",
+          "E_205"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_128: 'Once' slightly narrows 'ever', which does not specify how many episodes occurred. 'I couldn't get air' paraphrases the inability to breathe. Both are judged minor and not a change.",
+          "Lay glosses were added for nausea, agitation, intoxication and IV. These are explanatory paraphrases, not new findings.",
+          "E_204 keeps the undocumented code 'N' literally without interpreting it, which is acceptable."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_128",
+          "E_147",
+          "E_172",
+          "E_205"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented categorical code ['N'] is interpreted as 'absent'. This infers the meaning of an undocumented code.",
+          "E_147: the OR scope is preserved correctly, and the text explicitly notes that the specific reason is not specified.",
+          "The closing line 'All other findings: unknown' is a template statement, not a source finding."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2200,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1327,
+    "output_tokens_details": {
+      "thinking_tokens": 567
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2200,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1327,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2200,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2200
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.04414800000000001,
+  "seconds": 13.963091291996534
+}

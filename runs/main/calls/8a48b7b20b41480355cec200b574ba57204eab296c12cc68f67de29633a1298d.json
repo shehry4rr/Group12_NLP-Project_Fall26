@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "8a48b7b20b41480355cec200b574ba57204eab296c12cc68f67de29633a1298d",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 10-year-old girl. I am taking new oral anticoagulants, which are newer blood-thinning medicines taken by mouth (NOACs). My skin is much paler than usual. I think I am pregnant or I am currently pregnant. I have noticed light red blood or blood clots in my stool. My body mass index (BMI, a weight-for-height measure) is less than 18.5, or I am underweight. I have had a diagnosis of anemia (low red blood cells or low iron in the blood) at some point, and family members of mine have been diagnosed with anemia. I have pain somewhere related to why I am seeking care. I would describe the pain as tugging, like a cramp, and exhausting. I feel it at the back of my head, the top of my head, my forehead, my right temple (side of the head by the eye) and my left temple. When asked how intense the pain is, the answer was 4. The pain spreads nowhere else. When asked how precisely the pain is located, the answer was 4. When asked how fast the pain appeared, the answer was 1. I have significant shortness of breath or difficulty breathing. I have a poor diet. I feel lightheaded and dizzy, or like I am about to faint. I constantly feel tired, or my sleep is not restful. In the last 4 weeks I traveled out of the country to North Africa.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906028.865312,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3382,\"stop_reason\":\"end_turn\",\"session_id\":\"fa9e3481-5287-4d5e-ab95-555b52e537d7\",\"total_cost_usd\":0.008912,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1122,\"cache_read_input_tokens\":0,\"output_tokens\":442,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1122,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":442,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1122,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1122},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":442,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1122,\"webSearchRequests\":0,\"costUSD\":0.008912,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 10-year-old female.\\\\n\\\\nFindings (present):\\\\n- Medication: taking new oral anticoagulants (NOACs).\\\\n- Skin: much paler than usual (pallor).\\\\n- Pregnancy: patient thinks she is pregnant or is currently pregnant (stated as uncertain/possible).\\\\n- Stool: light red blood or blood clots in stool.\\\\n- BMI: less than 18.5 / underweight.\\\\n- Anemia: diagnosed with anemia at some point (past history); family members also diagnosed with anemia.\\\\n- Pain: present, related to reason for seeking care. Character: tugging, like a cramp, and exhausting. Locations: back of head, top of head, forehead, right temple, left temple. Intensity: 4. Radiation: none (spreads nowhere else). Precision of location: 4. Speed of onset: 1.\\\\n- Respiratory: significant shortness of breath or difficulty breathing.\\\\n- Diet: poor diet.\\\\n- Lightheadedness/dizziness or feeling about to faint.\\\\n- Fatigue: constantly tired, or sleep not restful.\\\\n- Travel: in the last 4 weeks, traveled out of the country to North Africa.\\\\n\\\\nAbsent: none stated.\\\\n\\\\nUnknown: all other findings not mentioned.\\\"}\",\"ttft_ms\":3395,\"type\":\"result\",\"duration_ms\":3415,\"uuid\":\"ef2f55c6-2aa5-4bff-b991-221791a0a7fd\",\"ttft_stream_ms\":782,\"time_to_request_ms\":37,\"first_content_frame_ms\":782,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 10-year-old female.\n\nFindings (present):\n- Medication: taking new oral anticoagulants (NOACs).\n- Skin: much paler than usual (pallor).\n- Pregnancy: patient thinks she is pregnant or is currently pregnant (stated as uncertain/possible).\n- Stool: light red blood or blood clots in stool.\n- BMI: less than 18.5 / underweight.\n- Anemia: diagnosed with anemia at some point (past history); family members also diagnosed with anemia.\n- Pain: present, related to reason for seeking care. Character: tugging, like a cramp, and exhausting. Locations: back of head, top of head, forehead, right temple, left temple. Intensity: 4. Radiation: none (spreads nowhere else). Precision of location: 4. Speed of onset: 1.\n- Respiratory: significant shortness of breath or difficulty breathing.\n- Diet: poor diet.\n- Lightheadedness/dizziness or feeling about to faint.\n- Fatigue: constantly tired, or sleep not restful.\n- Travel: in the last 4 weeks, traveled out of the country to North Africa.\n\nAbsent: none stated.\n\nUnknown: all other findings not mentioned."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1122,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 442,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1122,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 442,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1122,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1122
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008912,
+  "seconds": 5.0700272919930285
+}

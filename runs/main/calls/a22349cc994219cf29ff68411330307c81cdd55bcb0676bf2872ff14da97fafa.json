@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "a22349cc994219cf29ff68411330307c81cdd55bcb0676bf2872ff14da97fafa",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: Male, 47 years old here. My nose is blocked or has a clear runny discharge. I am immunosuppressed, meaning my body's defenses against infection are lowered. I have been around someone with similar symptoms within the last 2 weeks. I cough up blood. There are 4 or more people living in my home with me. I have pain connected to why I came in. I have a fever, whether I felt it or measured it with a thermometer. For the question 'Have you traveled out of the country in the last 4 weeks?' the answer on record is the letter 'N', exactly as written. The pain feels sensitive and burning. It is in my right tonsil (the lump of tissue at the right back of the throat), my left tonsil, the cartilage at the front of my neck around the voice box (thyroid cartilage), a spot written as 'palace' (I am keeping that exact word, and what it means is unclear), and under my jaw. For 'How intense is the pain?' my answer was 8. For 'Does the pain radiate to another location?' my answer was nowhere. For 'How precisely is the pain located?' my answer was 6. For 'How fast did the pain appear?' my answer was 1.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906473.607282,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3520,\"stop_reason\":\"end_turn\",\"session_id\":\"42cf10b8-0ac1-45da-a715-a30b2f6ed52e\",\"total_cost_usd\":0.008832,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1067,\"cache_read_input_tokens\":0,\"output_tokens\":456,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1067,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":456,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1067,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1067},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":456,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1067,\"webSearchRequests\":0,\"costUSD\":0.008832,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 47 years old.\\\\n\\\\nPresent findings:\\\\n- Nasal congestion or clear rhinorrhea (nose blocked or clear runny discharge): present.\\\\n- Immunosuppression (lowered defenses against infection): present.\\\\n- Contact with someone with similar symptoms within the last 2 weeks: present.\\\\n- Hemoptysis (coughing up blood): present.\\\\n- Living with 4 or more people in the home: present.\\\\n- Fever (felt or measured by thermometer): present.\\\\n- Pain related to the reason for visit: present.\\\\n\\\\nPain attributes:\\\\n- Character: sensitive and burning.\\\\n- Locations: right tonsil, left tonsil, thyroid cartilage (front of neck around the voice box), 'palace' (recorded exactly as written; meaning unclear), and under the jaw.\\\\n- Intensity ('How intense is the pain?'): 8.\\\\n- Radiation ('Does the pain radiate to another location?'): nowhere.\\\\n- Precision of location ('How precisely is the pain located?'): 6.\\\\n- Speed of onset ('How fast did the pain appear?'): 1.\\\\n\\\\nTravel: For 'Have you traveled out of the country in the last 4 weeks?' the recorded answer is 'N' (exactly as written).\\\\n\\\\nAll other findings not mentioned: unknown.\\\"}\",\"ttft_ms\":3531,\"type\":\"result\",\"duration_ms\":3547,\"uuid\":\"8952ff54-88cc-4464-a62a-7996b7e8b2d5\",\"ttft_stream_ms\":1160,\"time_to_request_ms\":28,\"first_content_frame_ms\":1160,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 47 years old.\n\nPresent findings:\n- Nasal congestion or clear rhinorrhea (nose blocked or clear runny discharge): present.\n- Immunosuppression (lowered defenses against infection): present.\n- Contact with someone with similar symptoms within the last 2 weeks: present.\n- Hemoptysis (coughing up blood): present.\n- Living with 4 or more people in the home: present.\n- Fever (felt or measured by thermometer): present.\n- Pain related to the reason for visit: present.\n\nPain attributes:\n- Character: sensitive and burning.\n- Locations: right tonsil, left tonsil, thyroid cartilage (front of neck around the voice box), 'palace' (recorded exactly as written; meaning unclear), and under the jaw.\n- Intensity ('How intense is the pain?'): 8.\n- Radiation ('Does the pain radiate to another location?'): nowhere.\n- Precision of location ('How precisely is the pain located?'): 6.\n- Speed of onset ('How fast did the pain appear?'): 1.\n\nTravel: For 'Have you traveled out of the country in the last 4 weeks?' the recorded answer is 'N' (exactly as written).\n\nAll other findings not mentioned: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1067,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 456,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1067,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 456,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1067,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1067
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008832,
+  "seconds": 4.84293508301198
+}

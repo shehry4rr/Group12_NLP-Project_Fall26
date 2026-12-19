@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "20e81b317a89fbac84f58e400f92676991f71d0334875c4c4b41dcefac76105c",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: 20-year-old female. Recorded history and findings: heart failure present; history of stroke; history of pneumonia; chronic obstructive pulmonary disease (COPD) present; asthma or past need for a bronchodilator (either one) present. Skin: lesions, redness or problems believed related to the condition being consulted for are present. Response to 'What color is the rash?': pink. Response to 'Do your lesions peel off?': the recorded value 'Y'. Response to 'Is the rash swollen?': the recorded value '2'. Affected region: posterior neck, abdomen, right shoulder, and left shoulder. Response to 'How intense is the pain caused by the rash?': '2'. Response to 'Is the lesion (or are the lesions) larger than 1cm?': the recorded value 'N'. Response to 'How severe is the itching?': '1'. Diffuse (widespread) muscle pain present. Recent loss of appetite or early satiety (getting full more quickly than usual) present. Cough present. Cough producing colored sputum or more sputum than usual present. Response to 'Have you traveled out of the country in the last 4 weeks?': the recorded value 'N'. Vaccinations up to date present. Symptoms more prominent at night present. Pain related to the reason for consulting present. Pain character: sharp. Pain sites: right lateral chest, left lateral chest, right breast, and left posterior chest wall. Response to 'How intense is the pain?': '1'. Response to 'Does the pain radiate to another location?': nowhere. Response to 'How precisely is the pain located?': '3'. Response to 'How fast did the pain appear?': '1'. Excessive alcohol use or alcohol addiction (either one) present. Cigarette smoking present. Fever, felt or measured with a thermometer (either one), present. Chills or shivering present.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793907368.7500648,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2208,\"stop_reason\":\"end_turn\",\"session_id\":\"c6006335-5986-4876-b15f-c07fd2e078cf\",\"total_cost_usd\":0.007626,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1798,\"cache_read_input_tokens\":0,\"output_tokens\":43,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1798,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":43,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1798,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1798},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":43,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1798,\"webSearchRequests\":0,\"costUSD\":0.007626,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Pneumonia\\\", \\\"Acute COPD exacerbation / infection\\\", \\\"Influenza\\\"]}\",\"ttft_ms\":2249,\"type\":\"result\",\"duration_ms\":2272,\"uuid\":\"e0d7389f-208e-4892-a98f-2456ae9452b8\",\"ttft_stream_ms\":2074,\"time_to_request_ms\":60,\"first_content_frame_ms\":2074,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Pneumonia",
+      "Acute COPD exacerbation / infection",
+      "Influenza"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1798,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 43,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1798,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 43,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1798,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1798
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007626,
+  "seconds": 4.103176167001948
+}

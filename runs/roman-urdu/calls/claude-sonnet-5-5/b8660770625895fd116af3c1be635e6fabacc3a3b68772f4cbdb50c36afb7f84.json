@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "b8660770625895fd116af3c1be635e6fabacc3a3b68772f4cbdb50c36afb7f84",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nA previous version had these problems; fix them: [\"E_57: 'thyroid cartilage' is glossed as 'gale ke samne wali sakht haddi (... jo gale mein aawaz wale hissay ke upar hoti hai)'. This misstates the radiation location in two ways. The thyroid cartilage is cartilage, not bone ('haddi'). It is also part of the voice box itself, not above it ('aawaz wale hissay ke upar'). This adds an inaccurate anatomical location that is not in the source.\", \"E_57: 'under the jaw' is rendered as 'thori ke neechay' (under the chin). This narrows the radiation location: 'under the jaw' may also include the area beneath the jaw line, not only the chin.\", \"E_105: the gloss for angina, 'seene mein dil ki wajah se hone wala dard', adds a cardiac causal attribution ('dil ki wajah se'). The source parenthetical says only 'angina (chest pain)'.\", \"Some English words are used without a Roman Urdu equivalent: 'consultation', 'related', 'side', 'symptoms', 'regular exercise'. These are common everyday loanwords, so this is minor.\", \"The two English question texts quoted for E_58 and E_59 are also given in Roman Urdu, so this is acceptable.\"]\nRecord: {\"case_id\": \"test:130812\", \"age\": 46, \"sex\": \"F\", \"facts\": [{\"id\": \"E_104\", \"question\": \"Do you have high blood pressure or do you take medications to treat high blood pressure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_105\", \"question\": \"Have you ever had a heart attack or do you have angina (chest pain)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_143\", \"question\": \"Do you exercise regularly, 4 times per week or more?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_218\", \"question\": \"Do you have symptoms that are increased with physical exertion but alleviated with rest?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"exhausting\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"lower chest\", \"side of the chest(R)\", \"breast(R)\", \"breast(L)\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"thyroid cartilage\", \"under the jaw\", \"trachea\", \"triceps(R)\", \"shoulder(R)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"9\"]}, {\"id\": \"E_69\", \"question\": \"Do you have diabetes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_71\", \"question\": \"Do you have high cholesterol or do you take medications to treat high cholesterol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797718801.9473789,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":14657,\"stop_reason\":\"end_turn\",\"session_id\":\"c129f1b8-a790-4b74-8ad5-e1ff650ae608\",\"total_cost_usd\":0.025608,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3036,\"cache_read_input_tokens\":0,\"output_tokens\":1346,\"output_tokens_details\":{\"thinking_tokens\":526},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3036,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1346,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3036,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3036},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1346,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3036,\"webSearchRequests\":0,\"costUSD\":0.025608,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":526,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 46 saal hai aur main aurat hoon. Mujhe high blood pressure (khoon ka zyada dabao) hai ya main uski dawai leti hoon. Mujhe kabhi heart attack (dil ka daura) hua hai ya mujhe angina (seene ka dard) hai. Main baqayadagi se warzish karti hoon, hafte mein 4 martaba ya us se zyada. Pichle 4 hafton mein mulk se bahar safar ke sawal par jo jawab darj hai woh sirf \\\\\\\"N\\\\\\\" hai. Mujhe aisi takleef hai jo jismani mehnat se barh jati hai lekin aaram karne se kam ho jati hai. Mujhe kisi jagah dard hai aur woh us wajah se mutaalliq hai jis ke liye main doctor ko dikha rahi hoon. Dard ko main thaka dene wala (exhausting) kahungi. Dard seene ke neechay wale hisse mein hai, seene ki dayin taraf paslion wale hisse mein hai, dayin chhati mein hai, bayin chhati mein hai, aur pet ke upar wale beech ke hisse (epigastric) mein hai. Sawal \\\\\\\"How intense is the pain?\\\\\\\" (dard kitna shadeed hai) ka jawab 5 darj hai. Dard doosri jagahon par bhi jata hai: gale ke samne awaz wale dibbe (voice box) ka sakht lachakdar hissa jise thyroid cartilage kehte hain, jabray ke neechay, saans ki nali (trachea), dayin bazu ke upar ka pichla hissa, aur dayin kandha. Sawal \\\\\\\"How precisely is the pain located?\\\\\\\" (dard ki jagah kitni sahi tarah maloom hai) ka jawab 4 hai. Sawal \\\\\\\"How fast did the pain appear?\\\\\\\" (dard kitni tezi se shuru hua) ka jawab 9 hai. Mujhe diabetes (sugar ki bimari) hai. Mera wazan apne qad ke doosre logon ke muqable mein kaafi zyada hai. Mujhe high cholesterol (khoon mein charbi ki zyadati) hai ya main uski dawai leti hoon. Main zyada sharab peeti hoon ya mujhe sharab ki lat hai. Main cigarette peeti hoon.\\\"}\",\"ttft_ms\":6229,\"type\":\"result\",\"duration_ms\":16937,\"uuid\":\"799d430a-0529-4364-8e00-7ffe037f644c\",\"ttft_stream_ms\":1390,\"time_to_request_ms\":428,\"time_to_request_phases_ms\":{\"other\":8,\"system_prompt\":1,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":395,\"tool_schema_build\":1,\"message_normalization\":2,\"client_creation\":10,\"request_build\":3},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":23,\"time_to_request_cpu_ms\":197,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":3,\"major_faults\":0},\"first_content_frame_ms\":1390,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 46 saal hai aur main aurat hoon. Mujhe high blood pressure (khoon ka zyada dabao) hai ya main uski dawai leti hoon. Mujhe kabhi heart attack (dil ka daura) hua hai ya mujhe angina (seene ka dard) hai. Main baqayadagi se warzish karti hoon, hafte mein 4 martaba ya us se zyada. Pichle 4 hafton mein mulk se bahar safar ke sawal par jo jawab darj hai woh sirf \"N\" hai. Mujhe aisi takleef hai jo jismani mehnat se barh jati hai lekin aaram karne se kam ho jati hai. Mujhe kisi jagah dard hai aur woh us wajah se mutaalliq hai jis ke liye main doctor ko dikha rahi hoon. Dard ko main thaka dene wala (exhausting) kahungi. Dard seene ke neechay wale hisse mein hai, seene ki dayin taraf paslion wale hisse mein hai, dayin chhati mein hai, bayin chhati mein hai, aur pet ke upar wale beech ke hisse (epigastric) mein hai. Sawal \"How intense is the pain?\" (dard kitna shadeed hai) ka jawab 5 darj hai. Dard doosri jagahon par bhi jata hai: gale ke samne awaz wale dibbe (voice box) ka sakht lachakdar hissa jise thyroid cartilage kehte hain, jabray ke neechay, saans ki nali (trachea), dayin bazu ke upar ka pichla hissa, aur dayin kandha. Sawal \"How precisely is the pain located?\" (dard ki jagah kitni sahi tarah maloom hai) ka jawab 4 hai. Sawal \"How fast did the pain appear?\" (dard kitni tezi se shuru hua) ka jawab 9 hai. Mujhe diabetes (sugar ki bimari) hai. Mera wazan apne qad ke doosre logon ke muqable mein kaafi zyada hai. Mujhe high cholesterol (khoon mein charbi ki zyadati) hai ya main uski dawai leti hoon. Main zyada sharab peeti hoon ya mujhe sharab ki lat hai. Main cigarette peeti hoon."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3036,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1346,
+    "output_tokens_details": {
+      "thinking_tokens": 526
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3036,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1346,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3036,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3036
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.025608,
+  "seconds": 17.659188124998764
+}

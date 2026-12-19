@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "03b4a09d489f72811d4f7f1763988b11f46da8fb4c387a37ab78a01ed0c80871",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Demographics: 60-year-old male.\n\nPresent findings:\n- Hypertension or on antihypertensive medication: present.\n- History of myocardial infarction or angina (chest pain): present.\n- Symptoms worsen with exertion and improve with rest: present.\n- Family history: close relatives with cardiovascular disease before age 50: present.\n- Pain related to reason for seeking care: present.\n  - Character: tedious, heavy, exhausting.\n  - Location: left side of chest, upper chest, right side of back chest wall, left shoulder, epigastric area.\n  - Intensity: 4.\n  - Radiation: right biceps, thoracic spine, right triceps, left triceps.\n  - Precision of pain location: 3.\n  - Speed of onset: 7.\n- Significant shortness of breath or difficulty breathing: present.\n- Diabetes: present.\n- Significantly overweight for height: present.\n- Excessive alcohol use or alcohol addiction: present.\n\nAbsent findings:\n- Travel outside the country in the last 4 weeks: absent.\n\nUnknown: All other findings not mentioned are unknown.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793881782.7620401,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2734,\"stop_reason\":\"end_turn\",\"session_id\":\"60f06a20-5130-43fb-aff2-11b064213245\",\"total_cost_usd\":0.013304,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1552,\"cache_read_input_tokens\":0,\"output_tokens\":44,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1552,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":44,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1552,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1552},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":44,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1552,\"webSearchRequests\":0,\"costUSD\":0.013304,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Possible NSTEMI / STEMI\\\", \\\"Unstable angina\\\", \\\"Stable angina\\\"]}\",\"ttft_ms\":2749,\"type\":\"result\",\"duration_ms\":2777,\"uuid\":\"9af7b73c-7596-41b1-9440-964417b4a3e4\",\"ttft_stream_ms\":2498,\"time_to_request_ms\":38,\"first_content_frame_ms\":2498,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Possible NSTEMI / STEMI",
+      "Unstable angina",
+      "Stable angina"
+    ]
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1552,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 44,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1552,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 44,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1552,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1552
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.013304,
+  "seconds": 4.1725277500008815
+}

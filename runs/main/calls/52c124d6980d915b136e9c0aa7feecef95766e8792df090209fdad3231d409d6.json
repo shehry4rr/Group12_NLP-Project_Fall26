@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "52c124d6980d915b136e9c0aa7feecef95766e8792df090209fdad3231d409d6",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a 47-year-old female. I can't smell anything now. I have small growths called polyps inside my nose. I have asthma or have needed a bronchodilator (a breathing medicine that opens the airways) at some point in the past. When asked if I had ever been diagnosed with gastroesophageal reflux (acid from the stomach flowing back up), I said yes. I have green or yellow mucus coming from my nose. I'm up to date on my vaccines. I tend to get common allergies more easily than other people. I smoke cigarettes. I have a fever, whether I just feel it or measured it with a thermometer. For the question about traveling outside the country in the past 4 weeks, my recorded answer was 'N'. I have pain connected to why I'm seeking care, and it's a burning pain. I feel it in both cheeks (right and left) and both eyes (right and left). It also spreads to my forehead and to both temples (the sides of the head near the eyes), right and left. For 'How intense is the pain?' my answer was 5. For 'How precisely is the pain located?' my answer was 8. For 'How fast did the pain appear?' my answer was 0.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905679.5629609,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":8069,\"stop_reason\":\"end_turn\",\"session_id\":\"9cb9d08b-0027-45c1-96e7-811ee42f9436\",\"total_cost_usd\":0.008568,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1066,\"cache_read_input_tokens\":0,\"output_tokens\":430,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1066,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":430,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1066,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1066},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":430,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1066,\"webSearchRequests\":0,\"costUSD\":0.008568,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 47-year-old female.\\\\n\\\\nPresent findings:\\\\n- Anosmia (cannot smell anything now): present.\\\\n- Nasal polyps (small growths inside the nose): present.\\\\n- Asthma or past need for a bronchodilator: present.\\\\n- Gastroesophageal reflux, previously diagnosed: present.\\\\n- Green or yellow nasal mucus: present.\\\\n- Tendency to get common allergies more easily than others: present.\\\\n- Cigarette smoking: present.\\\\n- Fever (felt or measured by thermometer): present.\\\\n- Pain related to the reason for seeking care: present.\\\\n  - Character: burning.\\\\n  - Location: both cheeks (right and left), both eyes (right and left).\\\\n  - Radiation: forehead, both temples (right and left).\\\\n  - Intensity ('How intense is the pain?'): 5.\\\\n  - Precision of location ('How precisely is the pain located?'): 8.\\\\n  - Speed of onset ('How fast did the pain appear?'): 0.\\\\n\\\\nAbsent findings:\\\\n- Travel outside the country in the past 4 weeks: absent (recorded answer 'N').\\\\n\\\\nOther:\\\\n- Vaccinations: up to date (reported).\\\\n\\\\nUnknown: all findings not mentioned above.\\\"}\",\"ttft_ms\":8074,\"type\":\"result\",\"duration_ms\":8103,\"uuid\":\"1bb52a55-1e10-4966-97b5-e162ca64f3af\",\"ttft_stream_ms\":5678,\"time_to_request_ms\":30,\"first_content_frame_ms\":5678,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 47-year-old female.\n\nPresent findings:\n- Anosmia (cannot smell anything now): present.\n- Nasal polyps (small growths inside the nose): present.\n- Asthma or past need for a bronchodilator: present.\n- Gastroesophageal reflux, previously diagnosed: present.\n- Green or yellow nasal mucus: present.\n- Tendency to get common allergies more easily than others: present.\n- Cigarette smoking: present.\n- Fever (felt or measured by thermometer): present.\n- Pain related to the reason for seeking care: present.\n  - Character: burning.\n  - Location: both cheeks (right and left), both eyes (right and left).\n  - Radiation: forehead, both temples (right and left).\n  - Intensity ('How intense is the pain?'): 5.\n  - Precision of location ('How precisely is the pain located?'): 8.\n  - Speed of onset ('How fast did the pain appear?'): 0.\n\nAbsent findings:\n- Travel outside the country in the past 4 weeks: absent (recorded answer 'N').\n\nOther:\n- Vaccinations: up to date (reported).\n\nUnknown: all findings not mentioned above."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1066,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 430,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1066,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 430,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1066,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1066
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008568,
+  "seconds": 9.193141791998642
+}

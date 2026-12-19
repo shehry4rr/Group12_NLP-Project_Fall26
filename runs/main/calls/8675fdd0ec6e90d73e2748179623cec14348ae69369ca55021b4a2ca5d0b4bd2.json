@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "8675fdd0ec6e90d73e2748179623cec14348ae69369ca55021b4a2ca5d0b4bd2",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Demographics: 51-year-old female.\n\nPresenting complaint: Skin lesions/redness/skin problems, which the patient believes are connected to the reason for the visit.\n\nSkin findings (present):\n- Rash color: pale.\n- Lesions peel off: No (N).\n- Rash swollen: answer 1.\n- Rash location: right side of lower abdomen, right iliac fossa.\n- Pain from rash intensity: 4.\n- Lesion(s) larger than 1 cm: Yes (Y).\n- Itching severity: 0.\n\nAbdominal/GI findings:\n- Abdomen feels bloated/distended (swollen from internal pressure): present.\n- Since symptoms worsened, patient has been able to pass stools or gas: present.\n\nPain (present, related to reason for consultation):\n- Character: heavy.\n- Locations: right iliac fossa, left iliac fossa, right hip, left hip, right testicle.\n- Intensity: 6.\n- Radiation: nowhere.\n- Precision of location: 1.\n- Speed of onset: 1.\n\nHistory:\n- Born prematurely or had a problem at birth: present.\n- Travel outside the country in the last 4 weeks: No (N).\n\nUnknown/not reported: all other findings and attributes not mentioned.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909070.351275,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":6014,\"stop_reason\":\"end_turn\",\"session_id\":\"52cea824-34fa-464b-b0d3-e6592cd08e72\",\"total_cost_usd\":0.009562,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1607,\"cache_read_input_tokens\":0,\"output_tokens\":313,\"output_tokens_details\":{\"thinking_tokens\":270},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1607,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":313,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1607,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1607},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":313,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1607,\"webSearchRequests\":0,\"costUSD\":0.009562,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":270,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Inguinal hernia\\\", \\\"Localized edema\\\", \\\"Pancreatic neoplasm\\\"]}\",\"ttft_ms\":5758,\"type\":\"result\",\"duration_ms\":6097,\"uuid\":\"9705cd9f-de59-46ae-9d59-e05b959c6c92\",\"ttft_stream_ms\":3164,\"time_to_request_ms\":43,\"first_content_frame_ms\":3164,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Inguinal hernia",
+      "Localized edema",
+      "Pancreatic neoplasm"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1607,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 313,
+    "output_tokens_details": {
+      "thinking_tokens": 270
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1607,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 313,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1607,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1607
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009562,
+  "seconds": 8.345114666008158
+}

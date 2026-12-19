@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "f6363c1c0e8e844ee11782a730cbfe8d1ddbbf654a3cf2ff8edae972916dea11",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:85399\", \"age\": 80, \"sex\": \"F\", \"facts\": [{\"id\": \"E_140\", \"question\": \"Have you recently had stools that were black (like coal)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_146\", \"question\": \"Are you taking any new oral anticoagulants ((NOACs)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_167\", \"question\": \"Do you think you are pregnant or are you currently pregnant?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_179\", \"question\": \"Have you noticed light red blood or blood clots in your stool?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_24\", \"question\": \"Have you ever had a diagnosis of anemia?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_26\", \"question\": \"Do you have any family members who have been diagnosed with anemia?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\", \"tugging\", \"a cramp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"forehead\", \"temple(R)\", \"temple(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_82\", \"question\": \"Do you feel lightheaded and dizzy or do you feel like you are about to faint?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_89\", \"question\": \"Do you constantly feel fatigued or do you have non-restful sleep?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793882020.143958,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5945,\"stop_reason\":\"end_turn\",\"session_id\":\"e6688b54-287b-4a60-83c9-1574ee17a019\",\"total_cost_usd\":0.014728000000000002,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1596,\"cache_read_input_tokens\":0,\"output_tokens\":834,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1596,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":834,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1596,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1596},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":834,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1596,\"webSearchRequests\":0,\"costUSD\":0.014728000000000002,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"80-year-old female. Reports recent black (coal-like) stools and light red blood or blood clots in the stool. Currently taking a new oral anticoagulant (NOAC). Reports being pregnant or believing she is pregnant. Has not traveled out of the country in the last 4 weeks. Has a prior diagnosis of anemia, and family members have been diagnosed with anemia. Reports pain related to the reason for consultation, characterized as sensitive, tugging, and cramp-like, located at the forehead, right temple, and left temple, with no radiation to another location. Pain intensity is 4, precision of pain location is 4, and speed of pain onset is 4 (scales unspecified). Reports lightheadedness, dizziness, or feeling about to faint. Reports constant fatigue or non-restful sleep.\\\",\\\"patient1\\\":\\\"I'm an 80-year-old woman. Lately my stools have been black like coal, and I've also seen light red blood or blood clots in my stool. I'm taking a new oral anticoagulant (a NOAC). I think I'm pregnant, or I am currently pregnant. I haven't traveled out of the country in the last 4 weeks. I was diagnosed with anemia at some point, and some of my family members have also been diagnosed with anemia. I have pain related to why I'm seeking care. It feels sensitive, tugging, and like a cramp, and it's in my forehead, right temple, and left temple. It doesn't spread anywhere else. When asked how intense it is, I answered 4; how precisely it is located, 4; and how fast it appeared, 4. I feel lightheaded and dizzy, like I might faint. I constantly feel tired or my sleep doesn't leave me rested.\\\",\\\"patient2\\\":\\\"Female, age 80. I have noticed black stools, like coal, recently, and also light red blood or clots in my stool. I've started a new oral anticoagulant (NOAC). I am pregnant or think I am. I did not travel abroad in the past 4 weeks. I've been diagnosed with anemia before, and relatives of mine have been diagnosed with it too. I have pain connected to my reason for consulting. It's sensitive, tugging, and crampy, felt in my forehead and both temples (right and left), and it goes nowhere else. My answers were 4 for how strong the pain is, 4 for how precisely it's located, and 4 for how quickly it came on. I feel dizzy and lightheaded, as if I could faint, and I'm always fatigued or sleep without feeling rested.\\\"}\",\"ttft_ms\":5993,\"type\":\"result\",\"duration_ms\":6014,\"uuid\":\"c646f9cd-6d12-4a44-a190-ca433ea5cc88\",\"ttft_stream_ms\":811,\"time_to_request_ms\":67,\"first_content_frame_ms\":812,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "80-year-old female. Reports recent black (coal-like) stools and light red blood or blood clots in the stool. Currently taking a new oral anticoagulant (NOAC). Reports being pregnant or believing she is pregnant. Has not traveled out of the country in the last 4 weeks. Has a prior diagnosis of anemia, and family members have been diagnosed with anemia. Reports pain related to the reason for consultation, characterized as sensitive, tugging, and cramp-like, located at the forehead, right temple, and left temple, with no radiation to another location. Pain intensity is 4, precision of pain location is 4, and speed of pain onset is 4 (scales unspecified). Reports lightheadedness, dizziness, or feeling about to faint. Reports constant fatigue or non-restful sleep.",
+    "patient1": "I'm an 80-year-old woman. Lately my stools have been black like coal, and I've also seen light red blood or blood clots in my stool. I'm taking a new oral anticoagulant (a NOAC). I think I'm pregnant, or I am currently pregnant. I haven't traveled out of the country in the last 4 weeks. I was diagnosed with anemia at some point, and some of my family members have also been diagnosed with anemia. I have pain related to why I'm seeking care. It feels sensitive, tugging, and like a cramp, and it's in my forehead, right temple, and left temple. It doesn't spread anywhere else. When asked how intense it is, I answered 4; how precisely it is located, 4; and how fast it appeared, 4. I feel lightheaded and dizzy, like I might faint. I constantly feel tired or my sleep doesn't leave me rested.",
+    "patient2": "Female, age 80. I have noticed black stools, like coal, recently, and also light red blood or clots in my stool. I've started a new oral anticoagulant (NOAC). I am pregnant or think I am. I did not travel abroad in the past 4 weeks. I've been diagnosed with anemia before, and relatives of mine have been diagnosed with it too. I have pain connected to my reason for consulting. It's sensitive, tugging, and crampy, felt in my forehead and both temples (right and left), and it goes nowhere else. My answers were 4 for how strong the pain is, 4 for how precisely it's located, and 4 for how quickly it came on. I feel dizzy and lightheaded, as if I could faint, and I'm always fatigued or sleep without feeling rested."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1596,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 834,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1596,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 834,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1596,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1596
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.014728000000000002,
+  "seconds": 7.06482991699886
+}

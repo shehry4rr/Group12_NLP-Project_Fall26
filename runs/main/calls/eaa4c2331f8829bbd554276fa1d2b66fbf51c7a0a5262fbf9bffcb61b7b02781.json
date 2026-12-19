@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "eaa4c2331f8829bbd554276fa1d2b66fbf51c7a0a5262fbf9bffcb61b7b02781",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a 21-year-old guy. I'm nauseated, meaning I feel queasy or like I want to vomit. I've seen unusual bleeding or bruising connected to the reason I'm here today. I'm coughing. Lately I've felt confused or disoriented, meaning mixed up or not clear in my head. Within the last 2 weeks I was in contact with someone who has symptoms similar to mine. I have diarrhea or I'm having bowel movements more often than usual. I'm having significant trouble breathing or feeling short of breath. My throat is sore. During the last month I was in contact with someone infected with the Ebola virus. Within the last 4 weeks I went abroad, outside the country, and the place I went was West Africa.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905937.478981,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3175,\"stop_reason\":\"end_turn\",\"session_id\":\"04091403-6144-492e-ba9d-7181195bff5d\",\"total_cost_usd\":0.006634000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":930,\"cache_read_input_tokens\":0,\"output_tokens\":291,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":930,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":291,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":930,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":930},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":291,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":930,\"webSearchRequests\":0,\"costUSD\":0.006634000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 21-year-old male.\\\\n\\\\nFindings present: nausea (queasy, feeling like vomiting); unusual bleeding or bruising connected to the reason for today's visit; cough; recent confusion or disorientation (mixed up, not clear in the head); diarrhea or more frequent bowel movements than usual; significant difficulty breathing or shortness of breath; sore throat.\\\\n\\\\nExposures/history present: contact within the last 2 weeks with someone who has symptoms similar to his; contact within the last month with someone infected with the Ebola virus; travel abroad (outside the country) within the last 4 weeks, with the destination being West Africa.\\\\n\\\\nFindings absent: none stated.\\\\n\\\\nUnknown/not mentioned: all other findings, including fever, vomiting, headache, muscle pain, rash, and any other symptoms or history not described.\\\"}\",\"ttft_ms\":3241,\"type\":\"result\",\"duration_ms\":3295,\"uuid\":\"58b9c774-ff7a-4a07-9e90-d85cb72c48a5\",\"ttft_stream_ms\":1218,\"time_to_request_ms\":108,\"first_content_frame_ms\":1218,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 21-year-old male.\n\nFindings present: nausea (queasy, feeling like vomiting); unusual bleeding or bruising connected to the reason for today's visit; cough; recent confusion or disorientation (mixed up, not clear in the head); diarrhea or more frequent bowel movements than usual; significant difficulty breathing or shortness of breath; sore throat.\n\nExposures/history present: contact within the last 2 weeks with someone who has symptoms similar to his; contact within the last month with someone infected with the Ebola virus; travel abroad (outside the country) within the last 4 weeks, with the destination being West Africa.\n\nFindings absent: none stated.\n\nUnknown/not mentioned: all other findings, including fever, vomiting, headache, muscle pain, rash, and any other symptoms or history not described."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 930,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 291,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 930,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 291,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 930,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 930
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006634000000000001,
+  "seconds": 4.630846499989275
+}

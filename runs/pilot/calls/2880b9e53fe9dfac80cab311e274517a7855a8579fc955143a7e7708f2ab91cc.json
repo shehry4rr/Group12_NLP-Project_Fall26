@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "2880b9e53fe9dfac80cab311e274517a7855a8579fc955143a7e7708f2ab91cc",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:54408\", \"age\": 33, \"sex\": \"F\", \"facts\": [{\"id\": \"E_102\", \"question\": \"Are you consulting because you have high blood pressure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_129\", \"question\": \"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"red\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"cheek(R)\", \"cheek(L)\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"Y\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_141\", \"question\": \"Did you have your first menstrual period before the age of 12?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_206\", \"question\": \"Do you have painful mouth ulcers or sores?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_3\", \"question\": \"Have you ever had a pericarditis?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"ankle(R)\", \"ankle(L)\", \"dorsal aspect of the wrist(L)\", \"shoulder(R)\", \"shoulder(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_89\", \"question\": \"Do you constantly feel fatigued or do you have non-restful sleep?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793882027.209419,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":7397,\"stop_reason\":\"end_turn\",\"session_id\":\"678b6218-30e4-4caa-a00d-0475e81b854c\",\"total_cost_usd\":0.018996000000000002,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1868,\"cache_read_input_tokens\":0,\"output_tokens\":1152,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1868,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1152,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1868,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1868},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1152,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1868,\"webSearchRequests\":0,\"costUSD\":0.018996000000000002,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"33-year-old female presenting with a reason for consultation of high blood pressure. She reports skin lesions, redness or problems that she believes are related to the condition for which she is consulting. The rash is red; to the question of whether the lesions peel off, the answer is no; swelling of the rash is recorded as 4 (scale unspecified); the affected region is the right cheek and left cheek; the lesions are larger than 1 cm (yes); itching severity is recorded as 0 (scale unspecified). She reports first menstrual period before age 12. Travel out of the country in the last 4 weeks: no. She reports painful mouth ulcers or sores. She has a history of pericarditis. She reports pain related to the reason for consulting, characterized as sharp, located at the right ankle, left ankle, dorsal aspect of the left wrist, right shoulder and left shoulder; pain intensity is recorded as 2 (scale unspecified); radiation of the pain is to nowhere; precision of pain location is recorded as 8 (scale unspecified); speed of pain onset is recorded as 4 (scale unspecified). She reports significant shortness of breath or difficulty breathing. She smokes cigarettes. She reports constant fatigue or non-restful sleep.\\\",\\\"patient1\\\":\\\"I'm a 33-year-old woman and I'm seeing someone because of high blood pressure. I have skin problems or redness that I think are linked to why I'm consulting. The rash is red, and when asked if the lesions peel off, I said no. When asked how swollen the rash is, my answer was 4. It's on my right cheek and my left cheek, and the lesions are bigger than 1 cm. When asked how severe the itching is, my answer was 0. My first period came before I turned 12. I haven't traveled out of the country in the last 4 weeks. I have painful mouth ulcers or sores, and I've had pericarditis before. I also have pain related to why I'm consulting. It's sharp and felt in my right ankle, left ankle, the back of my left wrist, right shoulder and left shoulder. When asked how intense the pain is, my answer was 2. It doesn't spread anywhere else. When asked how precisely the pain is located, my answer was 8, and when asked how fast it appeared, my answer was 4. I have significant shortness of breath or trouble breathing. I smoke cigarettes. I constantly feel tired or my sleep doesn't feel restful.\\\",\\\"patient2\\\":\\\"This is a 33-year-old female whose reason for consulting is high blood pressure. She has lesions, redness or other skin trouble that she believes relate to the condition she's consulting about. The rash is red and does not peel off. Her answer for how swollen the rash is was 4. It's on both cheeks (right and left), and the lesions are larger than 1 cm. Her answer for itching severity was 0. She had her first menstrual period before age 12. She has not traveled abroad in the last 4 weeks. She has painful mouth ulcers or sores and has had pericarditis in the past. She has pain tied to her reason for consulting; it is sharp and is in both ankles, the back of her left wrist, and both shoulders. Her answer for pain intensity was 2, and the pain doesn't radiate anywhere. Her answer for how precisely the pain is located was 8, and for how fast it appeared was 4. She has significant shortness of breath or difficulty breathing, she smokes cigarettes, and she constantly feels fatigued or has non-restful sleep.\\\"}\",\"ttft_ms\":7439,\"type\":\"result\",\"duration_ms\":7457,\"uuid\":\"9f4cae4e-c19e-42a7-982e-60c6bb5bb069\",\"ttft_stream_ms\":743,\"time_to_request_ms\":56,\"first_content_frame_ms\":743,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "33-year-old female presenting with a reason for consultation of high blood pressure. She reports skin lesions, redness or problems that she believes are related to the condition for which she is consulting. The rash is red; to the question of whether the lesions peel off, the answer is no; swelling of the rash is recorded as 4 (scale unspecified); the affected region is the right cheek and left cheek; the lesions are larger than 1 cm (yes); itching severity is recorded as 0 (scale unspecified). She reports first menstrual period before age 12. Travel out of the country in the last 4 weeks: no. She reports painful mouth ulcers or sores. She has a history of pericarditis. She reports pain related to the reason for consulting, characterized as sharp, located at the right ankle, left ankle, dorsal aspect of the left wrist, right shoulder and left shoulder; pain intensity is recorded as 2 (scale unspecified); radiation of the pain is to nowhere; precision of pain location is recorded as 8 (scale unspecified); speed of pain onset is recorded as 4 (scale unspecified). She reports significant shortness of breath or difficulty breathing. She smokes cigarettes. She reports constant fatigue or non-restful sleep.",
+    "patient1": "I'm a 33-year-old woman and I'm seeing someone because of high blood pressure. I have skin problems or redness that I think are linked to why I'm consulting. The rash is red, and when asked if the lesions peel off, I said no. When asked how swollen the rash is, my answer was 4. It's on my right cheek and my left cheek, and the lesions are bigger than 1 cm. When asked how severe the itching is, my answer was 0. My first period came before I turned 12. I haven't traveled out of the country in the last 4 weeks. I have painful mouth ulcers or sores, and I've had pericarditis before. I also have pain related to why I'm consulting. It's sharp and felt in my right ankle, left ankle, the back of my left wrist, right shoulder and left shoulder. When asked how intense the pain is, my answer was 2. It doesn't spread anywhere else. When asked how precisely the pain is located, my answer was 8, and when asked how fast it appeared, my answer was 4. I have significant shortness of breath or trouble breathing. I smoke cigarettes. I constantly feel tired or my sleep doesn't feel restful.",
+    "patient2": "This is a 33-year-old female whose reason for consulting is high blood pressure. She has lesions, redness or other skin trouble that she believes relate to the condition she's consulting about. The rash is red and does not peel off. Her answer for how swollen the rash is was 4. It's on both cheeks (right and left), and the lesions are larger than 1 cm. Her answer for itching severity was 0. She had her first menstrual period before age 12. She has not traveled abroad in the last 4 weeks. She has painful mouth ulcers or sores and has had pericarditis in the past. She has pain tied to her reason for consulting; it is sharp and is in both ankles, the back of her left wrist, and both shoulders. Her answer for pain intensity was 2, and the pain doesn't radiate anywhere. Her answer for how precisely the pain is located was 8, and for how fast it appeared was 4. She has significant shortness of breath or difficulty breathing, she smokes cigarettes, and she constantly feels fatigued or has non-restful sleep."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1868,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1152,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1868,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1152,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1868,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1868
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.018996000000000002,
+  "seconds": 8.55538854200131
+}

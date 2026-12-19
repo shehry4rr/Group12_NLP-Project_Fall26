@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "c8cce39f661493ee160eef40c593dacd89a780249fefa70d565cbe29c0e42784",
+  "prompt": "Rewrite for clarity in ordinary prose, without a structured medical schema. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 43 years old. I have chronic obstructive pulmonary disease (COPD), a long-term lung condition. I smoke cigarettes. I have a cough, and the cough produces sputum (mucus) that is colored or more abundant than usual. I have a fever, whether I felt it or measured it with a thermometer. My symptoms stand out more at night. I have pain that relates to why I'm seeing someone, and I'd describe it as burning. The pain is in the lower part of my chest, my left breast, and the back of my chest wall on both the right and left sides. Asked how intense the pain is, I answered 4. Asked whether the pain radiates elsewhere, I answered nowhere. Asked how precisely the pain is located, I answered 1. Asked how fast the pain appeared, I answered 4. Those numbers have no units or scale recorded. Asked whether I traveled out of the country in the last 4 weeks, the recorded response was 'N', with no explanation of what that code means.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906276.7636092,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2901,\"stop_reason\":\"end_turn\",\"session_id\":\"42403b27-9bd8-47ad-85b8-99befdea9885\",\"total_cost_usd\":0.007235999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":993,\"cache_read_input_tokens\":0,\"output_tokens\":326,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":993,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":326,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":993,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":993},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":326,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":993,\"webSearchRequests\":0,\"costUSD\":0.007235999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"I am a 43-year-old man with chronic obstructive pulmonary disease (COPD), a long-term lung condition, and I smoke cigarettes. I have a cough that brings up sputum (mucus) that is colored or more abundant than usual. I also have a fever, though it is not specified whether I felt it or measured it with a thermometer. My symptoms are more noticeable at night. I have a burning pain related to the reason I am seeking care. It is in the lower part of my chest, my left breast, and the back of my chest wall on both the right and left sides. When asked how intense the pain is, I answered 4. I said it does not radiate anywhere else. When asked how precisely the pain can be located, I answered 1, and when asked how fast the pain appeared, I answered 4. No units or scale were recorded for these numbers, so their meaning is unclear. When asked whether I had traveled out of the country in the last 4 weeks, the recorded response was 'N', but what that code means was not explained.\\\"}\",\"ttft_ms\":2908,\"type\":\"result\",\"duration_ms\":2929,\"uuid\":\"3bae1150-aa4b-45cf-b422-23803e2b574b\",\"ttft_stream_ms\":724,\"time_to_request_ms\":29,\"first_content_frame_ms\":724,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "I am a 43-year-old man with chronic obstructive pulmonary disease (COPD), a long-term lung condition, and I smoke cigarettes. I have a cough that brings up sputum (mucus) that is colored or more abundant than usual. I also have a fever, though it is not specified whether I felt it or measured it with a thermometer. My symptoms are more noticeable at night. I have a burning pain related to the reason I am seeking care. It is in the lower part of my chest, my left breast, and the back of my chest wall on both the right and left sides. When asked how intense the pain is, I answered 4. I said it does not radiate anywhere else. When asked how precisely the pain can be located, I answered 1, and when asked how fast the pain appeared, I answered 4. No units or scale were recorded for these numbers, so their meaning is unclear. When asked whether I had traveled out of the country in the last 4 weeks, the recorded response was 'N', but what that code means was not explained."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 993,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 326,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 993,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 326,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 993,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 993
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007235999999999999,
+  "seconds": 4.541713958009495
+}

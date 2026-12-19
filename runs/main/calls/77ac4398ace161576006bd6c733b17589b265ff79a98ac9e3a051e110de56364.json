@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "77ac4398ace161576006bd6c733b17589b265ff79a98ac9e3a051e110de56364",
+  "prompt": "Rewrite for clarity in ordinary prose, without a structured medical schema. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a female, age 23. I've got COPD (chronic obstructive pulmonary disease, a long-term lung disease). My chest hurts even while I'm at rest. Someone in my family has had a pneumothorax (a collapsed lung caused by air in the space around the lung). The answer recorded to 'Have you traveled out of the country in the last 4 weeks?' was 'N'. I have had a spontaneous pneumothorax, meaning a collapsed lung with no clear outside cause. Symptoms I have go up when I exert myself physically and ease when I rest. The pain is worse when I take a deep breath in. I have pain connected to why I came in. The pain feels heartbreaking, like a knife stroke, and violent. It is in the lower part of my chest, the left side of my chest, my right breast, and my left breast. My answer to 'How intense is the pain?' was 9. My answer to 'Does the pain radiate to another location?' was nowhere. My answer to 'How precisely is the pain located?' was 3. My answer to 'How fast did the pain appear?' was 7. I am having significant shortness of breath or trouble breathing. I smoke cigarettes.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906456.177428,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2849,\"stop_reason\":\"end_turn\",\"session_id\":\"1d5fca94-fc21-43f0-a898-91a924f78df6\",\"total_cost_usd\":0.007586,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1053,\"cache_read_input_tokens\":0,\"output_tokens\":337,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1053,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":337,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1053,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1053},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":337,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1053,\"webSearchRequests\":0,\"costUSD\":0.007586,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"I am a 23-year-old woman with COPD, a long-term lung disease. I smoke cigarettes. I am having chest pain even while I am at rest, and I am also having significant shortness of breath or trouble breathing. A family member has had a pneumothorax (a collapsed lung caused by air in the space around the lung), and I have also had a spontaneous pneumothorax, meaning a collapsed lung with no clear outside cause. I have not traveled out of the country in the last 4 weeks.\\\\n\\\\nThe pain is the reason I came in. I describe it as heartbreaking, like a knife stroke, and violent. It is in the lower part of my chest, the left side of my chest, my right breast, and my left breast. I rated its intensity as 9. When asked whether it radiates to another location, I answered nowhere. I rated how precisely it is located as 3, and how fast it appeared as 7. The pain gets worse when I take a deep breath in. My symptoms increase when I exert myself physically and ease when I rest.\\\"}\",\"ttft_ms\":2928,\"type\":\"result\",\"duration_ms\":2943,\"uuid\":\"386115e5-7377-4984-9b00-57993b537943\",\"ttft_stream_ms\":872,\"time_to_request_ms\":91,\"first_content_frame_ms\":872,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "I am a 23-year-old woman with COPD, a long-term lung disease. I smoke cigarettes. I am having chest pain even while I am at rest, and I am also having significant shortness of breath or trouble breathing. A family member has had a pneumothorax (a collapsed lung caused by air in the space around the lung), and I have also had a spontaneous pneumothorax, meaning a collapsed lung with no clear outside cause. I have not traveled out of the country in the last 4 weeks.\n\nThe pain is the reason I came in. I describe it as heartbreaking, like a knife stroke, and violent. It is in the lower part of my chest, the left side of my chest, my right breast, and my left breast. I rated its intensity as 9. When asked whether it radiates to another location, I answered nowhere. I rated how precisely it is located as 3, and how fast it appeared as 7. The pain gets worse when I take a deep breath in. My symptoms increase when I exert myself physically and ease when I rest."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1053,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 337,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1053,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 337,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1053,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1053
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007586,
+  "seconds": 4.237867999996524
+}

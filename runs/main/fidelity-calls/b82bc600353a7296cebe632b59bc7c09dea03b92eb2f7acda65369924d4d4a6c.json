@@ -1,0 +1,141 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "b82bc600353a7296cebe632b59bc7c09dea03b92eb2f7acda65369924d4d4a6c",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:47434\", \"age\": 43, \"sex\": \"M\", \"facts\": [{\"id\": \"E_147\", \"question\": \"Have you been treated in hospital recently for nausea, agitation, intoxication or aggressive behavior and received medication via an intravenous or intramuscular route?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_15\", \"question\": \"Have you started or taken any antipsychotic medication within the last 7 days?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_168\", \"question\": \"Do you have trouble keeping your tongue in your mouth?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_172\", \"question\": \"Do you have a hard time opening/raising one or both eyelids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_192\", \"question\": \"Do you feel that muscle spasms or soreness in your neck are keeping you from turning your head to one side?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_62\", \"question\": \"Do you regularly take stimulant drugs?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 43-year-old man. I was recently treated in a hospital for nausea, agitation, intoxication (being under the influence), or aggressive behavior, and I was given medicine either through a vein or by an injection into a muscle. Within the last 7 days, I started or took an antipsychotic medicine, which is a drug used for serious mental health conditions. I have trouble keeping my tongue inside my mouth. I also have a hard time opening or lifting one or both of my eyelids. Muscle spasms or soreness in my neck keep me from turning my head to one side. I regularly take stimulant drugs, which speed up the body and brain. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was the letter 'N', but I do not have a decoded meaning for that letter.\", \"normalized2\": \"Demographics: Male, 43 years old.\\n\\nFindings:\\n- Recent hospital treatment for nausea, agitation, intoxication (drunk or high), or aggressive behavior with medication given intravenously (IV) or by intramuscular injection: present.\\n- Antipsychotic drug started or taken within the past 7 days: present.\\n- Difficulty keeping tongue inside mouth: present.\\n- Difficulty opening or raising one or both eyelids: present.\\n- Neck spasms or soreness preventing turning head to one side: present.\\n- Regular use of stimulant drugs (drugs that make the body and mind more active): present.\\n- Travel out of the country in the last 4 weeks: the recorded response was 'N', a code whose meaning is not explained; status unknown.\\n\\nAll other findings not mentioned: unknown.\", \"rewrite2\": \"I am a 43-year-old man. Recently, a hospital treated me for nausea, agitation, intoxication (being drunk or high), or aggressive behavior, and the medicine was given either through an IV (into a vein) or as an injection into a muscle. Within the past 7 days, I started or took an antipsychotic drug (a medicine for serious mental health problems). I am having trouble keeping my tongue inside my mouth. It is hard for me to open or raise one or both eyelids. Spasms or soreness in my neck stop me from turning my head to one side. I regularly take stimulant drugs (drugs that make the body and mind more active). When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N', but the meaning of that code is not explained.\", \"normalized1\": \"Demographics: 43-year-old man.\\n\\nFindings:\\n- Recent hospital treatment for nausea, agitation, intoxication (being under the influence), or aggressive behavior: present. Supported attribute: medicine given intravenously (through a vein) or intramuscularly (by shot into a muscle).\\n- Antipsychotic medicine (drug used for serious mental health conditions) started or taken in the last 7 days: present.\\n- Trouble keeping tongue inside the mouth: present.\\n- Difficulty opening or lifting one or both eyelids: present.\\n- Neck muscle spasms or soreness preventing turning the head to one side: present.\\n- Regular use of stimulant drugs (drugs that speed up the body and brain): present.\\n- Travel out of the country in the last 4 weeks: unknown. The recorded answer was the letter 'N', with no decoded meaning provided, so its meaning is not interpreted.\\n\\nAll other findings not mentioned: unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909275.853554,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":6638,\"stop_reason\":\"end_turn\",\"session_id\":\"d79f830a-981d-4503-baee-531e22b64258\",\"total_cost_usd\":0.031596,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2376,\"cache_read_input_tokens\":0,\"output_tokens\":629,\"output_tokens_details\":{\"thinking_tokens\":285},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2376,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":629,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2376,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2376},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":629,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2376,\"webSearchRequests\":0,\"costUSD\":0.031596,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":285,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_147\\\",\\\"E_15\\\",\\\"E_168\\\",\\\"E_172\\\",\\\"E_192\\\",\\\"E_204\\\",\\\"E_62\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_147\\\",\\\"E_15\\\",\\\"E_168\\\",\\\"E_172\\\",\\\"E_192\\\",\\\"E_204\\\",\\\"E_62\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_147\\\",\\\"E_15\\\",\\\"E_168\\\",\\\"E_172\\\",\\\"E_192\\\",\\\"E_204\\\",\\\"E_62\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_147\\\",\\\"E_15\\\",\\\"E_168\\\",\\\"E_172\\\",\\\"E_192\\\",\\\"E_204\\\",\\\"E_62\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]}}}\",\"ttft_ms\":4491,\"type\":\"result\",\"duration_ms\":6676,\"uuid\":\"b5cca0a5-ff76-4f10-a89c-e6cf78f1590b\",\"ttft_stream_ms\":2050,\"time_to_request_ms\":36,\"first_content_frame_ms\":2050,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_147",
+          "E_15",
+          "E_168",
+          "E_172",
+          "E_192",
+          "E_204",
+          "E_62"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_147",
+          "E_15",
+          "E_168",
+          "E_172",
+          "E_192",
+          "E_204",
+          "E_62"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_147",
+          "E_15",
+          "E_168",
+          "E_172",
+          "E_192",
+          "E_204",
+          "E_62"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_147",
+          "E_15",
+          "E_168",
+          "E_172",
+          "E_192",
+          "E_204",
+          "E_62"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2376,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 629,
+    "output_tokens_details": {
+      "thinking_tokens": 285
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2376,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 629,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2376,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2376
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.031596,
+  "seconds": 7.880162375004147
+}

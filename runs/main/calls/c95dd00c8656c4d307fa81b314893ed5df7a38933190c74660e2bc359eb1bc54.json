@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "c95dd00c8656c4d307fa81b314893ed5df7a38933190c74660e2bc359eb1bc54",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 50-year-old woman. I have asthma, or I have had to use a bronchodilator (a medicine that widens the airways in the lungs) in the past. My nose or the back of my throat is itchy. I have severe itching in one or both eyes. I have a stuffy nose or a clear runny nose. I live in a big city. I am more likely than most people to develop common allergies. Close family members of mine have allergies of any type, hay fever, or eczema (an itchy skin condition). Some of my family members have asthma. When I was asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was the letter 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906143.35216,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2164,\"stop_reason\":\"end_turn\",\"session_id\":\"e9cf2ad1-fd3a-48e3-b6f0-d66063127407\",\"total_cost_usd\":0.00588,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":899,\"cache_read_input_tokens\":0,\"output_tokens\":228,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":899,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":228,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":899,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":899},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":228,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":899,\"webSearchRequests\":0,\"costUSD\":0.00588,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 50-year-old woman. Lives in a big city (present).\\\\n\\\\nFindings:\\\\n- Asthma or past need for a bronchodilator: present.\\\\n- Itchy nose or back of throat: present.\\\\n- Severe itching in one or both eyes: present.\\\\n- Stuffy nose or clear runny nose: present.\\\\n- More likely than most people to develop common allergies: present.\\\\n- Close family members with allergies of any type, hay fever, or eczema: present.\\\\n- Family members with asthma: present (some).\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nAll other findings not mentioned: unknown.\\\"}\",\"ttft_ms\":2181,\"type\":\"result\",\"duration_ms\":2202,\"uuid\":\"7911e663-dd6b-470a-b5c0-82a4d2cd4903\",\"ttft_stream_ms\":787,\"time_to_request_ms\":43,\"first_content_frame_ms\":787,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 50-year-old woman. Lives in a big city (present).\n\nFindings:\n- Asthma or past need for a bronchodilator: present.\n- Itchy nose or back of throat: present.\n- Severe itching in one or both eyes: present.\n- Stuffy nose or clear runny nose: present.\n- More likely than most people to develop common allergies: present.\n- Close family members with allergies of any type, hay fever, or eczema: present.\n- Family members with asthma: present (some).\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\n\nAll other findings not mentioned: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 899,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 228,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 899,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 228,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 899,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 899
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00588,
+  "seconds": 3.6388097500021104
+}

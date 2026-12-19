@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "3d825f8207c9bb3ba3f57138c128b32122a819c969752610ce47cbec293b1d95",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 37-year-old man. When I was asked, 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was the letter 'N'. My immune system is weakened (I am immunosuppressed). In the past 2 weeks I have been in contact with a person who has similar symptoms. I am coughing up blood. I attend or work in a daycare. I have pain related to the reason I am seeking care, and it feels burning. The pain is in the left tonsil (the lymph tissue at the left side of the back of the throat), the thyroid cartilage (the firm part of the voice box at the front of the neck, the Adam's apple area), a place recorded as 'palace' (I don't know what that means), the pharynx (the throat), and under the jaw. When asked how intense the pain is, the answer was 7. When asked whether the pain spreads to another place, the answer was nowhere. When asked how precisely the pain is located, the answer was 5. When asked how fast the pain appeared, the answer was 1. I smoke cigarettes. I have a fever, either felt or measured with a thermometer.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906287.710995,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3104,\"stop_reason\":\"end_turn\",\"session_id\":\"dad604bf-f60a-4624-88cb-88f8e2e06e40\",\"total_cost_usd\":0.007778,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1051,\"cache_read_input_tokens\":0,\"output_tokens\":357,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1051,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":357,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1051,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1051},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":357,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1051,\"webSearchRequests\":0,\"costUSD\":0.007778,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 37-year-old male.\\\\n\\\\nPresent findings:\\\\n- Immunosuppressed (weakened immune system): present.\\\\n- Contact with a person with similar symptoms in the past 2 weeks: present.\\\\n- Hemoptysis (coughing up blood): present.\\\\n- Attends or works in a daycare: present.\\\\n- Pain related to the reason for seeking care: present. Character: burning. Locations: left tonsil, thyroid cartilage (Adam's apple area), a place recorded as 'palace' (meaning unclear to the patient), pharynx (throat), and under the jaw. Intensity: 7. Radiation: nowhere (does not spread to another place). Precision of location: 5. Speed of onset: 1.\\\\n- Smokes cigarettes: present.\\\\n- Fever (felt or measured by thermometer): present.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: recorded answer was 'N' (no), so absent.\\\\n\\\\nUnknown: All other findings not mentioned are unknown.\\\"}\",\"ttft_ms\":3167,\"type\":\"result\",\"duration_ms\":3189,\"uuid\":\"d15be680-884e-4453-8120-82cdf4fd1fd9\",\"ttft_stream_ms\":1147,\"time_to_request_ms\":100,\"first_content_frame_ms\":1147,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 37-year-old male.\n\nPresent findings:\n- Immunosuppressed (weakened immune system): present.\n- Contact with a person with similar symptoms in the past 2 weeks: present.\n- Hemoptysis (coughing up blood): present.\n- Attends or works in a daycare: present.\n- Pain related to the reason for seeking care: present. Character: burning. Locations: left tonsil, thyroid cartilage (Adam's apple area), a place recorded as 'palace' (meaning unclear to the patient), pharynx (throat), and under the jaw. Intensity: 7. Radiation: nowhere (does not spread to another place). Precision of location: 5. Speed of onset: 1.\n- Smokes cigarettes: present.\n- Fever (felt or measured by thermometer): present.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: recorded answer was 'N' (no), so absent.\n\nUnknown: All other findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1051,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 357,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1051,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 357,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1051,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1051
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007778,
+  "seconds": 5.312754957994912
+}

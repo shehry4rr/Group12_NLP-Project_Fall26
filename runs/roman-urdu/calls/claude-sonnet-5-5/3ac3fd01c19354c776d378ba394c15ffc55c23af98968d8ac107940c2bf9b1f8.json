@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "3ac3fd01c19354c776d378ba394c15ffc55c23af98968d8ac107940c2bf9b1f8",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Meri umar 1 saal hai aur main ek larki hoon. Mujhe naak band hai ya naak se saaf pani jaisa behta hai, aur mujhe khansi bhi hai. Saans bahar nikalte waqt seeti jaisi awaz (wheezing) aati hai, aur mujhe saans lene mein bahut zyada dushwari ho rahi hai. Mujhe bukhar hai (chahe mehsoos hua ho ya thermometer se naapa gaya ho). Meri bhook kam ho gayi hai. Main dehat (rural) ilaqe mein rehti hoon aur saath hi suburbs yani shehar ke kinare ki aabadi mein bhi rehti hoon. Main 4 ya us se zyada logon ke saath rehti hoon. Meri vaccinations (hifazati teeke) up to date hain. Sawal 'Kya aap ne pichle 4 hafton mein mulk se bahar safar kiya hai?' ka darj kiya gaya jawab 'N' hai; is 'N' ka matlab wazeh nahi, isliye main isay jaisa likha hai waisa hi bata rahi hoon.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797719152.663061,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":1247,\"stop_reason\":\"end_turn\",\"session_id\":\"edff7750-a8df-4ace-82b1-d37d0e32c21b\",\"total_cost_usd\":0.0077139999999999995,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1800,\"cache_read_input_tokens\":0,\"output_tokens\":51,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1800,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":51,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1800,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1800},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":51,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1800,\"webSearchRequests\":0,\"costUSD\":0.0077139999999999995,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Bronchiolitis\\\", \\\"Bronchospasm / acute asthma exacerbation\\\", \\\"Pneumonia\\\"]}\",\"ttft_ms\":1644,\"type\":\"result\",\"duration_ms\":3726,\"uuid\":\"85086f6c-52a1-4748-a494-54d980bb86e5\",\"ttft_stream_ms\":1425,\"time_to_request_ms\":412,\"time_to_request_phases_ms\":{\"other\":8,\"system_prompt\":2,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":1,\"autocompact\":0,\"query_setup\":1,\"model_gates\":375,\"tool_schema_build\":1,\"message_normalization\":3,\"client_creation\":10,\"request_build\":4},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":7,\"time_to_request_cpu_ms\":211,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":4,\"major_faults\":0},\"first_content_frame_ms\":1426,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Bronchiolitis",
+      "Bronchospasm / acute asthma exacerbation",
+      "Pneumonia"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1800,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 51,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1800,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 51,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1800,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1800
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.0077139999999999995,
+  "seconds": 4.844703457998548
+}

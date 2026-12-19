@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "0e063ba105639200b8f055946d4f83839c194be6648755fa1d70fb9e19ea66ab",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a woman, aged 64. I have COPD (chronic obstructive pulmonary disease, a lasting lung disease). At some point I was diagnosed with gastroesophageal reflux, meaning acid and stomach contents flowing back up toward the throat. My work is in agriculture, and I also work in the mining sector. When I breathe out, I hear a wheeze. I have shortness of breath or trouble breathing in a significant way. I have had one or several COPD flare-ups (times when symptoms got worse) over the past year. My cough produces phlegm that is colored or more plentiful than usual. For the question about whether I have traveled out of the country in the last 4 weeks, my answer was recorded as 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905945.7509062,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2361,\"stop_reason\":\"end_turn\",\"session_id\":\"6c727d64-d3d0-4a55-ba72-0c79129fc065\",\"total_cost_usd\":0.005904,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":925,\"cache_read_input_tokens\":0,\"output_tokens\":220,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":925,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":220,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":925,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":925},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":220,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":925,\"webSearchRequests\":0,\"costUSD\":0.005904,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, age 64. Occupation: works in agriculture and in the mining sector.\\\\n\\\\nFindings present: COPD (chronic obstructive pulmonary disease); gastroesophageal reflux (diagnosed at an unspecified past time); wheezing on exhalation; significant shortness of breath/difficulty breathing; one or several COPD exacerbations (flare-ups) in the past year; cough with sputum that is colored or more plentiful than usual.\\\\n\\\\nFindings absent: recent international travel (travel outside the country in the last 4 weeks recorded as 'N').\\\\n\\\\nUnknown: all other findings not mentioned.\\\"}\",\"ttft_ms\":2412,\"type\":\"result\",\"duration_ms\":2428,\"uuid\":\"70bffb98-9efa-4ced-a999-1bfa8dfe0d7e\",\"ttft_stream_ms\":965,\"time_to_request_ms\":78,\"first_content_frame_ms\":965,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, age 64. Occupation: works in agriculture and in the mining sector.\n\nFindings present: COPD (chronic obstructive pulmonary disease); gastroesophageal reflux (diagnosed at an unspecified past time); wheezing on exhalation; significant shortness of breath/difficulty breathing; one or several COPD exacerbations (flare-ups) in the past year; cough with sputum that is colored or more plentiful than usual.\n\nFindings absent: recent international travel (travel outside the country in the last 4 weeks recorded as 'N').\n\nUnknown: all other findings not mentioned."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 925,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 220,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 925,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 220,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 925,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 925
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.005904,
+  "seconds": 4.07095420800033
+}

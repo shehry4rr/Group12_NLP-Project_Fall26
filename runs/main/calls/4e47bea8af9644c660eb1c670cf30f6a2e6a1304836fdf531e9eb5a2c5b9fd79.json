@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "4e47bea8af9644c660eb1c670cf30f6a2e6a1304836fdf531e9eb5a2c5b9fd79",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 39-year-old man. I am seeing the doctor because I have high blood pressure. I have lesions, redness or other skin problems that I believe are connected to what I am being seen for. The rash is red. When asked 'Do your lesions peel off?', the answer recorded was N. When asked 'Is the rash swollen?', the answer recorded was 1. The affected areas are my right cheek and my left cheek. When asked 'Is the lesion (or are the lesions) larger than 1cm?', the answer recorded was Y. When asked 'How severe is the itching?', the answer recorded was 1. When asked 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was N. I have painful mouth ulcers or sores. I have had pericarditis (inflammation of the sac around the heart) at some point. I have pain related to my reason for seeing the doctor, and it feels sharp. I feel it in my right ankle, the top side of my left wrist, the palm side of my right wrist, the palm side of my left wrist, and my right shoulder. When asked 'How intense is the pain?', I answered 8. When asked 'Does the pain radiate to another location?', the answer was nowhere. When asked 'How precisely is the pain located?', I answered 8. When asked 'How fast did the pain appear?', I answered 6. I smoke cigarettes.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906399.372554,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3240,\"stop_reason\":\"end_turn\",\"session_id\":\"905b5dc1-c144-4e18-9439-31525a2f1288\",\"total_cost_usd\":0.008400000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1139,\"cache_read_input_tokens\":0,\"output_tokens\":384,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1139,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":384,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1139,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1139},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":384,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1139,\"webSearchRequests\":0,\"costUSD\":0.008400000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 39-year-old male.\\\\n\\\\nReason for visit: High blood pressure.\\\\n\\\\nSkin findings (patient believes related to reason for visit): Present. Rash/lesions are red. Locations: right cheek and left cheek. Lesions peeling: absent (N). Rash swollen: recorded answer 1. Lesions larger than 1 cm: present (Y). Itching severity: recorded answer 1.\\\\n\\\\nTravel: No travel out of the country in the last 4 weeks (N).\\\\n\\\\nPainful mouth ulcers or sores: Present.\\\\n\\\\nHistory of pericarditis (inflammation of the sac around the heart): Present, at some point.\\\\n\\\\nPain related to reason for visit: Present. Character: sharp. Locations: right ankle, top side (dorsal) of left wrist, palm side of right wrist, palm side of left wrist, right shoulder. Intensity: 8. Radiation to another location: none (nowhere). Precision of location: 8. Speed of onset: 6.\\\\n\\\\nSocial history: Smokes cigarettes (present).\\\\n\\\\nAll other findings: unknown (not mentioned).\\\"}\",\"ttft_ms\":3245,\"type\":\"result\",\"duration_ms\":3275,\"uuid\":\"1d351eb6-cd1f-4692-ab09-4b33fa939c96\",\"ttft_stream_ms\":922,\"time_to_request_ms\":30,\"first_content_frame_ms\":922,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 39-year-old male.\n\nReason for visit: High blood pressure.\n\nSkin findings (patient believes related to reason for visit): Present. Rash/lesions are red. Locations: right cheek and left cheek. Lesions peeling: absent (N). Rash swollen: recorded answer 1. Lesions larger than 1 cm: present (Y). Itching severity: recorded answer 1.\n\nTravel: No travel out of the country in the last 4 weeks (N).\n\nPainful mouth ulcers or sores: Present.\n\nHistory of pericarditis (inflammation of the sac around the heart): Present, at some point.\n\nPain related to reason for visit: Present. Character: sharp. Locations: right ankle, top side (dorsal) of left wrist, palm side of right wrist, palm side of left wrist, right shoulder. Intensity: 8. Radiation to another location: none (nowhere). Precision of location: 8. Speed of onset: 6.\n\nSocial history: Smokes cigarettes (present).\n\nAll other findings: unknown (not mentioned)."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1139,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 384,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1139,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 384,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1139,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1139
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008400000000000001,
+  "seconds": 4.587342416998581
+}

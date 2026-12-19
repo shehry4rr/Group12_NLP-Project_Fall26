@@ -1,0 +1,217 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "e4d25f2da1beda9ac71291b1b070deac0c37261c7132fa72a72b7663b188c645",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:32098\", \"age\": 38, \"sex\": \"F\", \"facts\": [{\"id\": \"E_129\", \"question\": \"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"yellow\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"epigastric\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"Y\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_162\", \"question\": \"Have you had an involuntary weight loss over the last 3 months?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_188\", \"question\": \"Do you have pale stools and dark urine?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_223\", \"question\": \"Are there members of your family who have been diagnosed with pancreatic cancer?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_51\", \"question\": \"Have you had diarrhea or an increase in stool frequency?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"a cramp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"hypochondrium(L)\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"thoracic spine\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_69\", \"question\": \"Do you have diabetes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 38-year-old woman. I have a skin problem, with lesions or redness, that I believe is connected to why I am seeking care. I described the rash as yellow. It is in the upper middle part of my belly. My recorded answer about whether the lesions peel off was \\\"N.\\\" When asked whether the rash is swollen, I answered 2. When asked how intense the pain from the rash is, I answered 1. When asked whether the lesions are larger than 1 cm, my recorded answer was \\\"Y.\\\" When asked how severe the itching is, I answered 3.\\n\\nI also have pain that I am seeking care for, and it feels like a cramp. I feel it in the upper left side of my belly just under the ribs and in the upper middle of my belly. The pain spreads to my spine, in the upper or middle back. When asked how intense the pain is, I answered 1. When asked how precisely the pain is located, I answered 5. When asked how fast the pain appeared, I answered 2.\\n\\nI feel nauseous, as though I might vomit. I have had diarrhea or more frequent bowel movements. I have pale stools and dark urine. I have lost weight over the last 3 months without trying.\\n\\nI have diabetes. I am significantly overweight compared with other people my height. I smoke cigarettes. Someone in my family has been diagnosed with pancreatic cancer, which is cancer of the pancreas, an organ behind the stomach. When asked whether I had traveled out of the country in the last 4 weeks, my recorded answer was \\\"N.\\\"\", \"rewrite2\": \"I am a 38-year-old woman with skin problems, such as sores, spots, or redness, that I think are linked to the reason I am being seen. The rash is yellow and is in the upper middle part of my belly. My lesions do not peel off (recorded as N). The rash's swelling is recorded as 2, the pain from the rash as 1, and the itching as 3. The lesions are larger than 1 cm (recorded as Y).\\n\\nI also feel sick to my stomach, as if I might throw up. I have had diarrhea or have been going to the toilet more often. My stools are pale and my urine is dark. In the last 3 months I have lost weight without meaning to. I have not traveled out of the country in the last 4 weeks (recorded as N).\\n\\nI have a cramping pain connected to why I am seeking care. It is in the upper left belly just below the ribs and in the upper middle belly, and it spreads to the spine in the upper and middle back. The pain intensity is recorded as 1, how precisely it is located as 5, and how fast it appeared as 2.\\n\\nA family member of mine has been diagnosed with pancreatic cancer (cancer of the pancreas, a gland behind the stomach). I have diabetes (a condition affecting blood sugar). I am much heavier than other people my height, and I smoke cigarettes.\", \"normalized1\": \"Demographics: 38-year-old female.\\n\\nPresent findings:\\n- Skin lesions/redness (rash), believed related to reason for seeking care. Rash color: yellow. Lesions peel off: no (recorded 'N'). Swelling of rash: recorded answer 2 (scale not specified). Location: upper middle abdomen. Rash pain intensity: 1 (scale not specified). Lesions larger than 1 cm: yes (recorded 'Y'). Itching severity: 3 (scale not specified).\\n- Nausea or feeling like vomiting: present.\\n- Unintentional weight loss over the last 3 months: present.\\n- Pale stools: present.\\n- Dark urine: present.\\n- Diarrhea or increased frequency of bowel movements: present.\\n- Pain related to reason for seeking care: present. Character: cramp-like. Location: upper left abdomen just under the ribs and upper middle abdomen. Intensity: 1 (scale not specified). Radiation: to the spine in the upper/middle back. Precision of location: 5 (scale not specified). Speed of onset: 2 (scale not specified).\\n- Diabetes: present.\\n- Significantly overweight for height: present.\\n- Cigarette smoking: present.\\n- Family history: a family member diagnosed with pancreatic cancer.\\n\\nAbsent findings:\\n- Travel outside the country in the last 4 weeks: no (recorded 'N').\\n\\nUnknown/not reported: all other findings, symptoms, history, and exam or test results.\", \"normalized2\": \"Demographics: Female, 38 years old.\\n\\nPresent findings:\\n- Skin lesion(s) (sores, spots or redness), believed linked to the reason for visit: rash is yellow; located in the upper middle abdomen (epigastric region); lesions peel off: no (N); rash swelling: 2 (as recorded); rash pain intensity: 1; lesion(s) larger than 1 cm: yes (Y); itching severity: 3.\\n- Nausea (feeling sick to stomach or like vomiting): present.\\n- Unintentional weight loss in the last 3 months: present.\\n- Pale stools: present.\\n- Dark urine: present.\\n- Diarrhea or increased stool frequency: present.\\n- Pain related to reason for seeking care: present; character: cramping; location: upper left abdomen just below the ribs and upper middle abdomen; intensity: 1; radiation: to the spine in the upper/middle back; precision of location: 5; speed of onset: 2.\\n- Diabetes: present.\\n- Obesity (much heavier than others of same height): present.\\n- Smoker (cigarettes): present.\\n\\nPertinent history:\\n- Family member diagnosed with pancreatic cancer: present.\\n- Travel outside the country in the last 4 weeks: no (N).\\n\\nUnknown/not reported: all other findings, attributes, and history not listed above.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909510.302372,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":17927,\"stop_reason\":\"end_turn\",\"session_id\":\"a4c0b8b8-3986-4c25-8339-a91de3b19805\",\"total_cost_usd\":0.07140400000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3867,\"cache_read_input_tokens\":0,\"output_tokens\":2023,\"output_tokens_details\":{\"thinking_tokens\":1091},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3867,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2023,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3867,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3867},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":2023,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3867,\"webSearchRequests\":0,\"costUSD\":0.07140400000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1091,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_129\\\", \\\"E_130\\\", \\\"E_131\\\", \\\"E_132\\\", \\\"E_133\\\", \\\"E_134\\\", \\\"E_135\\\", \\\"E_136\\\", \\\"E_148\\\", \\\"E_162\\\", \\\"E_188\\\", \\\"E_204\\\", \\\"E_223\\\", \\\"E_51\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_69\\\", \\\"E_70\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_129\\\", \\\"E_130\\\", \\\"E_131\\\", \\\"E_132\\\", \\\"E_133\\\", \\\"E_134\\\", \\\"E_135\\\", \\\"E_136\\\", \\\"E_148\\\", \\\"E_162\\\", \\\"E_188\\\", \\\"E_204\\\", \\\"E_223\\\", \\\"E_51\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_69\\\", \\\"E_70\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_131, E_135 and E_204: the text reads the source codes N and Y as no and yes. The source does not define these codes, but the raw codes are also kept.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_129\\\", \\\"E_130\\\", \\\"E_131\\\", \\\"E_132\\\", \\\"E_133\\\", \\\"E_134\\\", \\\"E_135\\\", \\\"E_136\\\", \\\"E_148\\\", \\\"E_162\\\", \\\"E_188\\\", \\\"E_204\\\", \\\"E_223\\\", \\\"E_51\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_69\\\", \\\"E_70\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_131, E_135 and E_204: the text reads the source codes N and Y as no and yes. The source does not define these codes, but the raw codes are also kept.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_129\\\", \\\"E_130\\\", \\\"E_131\\\", \\\"E_132\\\", \\\"E_133\\\", \\\"E_134\\\", \\\"E_135\\\", \\\"E_136\\\", \\\"E_148\\\", \\\"E_162\\\", \\\"E_188\\\", \\\"E_204\\\", \\\"E_223\\\", \\\"E_51\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_69\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_70\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_70: the source says 'significantly overweight compared to people of the same height'. The text labels this 'Obesity', a clinical diagnosis the source does not state.\\\", \\\"E_131, E_135 and E_204: the text reads the source codes N and Y as no and yes. The source does not define these codes, but the raw codes are also kept.\\\"]}}}\",\"ttft_ms\":11960,\"type\":\"result\",\"duration_ms\":18028,\"uuid\":\"9fe0bdb4-59b3-4d60-985e-fab7ddf20511\",\"ttft_stream_ms\":2184,\"time_to_request_ms\":108,\"first_content_frame_ms\":2184,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_162",
+          "E_188",
+          "E_204",
+          "E_223",
+          "E_51",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_69",
+          "E_70",
+          "E_79"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_162",
+          "E_188",
+          "E_204",
+          "E_223",
+          "E_51",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_69",
+          "E_70",
+          "E_79"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_131, E_135 and E_204: the text reads the source codes N and Y as no and yes. The source does not define these codes, but the raw codes are also kept."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_162",
+          "E_188",
+          "E_204",
+          "E_223",
+          "E_51",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_69",
+          "E_70",
+          "E_79"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_131, E_135 and E_204: the text reads the source codes N and Y as no and yes. The source does not define these codes, but the raw codes are also kept."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_162",
+          "E_188",
+          "E_204",
+          "E_223",
+          "E_51",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_69",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_70"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_70: the source says 'significantly overweight compared to people of the same height'. The text labels this 'Obesity', a clinical diagnosis the source does not state.",
+          "E_131, E_135 and E_204: the text reads the source codes N and Y as no and yes. The source does not define these codes, but the raw codes are also kept."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3867,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2023,
+    "output_tokens_details": {
+      "thinking_tokens": 1091
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3867,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2023,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3867,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3867
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.07140400000000001,
+  "seconds": 19.13128445899929
+}

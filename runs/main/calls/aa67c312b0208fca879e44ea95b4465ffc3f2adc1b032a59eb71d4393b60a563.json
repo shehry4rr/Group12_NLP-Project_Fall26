@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "aa67c312b0208fca879e44ea95b4465ffc3f2adc1b032a59eb71d4393b60a563",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a 51-year-old female. I have skin lesions, redness or skin problems that I think are connected to why I'm seeing someone. The rash is pale in color. For the question 'Do your lesions peel off?' my recorded answer is N. For 'Is the rash swollen?' my answer is 1. The area affected is the right side of the lower belly, the low spot beside the hip bone (right iliac fossa). For 'How intense is the pain caused by the rash?' my answer is 4. For 'Is the lesion (or are the lesions) larger than 1cm?' my answer is Y. For 'How severe is the itching?' my answer is 0. Since my symptoms got worse, I have been able to pass stools or gas. I was born early or had a problem at birth. For 'Have you traveled out of the country in the last 4 weeks?' my answer is N. My abdomen feels bloated or distended, swollen from pressure inside. I have pain related to the reason I'm consulting. The pain is heavy. I feel it in the right lower belly beside the hip bone (right iliac fossa), the left lower belly beside the hip bone (left iliac fossa), my right hip, my left hip, and my right testicle. For 'How intense is the pain?' my answer is 6. When asked where the pain radiates to, my answer is 'nowhere'. For 'How precisely is the pain located?' my answer is 1. For 'How fast did the pain appear?' my answer is 1.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906525.63256,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3844,\"stop_reason\":\"end_turn\",\"session_id\":\"e83d7b93-bf91-4459-8725-c3d6e2662c6f\",\"total_cost_usd\":0.009312,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1167,\"cache_read_input_tokens\":0,\"output_tokens\":464,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1167,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":464,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1167,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1167},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":464,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1167,\"webSearchRequests\":0,\"costUSD\":0.009312,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 51-year-old female.\\\\n\\\\nPresenting complaint: Skin lesions/redness/skin problems, which the patient believes are connected to the reason for the visit.\\\\n\\\\nSkin findings (present):\\\\n- Rash color: pale.\\\\n- Lesions peel off: No (N).\\\\n- Rash swollen: answer 1.\\\\n- Rash location: right side of lower abdomen, right iliac fossa.\\\\n- Pain from rash intensity: 4.\\\\n- Lesion(s) larger than 1 cm: Yes (Y).\\\\n- Itching severity: 0.\\\\n\\\\nAbdominal/GI findings:\\\\n- Abdomen feels bloated/distended (swollen from internal pressure): present.\\\\n- Since symptoms worsened, patient has been able to pass stools or gas: present.\\\\n\\\\nPain (present, related to reason for consultation):\\\\n- Character: heavy.\\\\n- Locations: right iliac fossa, left iliac fossa, right hip, left hip, right testicle.\\\\n- Intensity: 6.\\\\n- Radiation: nowhere.\\\\n- Precision of location: 1.\\\\n- Speed of onset: 1.\\\\n\\\\nHistory:\\\\n- Born prematurely or had a problem at birth: present.\\\\n- Travel outside the country in the last 4 weeks: No (N).\\\\n\\\\nUnknown/not reported: all other findings and attributes not mentioned.\\\"}\",\"ttft_ms\":3853,\"type\":\"result\",\"duration_ms\":3877,\"uuid\":\"fdada463-5feb-42e4-b542-b54fd767b1b1\",\"ttft_stream_ms\":983,\"time_to_request_ms\":36,\"first_content_frame_ms\":983,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 51-year-old female.\n\nPresenting complaint: Skin lesions/redness/skin problems, which the patient believes are connected to the reason for the visit.\n\nSkin findings (present):\n- Rash color: pale.\n- Lesions peel off: No (N).\n- Rash swollen: answer 1.\n- Rash location: right side of lower abdomen, right iliac fossa.\n- Pain from rash intensity: 4.\n- Lesion(s) larger than 1 cm: Yes (Y).\n- Itching severity: 0.\n\nAbdominal/GI findings:\n- Abdomen feels bloated/distended (swollen from internal pressure): present.\n- Since symptoms worsened, patient has been able to pass stools or gas: present.\n\nPain (present, related to reason for consultation):\n- Character: heavy.\n- Locations: right iliac fossa, left iliac fossa, right hip, left hip, right testicle.\n- Intensity: 6.\n- Radiation: nowhere.\n- Precision of location: 1.\n- Speed of onset: 1.\n\nHistory:\n- Born prematurely or had a problem at birth: present.\n- Travel outside the country in the last 4 weeks: No (N).\n\nUnknown/not reported: all other findings and attributes not mentioned."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1167,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 464,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1167,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 464,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1167,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1167
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009312,
+  "seconds": 5.303348375004134
+}

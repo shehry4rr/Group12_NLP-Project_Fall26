@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "37c23d7a4bc5998c97d25a045159c53c664c9dcc1e876f7e8dae298175b22043",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a girl, age 6. In the past I have had pneumonia (a lung infection). I either have asthma (trouble breathing from sensitive airways) or have needed a bronchodilator (a breathing medicine that opens the airways) before. I have been diagnosed with gastroesophageal reflux (acid from the stomach flowing back up toward the throat). I have yellowish or greenish stuff coming from my nose, and I cough. Asked if I had been outside the country in the past 4 weeks, my recorded answer was 'N'. I tend to get common allergies more easily than other people. I smoke cigarettes. I have some pain connected to why I'm being seen. The pain is burning and sharp, and I feel it in my mouth, forehead, right cheek, left cheek, and nose. My answer for how intense the pain is was 4. The pain also moves to the back of my head, my forehead, and the areas beside my eyes on the right side and the left side (right and left temples). My answer for how precisely the pain is located was 5, and my answer for how fast the pain appeared was 4.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905813.47505,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4146,\"stop_reason\":\"end_turn\",\"session_id\":\"1af37edd-c03b-49dd-8a0d-6f41a0298df2\",\"total_cost_usd\":0.008078,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1041,\"cache_read_input_tokens\":0,\"output_tokens\":391,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1041,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":391,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1041,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1041},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":391,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1041,\"webSearchRequests\":0,\"costUSD\":0.008078,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, age 6.\\\\n\\\\nPast medical history:\\\\n- Pneumonia: present (past history).\\\\n- Asthma or prior need for a bronchodilator: present (either/or, as stated; which one is not specified).\\\\n- Gastroesophageal reflux: present (diagnosed).\\\\n\\\\nSymptoms/findings:\\\\n- Nasal discharge, yellowish or greenish: present.\\\\n- Cough: present.\\\\n- Pain related to reason for visit: present.\\\\n  - Character: burning and sharp.\\\\n  - Locations: mouth, forehead, right cheek, left cheek, nose.\\\\n  - Intensity: 4.\\\\n  - Radiation: back of head, forehead, right temple, left temple.\\\\n  - Precision of location: 5.\\\\n  - Speed of onset: 4.\\\\n\\\\nRisk factors/exposures:\\\\n- Travel outside the country in past 4 weeks: absent (recorded answer 'N').\\\\n- Tendency to get common allergies more easily than others: present.\\\\n- Cigarette smoking: present.\\\\n\\\\nUnknown (not mentioned): fever, sore throat, other symptoms, and any other findings not listed above.\\\"}\",\"ttft_ms\":4192,\"type\":\"result\",\"duration_ms\":4222,\"uuid\":\"b52b3d73-2056-4b9c-bb84-5d1ba6be4fb0\",\"ttft_stream_ms\":1567,\"time_to_request_ms\":72,\"first_content_frame_ms\":1568,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, age 6.\n\nPast medical history:\n- Pneumonia: present (past history).\n- Asthma or prior need for a bronchodilator: present (either/or, as stated; which one is not specified).\n- Gastroesophageal reflux: present (diagnosed).\n\nSymptoms/findings:\n- Nasal discharge, yellowish or greenish: present.\n- Cough: present.\n- Pain related to reason for visit: present.\n  - Character: burning and sharp.\n  - Locations: mouth, forehead, right cheek, left cheek, nose.\n  - Intensity: 4.\n  - Radiation: back of head, forehead, right temple, left temple.\n  - Precision of location: 5.\n  - Speed of onset: 4.\n\nRisk factors/exposures:\n- Travel outside the country in past 4 weeks: absent (recorded answer 'N').\n- Tendency to get common allergies more easily than others: present.\n- Cigarette smoking: present.\n\nUnknown (not mentioned): fever, sore throat, other symptoms, and any other findings not listed above."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1041,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 391,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1041,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 391,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1041,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1041
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008078,
+  "seconds": 5.628621916999691
+}

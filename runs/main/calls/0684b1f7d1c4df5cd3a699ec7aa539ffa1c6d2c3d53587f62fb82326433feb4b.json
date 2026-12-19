@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "0684b1f7d1c4df5cd3a699ec7aa539ffa1c6d2c3d53587f62fb82326433feb4b",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: Male, age 23. There are problems on my skin, like sores, spots or redness, that I think are connected to why I am consulting. My rash is pink. The answer recorded for whether my skin sores or spots peel off was N. The answer recorded for whether the rash is swollen was 2. The affected areas are the left side of my neck and my forehead. The answer recorded for how intense the pain from the rash is was 6. The answer recorded for whether the sore or sores (spot or spots) are larger than 1 cm was Y. The answer recorded for how severe the itching is was 3. I have aching muscles throughout my body. My nose is blocked or I have a clear runny nose. I am coughing. The answer recorded for whether I traveled outside the country in the last 4 weeks was N. I am immunosuppressed, meaning my immune defenses are lowered. I have pain connected to why I am consulting, and it feels heavy and exhausting. It is in the back of my head, the back of my neck, the right side of my neck, the top of my head, and my forehead. The answer recorded for how intense the pain is was 3. When asked whether the pain radiates to another location, the answer was nowhere. The answer recorded for how precisely the pain is located was 3. The answer recorded for how fast the pain appeared was 0. I smoke cigarettes. I feel so worn out that I cannot do my usual activities or I stay in bed all day. I have a fever, whether I felt it or measured it with a thermometer. I have had chills or shivering.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906419.974664,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3761,\"stop_reason\":\"end_turn\",\"session_id\":\"2938cb0c-434a-497e-a786-d1353161ddfb\",\"total_cost_usd\":0.009284,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1180,\"cache_read_input_tokens\":0,\"output_tokens\":456,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1180,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":456,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1180,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1180},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":456,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1180,\"webSearchRequests\":0,\"costUSD\":0.009284,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, age 23.\\\\n\\\\nPresent findings:\\\\n- Skin lesions (sores, spots or redness), related to the reason for consultation. Rash color: pink. Location: left side of neck and forehead. Pain intensity from rash: 6. Swelling of rash: recorded answer 2. Itching severity: 3. Lesions larger than 1 cm: Y (yes).\\\\n- Pain related to the reason for consultation. Character: heavy and exhausting. Locations: back of head, back of neck, right side of neck, top of head, forehead. Intensity: 3. Radiation: none (nowhere). Precision of location: 3. Speed of onset: 0.\\\\n- Myalgia: aching muscles throughout the body.\\\\n- Nasal symptoms: blocked nose or clear runny nose.\\\\n- Cough.\\\\n- Immunosuppression (lowered immune defenses).\\\\n- Current cigarette smoker.\\\\n- Fatigue so severe that usual activities cannot be done or patient stays in bed all day.\\\\n- Fever (felt or measured by thermometer).\\\\n- Chills or shivering.\\\\n\\\\nAbsent findings:\\\\n- Skin sores or spots peeling off: N (no).\\\\n- Travel outside the country in the last 4 weeks: N (no).\\\\n\\\\nUnknown: All findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":3771,\"type\":\"result\",\"duration_ms\":3794,\"uuid\":\"72b73c77-679e-4dff-a9f3-34770d18f575\",\"ttft_stream_ms\":1172,\"time_to_request_ms\":59,\"first_content_frame_ms\":1172,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, age 23.\n\nPresent findings:\n- Skin lesions (sores, spots or redness), related to the reason for consultation. Rash color: pink. Location: left side of neck and forehead. Pain intensity from rash: 6. Swelling of rash: recorded answer 2. Itching severity: 3. Lesions larger than 1 cm: Y (yes).\n- Pain related to the reason for consultation. Character: heavy and exhausting. Locations: back of head, back of neck, right side of neck, top of head, forehead. Intensity: 3. Radiation: none (nowhere). Precision of location: 3. Speed of onset: 0.\n- Myalgia: aching muscles throughout the body.\n- Nasal symptoms: blocked nose or clear runny nose.\n- Cough.\n- Immunosuppression (lowered immune defenses).\n- Current cigarette smoker.\n- Fatigue so severe that usual activities cannot be done or patient stays in bed all day.\n- Fever (felt or measured by thermometer).\n- Chills or shivering.\n\nAbsent findings:\n- Skin sores or spots peeling off: N (no).\n- Travel outside the country in the last 4 weeks: N (no).\n\nUnknown: All findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1180,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 456,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1180,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 456,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1180,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1180
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009284,
+  "seconds": 5.081826249996084
+}

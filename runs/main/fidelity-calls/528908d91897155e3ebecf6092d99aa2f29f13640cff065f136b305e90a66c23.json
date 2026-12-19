@@ -1,0 +1,194 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "528908d91897155e3ebecf6092d99aa2f29f13640cff065f136b305e90a66c23",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:41402\", \"age\": 29, \"sex\": \"F\", \"facts\": [{\"id\": \"E_103\", \"question\": \"Have you lost your sense of smell?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_116\", \"question\": \"Have you had a cold in the last 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_120\", \"question\": \"Do you have polyps in your nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_121\", \"question\": \"Do you have a deviated nasal septum?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_125\", \"question\": \"Have you ever been diagnosed with gastroesophageal reflux?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_182\", \"question\": \"Do you have greenish or yellowish nasal discharge?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_226\", \"question\": \"Are you more likely to develop common allergies than the general population?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"burning\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"forehead\", \"cheek(R)\", \"cheek(L)\", \"nose\", \"eye(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"back of head\", \"forehead\", \"temple(R)\", \"temple(L)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 29-year-old woman who has lost my sense of smell. I had a cold within the last 2 weeks. I have polyps (growths) inside my nose and a deviated septum, meaning the wall between my nostrils is off-center. I have been diagnosed with acid reflux (gastroesophageal reflux, where stomach acid comes back up toward the throat). I have a stuffy nose or a clear runny nose, and I also have greenish or yellowish nasal discharge. I have a cough. When I was asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'. I am more likely than most people to get common allergies. I smoke cigarettes.\\n\\nI also have pain related to the reason I am seeking care. It feels burning and sharp. I feel it in my forehead, right cheek, left cheek, nose, and right eye. It spreads to the back of my head, my forehead, my right temple (the side of the head by the eye), and my left temple. When I was asked how intense the pain is, the recorded answer was 5. When I was asked how precisely the pain is located, the recorded answer was 4. When I was asked how fast the pain appeared, the recorded answer was 0.\", \"normalized1\": \"Demographics: 29-year-old woman.\\n\\nPRESENT findings:\\n- Loss of sense of smell (anosmia).\\n- Cold within the last 2 weeks.\\n- Nasal polyps.\\n- Deviated septum.\\n- Gastroesophageal reflux (acid reflux), diagnosed.\\n- Nasal congestion/stuffy nose or clear rhinorrhea.\\n- Greenish or yellowish nasal discharge.\\n- Cough.\\n- Increased predisposition to common allergies (more likely than most people).\\n- Cigarette smoking.\\n- Pain related to the reason for seeking care:\\n  - Character: burning and sharp.\\n  - Location: forehead, right cheek, left cheek, nose, right eye.\\n  - Radiation: back of head, forehead, right temple, left temple.\\n  - Intensity: recorded answer 5.\\n  - Precision of location: recorded answer 4.\\n  - Speed of onset: recorded answer 0.\\n\\nABSENT findings:\\n- Travel out of the country in the last 4 weeks: recorded answer code 'N' (no).\\n\\nUNKNOWN: All other findings not mentioned remain unknown.\", \"rewrite2\": \"I am a 29-year-old woman and I have lost my sense of smell. I had a cold within the past 2 weeks. I have polyps (small growths) in my nose and a deviated septum (the divider between my nostrils is crooked). I have been diagnosed with gastroesophageal reflux, which is stomach acid flowing back up. My nose is congested or has a clear runny discharge, and I also have yellowish or greenish discharge from my nose. I have a cough. I have not traveled out of the country in the last 4 weeks. I am more prone to common allergies than the general population. I also smoke cigarettes.\\n\\nI have pain related to why I am seeking help. It feels burning and sharp, and it is in my forehead, both cheeks, my nose, and my right eye. It also radiates to the back of my head, my forehead, and both temples (the sides of the head beside the eyes). When asked how intense the pain is, the recorded answer was 5. When asked how precisely the pain is located, the recorded answer was 4. When asked how fast the pain appeared, the recorded answer was 0.\", \"normalized2\": \"Demographics: Female, 29 years old.\\n\\nPresent findings:\\n- Anosmia (loss of sense of smell): present.\\n- Recent cold within the past 2 weeks: present.\\n- Nasal polyps: present.\\n- Deviated nasal septum: present.\\n- Gastroesophageal reflux: present (diagnosed).\\n- Nasal congestion or clear rhinorrhea: present.\\n- Yellowish or greenish nasal discharge: present.\\n- Cough: present.\\n- Increased predisposition to common allergies compared with the general population: present.\\n- Cigarette smoking: present.\\n- Pain related to the reason for seeking care: present.\\n  - Character: burning and sharp.\\n  - Location: forehead, right cheek, left cheek, nose, right eye.\\n  - Radiation: back of head, forehead, right temple, left temple.\\n  - Intensity ('How intense is the pain?'): recorded answer 5.\\n  - Precision of location ('How precisely is the pain located?'): recorded answer 4.\\n  - Speed of onset ('How fast did the pain appear?'): recorded answer 0.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (answered code 'N').\\n\\nUnknown: All findings not mentioned are unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909582.782946,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":11193,\"stop_reason\":\"end_turn\",\"session_id\":\"b30904b2-9aa5-4a7a-8530-899aa16d8696\",\"total_cost_usd\":0.051388,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3295,\"cache_read_input_tokens\":0,\"output_tokens\":1251,\"output_tokens_details\":{\"thinking_tokens\":501},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3295,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1251,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3295,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3295},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1251,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3295,\"webSearchRequests\":0,\"costUSD\":0.051388,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":501,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_103\\\", \\\"E_116\\\", \\\"E_120\\\", \\\"E_121\\\", \\\"E_125\\\", \\\"E_181\\\", \\\"E_182\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_226\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_103\\\", \\\"E_116\\\", \\\"E_120\\\", \\\"E_121\\\", \\\"E_125\\\", \\\"E_181\\\", \\\"E_182\\\", \\\"E_201\\\", \\\"E_226\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented code 'N' is read as 'no' and the finding is filed under ABSENT. The source does not define what 'N' means.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_103\\\", \\\"E_116\\\", \\\"E_120\\\", \\\"E_121\\\", \\\"E_125\\\", \\\"E_181\\\", \\\"E_182\\\", \\\"E_201\\\", \\\"E_226\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented code 'N' is stated as a definite 'I have not traveled out of the country'. This interpretation is not supported by the source.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_103\\\", \\\"E_116\\\", \\\"E_120\\\", \\\"E_121\\\", \\\"E_125\\\", \\\"E_181\\\", \\\"E_182\\\", \\\"E_201\\\", \\\"E_226\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented code 'N' is labeled 'absent' and filed under Absent findings. The meaning of 'N' is not documented in the source.\\\"]}}}\",\"ttft_ms\":6066,\"type\":\"result\",\"duration_ms\":11220,\"uuid\":\"a5289b0f-04ac-441d-814e-c672ac0b7f49\",\"ttft_stream_ms\":1788,\"time_to_request_ms\":29,\"first_content_frame_ms\":1788,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_103",
+          "E_116",
+          "E_120",
+          "E_121",
+          "E_125",
+          "E_181",
+          "E_182",
+          "E_201",
+          "E_204",
+          "E_226",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_103",
+          "E_116",
+          "E_120",
+          "E_121",
+          "E_125",
+          "E_181",
+          "E_182",
+          "E_201",
+          "E_226",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is read as 'no' and the finding is filed under ABSENT. The source does not define what 'N' means."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_103",
+          "E_116",
+          "E_120",
+          "E_121",
+          "E_125",
+          "E_181",
+          "E_182",
+          "E_201",
+          "E_226",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is stated as a definite 'I have not traveled out of the country'. This interpretation is not supported by the source."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_103",
+          "E_116",
+          "E_120",
+          "E_121",
+          "E_125",
+          "E_181",
+          "E_182",
+          "E_201",
+          "E_226",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is labeled 'absent' and filed under Absent findings. The meaning of 'N' is not documented in the source."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3295,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1251,
+    "output_tokens_details": {
+      "thinking_tokens": 501
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3295,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1251,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3295,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3295
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.051388,
+  "seconds": 12.272813208997832
+}

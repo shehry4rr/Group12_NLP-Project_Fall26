@@ -1,0 +1,772 @@
+[
+  {
+    "stage": "generate",
+    "case_id": "validation:53777",
+    "model": "claude-sonnet-5-5",
+    "model_requested": "claude-sonnet-5-5",
+    "prompt_hash": "b6feca3ed55ee3a35e028cbb959177e71214673fa0efe72ca1b89885001b5f2e",
+    "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:53777\", \"age\": 53, \"sex\": \"M\", \"facts\": [{\"id\": \"E_1\", \"question\": \"Are you currently being treated or have you recently been treated with an oral antibiotic for an ear infection?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_114\", \"question\": \"Are you more irritable or has your mood been very unstable recently?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"ear(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"1\"]}]}",
+    "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+    "billing": "subscription; reported USD is list-price estimate",
+    "started_at": 1793881490.3633559,
+    "command": [
+      "claude",
+      "--safe-mode",
+      "-p",
+      "--model",
+      "claude-sonnet-5-5",
+      "--tools",
+      "",
+      "--strict-mcp-config",
+      "--mcp-config",
+      "{\"mcpServers\":{}}",
+      "--no-session-persistence",
+      "--disable-slash-commands",
+      "--output-format",
+      "json",
+      "--system-prompt",
+      "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+    ],
+    "stdout": "{\"duration_api_ms\":4655,\"stop_reason\":\"end_turn\",\"session_id\":\"66b64b92-d573-480d-a65b-aac1e718f074\",\"total_cost_usd\":0.01208,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1369,\"cache_read_input_tokens\":0,\"output_tokens\":660,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1369,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":660,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1369,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1369},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":660,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1369,\"webSearchRequests\":0,\"costUSD\":0.01208,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"53-year-old male. Currently or recently treated with an oral antibiotic for an ear infection: present. Increased irritability or markedly unstable mood recently: present. Nasal congestion or clear rhinorrhea: present. Cough: present. Travel out of the country in the last 4 weeks: N. Pain related to the reason for consultation: present. Pain character: sensitive. Pain location: left ear. Pain intensity (raw value for 'How intense is the pain?'): 8. Pain radiation: nowhere. Precision of pain localization (raw value for 'How precisely is the pain located?'): 8. Speed of pain onset (raw value for 'How fast did the pain appear?'): 1.\\\",\\\"patient1\\\":\\\"I am a 53-year-old man. I am being treated, or recently was treated, with an antibiotic taken by mouth for an ear infection. I have been more irritable, or my mood has been very unstable lately. I have a stuffy nose or a clear runny nose. I have a cough. When asked if I traveled out of the country in the last 4 weeks, the answer was N. I have pain related to the reason I am seeking care. The pain is sensitive, and it is in my left ear. When asked how intense the pain is, the answer was 8. It does not spread anywhere else. When asked how precisely the pain is located, the answer was 8. When asked how fast the pain appeared, the answer was 1.\\\",\\\"patient2\\\":\\\"This is a man aged 53. He has had, or is having, an oral antibiotic for an ear infection. Lately he is more irritable, or his mood is very unstable. He has nasal congestion or a clear runny nose, and he has a cough. His answer about traveling abroad in the past 4 weeks is N. He reports pain connected to why he is consulting. He describes it as sensitive and located in the left ear. For pain intensity his answer is 8, and the pain does not radiate anywhere. For how precisely it is located his answer is 8, and for how fast it appeared his answer is 1.\\\"}\",\"ttft_ms\":4703,\"type\":\"result\",\"duration_ms\":4733,\"uuid\":\"d7716cb5-6dd0-4ffc-9c4d-011c98b5cdf0\",\"ttft_stream_ms\":782,\"time_to_request_ms\":70,\"first_content_frame_ms\":782,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "returncode": 0,
+    "status": "ok",
+    "output": {
+      "clinical": "53-year-old male. Currently or recently treated with an oral antibiotic for an ear infection: present. Increased irritability or markedly unstable mood recently: present. Nasal congestion or clear rhinorrhea: present. Cough: present. Travel out of the country in the last 4 weeks: N. Pain related to the reason for consultation: present. Pain character: sensitive. Pain location: left ear. Pain intensity (raw value for 'How intense is the pain?'): 8. Pain radiation: nowhere. Precision of pain localization (raw value for 'How precisely is the pain located?'): 8. Speed of pain onset (raw value for 'How fast did the pain appear?'): 1.",
+      "patient1": "I am a 53-year-old man. I am being treated, or recently was treated, with an antibiotic taken by mouth for an ear infection. I have been more irritable, or my mood has been very unstable lately. I have a stuffy nose or a clear runny nose. I have a cough. When asked if I traveled out of the country in the last 4 weeks, the answer was N. I have pain related to the reason I am seeking care. The pain is sensitive, and it is in my left ear. When asked how intense the pain is, the answer was 8. It does not spread anywhere else. When asked how precisely the pain is located, the answer was 8. When asked how fast the pain appeared, the answer was 1.",
+      "patient2": "This is a man aged 53. He has had, or is having, an oral antibiotic for an ear infection. Lately he is more irritable, or his mood is very unstable. He has nasal congestion or a clear runny nose, and he has a cough. His answer about traveling abroad in the past 4 weeks is N. He reports pain connected to why he is consulting. He describes it as sensitive and located in the left ear. For pain intensity his answer is 8, and the pain does not radiate anywhere. For how precisely it is located his answer is 8, and for how fast it appeared his answer is 1."
+    },
+    "model_actual": [
+      "claude-sonnet-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1369,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 660,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1369,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 660,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1369,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1369
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "estimated_list_price_usd": 0.01208,
+    "seconds": 6.1459962079970865
+  },
+  {
+    "stage": "generate",
+    "case_id": "validation:61731",
+    "model": "claude-sonnet-5-5",
+    "model_requested": "claude-sonnet-5-5",
+    "prompt_hash": "61719211615e5cab737fbc177b38e309939a4170f08c9f5314ce5bb8b814308f",
+    "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:61731\", \"age\": 1, \"sex\": \"F\", \"facts\": [{\"id\": \"E_116\", \"question\": \"Have you had a cold in the last 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_212\", \"question\": \"Have you noticed that the tone of your voice has become deeper, softer or hoarse?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_48\", \"question\": \"Do you live with 4 or more people?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\", \"burning\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"tonsil(R)\", \"tonsil(L)\", \"thyroid cartilage\", \"palace\", \"pharynx\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}",
+    "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+    "billing": "subscription; reported USD is list-price estimate",
+    "started_at": 1793881490.363296,
+    "command": [
+      "claude",
+      "--safe-mode",
+      "-p",
+      "--model",
+      "claude-sonnet-5-5",
+      "--tools",
+      "",
+      "--strict-mcp-config",
+      "--mcp-config",
+      "{\"mcpServers\":{}}",
+      "--no-session-persistence",
+      "--disable-slash-commands",
+      "--output-format",
+      "json",
+      "--system-prompt",
+      "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+    ],
+    "stdout": "{\"duration_api_ms\":4764,\"stop_reason\":\"end_turn\",\"session_id\":\"fd247848-a183-40d0-b8bd-108ed329e261\",\"total_cost_usd\":0.01262,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1444,\"cache_read_input_tokens\":0,\"output_tokens\":684,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1444,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":684,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1444,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1444},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":684,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1444,\"webSearchRequests\":0,\"costUSD\":0.01262,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"1-year-old female patient. Reports a cold within the last 2 weeks. No travel outside the country in the last 4 weeks (answer: N). Voice tone has become deeper, softer or hoarse. Lives with 4 or more people. Pain is present related to the reason for consultation, characterized as sensitive and burning. Pain locations: right tonsil, left tonsil, thyroid cartilage, palace, and pharynx. Pain intensity answer: 4. Pain radiation: nowhere. Precision of pain location answer: 8. Speed of pain onset answer: 3. Smokes cigarettes. Fever (felt or measured) is present.\\\",\\\"patient1\\\":\\\"This is a 1-year-old girl. She had a cold in the last 2 weeks. She has not traveled out of the country in the last 4 weeks (the answer given was N). Her voice has become deeper, softer or hoarse. She lives with 4 or more people. She has pain related to the reason for the visit, and it feels sensitive and burning. The pain is in the right tonsil, left tonsil, thyroid cartilage, palace and pharynx. When asked how intense the pain is, the answer was 4. It does not radiate anywhere. When asked how precisely the pain is located, the answer was 8. When asked how fast the pain appeared, the answer was 3. She smokes cigarettes. She has a fever, either felt or measured with a thermometer.\\\",\\\"patient2\\\":\\\"Female, age 1. She has had a cold in the past 2 weeks. Out-of-country travel in the last 4 weeks: N. The tone of her voice has changed to deeper, softer or hoarse. Her household has 4 or more people. She has pain connected to why she is being seen, described as sensitive and burning, located in the right tonsil, left tonsil, thyroid cartilage, palace and pharynx. Pain intensity: 4. The pain radiates nowhere. Precision of pain location: 8. How fast the pain appeared: 3. She smokes cigarettes. She has a fever, felt or measured with a thermometer.\\\"}\",\"ttft_ms\":5165,\"type\":\"result\",\"duration_ms\":5189,\"uuid\":\"eeb30319-f85d-4819-ad61-516a722d895c\",\"ttft_stream_ms\":1110,\"time_to_request_ms\":419,\"first_content_frame_ms\":1110,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "returncode": 0,
+    "status": "ok",
+    "output": {
+      "clinical": "1-year-old female patient. Reports a cold within the last 2 weeks. No travel outside the country in the last 4 weeks (answer: N). Voice tone has become deeper, softer or hoarse. Lives with 4 or more people. Pain is present related to the reason for consultation, characterized as sensitive and burning. Pain locations: right tonsil, left tonsil, thyroid cartilage, palace, and pharynx. Pain intensity answer: 4. Pain radiation: nowhere. Precision of pain location answer: 8. Speed of pain onset answer: 3. Smokes cigarettes. Fever (felt or measured) is present.",
+      "patient1": "This is a 1-year-old girl. She had a cold in the last 2 weeks. She has not traveled out of the country in the last 4 weeks (the answer given was N). Her voice has become deeper, softer or hoarse. She lives with 4 or more people. She has pain related to the reason for the visit, and it feels sensitive and burning. The pain is in the right tonsil, left tonsil, thyroid cartilage, palace and pharynx. When asked how intense the pain is, the answer was 4. It does not radiate anywhere. When asked how precisely the pain is located, the answer was 8. When asked how fast the pain appeared, the answer was 3. She smokes cigarettes. She has a fever, either felt or measured with a thermometer.",
+      "patient2": "Female, age 1. She has had a cold in the past 2 weeks. Out-of-country travel in the last 4 weeks: N. The tone of her voice has changed to deeper, softer or hoarse. Her household has 4 or more people. She has pain connected to why she is being seen, described as sensitive and burning, located in the right tonsil, left tonsil, thyroid cartilage, palace and pharynx. Pain intensity: 4. The pain radiates nowhere. Precision of pain location: 8. How fast the pain appeared: 3. She smokes cigarettes. She has a fever, felt or measured with a thermometer."
+    },
+    "model_actual": [
+      "claude-sonnet-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1444,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 684,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1444,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 684,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1444,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1444
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "estimated_list_price_usd": 0.01262,
+    "seconds": 6.340695667000546
+  },
+  {
+    "stage": "generate",
+    "case_id": "validation:26812",
+    "model": "claude-sonnet-5-5",
+    "model_requested": "claude-sonnet-5-5",
+    "prompt_hash": "c27a3c1ea16bee4bb0a3c14585234f6f439ed2cd8f6529d74cf8aae5c77ff475",
+    "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:26812\", \"age\": 43, \"sex\": \"F\", \"facts\": [{\"id\": \"E_147\", \"question\": \"Have you been treated in hospital recently for nausea, agitation, intoxication or aggressive behavior and received medication via an intravenous or intramuscular route?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_15\", \"question\": \"Have you started or taken any antipsychotic medication within the last 7 days?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_172\", \"question\": \"Do you have a hard time opening/raising one or both eyelids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_180\", \"question\": \"Are you unable to control the direction of your eyes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_192\", \"question\": \"Do you feel that muscle spasms or soreness in your neck are keeping you from turning your head to one side?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_62\", \"question\": \"Do you regularly take stimulant drugs?\", \"type\": \"B\", \"value\": \"present\"}]}",
+    "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+    "billing": "subscription; reported USD is list-price estimate",
+    "started_at": 1793881490.363391,
+    "command": [
+      "claude",
+      "--safe-mode",
+      "-p",
+      "--model",
+      "claude-sonnet-5-5",
+      "--tools",
+      "",
+      "--strict-mcp-config",
+      "--mcp-config",
+      "{\"mcpServers\":{}}",
+      "--no-session-persistence",
+      "--disable-slash-commands",
+      "--output-format",
+      "json",
+      "--system-prompt",
+      "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+    ],
+    "stdout": "{\"duration_api_ms\":6204,\"stop_reason\":\"end_turn\",\"session_id\":\"9bd49d9f-e7a0-49be-90aa-ab35d0b77f22\",\"total_cost_usd\":0.01311,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1209,\"cache_read_input_tokens\":0,\"output_tokens\":827,\"output_tokens_details\":{\"thinking_tokens\":234},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1209,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":827,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1209,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1209},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":827,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1209,\"webSearchRequests\":0,\"costUSD\":0.01311,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":234,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"43-year-old female. Recently treated in hospital for nausea, agitation, intoxication or aggressive behavior, with medication given by the intravenous or intramuscular route. Started or took an antipsychotic medication within the last 7 days. Reports difficulty opening or raising one or both eyelids. Reports inability to control the direction of the eyes. Reports neck muscle spasms or soreness that prevent turning the head to one side. Regularly takes stimulant drugs. On the question of travel out of the country in the last 4 weeks, the recorded answer is \\\\\\\"N\\\\\\\".\\\",\\\"patient1\\\":\\\"I'm a 43-year-old woman. I was treated in the hospital recently for nausea, agitation, intoxication or aggressive behavior, and I was given medication through an IV or an injection into the muscle. In the last 7 days I started or took an antipsychotic medication. I have a hard time opening or lifting one or both of my eyelids. I can't control which way my eyes point. Muscle spasms or soreness in my neck keep me from turning my head to one side. I take stimulant drugs regularly. When asked if I had traveled out of the country in the last 4 weeks, my answer was \\\\\\\"N\\\\\\\".\\\",\\\"patient2\\\":\\\"This is a 43-year-old woman. She was recently in the hospital for nausea, agitation, intoxication or aggressive behavior and got medicine by IV or by injection into a muscle. Within the past 7 days she started or took an antipsychotic drug. One or both of her eyelids are hard to open or raise, and she can't control where her eyes are pointing. Spasms or soreness in her neck stop her from turning her head to one side. She takes stimulant drugs on a regular basis. Asked whether she had traveled abroad in the past 4 weeks, her recorded answer was \\\\\\\"N\\\\\\\".\\\"}\",\"ttft_ms\":2960,\"type\":\"result\",\"duration_ms\":6287,\"uuid\":\"3e83e623-5082-4160-8768-24c2a0a60101\",\"ttft_stream_ms\":811,\"time_to_request_ms\":82,\"first_content_frame_ms\":811,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "returncode": 0,
+    "status": "ok",
+    "output": {
+      "clinical": "43-year-old female. Recently treated in hospital for nausea, agitation, intoxication or aggressive behavior, with medication given by the intravenous or intramuscular route. Started or took an antipsychotic medication within the last 7 days. Reports difficulty opening or raising one or both eyelids. Reports inability to control the direction of the eyes. Reports neck muscle spasms or soreness that prevent turning the head to one side. Regularly takes stimulant drugs. On the question of travel out of the country in the last 4 weeks, the recorded answer is \"N\".",
+      "patient1": "I'm a 43-year-old woman. I was treated in the hospital recently for nausea, agitation, intoxication or aggressive behavior, and I was given medication through an IV or an injection into the muscle. In the last 7 days I started or took an antipsychotic medication. I have a hard time opening or lifting one or both of my eyelids. I can't control which way my eyes point. Muscle spasms or soreness in my neck keep me from turning my head to one side. I take stimulant drugs regularly. When asked if I had traveled out of the country in the last 4 weeks, my answer was \"N\".",
+      "patient2": "This is a 43-year-old woman. She was recently in the hospital for nausea, agitation, intoxication or aggressive behavior and got medicine by IV or by injection into a muscle. Within the past 7 days she started or took an antipsychotic drug. One or both of her eyelids are hard to open or raise, and she can't control where her eyes are pointing. Spasms or soreness in her neck stop her from turning her head to one side. She takes stimulant drugs on a regular basis. Asked whether she had traveled abroad in the past 4 weeks, her recorded answer was \"N\"."
+    },
+    "model_actual": [
+      "claude-sonnet-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1209,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 827,
+      "output_tokens_details": {
+        "thinking_tokens": 234
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1209,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 827,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1209,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1209
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "estimated_list_price_usd": 0.01311,
+    "seconds": 7.386763167000026
+  },
+  {
+    "stage": "generate",
+    "case_id": "validation:33390",
+    "model": "claude-sonnet-5-5",
+    "model_requested": "claude-sonnet-5-5",
+    "prompt_hash": "9e32c1fca00ef8a641b88e318ed461b3444b1e0a385569f3c6362c480489d8bf",
+    "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:33390\", \"age\": 33, \"sex\": \"F\", \"facts\": [{\"id\": \"E_12\", \"question\": \"Do you have a known severe food allergy?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_129\", \"question\": \"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"pink\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"back of the neck\", \"biceps(L)\", \"mouth\", \"thyroid cartilage\", \"ankle(R)\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"Y\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_151\", \"question\": \"Do you have swelling in one or more areas of your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"forehead\", \"cheek(R)\", \"cheek(L)\", \"nose\"]}, {\"id\": \"E_194\", \"question\": \"Have you noticed a high pitched sound when breathing in?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_214\", \"question\": \"Have you noticed a wheezing sound when you exhale?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_226\", \"question\": \"Are you more likely to develop common allergies than the general population?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_51\", \"question\": \"Have you had diarrhea or an increase in stool frequency?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"a knife stroke\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"flank(L)\", \"hypochondrium(L)\", \"pubis\", \"belly\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_82\", \"question\": \"Do you feel lightheaded and dizzy or do you feel like you are about to faint?\", \"type\": \"B\", \"value\": \"present\"}]}",
+    "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+    "billing": "subscription; reported USD is list-price estimate",
+    "started_at": 1793881497.751056,
+    "command": [
+      "claude",
+      "--safe-mode",
+      "-p",
+      "--model",
+      "claude-sonnet-5-5",
+      "--tools",
+      "",
+      "--strict-mcp-config",
+      "--mcp-config",
+      "{\"mcpServers\":{}}",
+      "--no-session-persistence",
+      "--disable-slash-commands",
+      "--output-format",
+      "json",
+      "--system-prompt",
+      "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+    ],
+    "stdout": "{\"duration_api_ms\":8128,\"stop_reason\":\"end_turn\",\"session_id\":\"17be4f04-4b02-462e-9889-d2951e23c07d\",\"total_cost_usd\":0.020724,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2095,\"cache_read_input_tokens\":0,\"output_tokens\":1234,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2095,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1234,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2095,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2095},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1234,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2095,\"webSearchRequests\":0,\"costUSD\":0.020724,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"33-year-old female. Reports a known severe food allergy and a greater likelihood than the general population of developing common allergies. Reports skin lesions, redness or problems believed related to the consulting condition: rash is pink; lesions do not peel (answer N); rash swelling rated 4; affected regions are the back of the neck, left biceps, mouth, thyroid cartilage and right ankle; rash pain intensity 3; lesions larger than 1 cm (answer Y); itching severity 7. Reports swelling in one or more areas, located at the forehead, right cheek, left cheek and nose. Reports a high-pitched sound on inspiration, wheezing on exhalation, and significant shortness of breath or difficulty breathing. Reports nausea or urge to vomit, diarrhea or increased stool frequency, and lightheadedness, dizziness or feeling about to faint. Reports pain related to the reason for consulting, characterized as a knife stroke and sharp, located at the left flank, left hypochondrium, pubis, belly and epigastric region; pain intensity 5; radiation: nowhere; pain localization precision 0; speed of pain onset 2. No travel out of the country in the last 4 weeks (answer N).\\\",\\\"patient1\\\":\\\"I'm a 33-year-old woman. I have a known severe food allergy, and I'm more likely than most people to develop common allergies. I have a pink rash, and I think it's connected to why I'm here. The lesions don't peel (answer N). On the swelling question for the rash I answered 4. It's on the back of my neck, my left biceps, my mouth, the thyroid cartilage area and my right ankle. For pain from the rash I said 3, and for itching I said 7. The lesions are bigger than 1 cm (answer Y). I also have swelling on my forehead, both cheeks and my nose. When I breathe in I hear a high-pitched sound, and I wheeze when I breathe out. I have significant shortness of breath or difficulty breathing. I feel nauseous or like vomiting, I have diarrhea or more frequent stools, and I feel lightheaded and dizzy, as if I might faint. I also have pain related to why I'm consulting, described as a knife stroke and sharp, in my left flank, left hypochondrium, pubis, belly and epigastric area. I rated its intensity 5, it doesn't radiate anywhere, its location precision is 0, and its speed of appearance is 2. I haven't traveled out of the country in the last 4 weeks (answer N).\\\",\\\"patient2\\\":\\\"This is a 33-year-old female patient. She has a known severe food allergy and is more prone to common allergies than the general population. She has skin problems she believes are linked to her visit: a pink rash, with lesions that don't peel (answer N), a rash swelling score of 4, a rash pain score of 3, an itching score of 7, and lesions larger than 1 cm (answer Y). The affected areas are the back of the neck, left biceps, mouth, thyroid cartilage and right ankle. She also has swelling of the forehead, right cheek, left cheek and nose. She notices a high-pitched sound when breathing in and wheezing when breathing out, and has significant shortness of breath or trouble breathing. She feels nauseous or like vomiting, has diarrhea or increased stool frequency, and feels lightheaded, dizzy or close to fainting. She has pain related to her consultation that is like a knife stroke and sharp, felt in the left flank, left hypochondrium, pubis, belly and epigastric area. Pain intensity is 5, it radiates nowhere, precision of location is 0, and speed of onset is 2. She has not traveled out of the country in the last 4 weeks (answer N).\\\"}\",\"ttft_ms\":8139,\"type\":\"result\",\"duration_ms\":8158,\"uuid\":\"6978bcd1-2738-4f0d-b820-f9bd78e5c785\",\"ttft_stream_ms\":741,\"time_to_request_ms\":28,\"first_content_frame_ms\":741,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "returncode": 0,
+    "status": "ok",
+    "output": {
+      "clinical": "33-year-old female. Reports a known severe food allergy and a greater likelihood than the general population of developing common allergies. Reports skin lesions, redness or problems believed related to the consulting condition: rash is pink; lesions do not peel (answer N); rash swelling rated 4; affected regions are the back of the neck, left biceps, mouth, thyroid cartilage and right ankle; rash pain intensity 3; lesions larger than 1 cm (answer Y); itching severity 7. Reports swelling in one or more areas, located at the forehead, right cheek, left cheek and nose. Reports a high-pitched sound on inspiration, wheezing on exhalation, and significant shortness of breath or difficulty breathing. Reports nausea or urge to vomit, diarrhea or increased stool frequency, and lightheadedness, dizziness or feeling about to faint. Reports pain related to the reason for consulting, characterized as a knife stroke and sharp, located at the left flank, left hypochondrium, pubis, belly and epigastric region; pain intensity 5; radiation: nowhere; pain localization precision 0; speed of pain onset 2. No travel out of the country in the last 4 weeks (answer N).",
+      "patient1": "I'm a 33-year-old woman. I have a known severe food allergy, and I'm more likely than most people to develop common allergies. I have a pink rash, and I think it's connected to why I'm here. The lesions don't peel (answer N). On the swelling question for the rash I answered 4. It's on the back of my neck, my left biceps, my mouth, the thyroid cartilage area and my right ankle. For pain from the rash I said 3, and for itching I said 7. The lesions are bigger than 1 cm (answer Y). I also have swelling on my forehead, both cheeks and my nose. When I breathe in I hear a high-pitched sound, and I wheeze when I breathe out. I have significant shortness of breath or difficulty breathing. I feel nauseous or like vomiting, I have diarrhea or more frequent stools, and I feel lightheaded and dizzy, as if I might faint. I also have pain related to why I'm consulting, described as a knife stroke and sharp, in my left flank, left hypochondrium, pubis, belly and epigastric area. I rated its intensity 5, it doesn't radiate anywhere, its location precision is 0, and its speed of appearance is 2. I haven't traveled out of the country in the last 4 weeks (answer N).",
+      "patient2": "This is a 33-year-old female patient. She has a known severe food allergy and is more prone to common allergies than the general population. She has skin problems she believes are linked to her visit: a pink rash, with lesions that don't peel (answer N), a rash swelling score of 4, a rash pain score of 3, an itching score of 7, and lesions larger than 1 cm (answer Y). The affected areas are the back of the neck, left biceps, mouth, thyroid cartilage and right ankle. She also has swelling of the forehead, right cheek, left cheek and nose. She notices a high-pitched sound when breathing in and wheezing when breathing out, and has significant shortness of breath or trouble breathing. She feels nauseous or like vomiting, has diarrhea or increased stool frequency, and feels lightheaded, dizzy or close to fainting. She has pain related to her consultation that is like a knife stroke and sharp, felt in the left flank, left hypochondrium, pubis, belly and epigastric area. Pain intensity is 5, it radiates nowhere, precision of location is 0, and speed of onset is 2. She has not traveled out of the country in the last 4 weeks (answer N)."
+    },
+    "model_actual": [
+      "claude-sonnet-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 2095,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1234,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 2095,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1234,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 2095,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 2095
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "estimated_list_price_usd": 0.020724,
+    "seconds": 9.230935999999929
+  },
+  {
+    "stage": "generate",
+    "case_id": "validation:116925",
+    "model": "claude-sonnet-5-5",
+    "model_requested": "claude-sonnet-5-5",
+    "prompt_hash": "01fe5bebfca879c74d0cdeda3cc2cde6e26d19f389879e76ecce69715ef036a1",
+    "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:116925\", \"age\": 52, \"sex\": \"M\", \"facts\": [{\"id\": \"E_10\", \"question\": \"Are you currently taking or have you recently taken anti-inflammatory drugs (NSAIDs)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_106\", \"question\": \"Do you have heart failure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_137\", \"question\": \"Have you ever had surgery to remove lymph nodes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_151\", \"question\": \"Do you have swelling in one or more areas of your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"ankle(L)\", \"lateral side of the foot(R)\", \"thigh(L)\", \"sole(R)\", \"sole(L)\"]}, {\"id\": \"E_158\", \"question\": \"Were you diagnosed with endocrine disease or a hormone dysfunction?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_197\", \"question\": \"Do you have a known kidney problem resulting in an inability to retain proteins?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_22\", \"question\": \"Do you have a known issue with one of your heart valves?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_44\", \"question\": \"Do you take corticosteroids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tugging\", \"heavy\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"ankle(R)\", \"ankle(L)\", \"thigh(L)\", \"dorsal aspect of the foot(R)\", \"sole(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_96\", \"question\": \"Have you gained weight recently?\", \"type\": \"B\", \"value\": \"present\"}]}",
+    "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+    "billing": "subscription; reported USD is list-price estimate",
+    "started_at": 1793881506.983339,
+    "command": [
+      "claude",
+      "--safe-mode",
+      "-p",
+      "--model",
+      "claude-sonnet-5-5",
+      "--tools",
+      "",
+      "--strict-mcp-config",
+      "--mcp-config",
+      "{\"mcpServers\":{}}",
+      "--no-session-persistence",
+      "--disable-slash-commands",
+      "--output-format",
+      "json",
+      "--system-prompt",
+      "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+    ],
+    "stdout": "{\"duration_api_ms\":6281,\"stop_reason\":\"end_turn\",\"session_id\":\"87eabb0d-1781-47e5-a3e7-084f4f011249\",\"total_cost_usd\":0.015852,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1727,\"cache_read_input_tokens\":0,\"output_tokens\":894,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1727,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":894,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1727,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1727},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":894,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1727,\"webSearchRequests\":0,\"costUSD\":0.015852,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"52-year-old male. Reports current or recent NSAID use. Heart failure present. History of lymph node removal surgery. Known heart valve problem. Diagnosed endocrine disease or hormone dysfunction. Known kidney problem causing inability to retain proteins. Takes corticosteroids. Recent weight gain. Swelling present, located at the left ankle, right lateral foot, left thigh, right sole and left sole. Pain present related to the reason for consultation, located at the right ankle, left ankle, left thigh, dorsal right foot and right sole; characterized as tugging, heavy and sharp. Pain intensity answer: 4. Radiation: nowhere. Pain localization precision answer: 5. Speed of pain onset answer: 5. No travel out of the country in the last 4 weeks.\\\",\\\"patient1\\\":\\\"I am a 52-year-old man. I am taking, or recently took, anti-inflammatory drugs (NSAIDs). I have heart failure and a known problem with one of my heart valves. I once had surgery to remove lymph nodes. I have been diagnosed with an endocrine or hormone problem, and I have a known kidney problem that keeps me from retaining proteins. I take corticosteroids and I have gained weight recently. I have swelling in my left ankle, the outer side of my right foot, my left thigh, and the soles of both my right and left feet. I have pain related to why I am seeking care, in my right ankle, left ankle, left thigh, the top of my right foot and the sole of my right foot. It feels tugging, heavy and sharp. When asked how intense the pain is, my answer is 4. It does not radiate anywhere. When asked how precisely it is located, my answer is 5, and when asked how fast it appeared, my answer is 5. I have not traveled out of the country in the last 4 weeks.\\\",\\\"patient2\\\":\\\"Male, 52 years old. I use or recently used NSAID anti-inflammatory medicine, and I also take corticosteroids. My health history includes heart failure, a known heart valve issue, an endocrine or hormone disorder diagnosis, a known kidney problem where the body cannot hold on to proteins, and a past operation to remove lymph nodes. I have put on weight lately. Swelling affects my left ankle, left thigh, the outside of my right foot, and both soles. I also have pain tied to my reason for consulting, felt in both ankles, my left thigh, the upper surface of my right foot and my right sole. The pain is tugging, heavy and sharp. Pain intensity: 4. Does it spread elsewhere: nowhere. Precision of location: 5. Speed of onset: 5. No trips abroad in the past 4 weeks.\\\"}\",\"ttft_ms\":6285,\"type\":\"result\",\"duration_ms\":6309,\"uuid\":\"b763350e-4414-4f92-bc65-c42d51ca79e8\",\"ttft_stream_ms\":717,\"time_to_request_ms\":28,\"first_content_frame_ms\":717,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "returncode": 0,
+    "status": "ok",
+    "output": {
+      "clinical": "52-year-old male. Reports current or recent NSAID use. Heart failure present. History of lymph node removal surgery. Known heart valve problem. Diagnosed endocrine disease or hormone dysfunction. Known kidney problem causing inability to retain proteins. Takes corticosteroids. Recent weight gain. Swelling present, located at the left ankle, right lateral foot, left thigh, right sole and left sole. Pain present related to the reason for consultation, located at the right ankle, left ankle, left thigh, dorsal right foot and right sole; characterized as tugging, heavy and sharp. Pain intensity answer: 4. Radiation: nowhere. Pain localization precision answer: 5. Speed of pain onset answer: 5. No travel out of the country in the last 4 weeks.",
+      "patient1": "I am a 52-year-old man. I am taking, or recently took, anti-inflammatory drugs (NSAIDs). I have heart failure and a known problem with one of my heart valves. I once had surgery to remove lymph nodes. I have been diagnosed with an endocrine or hormone problem, and I have a known kidney problem that keeps me from retaining proteins. I take corticosteroids and I have gained weight recently. I have swelling in my left ankle, the outer side of my right foot, my left thigh, and the soles of both my right and left feet. I have pain related to why I am seeking care, in my right ankle, left ankle, left thigh, the top of my right foot and the sole of my right foot. It feels tugging, heavy and sharp. When asked how intense the pain is, my answer is 4. It does not radiate anywhere. When asked how precisely it is located, my answer is 5, and when asked how fast it appeared, my answer is 5. I have not traveled out of the country in the last 4 weeks.",
+      "patient2": "Male, 52 years old. I use or recently used NSAID anti-inflammatory medicine, and I also take corticosteroids. My health history includes heart failure, a known heart valve issue, an endocrine or hormone disorder diagnosis, a known kidney problem where the body cannot hold on to proteins, and a past operation to remove lymph nodes. I have put on weight lately. Swelling affects my left ankle, left thigh, the outside of my right foot, and both soles. I also have pain tied to my reason for consulting, felt in both ankles, my left thigh, the upper surface of my right foot and my right sole. The pain is tugging, heavy and sharp. Pain intensity: 4. Does it spread elsewhere: nowhere. Precision of location: 5. Speed of onset: 5. No trips abroad in the past 4 weeks."
+    },
+    "model_actual": [
+      "claude-sonnet-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1727,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 894,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1727,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 894,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1727,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1727
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "estimated_list_price_usd": 0.015852,
+    "seconds": 7.386663750003208
+  },
+  {
+    "stage": "generate",
+    "case_id": "validation:102876",
+    "model": "claude-sonnet-5-5",
+    "model_requested": "claude-sonnet-5-5",
+    "prompt_hash": "b7f328fdd3badf599b5ac0218719935d632e45a2c3042ae3397dcb2cece0ead1",
+    "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:102876\", \"age\": 60, \"sex\": \"M\", \"facts\": [{\"id\": \"E_104\", \"question\": \"Do you have high blood pressure or do you take medications to treat high blood pressure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_105\", \"question\": \"Have you ever had a heart attack or do you have angina (chest pain)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_218\", \"question\": \"Do you have symptoms that are increased with physical exertion but alleviated with rest?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_225\", \"question\": \"Do you have close family members who had a cardiovascular disease problem before the age of 50?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tedious\", \"heavy\", \"exhausting\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"side of the chest(L)\", \"upper chest\", \"posterior chest wall(R)\", \"shoulder(L)\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"biceps(R)\", \"thoracic spine\", \"triceps(R)\", \"triceps(L)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_69\", \"question\": \"Do you have diabetes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}]}",
+    "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+    "billing": "subscription; reported USD is list-price estimate",
+    "started_at": 1793881514.3708959,
+    "command": [
+      "claude",
+      "--safe-mode",
+      "-p",
+      "--model",
+      "claude-sonnet-5-5",
+      "--tools",
+      "",
+      "--strict-mcp-config",
+      "--mcp-config",
+      "{\"mcpServers\":{}}",
+      "--no-session-persistence",
+      "--disable-slash-commands",
+      "--output-format",
+      "json",
+      "--system-prompt",
+      "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+    ],
+    "stdout": "{\"duration_api_ms\":6719,\"stop_reason\":\"end_turn\",\"session_id\":\"e6b750a5-8909-419f-926f-eaa11f122897\",\"total_cost_usd\":0.017158,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1661,\"cache_read_input_tokens\":0,\"output_tokens\":1051,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1661,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1051,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1661,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1661},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1051,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1661,\"webSearchRequests\":0,\"costUSD\":0.017158,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"A 60-year-old male patient. Reports hypertension or use of antihypertensive medication. Reports history of myocardial infarction or angina (chest pain). Has not traveled out of the country in the last 4 weeks. Reports symptoms that increase with physical exertion and are relieved by rest. Reports close family members with cardiovascular disease before age 50. Reports pain related to the reason for consultation. Pain is characterized as tedious, heavy, and exhausting. Pain locations: left side of the chest, upper chest, right posterior chest wall, left shoulder, and epigastric region. Pain intensity value is 4 (scale not specified). Pain radiates to the right biceps, thoracic spine, right triceps, and left triceps. Pain localization precision value is 3 (scale not specified). Speed of pain onset value is 7 (scale not specified). Reports significant dyspnea or difficulty breathing. Reports diabetes. Reports being significantly overweight relative to people of the same height. Reports excessive alcohol consumption or alcohol addiction.\\\",\\\"patient1\\\":\\\"I am a 60-year-old man. I have high blood pressure or I take medication for it. I have had a heart attack or I have angina (chest pain). I have not traveled out of the country in the last 4 weeks. I have symptoms that get worse when I exert myself and get better when I rest. Close relatives of mine had cardiovascular disease before they turned 50. I have pain related to why I am seeking care. I would describe the pain as tedious, heavy, and exhausting. I feel it in the left side of my chest, my upper chest, the right side of my back chest wall, my left shoulder, and the epigastric area. When asked how intense the pain is, the answer is 4. The pain spreads to my right biceps, my thoracic spine, my right triceps, and my left triceps. When asked how precisely the pain is located, the answer is 3. When asked how fast the pain appeared, the answer is 7. I have significant shortness of breath or difficulty breathing. I have diabetes. I am significantly overweight compared to people my height. I drink alcohol excessively or have an addiction to alcohol.\\\",\\\"patient2\\\":\\\"Male, age 60. Yes to high blood pressure or taking medicine for it. Yes to having had a heart attack or having angina (chest pain). No international travel in the past 4 weeks. Yes, I get symptoms with physical exertion that ease with rest. Yes, close family members had cardiovascular disease problems before age 50. Yes, I have pain connected to my reason for consulting. The pain feels tedious, heavy, and exhausting. It is in the left side of the chest, the upper chest, the right posterior chest wall, the left shoulder, and the epigastric area. Pain intensity: 4. It radiates to the right biceps, the thoracic spine, the right triceps, and the left triceps. How precisely it is located: 3. How fast it appeared: 7. Yes, I have significant shortness of breath or difficulty breathing. Yes, I have diabetes. Yes, I am significantly overweight compared to others of my height. Yes, I drink alcohol excessively or have an alcohol addiction.\\\"}\",\"ttft_ms\":6725,\"type\":\"result\",\"duration_ms\":6752,\"uuid\":\"5f0a0566-2782-456a-9934-36a1170fb424\",\"ttft_stream_ms\":721,\"time_to_request_ms\":31,\"first_content_frame_ms\":721,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "returncode": 0,
+    "status": "ok",
+    "output": {
+      "clinical": "A 60-year-old male patient. Reports hypertension or use of antihypertensive medication. Reports history of myocardial infarction or angina (chest pain). Has not traveled out of the country in the last 4 weeks. Reports symptoms that increase with physical exertion and are relieved by rest. Reports close family members with cardiovascular disease before age 50. Reports pain related to the reason for consultation. Pain is characterized as tedious, heavy, and exhausting. Pain locations: left side of the chest, upper chest, right posterior chest wall, left shoulder, and epigastric region. Pain intensity value is 4 (scale not specified). Pain radiates to the right biceps, thoracic spine, right triceps, and left triceps. Pain localization precision value is 3 (scale not specified). Speed of pain onset value is 7 (scale not specified). Reports significant dyspnea or difficulty breathing. Reports diabetes. Reports being significantly overweight relative to people of the same height. Reports excessive alcohol consumption or alcohol addiction.",
+      "patient1": "I am a 60-year-old man. I have high blood pressure or I take medication for it. I have had a heart attack or I have angina (chest pain). I have not traveled out of the country in the last 4 weeks. I have symptoms that get worse when I exert myself and get better when I rest. Close relatives of mine had cardiovascular disease before they turned 50. I have pain related to why I am seeking care. I would describe the pain as tedious, heavy, and exhausting. I feel it in the left side of my chest, my upper chest, the right side of my back chest wall, my left shoulder, and the epigastric area. When asked how intense the pain is, the answer is 4. The pain spreads to my right biceps, my thoracic spine, my right triceps, and my left triceps. When asked how precisely the pain is located, the answer is 3. When asked how fast the pain appeared, the answer is 7. I have significant shortness of breath or difficulty breathing. I have diabetes. I am significantly overweight compared to people my height. I drink alcohol excessively or have an addiction to alcohol.",
+      "patient2": "Male, age 60. Yes to high blood pressure or taking medicine for it. Yes to having had a heart attack or having angina (chest pain). No international travel in the past 4 weeks. Yes, I get symptoms with physical exertion that ease with rest. Yes, close family members had cardiovascular disease problems before age 50. Yes, I have pain connected to my reason for consulting. The pain feels tedious, heavy, and exhausting. It is in the left side of the chest, the upper chest, the right posterior chest wall, the left shoulder, and the epigastric area. Pain intensity: 4. It radiates to the right biceps, the thoracic spine, the right triceps, and the left triceps. How precisely it is located: 3. How fast it appeared: 7. Yes, I have significant shortness of breath or difficulty breathing. Yes, I have diabetes. Yes, I am significantly overweight compared to others of my height. Yes, I drink alcohol excessively or have an alcohol addiction."
+    },
+    "model_actual": [
+      "claude-sonnet-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1661,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1051,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1661,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1051,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1661,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1661
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "estimated_list_price_usd": 0.017158,
+    "seconds": 7.8696364580027875
+  },
+  {
+    "stage": "generate",
+    "case_id": "validation:124994",
+    "model": "claude-sonnet-5-5",
+    "model_requested": "claude-sonnet-5-5",
+    "prompt_hash": "e82d5026a51aee6815934be91f11728ca7e6ed0c2e1c9d0a8ecf3a27fd01d23e",
+    "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:124994\", \"age\": 7, \"sex\": \"F\", \"facts\": [{\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"West Africa\"]}, {\"id\": \"E_39\", \"question\": \"Have you felt confused or disorientated lately?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_41\", \"question\": \"Have you been in contact with a person with similar symptoms in the past 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_51\", \"question\": \"Have you had diarrhea or an increase in stool frequency?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_73\", \"question\": \"In the last month, have you been in contact with anyone infected with the Ebola virus?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_97\", \"question\": \"Do you have a sore throat?\", \"type\": \"B\", \"value\": \"present\"}]}",
+    "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+    "billing": "subscription; reported USD is list-price estimate",
+    "started_at": 1793881522.241996,
+    "command": [
+      "claude",
+      "--safe-mode",
+      "-p",
+      "--model",
+      "claude-sonnet-5-5",
+      "--tools",
+      "",
+      "--strict-mcp-config",
+      "--mcp-config",
+      "{\"mcpServers\":{}}",
+      "--no-session-persistence",
+      "--disable-slash-commands",
+      "--output-format",
+      "json",
+      "--system-prompt",
+      "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+    ],
+    "stdout": "{\"duration_api_ms\":4504,\"stop_reason\":\"end_turn\",\"session_id\":\"b45f2fbc-6bd3-4fa7-b7e7-00254bfcd439\",\"total_cost_usd\":0.010428,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1311,\"cache_read_input_tokens\":0,\"output_tokens\":518,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1311,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":518,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1311,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1311},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":518,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1311,\"webSearchRequests\":0,\"costUSD\":0.010428,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"7-year-old female patient presenting with nausea or an urge to vomit, cough, sore throat, fever (felt or measured), diarrhea or increased stool frequency, and significant shortness of breath or difficulty breathing. She reports recent confusion or disorientation. History is notable for travel out of the country in the last 4 weeks to West Africa, contact with a person with similar symptoms in the past 2 weeks, and contact with someone infected with the Ebola virus in the last month.\\\",\\\"patient1\\\":\\\"This is a 7-year-old girl. She feels sick to her stomach or like she might throw up, has a cough and a sore throat, and has a fever, whether felt or measured. She has diarrhea or is going to the toilet more often, and she has a lot of trouble breathing. She has felt confused or disoriented lately. In the last 4 weeks she traveled outside the country to West Africa. In the past 2 weeks she was around someone with similar symptoms, and in the last month she was in contact with someone infected with the Ebola virus.\\\",\\\"patient2\\\":\\\"A 7-year-old female says she has nausea or feels like vomiting, a cough, a sore throat, and a fever that she felt or that was measured with a thermometer. She also has diarrhea or more frequent stools, and significant shortness of breath or difficulty breathing. Lately she has been confused or disoriented. She went abroad to West Africa within the last 4 weeks, has been in contact with a person with similar symptoms in the past 2 weeks, and has been in contact with someone infected with the Ebola virus in the last month.\\\"}\",\"ttft_ms\":4547,\"type\":\"result\",\"duration_ms\":4573,\"uuid\":\"05ef4665-0334-4f1b-8941-ac5c5a34392c\",\"ttft_stream_ms\":1169,\"time_to_request_ms\":65,\"first_content_frame_ms\":1169,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "returncode": 0,
+    "status": "ok",
+    "output": {
+      "clinical": "7-year-old female patient presenting with nausea or an urge to vomit, cough, sore throat, fever (felt or measured), diarrhea or increased stool frequency, and significant shortness of breath or difficulty breathing. She reports recent confusion or disorientation. History is notable for travel out of the country in the last 4 weeks to West Africa, contact with a person with similar symptoms in the past 2 weeks, and contact with someone infected with the Ebola virus in the last month.",
+      "patient1": "This is a 7-year-old girl. She feels sick to her stomach or like she might throw up, has a cough and a sore throat, and has a fever, whether felt or measured. She has diarrhea or is going to the toilet more often, and she has a lot of trouble breathing. She has felt confused or disoriented lately. In the last 4 weeks she traveled outside the country to West Africa. In the past 2 weeks she was around someone with similar symptoms, and in the last month she was in contact with someone infected with the Ebola virus.",
+      "patient2": "A 7-year-old female says she has nausea or feels like vomiting, a cough, a sore throat, and a fever that she felt or that was measured with a thermometer. She also has diarrhea or more frequent stools, and significant shortness of breath or difficulty breathing. Lately she has been confused or disoriented. She went abroad to West Africa within the last 4 weeks, has been in contact with a person with similar symptoms in the past 2 weeks, and has been in contact with someone infected with the Ebola virus in the last month."
+    },
+    "model_actual": [
+      "claude-sonnet-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1311,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 518,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1311,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 518,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1311,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1311
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "estimated_list_price_usd": 0.010428,
+    "seconds": 5.895666374999564
+  },
+  {
+    "stage": "generate",
+    "case_id": "validation:76752",
+    "model": "claude-sonnet-5-5",
+    "model_requested": "claude-sonnet-5-5",
+    "prompt_hash": "25449c8bedd2b4258754b3535cac64a4a0301a1859eb8517ed0c016cce8ce81c",
+    "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:76752\", \"age\": 31, \"sex\": \"F\", \"facts\": [{\"id\": \"E_162\", \"question\": \"Have you had an involuntary weight loss over the last 3 months?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_2\", \"question\": \"Are you infected with the human immunodeficiency virus (HIV)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_44\", \"question\": \"Do you take corticosteroids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_45\", \"question\": \"Have you been coughing up blood?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_61\", \"question\": \"Are you currently using intravenous drugs?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}",
+    "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+    "billing": "subscription; reported USD is list-price estimate",
+    "started_at": 1793881496.704718,
+    "command": [
+      "claude",
+      "--safe-mode",
+      "-p",
+      "--model",
+      "claude-sonnet-5-5",
+      "--tools",
+      "",
+      "--strict-mcp-config",
+      "--mcp-config",
+      "{\"mcpServers\":{}}",
+      "--no-session-persistence",
+      "--disable-slash-commands",
+      "--output-format",
+      "json",
+      "--system-prompt",
+      "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+    ],
+    "stdout": "{\"duration_api_ms\":35471,\"stop_reason\":\"end_turn\",\"session_id\":\"1b165c30-0f43-4d17-b5f4-0bed02906c09\",\"total_cost_usd\":0.011148,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1186,\"cache_read_input_tokens\":0,\"output_tokens\":640,\"output_tokens_details\":{\"thinking_tokens\":221},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1186,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":640,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1186,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1186},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":640,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1186,\"webSearchRequests\":0,\"costUSD\":0.011148,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":221,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"31-year-old female. Reports involuntary weight loss over the last 3 months. HIV infection is present. Has a cough and is coughing up blood. Takes corticosteroids. Currently uses intravenous drugs. Has a fever, felt or measured with a thermometer. For the question of whether she has traveled out of the country in the last 4 weeks, the recorded answer is N.\\\",\\\"patient1\\\":\\\"I am a 31-year-old woman. Over the last 3 months I have lost weight without trying to. I am infected with HIV. I have a cough, and I have been coughing up blood. I take corticosteroids, and I am currently using intravenous drugs. I have a fever, whether I felt it or measured it with a thermometer. When asked if I had traveled out of the country in the last 4 weeks, my recorded answer was N.\\\",\\\"patient2\\\":\\\"This is a 31-year-old female patient. She has had involuntary weight loss during the last 3 months. She is infected with the human immunodeficiency virus (HIV). She has a cough and has been coughing up blood. She takes corticosteroids and is currently using intravenous drugs. She has a fever, either felt or measured with a thermometer. Her recorded answer to whether she traveled out of the country in the last 4 weeks is N.\\\"}\",\"ttft_ms\":32981,\"type\":\"result\",\"duration_ms\":35497,\"uuid\":\"995bcc78-2123-4a71-acac-81d41c67fa51\",\"ttft_stream_ms\":30808,\"time_to_request_ms\":24,\"first_content_frame_ms\":30808,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "returncode": 0,
+    "status": "ok",
+    "output": {
+      "clinical": "31-year-old female. Reports involuntary weight loss over the last 3 months. HIV infection is present. Has a cough and is coughing up blood. Takes corticosteroids. Currently uses intravenous drugs. Has a fever, felt or measured with a thermometer. For the question of whether she has traveled out of the country in the last 4 weeks, the recorded answer is N.",
+      "patient1": "I am a 31-year-old woman. Over the last 3 months I have lost weight without trying to. I am infected with HIV. I have a cough, and I have been coughing up blood. I take corticosteroids, and I am currently using intravenous drugs. I have a fever, whether I felt it or measured it with a thermometer. When asked if I had traveled out of the country in the last 4 weeks, my recorded answer was N.",
+      "patient2": "This is a 31-year-old female patient. She has had involuntary weight loss during the last 3 months. She is infected with the human immunodeficiency virus (HIV). She has a cough and has been coughing up blood. She takes corticosteroids and is currently using intravenous drugs. She has a fever, either felt or measured with a thermometer. Her recorded answer to whether she traveled out of the country in the last 4 weeks is N."
+    },
+    "model_actual": [
+      "claude-sonnet-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1186,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 640,
+      "output_tokens_details": {
+        "thinking_tokens": 221
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1186,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 640,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1186,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1186
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "estimated_list_price_usd": 0.011148,
+    "seconds": 36.44236320800701
+  },
+  {
+    "stage": "generate",
+    "case_id": "validation:129105",
+    "model": "claude-sonnet-5-5",
+    "model_requested": "claude-sonnet-5-5",
+    "prompt_hash": "588285611e9dea789eb0f0c957202633f2179a13768e0c1b90ebd56865498426",
+    "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:129105\", \"age\": 34, \"sex\": \"F\", \"facts\": [{\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_167\", \"question\": \"Do you think you are pregnant or are you currently pregnant?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_173\", \"question\": \"Do you have a burning sensation that starts in your stomach then goes up into your throat, and can be associated with a bitter taste in your mouth?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_217\", \"question\": \"Are your symptoms worse when lying down and alleviated while sitting up?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"haunting\", \"sensitive\", \"a knife stroke\", \"burning\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"lower chest\", \"upper chest\", \"belly\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"9\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"upper chest\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_98\", \"question\": \"Do you have a hiatal hernia?\", \"type\": \"B\", \"value\": \"present\"}]}",
+    "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+    "billing": "subscription; reported USD is list-price estimate",
+    "started_at": 1793881496.510678,
+    "command": [
+      "claude",
+      "--safe-mode",
+      "-p",
+      "--model",
+      "claude-sonnet-5-5",
+      "--tools",
+      "",
+      "--strict-mcp-config",
+      "--mcp-config",
+      "{\"mcpServers\":{}}",
+      "--no-session-persistence",
+      "--disable-slash-commands",
+      "--output-format",
+      "json",
+      "--system-prompt",
+      "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+    ],
+    "stdout": "{\"duration_api_ms\":36292,\"stop_reason\":\"end_turn\",\"session_id\":\"345458cc-fbc3-481f-8083-e1d0842d93dd\",\"total_cost_usd\":0.015924,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1580,\"cache_read_input_tokens\":0,\"output_tokens\":960,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1580,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":960,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1580,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1580},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":960,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1580,\"webSearchRequests\":0,\"costUSD\":0.015924,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"34-year-old female. Positive for asthma or prior bronchodilator use. Reports current or suspected pregnancy. Reports a burning sensation beginning in the stomach and rising into the throat, which can be associated with a bitter taste in the mouth. No travel outside the country in the last 4 weeks (answer N). Symptoms are worse when lying down and alleviated when sitting up. Reports pain related to the reason for consultation. Pain character: haunting, sensitive, a knife stroke, burning. Pain locations: lower chest, upper chest, belly, epigastric. Pain intensity (question 'How intense is the pain?'): 9. Pain radiates to the upper chest. Pain localization precision (question 'How precisely is the pain located?'): 4. Pain onset speed (question 'How fast did the pain appear?'): 2. Significantly overweight compared with people of the same height. Excessive alcohol use or alcohol addiction. Hiatal hernia present.\\\",\\\"patient1\\\":\\\"I'm a 34-year-old woman. I have asthma or have had to use a bronchodilator in the past. I think I am pregnant or I am pregnant now. I get a burning feeling that starts in my stomach and goes up into my throat, and it can come with a bitter taste in my mouth. I have not traveled out of the country in the last 4 weeks. My symptoms get worse when I lie down and feel better when I sit up. I have pain connected to why I'm seeking care. I would describe the pain as haunting, sensitive, like a knife stroke, and burning. I feel it in my lower chest, upper chest, belly, and epigastric area, and it radiates to my upper chest. When asked how intense the pain is, the answer is 9. When asked how precisely the pain is located, the answer is 4. When asked how fast the pain appeared, the answer is 2. I am significantly overweight compared with people my height. I drink alcohol excessively or have an addiction to alcohol. I have a hiatal hernia.\\\",\\\"patient2\\\":\\\"This is a 34-year-old female patient. She has asthma or has needed a bronchodilator before. She believes she is pregnant or is currently pregnant. She has a burning sensation going from her stomach up to her throat, which may come with a bitter taste in her mouth. She has not been out of the country in the past 4 weeks. Her symptoms are worse lying down and ease when she sits up. She has pain related to her reason for consulting. She describes it as haunting, sensitive, a knife stroke, and burning, and it is located in the lower chest, upper chest, belly, and epigastric region, with radiation to the upper chest. Her answer for pain intensity is 9, for how precisely the pain is located is 4, and for how fast the pain appeared is 2. She is significantly overweight compared with others of her height. She drinks alcohol excessively or has an alcohol addiction. She has a hiatal hernia.\\\"}\",\"ttft_ms\":36297,\"type\":\"result\",\"duration_ms\":36317,\"uuid\":\"abc15d6b-5043-4116-bf90-23f6bf168cde\",\"ttft_stream_ms\":30913,\"time_to_request_ms\":23,\"first_content_frame_ms\":30914,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "returncode": 0,
+    "status": "ok",
+    "output": {
+      "clinical": "34-year-old female. Positive for asthma or prior bronchodilator use. Reports current or suspected pregnancy. Reports a burning sensation beginning in the stomach and rising into the throat, which can be associated with a bitter taste in the mouth. No travel outside the country in the last 4 weeks (answer N). Symptoms are worse when lying down and alleviated when sitting up. Reports pain related to the reason for consultation. Pain character: haunting, sensitive, a knife stroke, burning. Pain locations: lower chest, upper chest, belly, epigastric. Pain intensity (question 'How intense is the pain?'): 9. Pain radiates to the upper chest. Pain localization precision (question 'How precisely is the pain located?'): 4. Pain onset speed (question 'How fast did the pain appear?'): 2. Significantly overweight compared with people of the same height. Excessive alcohol use or alcohol addiction. Hiatal hernia present.",
+      "patient1": "I'm a 34-year-old woman. I have asthma or have had to use a bronchodilator in the past. I think I am pregnant or I am pregnant now. I get a burning feeling that starts in my stomach and goes up into my throat, and it can come with a bitter taste in my mouth. I have not traveled out of the country in the last 4 weeks. My symptoms get worse when I lie down and feel better when I sit up. I have pain connected to why I'm seeking care. I would describe the pain as haunting, sensitive, like a knife stroke, and burning. I feel it in my lower chest, upper chest, belly, and epigastric area, and it radiates to my upper chest. When asked how intense the pain is, the answer is 9. When asked how precisely the pain is located, the answer is 4. When asked how fast the pain appeared, the answer is 2. I am significantly overweight compared with people my height. I drink alcohol excessively or have an addiction to alcohol. I have a hiatal hernia.",
+      "patient2": "This is a 34-year-old female patient. She has asthma or has needed a bronchodilator before. She believes she is pregnant or is currently pregnant. She has a burning sensation going from her stomach up to her throat, which may come with a bitter taste in her mouth. She has not been out of the country in the past 4 weeks. Her symptoms are worse lying down and ease when she sits up. She has pain related to her reason for consulting. She describes it as haunting, sensitive, a knife stroke, and burning, and it is located in the lower chest, upper chest, belly, and epigastric region, with radiation to the upper chest. Her answer for pain intensity is 9, for how precisely the pain is located is 4, and for how fast the pain appeared is 2. She is significantly overweight compared with others of her height. She drinks alcohol excessively or has an alcohol addiction. She has a hiatal hernia."
+    },
+    "model_actual": [
+      "claude-sonnet-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1580,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 960,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1580,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 960,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1580,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1580
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "estimated_list_price_usd": 0.015924,
+    "seconds": 37.24112658300146
+  },
+  {
+    "stage": "generate",
+    "case_id": "validation:100712",
+    "model": "claude-sonnet-5-5",
+    "model_requested": "claude-sonnet-5-5",
+    "prompt_hash": "1ded1fb121664a460b11ff42298906471efb9316d81ad3196ad1fc569d0d676d",
+    "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:100712\", \"age\": 4, \"sex\": \"M\", \"facts\": [{\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"NA\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_144\", \"question\": \"Do you have diffuse (widespread) muscle pain?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_161\", \"question\": \"Have you recently had a loss of appetite or do you get full more quickly then usually?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_227\", \"question\": \"Are you immunosuppressed?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_50\", \"question\": \"Have you had significantly increased sweating?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\", \"heavy\", \"exhausting\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"back of head\", \"back of the neck\", \"side of the neck(L)\", \"forehead\", \"occiput\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_88\", \"question\": \"Do you feel so tired that you are unable to do your usual activities or are you stuck in your bed all day long?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_97\", \"question\": \"Do you have a sore throat?\", \"type\": \"B\", \"value\": \"present\"}]}",
+    "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+    "billing": "subscription; reported USD is list-price estimate",
+    "started_at": 1793881528.138606,
+    "command": [
+      "claude",
+      "--safe-mode",
+      "-p",
+      "--model",
+      "claude-sonnet-5-5",
+      "--tools",
+      "",
+      "--strict-mcp-config",
+      "--mcp-config",
+      "{\"mcpServers\":{}}",
+      "--no-session-persistence",
+      "--disable-slash-commands",
+      "--output-format",
+      "json",
+      "--system-prompt",
+      "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+    ],
+    "stdout": "{\"duration_api_ms\":12803,\"stop_reason\":\"end_turn\",\"session_id\":\"3f2735e8-be64-4bc8-bfe2-a1dccc5992a5\",\"total_cost_usd\":0.016692000000000002,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1877,\"cache_read_input_tokens\":0,\"output_tokens\":918,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1877,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":918,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1877,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1877},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":918,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1877,\"webSearchRequests\":0,\"costUSD\":0.016692000000000002,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"A 4-year-old male patient. Rash: color not applicable (NA); lesions do not peel off; swelling of the rash rated 0; affected region located nowhere; rash-related pain intensity 0; lesions not larger than 1cm; itching severity 0. Present: diffuse muscle pain, loss of appetite or early satiety, nasal congestion or clear rhinorrhea, immunosuppression, significantly increased sweating, pain related to the reason for consultation, cigarette smoking, fatigue so marked that usual activities are not possible or the patient is bedridden all day, and sore throat. No travel out of the country in the last 4 weeks. Pain character: sensitive, heavy, exhausting. Pain sites: back of head, back of neck, left side of neck, forehead, occiput. Pain intensity 4; radiation to nowhere; pain location precision 4; speed of pain onset 1.\\\",\\\"patient1\\\":\\\"This is a 4-year-old boy. About the rash: the color question was answered NA, the lesions do not peel off, swelling is 0, the affected region is nowhere, pain from the rash is 0, the lesions are not bigger than 1cm, and itching is 0. He has muscle pain all over, a loss of appetite or feeling full faster than usual, a stuffy nose or clear runny nose, a weakened immune system, a lot more sweating than usual, a sore throat, and he smokes cigarettes. He is so tired that he can't do his usual activities or is in bed all day. He has pain related to why he is being seen, described as sensitive, heavy and exhausting, felt in the back of the head, back of the neck, left side of the neck, forehead and occiput. The pain intensity is 4, it spreads nowhere else, how precisely it is located is 4, and how fast it appeared is 1. He has not traveled out of the country in the last 4 weeks.\\\",\\\"patient2\\\":\\\"A boy aged 4. He has not been abroad in the past 4 weeks. For the rash, the color answer is NA, lesions don't peel, swelling is 0, the location is nowhere, rash pain is 0, lesions are not over 1cm, and itch is 0. He reports achy muscles throughout the body, less appetite or getting full more quickly than normal, congestion or a clear runny nose, a sore throat, much more sweating than usual, an immunosuppressed state, and cigarette smoking. He feels so exhausted that he cannot do usual activities or stays in bed all day. He has pain connected to the reason for the visit, which feels sensitive, heavy and exhausting, in the back of the head, back of the neck, left side of the neck, forehead and occiput. Pain intensity is 4, it does not radiate anywhere, precision of location is 4, and speed of onset is 1.\\\"}\",\"ttft_ms\":12822,\"type\":\"result\",\"duration_ms\":12831,\"uuid\":\"f8b36e28-a1b7-471c-bfa9-25aeaac0c01d\",\"ttft_stream_ms\":6311,\"time_to_request_ms\":28,\"first_content_frame_ms\":6312,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "returncode": 0,
+    "status": "ok",
+    "output": {
+      "clinical": "A 4-year-old male patient. Rash: color not applicable (NA); lesions do not peel off; swelling of the rash rated 0; affected region located nowhere; rash-related pain intensity 0; lesions not larger than 1cm; itching severity 0. Present: diffuse muscle pain, loss of appetite or early satiety, nasal congestion or clear rhinorrhea, immunosuppression, significantly increased sweating, pain related to the reason for consultation, cigarette smoking, fatigue so marked that usual activities are not possible or the patient is bedridden all day, and sore throat. No travel out of the country in the last 4 weeks. Pain character: sensitive, heavy, exhausting. Pain sites: back of head, back of neck, left side of neck, forehead, occiput. Pain intensity 4; radiation to nowhere; pain location precision 4; speed of pain onset 1.",
+      "patient1": "This is a 4-year-old boy. About the rash: the color question was answered NA, the lesions do not peel off, swelling is 0, the affected region is nowhere, pain from the rash is 0, the lesions are not bigger than 1cm, and itching is 0. He has muscle pain all over, a loss of appetite or feeling full faster than usual, a stuffy nose or clear runny nose, a weakened immune system, a lot more sweating than usual, a sore throat, and he smokes cigarettes. He is so tired that he can't do his usual activities or is in bed all day. He has pain related to why he is being seen, described as sensitive, heavy and exhausting, felt in the back of the head, back of the neck, left side of the neck, forehead and occiput. The pain intensity is 4, it spreads nowhere else, how precisely it is located is 4, and how fast it appeared is 1. He has not traveled out of the country in the last 4 weeks.",
+      "patient2": "A boy aged 4. He has not been abroad in the past 4 weeks. For the rash, the color answer is NA, lesions don't peel, swelling is 0, the location is nowhere, rash pain is 0, lesions are not over 1cm, and itch is 0. He reports achy muscles throughout the body, less appetite or getting full more quickly than normal, congestion or a clear runny nose, a sore throat, much more sweating than usual, an immunosuppressed state, and cigarette smoking. He feels so exhausted that he cannot do usual activities or stays in bed all day. He has pain connected to the reason for the visit, which feels sensitive, heavy and exhausting, in the back of the head, back of the neck, left side of the neck, forehead and occiput. Pain intensity is 4, it does not radiate anywhere, precision of location is 4, and speed of onset is 1."
+    },
+    "model_actual": [
+      "claude-sonnet-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1877,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 918,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1877,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 918,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1877,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1877
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "estimated_list_price_usd": 0.016692000000000002,
+    "seconds": 13.893717166996794
+  }
+]

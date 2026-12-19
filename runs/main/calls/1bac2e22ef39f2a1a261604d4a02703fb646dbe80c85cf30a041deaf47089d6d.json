@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "1bac2e22ef39f2a1a261604d4a02703fb646dbe80c85cf30a041deaf47089d6d",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: I'm a man, 49 years old. I have skin problems such as lesions or redness that I think are connected to why I'm seeing someone. The rash looks pale. If asked whether my lesions peel off, the answer on record is N. If asked whether the rash is swollen, the answer on record is 4. The affected spots are the lower gum, the right side of the large outer folds of skin of the genital area (labia majora), the right bottom lip, the right upper lip, and 'palace', which is the word written down and its meaning is unclear. For 'How intense is the pain caused by the rash?' the answer is 6. For 'Is the lesion (or are the lesions) larger than 1cm?' the answer is Y. For 'How severe is the itching?' the answer is 0. I have muscle pain all over my body. For 'Have you traveled out of the country in the last 4 weeks?' the answer is N. I have had a sexually transmitted infection at some point. I've been sweating a great deal more than usual. I have diarrhea or I'm going to the toilet for stool more often. I have pain linked to my reason for consulting, and it feels exhausting. I feel it in the back of my head, the back of my neck, the top of my head, my forehead, and the right temple (the side of the head beside the eye). For 'How intense is the pain?' the answer is 2. For 'Does the pain radiate to another location?' the answer is nowhere. For 'How precisely is the pain located?' the answer is 7. For 'How fast did the pain appear?' the answer is 5. I am currently using drugs by injection into a vein (intravenous drugs). I have swollen or painful lymph nodes (glands that can swell, for example in the neck). I have a fever, whether I felt it or measured it with a thermometer.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793907417.595911,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3709,\"stop_reason\":\"end_turn\",\"session_id\":\"50803f63-e6b3-44f6-bc21-dd63b7f757ad\",\"total_cost_usd\":0.007408,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1761,\"cache_read_input_tokens\":0,\"output_tokens\":36,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1761,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":36,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1761,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1761},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":36,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1761,\"webSearchRequests\":0,\"costUSD\":0.007408,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"HIV (initial infection)\\\", \\\"Influenza\\\", \\\"Ebola\\\"]}\",\"ttft_ms\":3843,\"type\":\"result\",\"duration_ms\":3862,\"uuid\":\"ac1174be-8441-46cc-8713-c522145f606c\",\"ttft_stream_ms\":3703,\"time_to_request_ms\":163,\"first_content_frame_ms\":3703,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "HIV (initial infection)",
+      "Influenza",
+      "Ebola"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1761,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 36,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1761,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 36,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1761,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1761
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007408,
+  "seconds": 5.3535722920059925
+}

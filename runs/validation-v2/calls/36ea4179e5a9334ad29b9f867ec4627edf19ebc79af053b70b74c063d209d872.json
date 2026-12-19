@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "36ea4179e5a9334ad29b9f867ec4627edf19ebc79af053b70b74c063d209d872",
+  "prompt": "Render the supplied synthetic fact record in three English descriptions. Return JSON with exactly string fields clinical, patient1, patient2. Clinical uses medical wording; patient1 and patient2 use different everyday first-person descriptions. Every recorded fact and demographic must appear in each description. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"validation:36589\", \"age\": 11, \"sex\": \"F\", \"facts\": [{\"id\": \"E_190\", \"question\": \"Have you noticed that you produce more saliva than usual?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_194\", \"question\": \"Have you noticed a high pitched sound when breathing in?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"a knife stroke\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"tonsil(R)\", \"tonsil(L)\", \"back of the neck\", \"palace\", \"pharynx\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"9\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_69\", \"question\": \"Do you have diabetes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793903583.4718359,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":13665,\"stop_reason\":\"end_turn\",\"session_id\":\"3d85d97a-d84a-4d2f-b7ea-b929d181f125\",\"total_cost_usd\":0.018242,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2057,\"cache_read_input_tokens\":0,\"output_tokens\":1001,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2057,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1001,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2057,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2057},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1001,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2057,\"webSearchRequests\":0,\"costUSD\":0.018242,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"11-year-old female patient. Reports increased salivation (more saliva than usual) and a high-pitched sound when breathing in. Response to the question 'Have you traveled out of the country in the last 4 weeks?' was recorded as the literal value \\\\\\\"N\\\\\\\". Reports pain related to the reason for consulting. Pain characterized as a knife stroke and sharp. Pain locations recorded: right tonsil, left tonsil, back of the neck, \\\\\\\"palace\\\\\\\" (meaning unclear, retained as recorded), and pharynx. Response to 'How intense is the pain?' was 9. Response to 'Does the pain radiate to another location?' was nowhere. Response to 'How precisely is the pain located?' was 5. Response to 'How fast did the pain appear?' was 4. Has diabetes. Reports drinking alcohol excessively or having an addiction to alcohol. Reports fever, either felt or measured with a thermometer.\\\",\\\"patient1\\\":\\\"I am an 11-year-old girl. I have noticed that I make more spit (saliva) than usual, and I hear a high-pitched sound when I breathe in. When I was asked, 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was \\\\\\\"N\\\\\\\". I have pain related to the reason I am seeking care. The pain feels like a knife stroke and is sharp. I feel it in my right tonsil, my left tonsil, the back of my neck, a place written down as \\\\\\\"palace\\\\\\\" (what that means is unclear), and my pharynx (the throat area behind the mouth). When asked 'How intense is the pain?', the answer was 9. When asked whether the pain spreads to another place, the answer was nowhere. When asked 'How precisely is the pain located?', the answer was 5. When asked 'How fast did the pain appear?', the answer was 4. I have diabetes (a condition affecting blood sugar). I drink alcohol excessively or have an addiction to alcohol. I have a fever, either felt or measured with a thermometer.\\\",\\\"patient2\\\":\\\"I'm a girl, 11 years old. My mouth makes more saliva (spit) than normal, and when I breathe in there is a high-pitched sound. For the question 'Have you traveled out of the country in the last 4 weeks?', the recorded response is \\\\\\\"N\\\\\\\". I have pain connected to why I came in. It is sharp, like a knife stroke. It hurts in my right tonsil, my left tonsil (the lumps at the sides of the back of the throat), the back of my neck, somewhere noted as \\\\\\\"palace\\\\\\\" (unclear what this means), and my pharynx (the back of the throat). My answer to 'How intense is the pain?' was 9. My answer to 'Does the pain radiate to another location?' was nowhere. My answer to 'How precisely is the pain located?' was 5. My answer to 'How fast did the pain appear?' was 4. I have diabetes (high blood sugar condition). I drink too much alcohol or have an addiction to alcohol. I have a fever, whether I felt it or measured it with a thermometer.\\\"}\",\"ttft_ms\":13669,\"type\":\"result\",\"duration_ms\":13692,\"uuid\":\"78b497b5-1139-4369-be37-6e25f69edb6d\",\"ttft_stream_ms\":7770,\"time_to_request_ms\":24,\"first_content_frame_ms\":7771,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "11-year-old female patient. Reports increased salivation (more saliva than usual) and a high-pitched sound when breathing in. Response to the question 'Have you traveled out of the country in the last 4 weeks?' was recorded as the literal value \"N\". Reports pain related to the reason for consulting. Pain characterized as a knife stroke and sharp. Pain locations recorded: right tonsil, left tonsil, back of the neck, \"palace\" (meaning unclear, retained as recorded), and pharynx. Response to 'How intense is the pain?' was 9. Response to 'Does the pain radiate to another location?' was nowhere. Response to 'How precisely is the pain located?' was 5. Response to 'How fast did the pain appear?' was 4. Has diabetes. Reports drinking alcohol excessively or having an addiction to alcohol. Reports fever, either felt or measured with a thermometer.",
+    "patient1": "I am an 11-year-old girl. I have noticed that I make more spit (saliva) than usual, and I hear a high-pitched sound when I breathe in. When I was asked, 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was \"N\". I have pain related to the reason I am seeking care. The pain feels like a knife stroke and is sharp. I feel it in my right tonsil, my left tonsil, the back of my neck, a place written down as \"palace\" (what that means is unclear), and my pharynx (the throat area behind the mouth). When asked 'How intense is the pain?', the answer was 9. When asked whether the pain spreads to another place, the answer was nowhere. When asked 'How precisely is the pain located?', the answer was 5. When asked 'How fast did the pain appear?', the answer was 4. I have diabetes (a condition affecting blood sugar). I drink alcohol excessively or have an addiction to alcohol. I have a fever, either felt or measured with a thermometer.",
+    "patient2": "I'm a girl, 11 years old. My mouth makes more saliva (spit) than normal, and when I breathe in there is a high-pitched sound. For the question 'Have you traveled out of the country in the last 4 weeks?', the recorded response is \"N\". I have pain connected to why I came in. It is sharp, like a knife stroke. It hurts in my right tonsil, my left tonsil (the lumps at the sides of the back of the throat), the back of my neck, somewhere noted as \"palace\" (unclear what this means), and my pharynx (the back of the throat). My answer to 'How intense is the pain?' was 9. My answer to 'Does the pain radiate to another location?' was nowhere. My answer to 'How precisely is the pain located?' was 5. My answer to 'How fast did the pain appear?' was 4. I have diabetes (high blood sugar condition). I drink too much alcohol or have an addiction to alcohol. I have a fever, whether I felt it or measured it with a thermometer."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2057,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1001,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2057,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1001,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2057,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2057
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.018242,
+  "seconds": 14.712790834004409
+}

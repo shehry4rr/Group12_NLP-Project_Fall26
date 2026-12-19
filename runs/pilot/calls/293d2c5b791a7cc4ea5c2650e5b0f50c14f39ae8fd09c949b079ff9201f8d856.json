@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "293d2c5b791a7cc4ea5c2650e5b0f50c14f39ae8fd09c949b079ff9201f8d856",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:34552\", \"age\": 70, \"sex\": \"M\", \"facts\": [{\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"North America\"]}, {\"id\": \"E_51\", \"question\": \"Have you had diarrhea or an increase in stool frequency?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tedious\", \"sensitive\", \"tugging\", \"a pulse\", \"sharp\", \"exhausting\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"back of the neck\", \"top of the head\", \"forehead\", \"occiput\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793882042.676208,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5447,\"stop_reason\":\"end_turn\",\"session_id\":\"dbafacf6-4487-4a36-873a-74e7755a7702\",\"total_cost_usd\":0.013576,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1473,\"cache_read_input_tokens\":0,\"output_tokens\":768,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1473,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":768,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1473,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1473},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":768,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1473,\"webSearchRequests\":0,\"costUSD\":0.013576,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"A 70-year-old male presents with nausea or an urge to vomit, diarrhea or increased stool frequency, shortness of breath or significant difficulty breathing, and fever (felt or measured). He reports pain related to his reason for consultation. Pain character is described as tedious, sensitive, tugging, pulsating, sharp, and exhausting. Pain sites are the back of the neck, top of the head, forehead, occiput, and epigastric region. Pain intensity is recorded as 7, with no radiation to another location. Precision of pain localization is recorded as 4, and speed of pain onset is recorded as 5. For the question of where swelling is located, the answer is nowhere. He has traveled out of the country in the last 4 weeks, to North America.\\\",\\\"patient1\\\":\\\"I am a 70-year-old man. I feel sick to my stomach, like I might throw up. I have diarrhea or I am going to the bathroom more often. I have trouble breathing in a significant way, and I have a fever, either felt or measured. I have pain related to why I am seeking care. It feels tedious, sensitive, tugging, pulsing, sharp, and exhausting. I feel it in the back of my neck, the top of my head, my forehead, the back of my head, and the upper middle of my stomach. When asked how intense the pain is, the answer was 7. It does not spread anywhere else. When asked how precisely it is located, the answer was 4, and when asked how fast it appeared, the answer was 5. Asked where any swelling is, I said nowhere. In the last 4 weeks I traveled outside the country to North America.\\\",\\\"patient2\\\":\\\"This is a 70-year-old male. He says he feels nauseous and like vomiting, has had diarrhea or more frequent stools, has a fever, and is having significant shortness of breath or difficulty breathing. He has pain connected to the reason for his visit, and he describes it as tedious, sensitive, tugging, like a pulse, sharp, and exhausting. The pain is in the back of the neck, top of the head, forehead, occiput, and epigastric area. His pain intensity answer was 7, how precisely it is located was 4, and how fast it appeared was 5. The pain does not radiate anywhere. His answer about where there is swelling was nowhere. He has been out of the country within the last 4 weeks, in North America.\\\"}\",\"ttft_ms\":5446,\"type\":\"result\",\"duration_ms\":5475,\"uuid\":\"ac0abaf9-3ded-4f7a-a366-88f10bca9ff3\",\"ttft_stream_ms\":753,\"time_to_request_ms\":28,\"first_content_frame_ms\":754,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "A 70-year-old male presents with nausea or an urge to vomit, diarrhea or increased stool frequency, shortness of breath or significant difficulty breathing, and fever (felt or measured). He reports pain related to his reason for consultation. Pain character is described as tedious, sensitive, tugging, pulsating, sharp, and exhausting. Pain sites are the back of the neck, top of the head, forehead, occiput, and epigastric region. Pain intensity is recorded as 7, with no radiation to another location. Precision of pain localization is recorded as 4, and speed of pain onset is recorded as 5. For the question of where swelling is located, the answer is nowhere. He has traveled out of the country in the last 4 weeks, to North America.",
+    "patient1": "I am a 70-year-old man. I feel sick to my stomach, like I might throw up. I have diarrhea or I am going to the bathroom more often. I have trouble breathing in a significant way, and I have a fever, either felt or measured. I have pain related to why I am seeking care. It feels tedious, sensitive, tugging, pulsing, sharp, and exhausting. I feel it in the back of my neck, the top of my head, my forehead, the back of my head, and the upper middle of my stomach. When asked how intense the pain is, the answer was 7. It does not spread anywhere else. When asked how precisely it is located, the answer was 4, and when asked how fast it appeared, the answer was 5. Asked where any swelling is, I said nowhere. In the last 4 weeks I traveled outside the country to North America.",
+    "patient2": "This is a 70-year-old male. He says he feels nauseous and like vomiting, has had diarrhea or more frequent stools, has a fever, and is having significant shortness of breath or difficulty breathing. He has pain connected to the reason for his visit, and he describes it as tedious, sensitive, tugging, like a pulse, sharp, and exhausting. The pain is in the back of the neck, top of the head, forehead, occiput, and epigastric area. His pain intensity answer was 7, how precisely it is located was 4, and how fast it appeared was 5. The pain does not radiate anywhere. His answer about where there is swelling was nowhere. He has been out of the country within the last 4 weeks, in North America."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1473,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 768,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1473,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 768,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1473,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1473
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.013576,
+  "seconds": 6.574655874996097
+}

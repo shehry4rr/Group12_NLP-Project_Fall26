@@ -1,0 +1,213 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "b7c5725bd61596cab9dc5531aaa05524338da1efc04b288e692501988ca994e1",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:90563\", \"age\": 21, \"sex\": \"M\", \"facts\": [{\"id\": \"E_12\", \"question\": \"Do you have a known severe food allergy?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_129\", \"question\": \"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"pink\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"biceps(R)\", \"biceps(L)\", \"mouth\", \"thyroid cartilage\", \"ankle(R)\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"Y\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_151\", \"question\": \"Do you have swelling in one or more areas of your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"forehead\", \"cheek(L)\", \"nose\"]}, {\"id\": \"E_159\", \"question\": \"Did you lose consciousness?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_226\", \"question\": \"Are you more likely to develop common allergies than the general population?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"a knife stroke\", \"a cramp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"flank(L)\", \"iliac fossa(L)\", \"hypochondrium(R)\", \"hypochondrium(L)\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_82\", \"question\": \"Do you feel lightheaded and dizzy or do you feel like you are about to faint?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 21-year-old man with a known severe food allergy, and I am more likely than the general population to develop common allergies. I have a pink rash on the front of my right upper arm (biceps), the front of my left upper arm (biceps), my mouth, the front of my neck over the thyroid cartilage (voice box), and my right ankle. The lesions are larger than 1 cm and do not peel off. I rated the rash's swelling as 1, the pain from the rash as 0, and the itching as 7. I also have swelling of my forehead, my left cheek, and my nose. I have not traveled out of the country in the last 4 weeks.\\n\\nI also have pain that feels like a knife stroke and like a cramp. It is located in my left flank (the left side between the ribs and hip), the lower left belly near the hip bone (left iliac fossa), the upper belly under the right ribs, the upper belly under the left ribs, and the upper middle belly. I rated the pain's intensity as 5, how precisely it is located as 4, and how fast it appeared as 2. The pain does not radiate anywhere.\\n\\nI have significant shortness of breath or difficulty breathing. I feel lightheaded and dizzy, or like I am about to faint, and I lost consciousness.\", \"normalized1\": \"Demographics: 21-year-old male.\\n\\nPresent findings:\\n- Known severe food allergy: present.\\n- Increased likelihood of common allergies compared with the general population: present.\\n- Skin lesions/redness/skin problems believed related to reason for seeking care: present.\\n  - Rash color: pink.\\n  - Lesions peel off: no (answer 'N').\\n  - Rash swollen: answer '1'.\\n  - Locations: front of right upper arm (biceps), front of left upper arm (biceps), mouth, voice-box cartilage area at front of neck (thyroid cartilage), right ankle.\\n  - Pain from rash intensity: 0.\\n  - Lesions larger than 1 cm: yes (answer 'Y').\\n  - Itching severity: 7.\\n- Swelling in one or more body areas: present. Sites: forehead, left cheek, nose.\\n- Loss of consciousness: present.\\n- Pain related to reason for seeking care: present.\\n  - Character: knife stroke-like and cramp-like.\\n  - Locations: left flank (left side between ribs and hip), left iliac fossa (lower left belly near hip bone), upper belly under right ribs, upper belly under left ribs, upper middle belly.\\n  - Intensity: 5.\\n  - Radiation: radiates nowhere.\\n  - Precision of location: 4.\\n  - Speed of onset: 2.\\n- Significant shortness of breath or difficulty breathing: present.\\n- Lightheadedness/dizziness or feeling about to faint: present.\\n\\nPertinent negatives:\\n- Travel out of the country in the last 4 weeks: no (answer 'N').\\n- Rash lesions peeling off: no.\\n\\nUnknown/not reported: all other findings, history, and attributes not mentioned.\", \"rewrite2\": \"I am a 21-year-old man with a known severe food allergy. I have a pink rash that I think is connected to why I am seeking care. The rash does not peel. The recorded answer for swelling of the rash is 1. It affects the front of both upper arms (biceps), my mouth, the voice-box cartilage at the front of my neck (thyroid cartilage), and my right ankle. The rash causes no pain (0), the lesions are larger than 1 cm, and the itching is rated 7. I also have swelling in my forehead, left cheek, and nose. I lost consciousness. I have not traveled outside the country in the last 4 weeks. I am more likely than most people to develop common allergies. I also have pain that I describe as a knife stroke and a cramp. It is located in my left flank (the left side between the ribs and hip), the lower left belly by the hip bone (left iliac fossa), the upper belly beneath the right ribs, the upper belly beneath the left ribs, and the upper middle belly. The pain intensity is 5, it does not radiate anywhere, its location precision is 4, and the speed at which it appeared is 2. I have significant shortness of breath or difficulty breathing, and I feel lightheaded and dizzy, as if I might faint.\", \"normalized2\": \"Demographics: Male, 21 years old.\\n\\nPRESENT findings:\\n- Known severe food allergy: present.\\n- Skin lesions/redness/problems believed related to reason for consultation: present.\\n  - Rash color: pink.\\n  - Lesions peel off: no (recorded 'N').\\n  - Rash swollen: recorded response '1'.\\n  - Locations: right and left front of upper arm (biceps), mouth, voice-box cartilage at front of neck (thyroid cartilage), right ankle.\\n  - Pain intensity from rash: recorded '0'.\\n  - Lesion(s) larger than 1 cm: yes (recorded 'Y').\\n  - Itching severity: recorded '7'.\\n- Swelling in one or more body places: present; forehead, left cheek, nose.\\n- Loss of consciousness: present.\\n- More likely than most people to develop common allergies: present.\\n- Pain related to reason for consulting: present.\\n  - Character: knife stroke and cramp.\\n  - Locations: left flank (left side between ribs and hip), lower left belly by the hip bone (left iliac fossa), upper belly beneath right ribs, upper belly beneath left ribs, upper middle belly.\\n  - Intensity: recorded '5'.\\n  - Radiation: radiates nowhere.\\n  - Precision of location: recorded '4'.\\n  - Speed of onset: recorded '2'.\\n- Significant shortness of breath or difficulty breathing: present.\\n- Lightheaded, dizzy, or feeling like might faint: present.\\n\\nABSENT findings:\\n- Travel out of the country in the last 4 weeks: no (recorded 'N').\\n- Rash lesions peeling off: no.\\n- Pain radiation: none.\\n\\nUNKNOWN: All findings not mentioned above remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909270.7518148,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":15255,\"stop_reason\":\"end_turn\",\"session_id\":\"3fd70278-391c-4cad-837c-d27ea413c829\",\"total_cost_usd\":0.06482,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":4034,\"cache_read_input_tokens\":0,\"output_tokens\":1627,\"output_tokens_details\":{\"thinking_tokens\":852},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":4034,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1627,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":4034,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":4034},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1627,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":4034,\"webSearchRequests\":0,\"costUSD\":0.06482,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":852,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_12\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_151\\\",\\\"E_152\\\",\\\"E_159\\\",\\\"E_204\\\",\\\"E_226\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_82\\\"],\\\"changed_ids\\\":[\\\"E_129\\\",\\\"E_53\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_129: the rash is stated as present, but the patient's belief that it relates to the reason for consulting is omitted.\\\",\\\"E_53: the pain is stated as present, but its relation to the reason for consulting is omitted.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_12\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_151\\\",\\\"E_152\\\",\\\"E_159\\\",\\\"E_204\\\",\\\"E_226\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_82\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_12\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_151\\\",\\\"E_152\\\",\\\"E_159\\\",\\\"E_204\\\",\\\"E_226\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\"],\\\"changed_ids\\\":[\\\"E_53\\\",\\\"E_82\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_53: the pain is stated as present, but its relation to the reason for consulting is omitted.\\\",\\\"E_82: the source's OR ('lightheaded and dizzy OR feel like about to faint') is rewritten as a definite assertion of lightheadedness and dizziness 'as if I might faint', which changes the disjunctive scope.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_12\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_151\\\",\\\"E_152\\\",\\\"E_159\\\",\\\"E_204\\\",\\\"E_226\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_82\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]}}}\",\"ttft_ms\":10145,\"type\":\"result\",\"duration_ms\":15305,\"uuid\":\"283d77dc-e191-4826-9401-959ea20e13ea\",\"ttft_stream_ms\":1873,\"time_to_request_ms\":49,\"first_content_frame_ms\":1874,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_12",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_151",
+          "E_152",
+          "E_159",
+          "E_204",
+          "E_226",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_82"
+        ],
+        "changed_ids": [
+          "E_129",
+          "E_53"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_129: the rash is stated as present, but the patient's belief that it relates to the reason for consulting is omitted.",
+          "E_53: the pain is stated as present, but its relation to the reason for consulting is omitted."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_12",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_151",
+          "E_152",
+          "E_159",
+          "E_204",
+          "E_226",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_82"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_12",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_151",
+          "E_152",
+          "E_159",
+          "E_204",
+          "E_226",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66"
+        ],
+        "changed_ids": [
+          "E_53",
+          "E_82"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_53: the pain is stated as present, but its relation to the reason for consulting is omitted.",
+          "E_82: the source's OR ('lightheaded and dizzy OR feel like about to faint') is rewritten as a definite assertion of lightheadedness and dizziness 'as if I might faint', which changes the disjunctive scope."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_12",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_151",
+          "E_152",
+          "E_159",
+          "E_204",
+          "E_226",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_82"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4034,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1627,
+    "output_tokens_details": {
+      "thinking_tokens": 852
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4034,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1627,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 4034,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4034
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.06482,
+  "seconds": 16.40756187500665
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "3ac669b5d6ec8200a251d88765109d4ff750e8a05bef84bc2e75d02aab109bbc",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a 15-year-old male with skin problems, such as sores, redness or other changes, that I believe are linked to what I'm being seen for. My rash looks pink. Asked 'Do your lesions peel off?' (lesions are areas of damaged skin), my recorded response was 'N'. Asked 'Is the rash swollen?', my recorded response was '0'. The places affected are the back of my neck, the muscle on the front of my right upper arm, the muscle on the front of my left upper arm, the cartilage at the front of my throat (thyroid cartilage, often called the Adam's apple area), and my right ankle. Asked 'How intense is the pain caused by the rash?', my recorded response was '1'. Asked 'Is the lesion (or are the lesions) larger than 1cm?', my recorded response was 'Y'. Asked 'How severe is the itching?', my recorded response was '6'. I notice my heart racing, skipping a beat or pounding (palpitations). Before the reaction, I ate dark-fleshed fish (such as tuna) or Swiss cheese. Asked 'Have you traveled out of the country in the last 4 weeks?', my recorded response was 'N'. I notice a wheezing sound (a whistling noise) when I exhale. I am having significant shortness of breath or difficulty breathing. I feel lightheaded and dizzy, or as if I might faint. My cheeks suddenly went red.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906394.357228,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3541,\"stop_reason\":\"end_turn\",\"session_id\":\"c86702b3-d920-4bb6-b6c4-6275b56ec80b\",\"total_cost_usd\":0.008902,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1162,\"cache_read_input_tokens\":0,\"output_tokens\":425,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1162,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":425,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1162,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1162},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":425,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1162,\"webSearchRequests\":0,\"costUSD\":0.008902,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 15-year-old male.\\\\n\\\\nSkin findings (present): Patient reports skin problems (sores, redness or other changes) believed linked to the reason for being seen. Rash is pink. Lesions larger than 1 cm: Y (yes). Cheeks suddenly went red (present).\\\\n\\\\nSkin attributes: Lesions peel off: N (recorded response). Rash swollen: recorded response '0'. Pain intensity from rash: recorded response '1'. Itching severity: recorded response '6'.\\\\n\\\\nRash locations: back of neck; muscle on front of right upper arm; muscle on front of left upper arm; cartilage at front of throat (thyroid cartilage/Adam's apple area); right ankle.\\\\n\\\\nOther symptoms (present): palpitations (heart racing, skipping a beat or pounding); wheezing sound (whistling) on exhale; significant shortness of breath or difficulty breathing; lightheadedness and dizziness, or feeling as if might faint.\\\\n\\\\nExposures/history: Before the reaction, ate dark-fleshed fish (such as tuna) or Swiss cheese (present). Travel out of the country in the last 4 weeks: N (absent).\\\\n\\\\nAll other findings not mentioned: unknown.\\\"}\",\"ttft_ms\":3575,\"type\":\"result\",\"duration_ms\":3595,\"uuid\":\"2a93b6d7-7247-4cde-b70f-cce87ffacc44\",\"ttft_stream_ms\":1116,\"time_to_request_ms\":58,\"first_content_frame_ms\":1116,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 15-year-old male.\n\nSkin findings (present): Patient reports skin problems (sores, redness or other changes) believed linked to the reason for being seen. Rash is pink. Lesions larger than 1 cm: Y (yes). Cheeks suddenly went red (present).\n\nSkin attributes: Lesions peel off: N (recorded response). Rash swollen: recorded response '0'. Pain intensity from rash: recorded response '1'. Itching severity: recorded response '6'.\n\nRash locations: back of neck; muscle on front of right upper arm; muscle on front of left upper arm; cartilage at front of throat (thyroid cartilage/Adam's apple area); right ankle.\n\nOther symptoms (present): palpitations (heart racing, skipping a beat or pounding); wheezing sound (whistling) on exhale; significant shortness of breath or difficulty breathing; lightheadedness and dizziness, or feeling as if might faint.\n\nExposures/history: Before the reaction, ate dark-fleshed fish (such as tuna) or Swiss cheese (present). Travel out of the country in the last 4 weeks: N (absent).\n\nAll other findings not mentioned: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1162,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 425,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1162,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 425,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1162,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1162
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008902,
+  "seconds": 4.96806945798744
+}

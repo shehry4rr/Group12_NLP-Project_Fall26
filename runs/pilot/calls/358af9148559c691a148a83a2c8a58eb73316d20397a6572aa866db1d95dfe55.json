@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "358af9148559c691a148a83a2c8a58eb73316d20397a6572aa866db1d95dfe55",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:123325\", \"age\": 62, \"sex\": \"F\", \"facts\": [{\"id\": \"E_103\", \"question\": \"Have you lost your sense of smell?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_116\", \"question\": \"Have you had a cold in the last 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_118\", \"question\": \"Have you ever had pneumonia?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_120\", \"question\": \"Do you have polyps in your nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_121\", \"question\": \"Do you have a deviated nasal septum?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_182\", \"question\": \"Do you have greenish or yellowish nasal discharge?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_209\", \"question\": \"Are your vaccinations up to date?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"burning\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"mouth\", \"cheek(R)\", \"cheek(L)\", \"nose\", \"eye(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"back of head\", \"forehead\", \"nose\", \"temple(R)\", \"temple(L)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"5\"]}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793882012.845975,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5451,\"stop_reason\":\"end_turn\",\"session_id\":\"23b6401b-d5fb-4c32-9685-d664d4231bec\",\"total_cost_usd\":0.013332,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1517,\"cache_read_input_tokens\":0,\"output_tokens\":726,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1517,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":726,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1517,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1517},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":726,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1517,\"webSearchRequests\":0,\"costUSD\":0.013332,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"62-year-old female. Reports anosmia, a cold within the last 2 weeks, a history of pneumonia, nasal polyps, deviated nasal septum, and greenish or yellowish nasal discharge. No travel outside the country in the last 4 weeks. Vaccinations are up to date. She has pain related to the reason for consultation, characterized as burning, located in the mouth, right cheek, left cheek, nose, and right eye. Pain intensity is recorded as 7, radiating to the back of the head, forehead, nose, right temple, and left temple. Precision of pain location is recorded as 7, and speed of pain onset is recorded as 5 (scales unspecified).\\\",\\\"patient1\\\":\\\"I am a 62-year-old woman. I have lost my sense of smell, I had a cold in the last 2 weeks, and I have had pneumonia before. I have polyps in my nose and a deviated nasal septum, and my nasal discharge is greenish or yellowish. I have not traveled out of the country in the last 4 weeks, and my vaccinations are up to date. I have pain related to why I am seeing the doctor. It feels burning and I feel it in my mouth, both cheeks, my nose, and my right eye. When asked how intense the pain is, the answer was 7. It spreads to the back of my head, my forehead, my nose, and both temples. When asked how precisely the pain is located, the answer was 7, and when asked how fast the pain appeared, the answer was 5.\\\",\\\"patient2\\\":\\\"Woman, 62. She can't smell anything anymore, caught a cold within the last 2 weeks, and has had pneumonia in the past. She has nasal polyps and a deviated septum, plus yellowish or greenish discharge from the nose. She hasn't been abroad in the past 4 weeks, and her vaccines are current. She has pain connected to her reason for consulting, which she describes as burning. It is in her mouth, her right and left cheeks, her nose, and her right eye. Her answer for pain intensity is 7. The pain also travels to the back of her head, forehead, nose, and her right and left temples. Her answer for how precisely the pain is located is 7, and for how fast it appeared is 5.\\\"}\",\"ttft_ms\":5462,\"type\":\"result\",\"duration_ms\":5481,\"uuid\":\"b69f0222-d2cd-445d-a779-0ba323db51d3\",\"ttft_stream_ms\":781,\"time_to_request_ms\":33,\"first_content_frame_ms\":781,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "62-year-old female. Reports anosmia, a cold within the last 2 weeks, a history of pneumonia, nasal polyps, deviated nasal septum, and greenish or yellowish nasal discharge. No travel outside the country in the last 4 weeks. Vaccinations are up to date. She has pain related to the reason for consultation, characterized as burning, located in the mouth, right cheek, left cheek, nose, and right eye. Pain intensity is recorded as 7, radiating to the back of the head, forehead, nose, right temple, and left temple. Precision of pain location is recorded as 7, and speed of pain onset is recorded as 5 (scales unspecified).",
+    "patient1": "I am a 62-year-old woman. I have lost my sense of smell, I had a cold in the last 2 weeks, and I have had pneumonia before. I have polyps in my nose and a deviated nasal septum, and my nasal discharge is greenish or yellowish. I have not traveled out of the country in the last 4 weeks, and my vaccinations are up to date. I have pain related to why I am seeing the doctor. It feels burning and I feel it in my mouth, both cheeks, my nose, and my right eye. When asked how intense the pain is, the answer was 7. It spreads to the back of my head, my forehead, my nose, and both temples. When asked how precisely the pain is located, the answer was 7, and when asked how fast the pain appeared, the answer was 5.",
+    "patient2": "Woman, 62. She can't smell anything anymore, caught a cold within the last 2 weeks, and has had pneumonia in the past. She has nasal polyps and a deviated septum, plus yellowish or greenish discharge from the nose. She hasn't been abroad in the past 4 weeks, and her vaccines are current. She has pain connected to her reason for consulting, which she describes as burning. It is in her mouth, her right and left cheeks, her nose, and her right eye. Her answer for pain intensity is 7. The pain also travels to the back of her head, forehead, nose, and her right and left temples. Her answer for how precisely the pain is located is 7, and for how fast it appeared is 5."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1517,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 726,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1517,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 726,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1517,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1517
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.013332,
+  "seconds": 6.611924292003096
+}

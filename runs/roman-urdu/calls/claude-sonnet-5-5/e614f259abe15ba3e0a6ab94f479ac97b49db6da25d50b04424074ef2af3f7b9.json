@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "e614f259abe15ba3e0a6ab94f479ac97b49db6da25d50b04424074ef2af3f7b9",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:92347\", \"age\": 45, \"sex\": \"F\", \"facts\": [{\"id\": \"E_116\", \"question\": \"Have you had a cold in the last 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_125\", \"question\": \"Have you ever been diagnosed with gastroesophageal reflux?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_194\", \"question\": \"Have you noticed a high pitched sound when breathing in?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_222\", \"question\": \"Are you exposed to secondhand cigarette smoke on a daily basis?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797717727.869746,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5727,\"stop_reason\":\"end_turn\",\"session_id\":\"71701bbb-4c2c-4f4e-a28f-991fda06e472\",\"total_cost_usd\":0.01197,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2084,\"cache_read_input_tokens\":0,\"output_tokens\":363,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2084,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":363,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2084,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2084},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":363,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2084,\"webSearchRequests\":0,\"costUSD\":0.01197,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 45 saal hai aur main aurat hoon. Pichle 2 hafton mein mujhe nazla zukam (cold) hua hai. Mujhe asthma (saans ki nali ki bimari jisme saans phoolta hai) hai, ya maine pehle kabhi bronchodilator (saans kholne wali dawa ya inhaler) istemal ki hai. Mujhe gastroesophageal reflux (pait ka tezaab ya khana mede se upar khaane ki nali mein aana) ki tashkhees pehle ho chuki hai. Mujhe saans andar khainchte waqt ek unchi, seeti jaisi awaaz mehsoos hui hai. Kya aap pichle 4 hafton mein mulk se bahar safar kar chuki hain? Is sawal ka recorded jawab \\\\\\\"N\\\\\\\" hai. Main roz doosron ke cigarette ke dhuein ke asar mein rehti hoon (secondhand smoke), aur main khud bhi cigarette peeti hoon.\\\"}\",\"ttft_ms\":6185,\"type\":\"result\",\"duration_ms\":8631,\"uuid\":\"2cba5482-5f5c-491a-a7f8-608d96e8e7a1\",\"ttft_stream_ms\":1405,\"time_to_request_ms\":483,\"time_to_request_phases_ms\":{\"other\":9,\"system_prompt\":1,\"resume_other\":1,\"process_user_input\":1,\"input_attachments\":2,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":442,\"tool_schema_build\":2,\"message_normalization\":3,\"client_creation\":3,\"request_build\":15},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":26,\"time_to_request_cpu_ms\":232,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":3,\"major_faults\":0},\"first_content_frame_ms\":1406,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 45 saal hai aur main aurat hoon. Pichle 2 hafton mein mujhe nazla zukam (cold) hua hai. Mujhe asthma (saans ki nali ki bimari jisme saans phoolta hai) hai, ya maine pehle kabhi bronchodilator (saans kholne wali dawa ya inhaler) istemal ki hai. Mujhe gastroesophageal reflux (pait ka tezaab ya khana mede se upar khaane ki nali mein aana) ki tashkhees pehle ho chuki hai. Mujhe saans andar khainchte waqt ek unchi, seeti jaisi awaaz mehsoos hui hai. Kya aap pichle 4 hafton mein mulk se bahar safar kar chuki hain? Is sawal ka recorded jawab \"N\" hai. Main roz doosron ke cigarette ke dhuein ke asar mein rehti hoon (secondhand smoke), aur main khud bhi cigarette peeti hoon."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2084,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 363,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2084,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 363,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2084,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2084
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.01197,
+  "seconds": 9.43787712500125
+}

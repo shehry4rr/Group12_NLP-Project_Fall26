@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "67d0efb0ee27de8695c780840514c517f554fb02b839a3fa145133994a16a996",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: A 10-year-old male reports the presence of lesions, redness or problems on the skin that he believes are related to the condition he is consulting for. Asked what color the rash is, the recorded answer is pink. Asked whether the lesions peel off, the recorded response is the literal value N. Asked whether the rash is swollen, the recorded response is the literal value 0. Asked where the affected region is located, the recorded locations are: right biceps, mouth, thyroid cartilage, cervical spine, and thoracic spine. Asked how intense the pain caused by the rash is, the recorded answer is 2. Asked whether the lesion (or lesions) is larger than 1 cm, the recorded response is the literal value Y. Asked how severe the itching is, the recorded answer is 8. Nausea or a feeling of needing to vomit is present. A sensation of the heart beating fast (racing), irregularly (missing a beat), or palpitations is present. He ate dark-fleshed fish (such as tuna) or Swiss cheese before the reaction occurred. Asked whether he traveled out of the country in the last 4 weeks, the recorded response is the literal value N. Shortness of breath or difficulty breathing in a significant way is present. Lightheadedness and dizziness, or a feeling of being about to faint, is present. His cheeks suddenly turned red.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906628.0846589,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3481,\"stop_reason\":\"end_turn\",\"session_id\":\"717f6128-623b-4c67-a42a-79aa0e6a7425\",\"total_cost_usd\":0.007058,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1626,\"cache_read_input_tokens\":0,\"output_tokens\":55,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1626,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":55,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1626,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1626},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":55,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1626,\"webSearchRequests\":0,\"costUSD\":0.007058,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Scombroid food poisoning\\\", \\\"Anaphylaxis\\\", \\\"Bronchospasm / acute asthma exacerbation\\\"]}\",\"ttft_ms\":3461,\"type\":\"result\",\"duration_ms\":3510,\"uuid\":\"4c3fabd4-9ada-4070-a4be-90f172cac735\",\"ttft_stream_ms\":3244,\"time_to_request_ms\":28,\"first_content_frame_ms\":3244,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Scombroid food poisoning",
+      "Anaphylaxis",
+      "Bronchospasm / acute asthma exacerbation"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1626,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 55,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1626,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 55,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1626,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1626
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007058,
+  "seconds": 4.895832750000409
+}

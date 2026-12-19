@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "736e7ae86e0a1ab22515e0286cee29ea68a9a048be4d7967c84e217040de5aac",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: I'm a woman, 31 years old. My health problems include heart failure (a weak heart pump), COPD (chronic obstructive pulmonary disease, a lasting lung disease), and Parkinson's disease (a nervous system condition affecting movement). I have also had pneumonia (a lung infection) before. I have skin lesions, redness or problems that I think are connected to why I'm being seen. The rash is pink. Asked 'Do your lesions peel off?', the recorded answer is 'Y'. Asked 'Is the rash swollen?', the recorded answer is '4'. The rash is on the back of my neck, the right side of my neck, the left back of my chest wall (the rear part of my ribcage), my belly, and my right shoulder. Asked 'How intense is the pain caused by the rash?', the answer is '5'. Asked 'Is the lesion (or are the lesions) larger than 1cm?', the answer is 'N'. Asked 'How severe is the itching?', the answer is '5'. Lately I've lost my appetite or feel full faster than normal. I've noticed new fatigue, a vague general unwell feeling, widespread muscle aches, or a change in how I feel overall, connected to today's visit. I have a cough, I've been coughing up blood, and my cough produces colored or more sputum (spit from the lungs) than usual. Asked 'Have you traveled out of the country in the last 4 weeks?', the answer is 'N'. My BMI (body mass index, weight compared to height) is below 18.5, or I'm underweight. My vaccinations are up to date. I have pain related to why I'm here, and it feels sharp. I feel it on the right side of my chest, the left side of my chest, and the upper chest. Asked 'How intense is the pain?', the answer is '4'. Asked whether the pain radiates to another location, the answer is nowhere. Asked 'How precisely is the pain located?', the answer is '7'. Asked 'How fast did the pain appear?', the answer is '5'. I drink alcohol excessively or have an addiction to alcohol, and I smoke cigarettes. I have a fever, either felt or measured with a thermometer, and I've had chills or shivers.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793907136.670889,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4713,\"stop_reason\":\"end_turn\",\"session_id\":\"c1900cad-aaf7-4775-8ac9-03533bdb71f9\",\"total_cost_usd\":0.016132,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1908,\"cache_read_input_tokens\":0,\"output_tokens\":43,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1908,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":43,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1908,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1908},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":43,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1908,\"webSearchRequests\":0,\"costUSD\":0.016132,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Tuberculosis\\\", \\\"Pneumonia\\\", \\\"Pulmonary neoplasm\\\"]}\",\"ttft_ms\":4765,\"type\":\"result\",\"duration_ms\":4787,\"uuid\":\"54fb319c-a594-4d99-87c0-8a7a9185c34b\",\"ttft_stream_ms\":4508,\"time_to_request_ms\":75,\"first_content_frame_ms\":4508,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Tuberculosis",
+      "Pneumonia",
+      "Pulmonary neoplasm"
+    ]
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1908,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 43,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1908,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 43,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1908,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1908
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.016132,
+  "seconds": 6.133424500003457
+}

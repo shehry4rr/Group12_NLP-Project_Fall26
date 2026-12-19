@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "349e305a6c25e0a4a3b4bea8187a0a0f3ed896bd0e2e08adfd95f8a519b1d2a1",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:102710\", \"age\": 19, \"sex\": \"F\", \"facts\": [{\"id\": \"E_10\", \"question\": \"Are you currently taking or have you recently taken anti-inflammatory drugs (NSAIDs)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_106\", \"question\": \"Do you have heart failure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_126\", \"question\": \"Do you have liver cirrhosis?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_149\", \"question\": \"Do you take a calcium channel blockers (medication)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_151\", \"question\": \"Do you have swelling in one or more areas of your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"ankle(R)\", \"thigh(R)\", \"dorsal aspect of the foot(R)\", \"dorsal aspect of the foot(L)\", \"sole(R)\"]}, {\"id\": \"E_158\", \"question\": \"Were you diagnosed with endocrine disease or a hormone dysfunction?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_197\", \"question\": \"Do you have a known kidney problem resulting in an inability to retain proteins?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"North America\"]}, {\"id\": \"E_44\", \"question\": \"Do you take corticosteroids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tugging\", \"heavy\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"ankle(R)\", \"ankle(L)\", \"thigh(R)\", \"thigh(L)\", \"dorsal aspect of the foot(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_96\", \"question\": \"Have you gained weight recently?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797717660.5135732,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":10444,\"stop_reason\":\"end_turn\",\"session_id\":\"cbae3bfd-a465-4157-aa02-adf461e5b715\",\"total_cost_usd\":0.018904,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2640,\"cache_read_input_tokens\":0,\"output_tokens\":834,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2640,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":834,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2640,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2640},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":834,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2640,\"webSearchRequests\":0,\"costUSD\":0.018904,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 19 saal hai aur main aurat (female) hoon. Mujhe jism mein sujan hai: dayen takhne (ankle) par, dayen paon ki ran (thigh) par, dayen paon ke upar wale hisse (foot ki upri sath) par, bayen paon ke upar wale hisse par aur dayen paon ke talwe par sujan hai. Mujhe dard bhi hai jo is wajah se hai jis ke liye main doctor ko dikha rahi hoon. Dard dayen aur bayen dono takhnon mein, dayen aur bayen dono ranon (thigh) mein, aur bayen paon ke upar wale hisse mein hai. Dard ki kaifiyat aisi hai jaise koi kheench raha ho (tugging) aur bhaari bhaari (heavy) lagta hai. Jab poocha gaya ke dard kitna tez hai to jawab 5 tha. Jab poocha gaya ke dard kisi aur jagah tak phailta hai to jawab 'nowhere' yani kahin nahi tha. Jab poocha gaya ke dard ki jagah kitni sahi tarah se batayi ja sakti hai to jawab 8 tha. Jab poocha gaya ke dard kitni jaldi shuru hua to jawab 5 tha. Mera haal hi mein wazan barha hai. Mujhe dil ki kamzori hai jise heart failure kehte hain (dil poore tareeqe se khoon pump nahi kar pata). Mujhe jigar ki cirrhosis hai (jigar sikur kar sakht ho jata hai). Mujhe gurde ka aisa masla hai jis ki wajah se jism protein ko rok nahi pata aur peshab mein nikal jata hai. Mujhe hormones ya endocrine nizam ki bimari hai jis ka bataya gaya hai (diagnose hui thi). Main calcium channel blockers dawai leti hoon (blood pressure ya dil ki ek qism ki dawai). Main corticosteroids (steroid dawai) bhi leti hoon. Main abhi anti-inflammatory dawaiyan (NSAIDs, jaise dard aur sujan ki goliyan) le rahi hoon ya haal hi mein li hain. Pichle 4 hafton mein main mulk se bahar safar kar chuki hoon, North America gayi thi.\\\"}\",\"ttft_ms\":10873,\"type\":\"result\",\"duration_ms\":14035,\"uuid\":\"08bb278d-dab3-4d03-9991-e2658318e8c0\",\"ttft_stream_ms\":1367,\"time_to_request_ms\":454,\"time_to_request_phases_ms\":{\"other\":6,\"system_prompt\":1,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":418,\"tool_schema_build\":1,\"message_normalization\":4,\"client_creation\":3,\"request_build\":13},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":3,\"time_to_request_cpu_ms\":211,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"environment\",\"slowest_producer_ms\":1,\"cpu_ms\":4,\"major_faults\":0},\"first_content_frame_ms\":1367,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 19 saal hai aur main aurat (female) hoon. Mujhe jism mein sujan hai: dayen takhne (ankle) par, dayen paon ki ran (thigh) par, dayen paon ke upar wale hisse (foot ki upri sath) par, bayen paon ke upar wale hisse par aur dayen paon ke talwe par sujan hai. Mujhe dard bhi hai jo is wajah se hai jis ke liye main doctor ko dikha rahi hoon. Dard dayen aur bayen dono takhnon mein, dayen aur bayen dono ranon (thigh) mein, aur bayen paon ke upar wale hisse mein hai. Dard ki kaifiyat aisi hai jaise koi kheench raha ho (tugging) aur bhaari bhaari (heavy) lagta hai. Jab poocha gaya ke dard kitna tez hai to jawab 5 tha. Jab poocha gaya ke dard kisi aur jagah tak phailta hai to jawab 'nowhere' yani kahin nahi tha. Jab poocha gaya ke dard ki jagah kitni sahi tarah se batayi ja sakti hai to jawab 8 tha. Jab poocha gaya ke dard kitni jaldi shuru hua to jawab 5 tha. Mera haal hi mein wazan barha hai. Mujhe dil ki kamzori hai jise heart failure kehte hain (dil poore tareeqe se khoon pump nahi kar pata). Mujhe jigar ki cirrhosis hai (jigar sikur kar sakht ho jata hai). Mujhe gurde ka aisa masla hai jis ki wajah se jism protein ko rok nahi pata aur peshab mein nikal jata hai. Mujhe hormones ya endocrine nizam ki bimari hai jis ka bataya gaya hai (diagnose hui thi). Main calcium channel blockers dawai leti hoon (blood pressure ya dil ki ek qism ki dawai). Main corticosteroids (steroid dawai) bhi leti hoon. Main abhi anti-inflammatory dawaiyan (NSAIDs, jaise dard aur sujan ki goliyan) le rahi hoon ya haal hi mein li hain. Pichle 4 hafton mein main mulk se bahar safar kar chuki hoon, North America gayi thi."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2640,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 834,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2640,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 834,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2640,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2640
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.018904,
+  "seconds": 14.837920083999052
+}

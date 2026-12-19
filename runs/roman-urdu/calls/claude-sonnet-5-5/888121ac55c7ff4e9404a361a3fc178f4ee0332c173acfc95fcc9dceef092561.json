@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "888121ac55c7ff4e9404a361a3fc178f4ee0332c173acfc95fcc9dceef092561",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nA previous version had these problems; fix them: [\"E_124: The source asks only about past use of a bronchodilator. The description says 'saans kholne wali dawai ya inhaler (bronchodilator)', which adds 'inhaler' as a separate OR alternative. Not every inhaler is a bronchodilator (for example, steroid inhalers), so this widens the fact. Suggested wording: 'saans kholne wali dawai (bronchodilator)'.\", \"E_204: 'recorded mein' uses the English word 'recorded' where an everyday Urdu phrase such as 'darj' would fit ('jawab mein N darj hai').\", \"E_124: 'saans ki nali ki bimari' as a gloss for asthma is loose but acceptable. The English word 'inhaler' is common in everyday speech.\"]\nRecord: {\"case_id\": \"test:57520\", \"age\": 51, \"sex\": \"F\", \"facts\": [{\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_169\", \"question\": \"Is your nose or the back of your throat itchy?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_170\", \"question\": \"Do you have severe itching in one or both eyes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_86\", \"question\": \"Do you have any close family members who suffer from allergies (any type), hay fever or eczema?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_87\", \"question\": \"Do you have any family members who have asthma?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797718684.7496698,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5211,\"stop_reason\":\"end_turn\",\"session_id\":\"73a5eb61-83dd-43d5-9fb6-f16a1a515961\",\"total_cost_usd\":0.012608,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2336,\"cache_read_input_tokens\":0,\"output_tokens\":326,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2336,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":326,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2336,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2336},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":326,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2336,\"webSearchRequests\":0,\"costUSD\":0.012608,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 51 saal hai aur main aurat hoon. Mujhe asthma hai (saans ki nali ki bimari) ya mujhe pehle kabhi saans kholne wali dawai (bronchodilator) istemal karni pari hai. Meri naak ya gale ke pichlay hisse mein khujli hoti hai. Meri ek ya dono aankhon mein bohat shadeed khujli hoti hai. Mujhe khansi bhi hai. Sawal 'kya aap pichle 4 hafton mein mulk se bahar safar kar ke aaye hain?' ke jawab mein N darj hai. Mere qareebi ghar walon mein se kisi ko allergy (kisi bhi qism ki), hay fever (mausami zukam, naak behna) ya eczema (jild ki khujli wali bimari) hai. Mere ghar walon mein se kisi ko asthma bhi hai.\\\"}\",\"ttft_ms\":5415,\"type\":\"result\",\"duration_ms\":7373,\"uuid\":\"dd8cb998-9c05-4fbb-b583-af2e4d90817b\",\"ttft_stream_ms\":1531,\"time_to_request_ms\":218,\"time_to_request_phases_ms\":{\"other\":6,\"system_prompt\":1,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":0,\"init_message\":1,\"engine_pickup\":0,\"message_prep\":1,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":195,\"tool_schema_build\":1,\"message_normalization\":2,\"client_creation\":2,\"request_build\":3},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":1,\"time_to_request_cpu_ms\":137,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":3,\"major_faults\":0},\"first_content_frame_ms\":1531,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 51 saal hai aur main aurat hoon. Mujhe asthma hai (saans ki nali ki bimari) ya mujhe pehle kabhi saans kholne wali dawai (bronchodilator) istemal karni pari hai. Meri naak ya gale ke pichlay hisse mein khujli hoti hai. Meri ek ya dono aankhon mein bohat shadeed khujli hoti hai. Mujhe khansi bhi hai. Sawal 'kya aap pichle 4 hafton mein mulk se bahar safar kar ke aaye hain?' ke jawab mein N darj hai. Mere qareebi ghar walon mein se kisi ko allergy (kisi bhi qism ki), hay fever (mausami zukam, naak behna) ya eczema (jild ki khujli wali bimari) hai. Mere ghar walon mein se kisi ko asthma bhi hai."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2336,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 326,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2336,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 326,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2336,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2336
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.012608,
+  "seconds": 8.199849167001958
+}

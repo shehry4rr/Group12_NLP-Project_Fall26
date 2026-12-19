@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "3e25245e2ed4ae93ea0016639ed6fd8c72865c360204474af196d188ff16d2bc",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:17426\", \"age\": 19, \"sex\": \"F\", \"facts\": [{\"id\": \"E_104\", \"question\": \"Do you have high blood pressure or do you take medications to treat high blood pressure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_14\", \"question\": \"Do you have chest pain even at rest?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_143\", \"question\": \"Do you exercise regularly, 4 times per week or more?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"North America\"]}, {\"id\": \"E_218\", \"question\": \"Do you have symptoms that are increased with physical exertion but alleviated with rest?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_225\", \"question\": \"Do you have close family members who had a cardiovascular disease problem before the age of 50?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_50\", \"question\": \"Have you had significantly increased sweating?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tedious\", \"heavy\", \"exhausting\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"lower chest\", \"upper chest\", \"breast(R)\", \"breast(L)\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"10\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"thoracic spine\", \"under the jaw\", \"trachea\", \"triceps(R)\", \"shoulder(R)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_69\", \"question\": \"Do you have diabetes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_89\", \"question\": \"Do you constantly feel fatigued or do you have non-restful sleep?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793882026.897472,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":7946,\"stop_reason\":\"end_turn\",\"session_id\":\"7c6f94e0-7fb2-440a-bbcb-f7ccc902feb1\",\"total_cost_usd\":0.019444,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1875,\"cache_read_input_tokens\":0,\"output_tokens\":1194,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1875,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1194,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1875,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1875},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1194,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1875,\"webSearchRequests\":0,\"costUSD\":0.019444,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"A 19-year-old female patient reports hypertension or use of antihypertensive medication, chest pain present even at rest, and regular exercise at a frequency of 4 or more times per week. She reports nausea or the urge to vomit, travel outside the country in the last 4 weeks to North America, and symptoms that increase with physical exertion and are alleviated by rest. She has close family members with cardiovascular disease before age 50. She reports significantly increased sweating and pain related to her reason for consulting. The pain is characterized as tedious, heavy, and exhausting. Pain locations are lower chest, upper chest, right breast, left breast, and epigastric region. Pain intensity is recorded as 10. Radiation is to the thoracic spine, under the jaw, trachea, right triceps, and right shoulder. Precision of pain location is recorded as 7, and speed of pain onset is recorded as 7. She also reports significant shortness of breath or difficulty breathing, diabetes, being significantly overweight compared with people of the same height, excessive alcohol use or alcohol addiction, cigarette smoking, and constant fatigue or non-restful sleep.\\\",\\\"patient1\\\":\\\"I'm a 19-year-old woman. I have high blood pressure or take medicine for it. I have chest pain, even when I'm resting. I exercise regularly, four times a week or more. I feel nauseous or like I might vomit. In the last 4 weeks I traveled outside the country, to North America. My symptoms get worse when I exert myself and ease up when I rest. Close relatives of mine had cardiovascular disease before they turned 50. I've been sweating a lot more than usual. I have pain related to why I'm seeking care. I'd describe it as tedious, heavy, and exhausting. I feel it in my lower chest, upper chest, right breast, left breast, and epigastric area. When asked how intense the pain is, the answer is 10. It spreads to my thoracic spine, under my jaw, my trachea, my right triceps, and my right shoulder. When asked how precisely the pain is located, the answer is 7, and when asked how fast it appeared, the answer is 7. I have significant shortness of breath or trouble breathing. I have diabetes. I'm significantly overweight compared with people my height. I drink alcohol excessively or am addicted to it. I smoke cigarettes. I constantly feel fatigued or have non-restful sleep.\\\",\\\"patient2\\\":\\\"This is a 19-year-old female. She has high blood pressure or takes medication for it, and she has chest pain even at rest. She works out regularly, 4 or more times a week. She feels sick to her stomach or like throwing up. She has been abroad within the past 4 weeks, in North America. Her symptoms worsen with physical effort and get better with rest. Close family members of hers had heart or blood vessel disease before age 50. She has been sweating a lot more than usual and has pain connected to the reason for her visit. The pain feels tedious, heavy, and exhausting, and it is in her lower chest, upper chest, right breast, left breast, and epigastric area. Her pain intensity answer is 10. The pain moves to her thoracic spine, under her jaw, her trachea, her right triceps, and her right shoulder. For how precisely the pain is located she gave 7, and for how fast it appeared she gave 7. She has significant shortness of breath or difficulty breathing, diabetes, and is significantly overweight compared with others of her height. She drinks alcohol excessively or has an alcohol addiction, smokes cigarettes, and constantly feels tired or sleeps without feeling rested.\\\"}\",\"ttft_ms\":8068,\"type\":\"result\",\"duration_ms\":8083,\"uuid\":\"2168ea34-643e-49c7-9fef-f0b213ec778e\",\"ttft_stream_ms\":845,\"time_to_request_ms\":135,\"first_content_frame_ms\":845,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "A 19-year-old female patient reports hypertension or use of antihypertensive medication, chest pain present even at rest, and regular exercise at a frequency of 4 or more times per week. She reports nausea or the urge to vomit, travel outside the country in the last 4 weeks to North America, and symptoms that increase with physical exertion and are alleviated by rest. She has close family members with cardiovascular disease before age 50. She reports significantly increased sweating and pain related to her reason for consulting. The pain is characterized as tedious, heavy, and exhausting. Pain locations are lower chest, upper chest, right breast, left breast, and epigastric region. Pain intensity is recorded as 10. Radiation is to the thoracic spine, under the jaw, trachea, right triceps, and right shoulder. Precision of pain location is recorded as 7, and speed of pain onset is recorded as 7. She also reports significant shortness of breath or difficulty breathing, diabetes, being significantly overweight compared with people of the same height, excessive alcohol use or alcohol addiction, cigarette smoking, and constant fatigue or non-restful sleep.",
+    "patient1": "I'm a 19-year-old woman. I have high blood pressure or take medicine for it. I have chest pain, even when I'm resting. I exercise regularly, four times a week or more. I feel nauseous or like I might vomit. In the last 4 weeks I traveled outside the country, to North America. My symptoms get worse when I exert myself and ease up when I rest. Close relatives of mine had cardiovascular disease before they turned 50. I've been sweating a lot more than usual. I have pain related to why I'm seeking care. I'd describe it as tedious, heavy, and exhausting. I feel it in my lower chest, upper chest, right breast, left breast, and epigastric area. When asked how intense the pain is, the answer is 10. It spreads to my thoracic spine, under my jaw, my trachea, my right triceps, and my right shoulder. When asked how precisely the pain is located, the answer is 7, and when asked how fast it appeared, the answer is 7. I have significant shortness of breath or trouble breathing. I have diabetes. I'm significantly overweight compared with people my height. I drink alcohol excessively or am addicted to it. I smoke cigarettes. I constantly feel fatigued or have non-restful sleep.",
+    "patient2": "This is a 19-year-old female. She has high blood pressure or takes medication for it, and she has chest pain even at rest. She works out regularly, 4 or more times a week. She feels sick to her stomach or like throwing up. She has been abroad within the past 4 weeks, in North America. Her symptoms worsen with physical effort and get better with rest. Close family members of hers had heart or blood vessel disease before age 50. She has been sweating a lot more than usual and has pain connected to the reason for her visit. The pain feels tedious, heavy, and exhausting, and it is in her lower chest, upper chest, right breast, left breast, and epigastric area. Her pain intensity answer is 10. The pain moves to her thoracic spine, under her jaw, her trachea, her right triceps, and her right shoulder. For how precisely the pain is located she gave 7, and for how fast it appeared she gave 7. She has significant shortness of breath or difficulty breathing, diabetes, and is significantly overweight compared with others of her height. She drinks alcohol excessively or has an alcohol addiction, smokes cigarettes, and constantly feels tired or sleeps without feeling rested."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1875,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1194,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1875,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1194,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1875,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1875
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.019444,
+  "seconds": 9.14179945900105
+}

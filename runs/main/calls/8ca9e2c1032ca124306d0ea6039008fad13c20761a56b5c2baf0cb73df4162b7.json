@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "8ca9e2c1032ca124306d0ea6039008fad13c20761a56b5c2baf0cb73df4162b7",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Demographics: Female, 65 years old.\n\nPresent findings:\n- Hypertension: either has high blood pressure or takes medication for it (uncertain which).\n- Symptoms worsen with physical exertion and are relieved by rest.\n- Family history: close relatives with heart or blood vessel disease before age 50.\n- Pain related to the reason for the visit.\n  - Character: heavy and exhausting.\n  - Location: lower chest, right biceps (front of upper right arm), bones of the upper/middle spine, left breast, area under the jaw.\n  - Intensity ('How intense is the pain?'): 7.\n  - Radiation: Adam's apple area (thyroid cartilage), upper/middle spine, under the jaw, trachea, left shoulder.\n  - Precision of location ('How precisely is the pain located?'): 4.\n  - Speed of onset ('How fast did the pain appear?'): 3.\n- Significant difficulty breathing or shortness of breath.\n- Diabetes.\n- Significantly overweight relative to height.\n- High cholesterol or takes medication for it (uncertain which).\n- Excessive alcohol use or alcohol addiction.\n- Cigarette smoking.\n- Chronic fatigue or non-restful sleep.\n\nAbsent findings:\n- Travel outside the country in the last 4 weeks: recorded response 'N' (no).\n\nUnknown: All other findings not mentioned remain unknown.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793907667.783915,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3082,\"stop_reason\":\"end_turn\",\"session_id\":\"e4658be2-fd76-48b6-a1ad-c1aae285f876\",\"total_cost_usd\":0.00708,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1659,\"cache_read_input_tokens\":0,\"output_tokens\":44,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1659,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":44,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1659,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1659},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":44,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1659,\"webSearchRequests\":0,\"costUSD\":0.00708,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Possible NSTEMI / STEMI\\\", \\\"Unstable angina\\\", \\\"Stable angina\\\"]}\",\"ttft_ms\":3095,\"type\":\"result\",\"duration_ms\":3116,\"uuid\":\"f13e57ed-b33e-4279-972e-9de2b53e9449\",\"ttft_stream_ms\":2918,\"time_to_request_ms\":36,\"first_content_frame_ms\":2918,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Possible NSTEMI / STEMI",
+      "Unstable angina",
+      "Stable angina"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1659,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 44,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1659,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 44,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1659,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1659
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00708,
+  "seconds": 4.51216349999595
+}

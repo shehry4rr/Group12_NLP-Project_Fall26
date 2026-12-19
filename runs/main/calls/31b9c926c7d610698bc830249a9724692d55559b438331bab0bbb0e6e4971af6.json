@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "31b9c926c7d610698bc830249a9724692d55559b438331bab0bbb0e6e4971af6",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 56-year-old man. The answer was yes to the question 'Have you ever had a heart attack or do you have angina (chest pain)?', meaning either I have had a heart attack at some point in the past, or I currently have angina (chest pain from the heart), or both. I have a problem with poor circulation. I feel nauseous or like I might vomit. I am a former smoker. I am infected with HIV (human immunodeficiency virus). I have had significantly increased sweating. I have pain related to why I am seeking care. I would describe it as tedious, heavy, sickening, and scary. I feel it in the lower chest, the right side of my chest, the upper chest, my right breast, and my left breast. When asked how intense the pain is, my answer was 10. The pain spreads to the front of my right upper arm, the front of my left upper arm, the voice box area at the front of the neck (thyroid cartilage), under my jaw, and my left shoulder. When asked how precisely the pain is located, my answer was 7. When asked how fast the pain appeared, my answer was 8. I have significant shortness of breath or difficulty breathing. I have diabetes. I am significantly overweight compared with other people my height. I constantly feel tired or my sleep does not leave me rested. Asked if I traveled out of the country in the last 4 weeks, the recorded response was 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906459.06537,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":34398,\"stop_reason\":\"end_turn\",\"session_id\":\"e81dc91a-fd9a-44c0-8cb9-409445f24a59\",\"total_cost_usd\":0.009082,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1132,\"cache_read_input_tokens\":0,\"output_tokens\":455,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1132,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":455,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1132,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1132},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":455,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1132,\"webSearchRequests\":0,\"costUSD\":0.009082,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 56-year-old male.\\\\n\\\\nPresent findings:\\\\n- History of heart attack and/or current angina (chest pain): present (answer yes to combined question; either past heart attack, current angina, or both).\\\\n- Poor circulation: present.\\\\n- Nausea or feeling of possibly vomiting: present.\\\\n- Former smoker: present.\\\\n- HIV infection: present.\\\\n- Significantly increased sweating: present.\\\\n- Pain related to reason for seeking care: present.\\\\n  - Character: tedious, heavy, sickening, scary.\\\\n  - Location: lower chest, right side of chest, upper chest, right breast, left breast.\\\\n  - Intensity: 10.\\\\n  - Radiation: front of right upper arm, front of left upper arm, voice box area at front of neck (thyroid cartilage), under the jaw, left shoulder.\\\\n  - Precision of location: 7.\\\\n  - Speed of onset: 8.\\\\n- Significant shortness of breath or difficulty breathing: present.\\\\n- Diabetes: present.\\\\n- Significantly overweight compared with others of the same height: present.\\\\n- Constant tiredness or non-restorative sleep: present.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded response 'N').\\\\n\\\\nUnknown: All findings not mentioned are unknown.\\\"}\",\"ttft_ms\":34446,\"type\":\"result\",\"duration_ms\":34472,\"uuid\":\"1be6ead0-088f-4aa8-ad2f-d907deee9a0e\",\"ttft_stream_ms\":31877,\"time_to_request_ms\":71,\"first_content_frame_ms\":31877,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 56-year-old male.\n\nPresent findings:\n- History of heart attack and/or current angina (chest pain): present (answer yes to combined question; either past heart attack, current angina, or both).\n- Poor circulation: present.\n- Nausea or feeling of possibly vomiting: present.\n- Former smoker: present.\n- HIV infection: present.\n- Significantly increased sweating: present.\n- Pain related to reason for seeking care: present.\n  - Character: tedious, heavy, sickening, scary.\n  - Location: lower chest, right side of chest, upper chest, right breast, left breast.\n  - Intensity: 10.\n  - Radiation: front of right upper arm, front of left upper arm, voice box area at front of neck (thyroid cartilage), under the jaw, left shoulder.\n  - Precision of location: 7.\n  - Speed of onset: 8.\n- Significant shortness of breath or difficulty breathing: present.\n- Diabetes: present.\n- Significantly overweight compared with others of the same height: present.\n- Constant tiredness or non-restorative sleep: present.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (recorded response 'N').\n\nUnknown: All findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1132,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 455,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1132,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 455,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1132,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1132
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009082,
+  "seconds": 35.643490999995265
+}

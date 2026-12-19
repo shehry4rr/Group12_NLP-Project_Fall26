@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "f61c76adc741cca339f1902a0249519996c1efa76d0c8b86bf05c65c47013176",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: Female, age 1. She has had a cold in the past 2 weeks. Out-of-country travel in the last 4 weeks: N. The tone of her voice has changed to deeper, softer or hoarse. Her household has 4 or more people. She has pain connected to why she is being seen, described as sensitive and burning, located in the right tonsil, left tonsil, thyroid cartilage, palace and pharynx. Pain intensity: 4. The pain radiates nowhere. Precision of pain location: 8. How fast the pain appeared: 3. She smokes cigarettes. She has a fever, felt or measured with a thermometer.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793881574.315711,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2865,\"stop_reason\":\"end_turn\",\"session_id\":\"f15ce6c6-2693-4222-9ae1-c6904f032708\",\"total_cost_usd\":0.006602,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":897,\"cache_read_input_tokens\":0,\"output_tokens\":301,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":897,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":301,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":897,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":897},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":301,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":897,\"webSearchRequests\":0,\"costUSD\":0.006602,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, age 1.\\\\n\\\\nPresent findings:\\\\n- Cold in the past 2 weeks: present.\\\\n- Voice tone change (deeper, softer or hoarse): present.\\\\n- Household of 4 or more people: present.\\\\n- Pain related to the reason for the visit: present. Character: sensitive and burning. Locations: right tonsil, left tonsil, thyroid cartilage, palate (recorded as 'palace') and pharynx. Intensity: 4. Radiation: none (radiates nowhere). Precision of pain location: 8. Speed of pain onset: 3.\\\\n- Smokes cigarettes: present.\\\\n- Fever (felt or measured with a thermometer): present.\\\\n\\\\nAbsent findings:\\\\n- Out-of-country travel in the last 4 weeks: absent (N).\\\\n\\\\nUnknown: All other findings not mentioned are unknown.\\\"}\",\"ttft_ms\":2870,\"type\":\"result\",\"duration_ms\":2887,\"uuid\":\"33bf9343-885d-4d90-8029-c71915c20a82\",\"ttft_stream_ms\":954,\"time_to_request_ms\":22,\"first_content_frame_ms\":954,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, age 1.\n\nPresent findings:\n- Cold in the past 2 weeks: present.\n- Voice tone change (deeper, softer or hoarse): present.\n- Household of 4 or more people: present.\n- Pain related to the reason for the visit: present. Character: sensitive and burning. Locations: right tonsil, left tonsil, thyroid cartilage, palate (recorded as 'palace') and pharynx. Intensity: 4. Radiation: none (radiates nowhere). Precision of pain location: 8. Speed of pain onset: 3.\n- Smokes cigarettes: present.\n- Fever (felt or measured with a thermometer): present.\n\nAbsent findings:\n- Out-of-country travel in the last 4 weeks: absent (N).\n\nUnknown: All other findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 897,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 301,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 897,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 301,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 897,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 897
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006602,
+  "seconds": 4.1677390829936485
+}

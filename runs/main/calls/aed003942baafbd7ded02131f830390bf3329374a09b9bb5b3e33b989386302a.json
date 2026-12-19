@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "aed003942baafbd7ded02131f830390bf3329374a09b9bb5b3e33b989386302a",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 106-year-old woman. Recently I have lost my appetite or I get full more quickly than I usually do. I used to smoke and I am a former smoker. Every day I am around other people's cigarette smoke. Members of my family have had lung cancer. I have been coughing up blood. I have pain related to the reason I am seeking care, and I describe it as a knife stroke. I feel it in the back of my chest on the right side and on the left side. When asked how intense the pain is, my answer was 2. When asked whether the pain spreads to another location, my answer was nowhere. When asked how precisely the pain is located, my answer was 3. When asked how fast the pain appeared, my answer was 2. I have significant shortness of breath or difficulty breathing. I constantly feel tired, or my sleep is not restful. When asked whether I traveled out of the country in the last 4 weeks, my answer was recorded as the code N.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906465.123924,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3072,\"stop_reason\":\"end_turn\",\"session_id\":\"a00fcc7b-3fc1-48a7-91e1-2f7683fee8ee\",\"total_cost_usd\":0.007587999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":986,\"cache_read_input_tokens\":0,\"output_tokens\":364,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":986,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":364,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":986,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":986},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":364,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":986,\"webSearchRequests\":0,\"costUSD\":0.007587999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 106-year-old woman.\\\\n\\\\nPresent findings:\\\\n- Decreased appetite or early satiety (loss of appetite or feeling full more quickly than usual).\\\\n- Former smoker (history of smoking, currently not smoking).\\\\n- Daily exposure to other people's cigarette smoke (secondhand smoke).\\\\n- Family history of lung cancer (family members affected).\\\\n- Hemoptysis (coughing up blood).\\\\n- Pain related to the reason for seeking care: character described as a knife stroke; location: back of chest (posterior thorax) on the right side and on the left side; intensity 2 (as answered); radiation: nowhere (does not spread to another location); precision of location: 3 (as answered); speed of onset: 2 (as answered).\\\\n- Significant shortness of breath or difficulty breathing.\\\\n- Constant fatigue or non-restful sleep.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: no (recorded as code N).\\\\n\\\\nUnknown: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3090,\"type\":\"result\",\"duration_ms\":3098,\"uuid\":\"2aaf5623-334c-436c-a8c1-5b6ab37e7cc5\",\"ttft_stream_ms\":742,\"time_to_request_ms\":28,\"first_content_frame_ms\":742,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 106-year-old woman.\n\nPresent findings:\n- Decreased appetite or early satiety (loss of appetite or feeling full more quickly than usual).\n- Former smoker (history of smoking, currently not smoking).\n- Daily exposure to other people's cigarette smoke (secondhand smoke).\n- Family history of lung cancer (family members affected).\n- Hemoptysis (coughing up blood).\n- Pain related to the reason for seeking care: character described as a knife stroke; location: back of chest (posterior thorax) on the right side and on the left side; intensity 2 (as answered); radiation: nowhere (does not spread to another location); precision of location: 3 (as answered); speed of onset: 2 (as answered).\n- Significant shortness of breath or difficulty breathing.\n- Constant fatigue or non-restful sleep.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: no (recorded as code N).\n\nUnknown: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 986,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 364,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 986,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 364,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 986,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 986
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007587999999999999,
+  "seconds": 4.564153291998082
+}

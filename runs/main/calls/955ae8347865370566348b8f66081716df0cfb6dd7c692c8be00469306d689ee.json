@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "955ae8347865370566348b8f66081716df0cfb6dd7c692c8be00469306d689ee",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 60-year-old man. I have COPD, which stands for chronic obstructive pulmonary disease, a long-term lung condition. I have been diagnosed with gastroesophageal reflux, meaning stomach contents come back up into the food pipe. I work in agriculture and I work in construction. I have a cough. I have noticed a wheezing sound when I breathe out. I have severe COPD (chronic obstructive pulmonary disease, the long-term lung condition). I am having shortness of breath or difficulty breathing in a significant way. I have a cough that brings up colored mucus (phlegm from the lungs) or more mucus than usual. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906342.298236,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2317,\"stop_reason\":\"end_turn\",\"session_id\":\"00899588-1d93-4873-b208-5b00cd2f5b79\",\"total_cost_usd\":0.006232,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":937,\"cache_read_input_tokens\":0,\"output_tokens\":248,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":937,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":248,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":937,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":937},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":248,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":937,\"webSearchRequests\":0,\"costUSD\":0.006232,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 60-year-old male. Occupation: works in agriculture and in construction.\\\\n\\\\nFindings:\\\\n- COPD (chronic obstructive pulmonary disease): present. Severity: severe.\\\\n- Gastroesophageal reflux: present (diagnosed).\\\\n- Cough: present. Attribute: produces colored mucus (phlegm) or more mucus than usual.\\\\n- Wheezing on exhalation (wheezing sound when breathing out): present.\\\\n- Shortness of breath / difficulty breathing: present. Attribute: significant.\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nUnknown: all other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":2314,\"type\":\"result\",\"duration_ms\":2344,\"uuid\":\"273ec01f-3d0a-4898-b553-eb958a2a079f\",\"ttft_stream_ms\":720,\"time_to_request_ms\":23,\"first_content_frame_ms\":720,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 60-year-old male. Occupation: works in agriculture and in construction.\n\nFindings:\n- COPD (chronic obstructive pulmonary disease): present. Severity: severe.\n- Gastroesophageal reflux: present (diagnosed).\n- Cough: present. Attribute: produces colored mucus (phlegm) or more mucus than usual.\n- Wheezing on exhalation (wheezing sound when breathing out): present.\n- Shortness of breath / difficulty breathing: present. Attribute: significant.\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\n\nUnknown: all other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 937,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 248,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 937,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 248,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 937,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 937
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006232,
+  "seconds": 3.599707124987617
+}

@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "8bdcdb599b5624c2a2d0eea202694039325d8529218903b9a8932567bf73541b",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: The patient is a female with a recorded age of 0. Recorded rash-related responses: to 'What color is the rash?' the response was NA; to 'Do your lesions peel off?' the response was N; to 'Is the rash swollen?' the response was 0; to 'Where is the affected region located?' the response was nowhere; to 'How intense is the pain caused by the rash?' the response was 0; to 'Is the lesion (or are the lesions) larger than 1cm?' the response was N; to 'How severe is the itching?' the response was 0. Vaginal discharge is present. The patient works in agriculture. To 'Have you traveled out of the country in the last 4 weeks?' the response was N. Present: loss of consciousness associated with violent and sustained muscle contractions, or an absence episode. Pain related to the reason for consulting is present, characterized as 'sensitive'. Pain locations: left index finger, right middle finger, dorsal aspect of the right wrist, right shoulder, and left shoulder. To 'How intense is the pain?' the response was 8. To 'Does the pain radiate to another location?' the response was nowhere. To 'How precisely is the pain located?' the response was 1. To 'How fast did the pain appear?' the response was 4. Significant shortness of breath or difficulty breathing is present. Diffuse (widespread) redness in one or both eyes is present. Swollen or painful lymph nodes are present.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906797.749009,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2475,\"stop_reason\":\"end_turn\",\"session_id\":\"0122ac86-c6a3-4113-8ca0-783f8a92b63f\",\"total_cost_usd\":0.008468,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1656,\"cache_read_input_tokens\":0,\"output_tokens\":184,\"output_tokens_details\":{\"thinking_tokens\":145},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1656,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":184,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1656,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1656},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":184,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1656,\"webSearchRequests\":0,\"costUSD\":0.008468,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":145,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"SLE\\\", \\\"Sarcoidosis\\\", \\\"HIV (initial infection)\\\"]}\",\"ttft_ms\":2514,\"type\":\"result\",\"duration_ms\":2545,\"uuid\":\"b88801df-9794-4eda-9772-42331f4dd717\",\"ttft_stream_ms\":1305,\"time_to_request_ms\":64,\"first_content_frame_ms\":1305,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "SLE",
+      "Sarcoidosis",
+      "HIV (initial infection)"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1656,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 184,
+    "output_tokens_details": {
+      "thinking_tokens": 145
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1656,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 184,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1656,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1656
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008468,
+  "seconds": 3.876379499997711
+}

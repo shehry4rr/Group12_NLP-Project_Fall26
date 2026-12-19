@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "78f6f03de6971509402ae3a898d9feca56f207a4fac111827bc0a9db2bc7b1f6",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Meri umar 37 saal hai aur main mard hoon. Mujhe dard hai jo meri is consultation ki wajah se related hai, aur yeh dard jalne jaisa (burning) hai. Yeh dard in jagahon par hai: left taraf ka tonsil (gale ke andar ka gilti), thyroid cartilage (gale ke samne ki sakht ubhri hui haddi jo Adam's apple kehlati hai), 'palace' (form mein yehi likha hua hai, iska matlab mujhe wazeh nahi), pharynx (muh ke peeche gale ka hissa), aur jabray ke neeche. Dard ki shiddat ke sawal 'How intense is the pain?' ka jawab 7 hai. Dard kisi aur jagah nahi phailta (sawal 'Does the pain radiate to another location?' ka jawab 'nowhere' hai). Sawal 'How precisely is the pain located?' ka jawab 5 hai, aur sawal 'How fast did the pain appear?' ka jawab 1 hai. Mujhe bukhar hai (mehsoos hua ho ya thermometer se naapa ho). Mujhe khoon ki khansi aa rahi hai, yani khanste hue khoon nikalta hai. Meri immunity kamzor hai (immunosuppressed, yani jism ki bimariyon se ladne ki taqat kam hai). Pichle 2 hafton mein main aise shakhs ke qareeb raha hoon jis mein mujh jaisi hi alamaten thin. Main daycare (bachon ki dekh-bhaal ki jagah) mein jata hoon ya wahan kaam karta hoon. Main cigarette peeta hoon. Sawal 'Have you traveled out of the country in the last 4 weeks?' (kya pichle 4 hafton mein mulk se bahar safar kiya?) ka recorded jawab 'N' hai; iska matlab mujhe wazeh nahi, bas yehi jawab likha hua hai.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797719511.736664,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":1157,\"stop_reason\":\"end_turn\",\"session_id\":\"5dd5f23a-d123-4d29-8e66-0ec7d2f1781b\",\"total_cost_usd\":0.008794,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2095,\"cache_read_input_tokens\":0,\"output_tokens\":41,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2095,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":41,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2095,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2095},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":41,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2095,\"webSearchRequests\":0,\"costUSD\":0.008794,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Pneumonia\\\", \\\"Viral pharyngitis\\\", \\\"Tuberculosis\\\"]}\",\"ttft_ms\":1660,\"type\":\"result\",\"duration_ms\":3242,\"uuid\":\"d39d6728-1ef7-4713-af5f-20dc5ecd2612\",\"ttft_stream_ms\":1505,\"time_to_request_ms\":527,\"time_to_request_phases_ms\":{\"other\":7,\"system_prompt\":2,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":1,\"autocompact\":0,\"query_setup\":0,\"model_gates\":491,\"tool_schema_build\":1,\"message_normalization\":4,\"client_creation\":2,\"request_build\":12},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":19,\"time_to_request_cpu_ms\":216,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":4,\"major_faults\":0},\"first_content_frame_ms\":1505,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Pneumonia",
+      "Viral pharyngitis",
+      "Tuberculosis"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2095,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 41,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2095,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 41,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2095,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2095
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008794,
+  "seconds": 4.391422042001068
+}

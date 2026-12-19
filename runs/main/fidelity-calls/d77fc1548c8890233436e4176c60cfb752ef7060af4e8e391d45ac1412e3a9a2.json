@@ -1,0 +1,142 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "d77fc1548c8890233436e4176c60cfb752ef7060af4e8e391d45ac1412e3a9a2",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:78487\", \"age\": 26, \"sex\": \"F\", \"facts\": [{\"id\": \"E_112\", \"question\": \"Do you wheeze while inhaling or is your breathing noisy after coughing spells?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_166\", \"question\": \"Did you vomit after coughing?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_209\", \"question\": \"Are your vaccinations up to date?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 26-year-old woman. I wheeze when I breathe in, or my breathing becomes noisy after coughing spells. I have vomited after coughing. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was \\\"N\\\". My vaccinations are up to date. I am significantly overweight compared with other people of my height.\", \"normalized1\": \"Demographics: 26-year-old female.\\n\\nFindings:\\n- Wheezing on inhalation or noisy breathing after coughing spells: present.\\n- Vomiting after coughing: present.\\n- Travel out of the country in the last 4 weeks: recorded answer 'N' (interpreted as absent/no travel).\\n- Vaccinations up to date: present.\\n- Significantly overweight compared with others of the same height: present.\\n\\nAll other findings: unknown (not mentioned).\", \"rewrite2\": \"I am a 26-year-old woman. My record says I wheeze when I breathe in, or that my breathing is noisy after coughing spells. It also says I vomited after coughing. When asked whether I had traveled out of the country in the last 4 weeks, the answer on record is no. My vaccinations are up to date. Compared with other people of my height, I am significantly overweight.\", \"normalized2\": \"Demographics: Female, 26 years old.\\n\\nFindings:\\n- Wheezing on inhalation or noisy breathing after coughing spells: present.\\n- Vomiting after coughing: present.\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n- Vaccinations up to date: present.\\n- Weight relative to height: significantly overweight compared with others of the same height (present).\\n\\nAll other findings: unknown (not mentioned).\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909574.56763,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":8316,\"stop_reason\":\"end_turn\",\"session_id\":\"73aa53f1-f7b4-4160-9fca-5f4f741b22b0\",\"total_cost_usd\":0.029056,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1661,\"cache_read_input_tokens\":0,\"output_tokens\":788,\"output_tokens_details\":{\"thinking_tokens\":330},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1661,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":788,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1661,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1661},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":788,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1661,\"webSearchRequests\":0,\"costUSD\":0.029056,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":330,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_112\\\",\\\"E_166\\\",\\\"E_204\\\",\\\"E_209\\\",\\\"E_70\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_112\\\",\\\"E_166\\\",\\\"E_209\\\",\\\"E_70\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is interpreted as 'absent/no travel'. The raw value is kept, but the added interpretation infers the meaning of an undocumented code.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_112\\\",\\\"E_166\\\",\\\"E_209\\\",\\\"E_70\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is rendered as 'no', which infers its meaning instead of preserving the recorded value.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_112\\\",\\\"E_166\\\",\\\"E_209\\\",\\\"E_70\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is labeled 'absent', which infers its meaning. The raw value is shown only in parentheses.\\\"]}}}\",\"ttft_ms\":5309,\"type\":\"result\",\"duration_ms\":8399,\"uuid\":\"50e672ea-5397-4733-919b-b33b4a9410d0\",\"ttft_stream_ms\":2504,\"time_to_request_ms\":82,\"first_content_frame_ms\":2505,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_112",
+          "E_166",
+          "E_204",
+          "E_209",
+          "E_70"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_112",
+          "E_166",
+          "E_209",
+          "E_70"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as 'absent/no travel'. The raw value is kept, but the added interpretation infers the meaning of an undocumented code."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_112",
+          "E_166",
+          "E_209",
+          "E_70"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is rendered as 'no', which infers its meaning instead of preserving the recorded value."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_112",
+          "E_166",
+          "E_209",
+          "E_70"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is labeled 'absent', which infers its meaning. The raw value is shown only in parentheses."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1661,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 788,
+    "output_tokens_details": {
+      "thinking_tokens": 330
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1661,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 788,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1661,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1661
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.029056,
+  "seconds": 9.444247209001333
+}

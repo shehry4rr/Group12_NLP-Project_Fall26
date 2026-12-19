@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "4516c42c43c4d843e57ab8618fd23a8ea496ef24aaf8262c4ac700ac5fc09aa5",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:40370\", \"age\": 72, \"sex\": \"M\", \"facts\": [{\"id\": \"E_103\", \"question\": \"Have you lost your sense of smell?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_116\", \"question\": \"Have you had a cold in the last 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_118\", \"question\": \"Have you ever had pneumonia?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_120\", \"question\": \"Do you have polyps in your nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_121\", \"question\": \"Do you have a deviated nasal septum?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_125\", \"question\": \"Have you ever been diagnosed with gastroesophageal reflux?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_182\", \"question\": \"Do you have greenish or yellowish nasal discharge?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_226\", \"question\": \"Are you more likely to develop common allergies than the general population?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"burning\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"mouth\", \"forehead\", \"cheek(R)\", \"cheek(L)\", \"nose\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"back of head\", \"forehead\", \"temple(R)\", \"temple(L)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793882019.4595442,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":6317,\"stop_reason\":\"end_turn\",\"session_id\":\"3caf9299-1625-4427-bc9d-3a882e3c3638\",\"total_cost_usd\":0.016434,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1750,\"cache_read_input_tokens\":0,\"output_tokens\":943,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1750,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":943,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1750,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1750},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":943,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1750,\"webSearchRequests\":0,\"costUSD\":0.016434,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"72-year-old male patient. Reports anosmia (loss of sense of smell), a cold within the last 2 weeks, a history of pneumonia, nasal polyps, a deviated nasal septum, asthma or past bronchodilator use, and a prior diagnosis of gastroesophageal reflux. Presents with nasal congestion or clear rhinorrhea, greenish or yellowish nasal discharge, and cough. Has not traveled out of the country in the last 4 weeks. Reports greater predisposition to common allergies than the general population. Pain is present related to the reason for consultation, characterized as burning and sharp, located in the mouth, forehead, right cheek, left cheek, and nose. Pain intensity value is 2, radiation is to the back of the head, forehead, right temple, and left temple, pain localization precision value is 5, and speed of pain onset value is 3. Current cigarette smoker.\\\",\\\"patient1\\\":\\\"I am a 72-year-old man. I can't smell anything anymore. I had a cold in the past 2 weeks. I have had pneumonia before. I have polyps in my nose and a deviated septum. I have asthma, or at some point I had to use a bronchodilator. I have been diagnosed with acid reflux before. My nose is congested or has a clear runny discharge, and I also have greenish or yellowish discharge. I have a cough. I have not traveled out of the country in the last 4 weeks. I am more likely than most people to get common allergies. I have pain related to why I am seeking care, and it feels burning and sharp. I feel it in my mouth, forehead, right cheek, left cheek, and nose. When asked how intense the pain is, the answer is 2. It spreads to the back of my head, my forehead, my right temple, and my left temple. When asked how precisely the pain is located, the answer is 5. When asked how fast the pain appeared, the answer is 3. I smoke cigarettes.\\\",\\\"patient2\\\":\\\"Male, 72 years old. He has lost his sense of smell and had a cold during the last 2 weeks. He has had pneumonia in the past, has nasal polyps and a deviated nasal septum, has asthma or has used a bronchodilator before, and has been diagnosed with gastroesophageal reflux. He has a stuffy or clear runny nose, greenish or yellowish nasal discharge, and a cough. He has not been abroad in the last 4 weeks. He tends to develop common allergies more than the general population. He has pain connected to his reason for consulting, described as burning and sharp, in the mouth, forehead, right cheek, left cheek, and nose. The pain intensity answer is 2. The pain radiates to the back of the head, forehead, right temple, and left temple. The answer for how precisely the pain is located is 5, and the answer for how fast the pain appeared is 3. He smokes cigarettes.\\\"}\",\"ttft_ms\":6323,\"type\":\"result\",\"duration_ms\":6339,\"uuid\":\"ffbfa27b-e5f8-4cfa-af45-86f7c93b84d1\",\"ttft_stream_ms\":743,\"time_to_request_ms\":23,\"first_content_frame_ms\":743,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "72-year-old male patient. Reports anosmia (loss of sense of smell), a cold within the last 2 weeks, a history of pneumonia, nasal polyps, a deviated nasal septum, asthma or past bronchodilator use, and a prior diagnosis of gastroesophageal reflux. Presents with nasal congestion or clear rhinorrhea, greenish or yellowish nasal discharge, and cough. Has not traveled out of the country in the last 4 weeks. Reports greater predisposition to common allergies than the general population. Pain is present related to the reason for consultation, characterized as burning and sharp, located in the mouth, forehead, right cheek, left cheek, and nose. Pain intensity value is 2, radiation is to the back of the head, forehead, right temple, and left temple, pain localization precision value is 5, and speed of pain onset value is 3. Current cigarette smoker.",
+    "patient1": "I am a 72-year-old man. I can't smell anything anymore. I had a cold in the past 2 weeks. I have had pneumonia before. I have polyps in my nose and a deviated septum. I have asthma, or at some point I had to use a bronchodilator. I have been diagnosed with acid reflux before. My nose is congested or has a clear runny discharge, and I also have greenish or yellowish discharge. I have a cough. I have not traveled out of the country in the last 4 weeks. I am more likely than most people to get common allergies. I have pain related to why I am seeking care, and it feels burning and sharp. I feel it in my mouth, forehead, right cheek, left cheek, and nose. When asked how intense the pain is, the answer is 2. It spreads to the back of my head, my forehead, my right temple, and my left temple. When asked how precisely the pain is located, the answer is 5. When asked how fast the pain appeared, the answer is 3. I smoke cigarettes.",
+    "patient2": "Male, 72 years old. He has lost his sense of smell and had a cold during the last 2 weeks. He has had pneumonia in the past, has nasal polyps and a deviated nasal septum, has asthma or has used a bronchodilator before, and has been diagnosed with gastroesophageal reflux. He has a stuffy or clear runny nose, greenish or yellowish nasal discharge, and a cough. He has not been abroad in the last 4 weeks. He tends to develop common allergies more than the general population. He has pain connected to his reason for consulting, described as burning and sharp, in the mouth, forehead, right cheek, left cheek, and nose. The pain intensity answer is 2. The pain radiates to the back of the head, forehead, right temple, and left temple. The answer for how precisely the pain is located is 5, and the answer for how fast the pain appeared is 3. He smokes cigarettes."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1750,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 943,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1750,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 943,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1750,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1750
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.016434,
+  "seconds": 7.437285416999657
+}

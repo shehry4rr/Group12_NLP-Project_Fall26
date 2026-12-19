@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "ebe1a0e43bb6ff8acf86eba5c56d1c3079d15ef23ae734a255cd761dccdda40d",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 57 years old. I've been losing weight over the past 3 months without meaning to. I've got a cough and I'm bringing up blood when I cough. I take corticosteroids (steroid medication). Right now I use intravenous drugs, meaning drugs injected into a vein. I have diabetes (a condition involving high blood sugar). Either I drink too much alcohol or I am addicted to alcohol. I have a fever, whether I felt it or measured it with a thermometer. The answer recorded to the question 'Have you traveled out of the country in the last 4 weeks?' was 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905981.661191,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2680,\"stop_reason\":\"end_turn\",\"session_id\":\"3b09176e-40a7-4082-9f22-3c0afd2449b6\",\"total_cost_usd\":0.00606,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":889,\"cache_read_input_tokens\":0,\"output_tokens\":250,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":889,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":250,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":889,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":889},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":250,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":889,\"webSearchRequests\":0,\"costUSD\":0.00606,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: male, 57 years old.\\\\n\\\\nFindings:\\\\n- Unintentional weight loss: present; duration over the past 3 months.\\\\n- Cough: present.\\\\n- Hemoptysis (coughing up blood): present.\\\\n- Corticosteroid (steroid medication) use: present.\\\\n- Intravenous drug use: present; current use.\\\\n- Diabetes (high blood sugar condition): present.\\\\n- Excessive alcohol use or alcohol addiction: present (either excessive drinking or alcohol addiction, as stated).\\\\n- Fever: present (felt or measured by thermometer).\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nAll other findings: unknown.\\\"}\",\"ttft_ms\":2699,\"type\":\"result\",\"duration_ms\":2720,\"uuid\":\"ce72c3cd-dd71-423a-87c8-d5a89d7c8885\",\"ttft_stream_ms\":1010,\"time_to_request_ms\":44,\"first_content_frame_ms\":1010,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: male, 57 years old.\n\nFindings:\n- Unintentional weight loss: present; duration over the past 3 months.\n- Cough: present.\n- Hemoptysis (coughing up blood): present.\n- Corticosteroid (steroid medication) use: present.\n- Intravenous drug use: present; current use.\n- Diabetes (high blood sugar condition): present.\n- Excessive alcohol use or alcohol addiction: present (either excessive drinking or alcohol addiction, as stated).\n- Fever: present (felt or measured by thermometer).\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\n\nAll other findings: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 889,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 250,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 889,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 250,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 889,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 889
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00606,
+  "seconds": 4.093116249990999
+}

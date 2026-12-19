@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "60559ddc1b96aa85cbea116f71ecdc5f97c69bc3e31190d0f9fa8f6adf969274",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 97-year-old man. I have chronic obstructive pulmonary disease (COPD), a long-term lung condition. I have chest pain even when I am resting. A family member of mine has had a pneumothorax (collapsed lung, where air leaks into the space around the lung), and I have also had a spontaneous pneumothorax myself (a collapsed lung that happened on its own). I have symptoms that get worse when I do physical activity but ease with rest. I have pain that gets worse when I breathe in deeply. I have pain related to the reason I am seeking care. I describe the pain as heartbreaking and violent, and I feel it in the right breast. When asked how intense the pain is, the answer recorded was 7. When asked if the pain radiates to another location, the answer was nowhere. When asked how precisely the pain is located, the answer was 4. When asked how fast the pain appeared, the answer was 5. I have shortness of breath or difficulty breathing in a significant way. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was the literal code N.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905815.230691,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4549,\"stop_reason\":\"end_turn\",\"session_id\":\"7426cd8e-4698-4eb6-baa8-0d0b564d0435\",\"total_cost_usd\":0.007782,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1042,\"cache_read_input_tokens\":0,\"output_tokens\":361,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1042,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":361,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1042,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1042},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":361,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1042,\"webSearchRequests\":0,\"costUSD\":0.007782,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 97-year-old male.\\\\n\\\\nPresent findings:\\\\n- Chronic obstructive pulmonary disease (COPD), a long-term lung condition: present.\\\\n- Chest pain: present, including at rest. Pain is related to the reason for seeking care. Character: described as heartbreaking and violent. Location: right breast. Intensity: 7. Radiation: none (nowhere). Precision of location: 4. Speed of onset: 5. Pain worsens with deep inspiration.\\\\n- Symptoms that worsen with physical activity and ease with rest: present.\\\\n- Shortness of breath or difficulty breathing: present, significant.\\\\n- Personal history of spontaneous pneumothorax (collapsed lung that occurred on its own): present.\\\\n- Family history of pneumothorax (collapsed lung with air leaking into the space around the lung): present.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer was the literal code N).\\\\n\\\\nUnknown: All other findings not mentioned are unknown.\\\"}\",\"ttft_ms\":4574,\"type\":\"result\",\"duration_ms\":4590,\"uuid\":\"bb61bb7d-971d-4672-a895-2fe5f02e8913\",\"ttft_stream_ms\":2335,\"time_to_request_ms\":40,\"first_content_frame_ms\":2335,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 97-year-old male.\n\nPresent findings:\n- Chronic obstructive pulmonary disease (COPD), a long-term lung condition: present.\n- Chest pain: present, including at rest. Pain is related to the reason for seeking care. Character: described as heartbreaking and violent. Location: right breast. Intensity: 7. Radiation: none (nowhere). Precision of location: 4. Speed of onset: 5. Pain worsens with deep inspiration.\n- Symptoms that worsen with physical activity and ease with rest: present.\n- Shortness of breath or difficulty breathing: present, significant.\n- Personal history of spontaneous pneumothorax (collapsed lung that occurred on its own): present.\n- Family history of pneumothorax (collapsed lung with air leaking into the space around the lung): present.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (recorded answer was the literal code N).\n\nUnknown: All other findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1042,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 361,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1042,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 361,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1042,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1042
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007782,
+  "seconds": 6.049864166998304
+}

@@ -1,0 +1,172 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "deb82a7ef57e078de869584a993d9626026fe257c477129bf34822beb4b8b352",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:10275\", \"age\": 60, \"sex\": \"F\", \"facts\": [{\"id\": \"E_116\", \"question\": \"Have you had a cold in the last 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_212\", \"question\": \"Have you noticed that the tone of your voice has become deeper, softer or hoarse?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_48\", \"question\": \"Do you live with 4 or more people?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"burning\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"tonsil(R)\", \"tonsil(L)\", \"pharynx\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"4\"]}]}\nTexts: {\"rewrite1\": \"I am a 60-year-old woman. I have had a cold within the last 2 weeks, and I have a cough. My voice has changed and has become deeper, softer, or hoarse (rough and raspy). I live with 4 or more people. I have pain related to the reason I am seeking care. The pain is burning and is located in my right tonsil, my left tonsil, and my pharynx (the back of my throat). When asked how intense the pain is, the recorded answer was 3. The pain does not spread anywhere else. When asked how precisely the pain is located, the recorded answer was 4. When asked how fast the pain appeared, the recorded answer was 4. When asked whether I have traveled out of the country in the last 4 weeks, the recorded answer was the letter 'N'.\", \"normalized1\": \"Demographics: 60-year-old woman. Lives with 4 or more people.\\n\\nPresent findings:\\n- Recent cold within the last 2 weeks: present.\\n- Cough: present.\\n- Voice change (deeper, softer, or hoarse/rough and raspy): present.\\n- Pain related to the reason for seeking care: present.\\n  - Character: burning.\\n  - Location: right tonsil, left tonsil, and pharynx (back of throat).\\n  - Intensity ('How intense is the pain?'): 3.\\n  - Radiation ('Does the pain spread to another location?'): nowhere.\\n  - Precision of location ('How precisely is the pain located?'): 4.\\n  - Speed of onset ('How fast did the pain appear?'): 4.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown: all other findings not mentioned remain unknown.\", \"rewrite2\": \"I am a 60-year-old woman. Over the last 2 weeks I have had a cold, and I also have a cough. My voice has changed and sounds deeper, softer, or hoarse (scratchy). Four or more people live in my home with me. I am seeking care because of a burning pain, which I feel in both my right and left tonsils and in my pharynx (the throat area behind the mouth). The pain does not spread anywhere else. On the recorded scales, my pain intensity was 3, how precisely the pain can be located was 4, and how fast the pain appeared was 4. I have not traveled out of the country in the last 4 weeks.\", \"normalized2\": \"Demographics: Female, 60 years old.\\n\\nPresent findings:\\n- Cold in the last 2 weeks: present.\\n- Cough: present.\\n- Voice change (deeper, softer, or hoarse/scratchy): present.\\n- Living with 4 or more people in the home: present.\\n- Pain related to the reason for seeking care: present.\\n  - Character: burning.\\n  - Location: right tonsil, left tonsil, and pharynx (throat area behind the mouth).\\n  - Radiation: none; recorded answer was 'nowhere'.\\n  - Intensity: recorded number 3.\\n  - Precision of location: recorded number 4.\\n  - Speed of onset: recorded number 4.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded response 'N').\\n\\nUnknown: All other findings not mentioned are unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909481.011303,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":13151,\"stop_reason\":\"end_turn\",\"session_id\":\"170e1036-7ec5-4276-ac3e-7553a9f999bb\",\"total_cost_usd\":0.046084,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2487,\"cache_read_input_tokens\":0,\"output_tokens\":1309,\"output_tokens_details\":{\"thinking_tokens\":596},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2487,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1309,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2487,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2487},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1309,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2487,\"webSearchRequests\":0,\"costUSD\":0.046084,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":596,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_116\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_212\\\",\\\"E_48\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_116\\\",\\\"E_201\\\",\\\"E_212\\\",\\\"E_48\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is interpreted as 'absent' (no travel) and the item is listed under Absent findings. The literal recorded answer is also kept, but the meaning of the code is inferred.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_116\\\",\\\"E_201\\\",\\\"E_212\\\",\\\"E_48\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is rendered as the definite statement 'I have not traveled out of the country in the last 4 weeks', which infers the meaning of the code.\\\",\\\"E_56/E_58/E_59: the values are called 'recorded scales'. No range or anchors are added, so this is a minor framing point only.\\\",\\\"E_53: 'seeking care because of a burning pain' slightly strengthens the source wording 'pain related to your reason for consulting'. Treated as acceptable.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_116\\\",\\\"E_201\\\",\\\"E_212\\\",\\\"E_48\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is interpreted as 'absent' and the item is listed under Absent findings. The literal recorded response is also kept, but the meaning of the code is inferred.\\\"]}}}\",\"ttft_ms\":7934,\"type\":\"result\",\"duration_ms\":13176,\"uuid\":\"15053bb5-5b18-4f32-ab2a-475fdeab944b\",\"ttft_stream_ms\":2582,\"time_to_request_ms\":22,\"first_content_frame_ms\":2582,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_116",
+          "E_201",
+          "E_204",
+          "E_212",
+          "E_48",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_116",
+          "E_201",
+          "E_212",
+          "E_48",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as 'absent' (no travel) and the item is listed under Absent findings. The literal recorded answer is also kept, but the meaning of the code is inferred."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_116",
+          "E_201",
+          "E_212",
+          "E_48",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is rendered as the definite statement 'I have not traveled out of the country in the last 4 weeks', which infers the meaning of the code.",
+          "E_56/E_58/E_59: the values are called 'recorded scales'. No range or anchors are added, so this is a minor framing point only.",
+          "E_53: 'seeking care because of a burning pain' slightly strengthens the source wording 'pain related to your reason for consulting'. Treated as acceptable."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_116",
+          "E_201",
+          "E_212",
+          "E_48",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as 'absent' and the item is listed under Absent findings. The literal recorded response is also kept, but the meaning of the code is inferred."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2487,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1309,
+    "output_tokens_details": {
+      "thinking_tokens": 596
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2487,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1309,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2487,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2487
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.046084,
+  "seconds": 14.219114209001418
+}

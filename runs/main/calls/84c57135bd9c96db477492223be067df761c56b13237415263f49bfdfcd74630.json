@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "84c57135bd9c96db477492223be067df761c56b13237415263f49bfdfcd74630",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 46 years old. I have recently had a viral infection (an illness caused by a virus). I notice my heart beating fast (racing), or beating irregularly (missing a beat), or I feel palpitations (a noticeable pounding or fluttering of the heart). For the question about traveling outside the country in the last 4 weeks, my recorded response was 'N'. Lying down makes my symptoms worse, and sitting up eases them. In the past I have had pericarditis (swelling or irritation of the lining around the heart). I have pain connected to why I am being seen. I describe it as a knife stroke and sharp. The pain is in my lower chest, upper chest, right breast, left breast, and upper middle belly. On the question of how intense the pain is, my answer was 5. It travels to the spine in my upper/middle back, to the back of my chest wall on the right, and to the back of my chest wall on the left. On the question of how precisely the pain is located, my answer was 4. On the question of how fast the pain appeared, my answer was 6. I am having significant shortness of breath or difficulty breathing.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906540.3030138,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3532,\"stop_reason\":\"end_turn\",\"session_id\":\"8e1f7663-975a-44ba-b5db-e85c2db46e9a\",\"total_cost_usd\":0.008466000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1048,\"cache_read_input_tokens\":0,\"output_tokens\":427,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1048,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":427,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1048,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1048},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":427,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1048,\"webSearchRequests\":0,\"costUSD\":0.008466000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 46 years old.\\\\n\\\\nPresent findings:\\\\n- Recent viral infection: present.\\\\n- Palpitations (racing heart, irregular beat/missed beat, pounding or fluttering): present.\\\\n- Positional symptoms: symptoms worsen when lying down and ease when sitting up: present.\\\\n- Pain related to the reason for visit: present.\\\\n  - Character: knife-stroke, sharp.\\\\n  - Location: lower chest, upper chest, right breast, left breast, upper middle abdomen (epigastric).\\\\n  - Intensity: 5 (reported answer).\\\\n  - Radiation: to the spine in the upper/middle back, to the posterior right chest wall, and to the posterior left chest wall.\\\\n  - Precision of localization: 4 (reported answer).\\\\n  - Speed of onset: 6 (reported answer).\\\\n- Shortness of breath/difficulty breathing: present, significant.\\\\n\\\\nPast history:\\\\n- Prior pericarditis: present.\\\\n\\\\nAbsent findings:\\\\n- Travel outside the country in the last 4 weeks: absent (recorded response 'N').\\\\n\\\\nUnknown/not reported: All other findings, including fever, cough, leg swelling, and other history, are unknown as they were not mentioned.\\\"}\",\"ttft_ms\":3557,\"type\":\"result\",\"duration_ms\":3573,\"uuid\":\"8feb51ab-057b-4083-a7c1-2e3972b1ce35\",\"ttft_stream_ms\":797,\"time_to_request_ms\":47,\"first_content_frame_ms\":797,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 46 years old.\n\nPresent findings:\n- Recent viral infection: present.\n- Palpitations (racing heart, irregular beat/missed beat, pounding or fluttering): present.\n- Positional symptoms: symptoms worsen when lying down and ease when sitting up: present.\n- Pain related to the reason for visit: present.\n  - Character: knife-stroke, sharp.\n  - Location: lower chest, upper chest, right breast, left breast, upper middle abdomen (epigastric).\n  - Intensity: 5 (reported answer).\n  - Radiation: to the spine in the upper/middle back, to the posterior right chest wall, and to the posterior left chest wall.\n  - Precision of localization: 4 (reported answer).\n  - Speed of onset: 6 (reported answer).\n- Shortness of breath/difficulty breathing: present, significant.\n\nPast history:\n- Prior pericarditis: present.\n\nAbsent findings:\n- Travel outside the country in the last 4 weeks: absent (recorded response 'N').\n\nUnknown/not reported: All other findings, including fever, cough, leg swelling, and other history, are unknown as they were not mentioned."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1048,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 427,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1048,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 427,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1048,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1048
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008466000000000001,
+  "seconds": 5.08361420800793
+}

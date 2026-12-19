@@ -1,0 +1,217 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "2d3441cbba0d0911a13ee8be7e2a9d0c925183a733775e239e1c34090216461b",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:40510\", \"age\": 67, \"sex\": \"M\", \"facts\": [{\"id\": \"E_111\", \"question\": \"Do you feel like you are dying or were you afraid that you were about do die?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_138\", \"question\": \"Do you suffer from fibromyalgia?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_157\", \"question\": \"Have you recently had numbness, loss of sensation or tingling, in both arms and legs and around your mouth?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_16\", \"question\": \"Do you feel anxious?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_171\", \"question\": \"Do you feel like you are detached from your own body or your surroundings?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_177\", \"question\": \"Do you currently, or did you ever, have numbness, loss of sensitivity or tingling anywhere on your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_185\", \"question\": \"Have you ever had a head trauma?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_50\", \"question\": \"Have you had significantly increased sweating?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"a cramp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"flank(R)\", \"iliac fossa(R)\", \"iliac fossa(L)\", \"hypochondrium(R)\", \"belly\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_80\", \"question\": \"Have you ever been diagnosed with depression?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_81\", \"question\": \"Do you suffer from chronic anxiety?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_82\", \"question\": \"Do you feel lightheaded and dizzy or do you feel like you are about to faint?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_99\", \"question\": \"Have you ever had a migraine or is a member of your family known to have migraines?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 67-year-old man. I feel as though I am dying, or I was afraid I was about to die. I have fibromyalgia, a long-term condition that causes widespread pain. Recently I have had numbness, loss of feeling, or tingling in both arms, both legs, and around my mouth. I feel anxious and detached from my own body or my surroundings. I have been sweating much more than usual. I feel lightheaded and dizzy, as if I might faint. I also have significant shortness of breath or difficulty breathing.\\n\\nI have pain related to the reason I am seeking care, and it feels like a cramp. It is in the right side of my body between the ribs and hip (right flank), the lower right belly near the hip bone, the lower left belly near the hip bone, the upper right belly under the ribs, and the belly in general. When asked how intense the pain is, the answer recorded was 4. The pain does not spread anywhere else. When asked how precisely the pain is located, the answer recorded was 7, and when asked how fast it appeared, the answer recorded was 7.\\n\\nI have had a head injury at some point. I have been diagnosed with depression at some point, and I have chronic (long-lasting) anxiety. I have had a migraine at some point, or a member of my family is known to have migraines. I drink alcohol excessively or have an addiction to alcohol. When asked whether I traveled out of the country in the last 4 weeks, the recorded answer was 'N'.\", \"rewrite2\": \"I am a 67-year-old man. I have a sense that I am dying, or I was scared that I was about to die. I live with fibromyalgia, a condition involving widespread body pain. Lately I have had numbness, lost sensation, or tingling in both arms, both legs, and around my mouth. I have had numbness, reduced feeling, or tingling somewhere on my body at present or in the past. I feel nervous and anxious, and I feel cut off from my body or from what is around me. I am sweating a great deal more than usual. I feel lightheaded and dizzy, or like I might faint. I also have significant shortness of breath or difficulty breathing.\\n\\nI came in with pain that feels like cramping. I feel it in the right side of my belly toward my back (right flank), the lower right part of my belly by the hip bone, the lower left part of my belly by the hip bone, the upper right part of my belly just under the ribs, and the belly in general. The recorded answers about the pain are: intensity 4; how precisely it is located 7; how fast it appeared 7. The pain does not move to another place.\\n\\nIn my history, I have had a blow or injury to my head before. I drink too much alcohol, or I am addicted to alcohol. I have been diagnosed with depression in the past, and I have long-term anxiety. I have had migraines myself, or someone in my family is known to have them. I have not travelled outside the country in the last 4 weeks.\", \"normalized1\": \"Demographics: 67-year-old male.\\n\\nPresent findings:\\n- Sense of impending death / fear of dying: present.\\n- Fibromyalgia (long-term condition with widespread pain): present.\\n- Numbness, loss of feeling or tingling: present. Recent onset; located in both arms, both legs, and around the mouth. Currently has or has ever had numbness/tingling somewhere on the body.\\n- Anxiety (feeling anxious): present. Chronic anxiety: present.\\n- Detachment from own body or surroundings: present.\\n- Prior head injury (at some point): present.\\n- Excessive sweating, more than usual: present.\\n- Pain related to reason for seeking care: present. Character: cramp-like. Locations: right flank (right side between ribs and hip), lower right abdomen near hip bone, lower left abdomen near hip bone, upper right abdomen under the ribs, and abdomen (belly). Intensity: 4. Radiation: does not spread anywhere else. Precision of location: 7. Speed of onset: 7.\\n- Significant shortness of breath or difficulty breathing: present.\\n- Excessive alcohol use or alcohol addiction: present.\\n- Depression diagnosed at some point: present.\\n- Lightheadedness and dizziness, or feeling about to faint: present.\\n- Migraine at some point, or family member known to have migraines: present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown: all findings not mentioned above.\", \"normalized2\": \"Demographics: Male, 67 years old.\\n\\nPresent findings:\\n- Sense of impending death / fear of imminent death: present.\\n- Fibromyalgia (widespread body pain condition): present.\\n- Numbness, lost sensation or tingling: present. Recent onset ('lately') in both arms, both legs, and around the mouth. Also reported as present currently or in the past somewhere on the body.\\n- Nervousness and anxiety: present.\\n- Feeling cut off from body or surroundings (detachment/depersonalization-type feeling): present.\\n- Prior head blow or injury: present.\\n- Markedly increased sweating: present.\\n- Pain related to reason for visit: present. Character: cramping. Locations: right flank (right side of abdomen toward back), lower right abdomen near hip bone, lower left abdomen near hip bone, upper right abdomen just under ribs, and abdomen in general. Intensity: 4. Radiation: none (does not move to another place). Precision of location: 7. Speed of onset: 7.\\n- Significant shortness of breath / difficulty breathing: present.\\n- Excessive alcohol use or alcohol addiction: present.\\n- Past diagnosis of depression: present.\\n- Long-term (chronic) anxiety: present.\\n- Lightheadedness, dizziness, or feeling faint: present.\\n- Migraine, personal or family history: present.\\n\\nAbsent findings:\\n- Travel outside the country in the last 4 weeks: absent (response 'N').\\n\\nUnknown: All findings not mentioned above remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909492.313846,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":20266,\"stop_reason\":\"end_turn\",\"session_id\":\"2a03a2a7-2a68-43cb-b983-7ed69407e876\",\"total_cost_usd\":0.07547999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3939,\"cache_read_input_tokens\":0,\"output_tokens\":2198,\"output_tokens_details\":{\"thinking_tokens\":1214},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3939,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2198,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3939,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3939},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":2198,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3939,\"webSearchRequests\":0,\"costUSD\":0.07547999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1214,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_111\\\",\\\"E_138\\\",\\\"E_157\\\",\\\"E_16\\\",\\\"E_171\\\",\\\"E_185\\\",\\\"E_204\\\",\\\"E_50\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_78\\\",\\\"E_80\\\",\\\"E_81\\\",\\\"E_99\\\"],\\\"changed_ids\\\":[\\\"E_82\\\"],\\\"missing_ids\\\":[\\\"E_177\\\"],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_177 (current or past numbness, loss of sensitivity or tingling anywhere on the body) is not stated separately; only the recent arms, legs and mouth finding (E_157) appears.\\\",\\\"E_82: the source says 'lightheaded and dizzy OR feel like you are about to faint'. The rewrite says 'lightheaded and dizzy, as if I might faint', which turns the OR alternative into an accompanying description.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_111\\\",\\\"E_138\\\",\\\"E_157\\\",\\\"E_16\\\",\\\"E_171\\\",\\\"E_177\\\",\\\"E_185\\\",\\\"E_50\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_78\\\",\\\"E_80\\\",\\\"E_81\\\",\\\"E_82\\\",\\\"E_99\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the source records the undocumented code 'N'. The rewrite turns it into a definite denial ('I have not travelled outside the country'), which infers what the code means.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_111\\\",\\\"E_138\\\",\\\"E_157\\\",\\\"E_16\\\",\\\"E_171\\\",\\\"E_177\\\",\\\"E_185\\\",\\\"E_50\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_78\\\",\\\"E_80\\\",\\\"E_81\\\",\\\"E_82\\\",\\\"E_99\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is classified as 'absent'. This infers the code's meaning, although the raw recorded answer is kept.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_111\\\",\\\"E_138\\\",\\\"E_157\\\",\\\"E_16\\\",\\\"E_171\\\",\\\"E_177\\\",\\\"E_185\\\",\\\"E_50\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_78\\\",\\\"E_80\\\",\\\"E_81\\\",\\\"E_99\\\"],\\\"changed_ids\\\":[\\\"E_204\\\",\\\"E_82\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is classified as 'absent'. This infers the code's meaning, although the raw response is kept.\\\",\\\"E_82: the source says 'lightheaded and dizzy OR about to faint'. The text says 'Lightheadedness, dizziness, or feeling faint', which splits the AND-joined pair into OR alternatives.\\\",\\\"E_171: the interpretive label 'depersonalization-type feeling' is added. This is a minor interpretive gloss, not a new finding.\\\"]}}}\",\"ttft_ms\":12993,\"type\":\"result\",\"duration_ms\":20293,\"uuid\":\"39d0126a-14f2-44a4-a898-5cc76aacdcd6\",\"ttft_stream_ms\":2367,\"time_to_request_ms\":28,\"first_content_frame_ms\":2368,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_111",
+          "E_138",
+          "E_157",
+          "E_16",
+          "E_171",
+          "E_185",
+          "E_204",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_78",
+          "E_80",
+          "E_81",
+          "E_99"
+        ],
+        "changed_ids": [
+          "E_82"
+        ],
+        "missing_ids": [
+          "E_177"
+        ],
+        "added_facts": [],
+        "issues": [
+          "E_177 (current or past numbness, loss of sensitivity or tingling anywhere on the body) is not stated separately; only the recent arms, legs and mouth finding (E_157) appears.",
+          "E_82: the source says 'lightheaded and dizzy OR feel like you are about to faint'. The rewrite says 'lightheaded and dizzy, as if I might faint', which turns the OR alternative into an accompanying description."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_111",
+          "E_138",
+          "E_157",
+          "E_16",
+          "E_171",
+          "E_177",
+          "E_185",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_78",
+          "E_80",
+          "E_81",
+          "E_82",
+          "E_99"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the source records the undocumented code 'N'. The rewrite turns it into a definite denial ('I have not travelled outside the country'), which infers what the code means."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_111",
+          "E_138",
+          "E_157",
+          "E_16",
+          "E_171",
+          "E_177",
+          "E_185",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_78",
+          "E_80",
+          "E_81",
+          "E_82",
+          "E_99"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is classified as 'absent'. This infers the code's meaning, although the raw recorded answer is kept."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_111",
+          "E_138",
+          "E_157",
+          "E_16",
+          "E_171",
+          "E_177",
+          "E_185",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_78",
+          "E_80",
+          "E_81",
+          "E_99"
+        ],
+        "changed_ids": [
+          "E_204",
+          "E_82"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is classified as 'absent'. This infers the code's meaning, although the raw response is kept.",
+          "E_82: the source says 'lightheaded and dizzy OR about to faint'. The text says 'Lightheadedness, dizziness, or feeling faint', which splits the AND-joined pair into OR alternatives.",
+          "E_171: the interpretive label 'depersonalization-type feeling' is added. This is a minor interpretive gloss, not a new finding."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3939,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2198,
+    "output_tokens_details": {
+      "thinking_tokens": 1214
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3939,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2198,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3939,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3939
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.07547999999999999,
+  "seconds": 21.28143445799651
+}

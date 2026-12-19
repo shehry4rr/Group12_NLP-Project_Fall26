@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "fa0f060880d0844d5471c90a21c908c02bc1cb5a5c4992cb8904e1206c2837d1",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 52 years old. I have skin sores or spots, redness or skin problems that I think are connected to why I'm seeing someone. The rash is pink. For the question 'Do your lesions peel off?', my recorded response is N. For 'Is the rash swollen?', my recorded response is 3. The skin problem is in the front of my right upper arm (right biceps), the front of my left upper arm (left biceps), my mouth, the cartilage at the front of my throat (thyroid cartilage, near the Adam's apple), and my right ankle. For 'How intense is the pain caused by the rash?', my response is 0. For 'Is the lesion (or are the lesions) larger than 1cm?', my recorded response is Y. For 'How severe is the itching?', my response is 7. I feel sick to my stomach or like throwing up. I have swelling somewhere on my body, on my forehead. I passed out (lost consciousness). I hear a high pitched sound when I breathe in, and a wheezing sound when I breathe out. In the last 4 weeks I traveled outside the country, to North America. I am more prone than most people to common allergies, and I was in contact with or ate something I am allergic to. I have pain related to my reason for consulting; it feels like a cramp and is sharp. It is in my pubic area (low front of the pelvis) and the upper middle belly (epigastric area). For 'How intense is the pain?', my response is 5. When asked whether the pain spreads to another place, the answer is nowhere. For 'How precisely is the pain located?', my response is 0. For 'How fast did the pain appear?', my response is 7. I have significant shortness of breath or trouble breathing. I feel lightheaded and dizzy, or like I might faint.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906535.5315268,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4464,\"stop_reason\":\"end_turn\",\"session_id\":\"f5346e2e-848e-4987-806d-e7352f2919fc\",\"total_cost_usd\":0.011206,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1263,\"cache_read_input_tokens\":0,\"output_tokens\":615,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1263,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":615,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1263,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1263},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":615,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1263,\"webSearchRequests\":0,\"costUSD\":0.011206,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 52 years old.\\\\n\\\\nPresent findings:\\\\n- Skin lesions/rash (skin sores, spots, redness or skin problems thought to be related to reason for visit): present. Color: pink. Peeling of lesions: no (N). Swelling of rash: recorded response 3. Locations: front of right upper arm (right biceps), front of left upper arm (left biceps), mouth, cartilage at front of throat (thyroid cartilage, near Adam's apple), right ankle. Pain intensity from rash: 0. Lesions larger than 1 cm: yes (Y). Itching severity: 7.\\\\n- Nausea (feeling sick to stomach or like throwing up): present.\\\\n- Swelling on body: present, located on forehead.\\\\n- Loss of consciousness (passed out): present.\\\\n- Breathing sounds: high-pitched sound on inhaling and wheezing on exhaling: present.\\\\n- Significant shortness of breath/trouble breathing: present.\\\\n- Lightheadedness/dizziness, or feeling like might faint: present.\\\\n- Travel outside the country in the last 4 weeks: yes, to North America.\\\\n- Allergy: more prone than most people to common allergies: yes. Contact with or ingestion of something allergic to: yes.\\\\n- Pain related to reason for consulting: present. Character: cramp-like and sharp. Locations: pubic area (low front of pelvis) and upper middle belly (epigastric area). Intensity: 5. Radiation: does not spread anywhere. Precision of location: recorded response 0. Speed of onset: recorded response 7.\\\\n\\\\nAbsent findings: Peeling of lesions (no). Pain from rash (intensity 0). Radiation of pain to another place (nowhere).\\\\n\\\\nUnknown/not reported: All other findings not mentioned.\\\"}\",\"ttft_ms\":4511,\"type\":\"result\",\"duration_ms\":4534,\"uuid\":\"fbe30e2f-6662-46be-ac21-4b9d19b416cf\",\"ttft_stream_ms\":785,\"time_to_request_ms\":64,\"first_content_frame_ms\":785,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 52 years old.\n\nPresent findings:\n- Skin lesions/rash (skin sores, spots, redness or skin problems thought to be related to reason for visit): present. Color: pink. Peeling of lesions: no (N). Swelling of rash: recorded response 3. Locations: front of right upper arm (right biceps), front of left upper arm (left biceps), mouth, cartilage at front of throat (thyroid cartilage, near Adam's apple), right ankle. Pain intensity from rash: 0. Lesions larger than 1 cm: yes (Y). Itching severity: 7.\n- Nausea (feeling sick to stomach or like throwing up): present.\n- Swelling on body: present, located on forehead.\n- Loss of consciousness (passed out): present.\n- Breathing sounds: high-pitched sound on inhaling and wheezing on exhaling: present.\n- Significant shortness of breath/trouble breathing: present.\n- Lightheadedness/dizziness, or feeling like might faint: present.\n- Travel outside the country in the last 4 weeks: yes, to North America.\n- Allergy: more prone than most people to common allergies: yes. Contact with or ingestion of something allergic to: yes.\n- Pain related to reason for consulting: present. Character: cramp-like and sharp. Locations: pubic area (low front of pelvis) and upper middle belly (epigastric area). Intensity: 5. Radiation: does not spread anywhere. Precision of location: recorded response 0. Speed of onset: recorded response 7.\n\nAbsent findings: Peeling of lesions (no). Pain from rash (intensity 0). Radiation of pain to another place (nowhere).\n\nUnknown/not reported: All other findings not mentioned."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1263,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 615,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1263,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 615,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1263,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1263
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.011206,
+  "seconds": 5.87448712499463
+}

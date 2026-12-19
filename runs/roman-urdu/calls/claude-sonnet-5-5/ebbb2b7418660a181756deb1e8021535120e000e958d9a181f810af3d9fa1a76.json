@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "ebbb2b7418660a181756deb1e8021535120e000e958d9a181f810af3d9fa1a76",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nA previous version had these problems; fix them: [\"E_54: 'tedious' is rendered as 'udaas ya thaka dene wala (tedious)'. 'Udaas' means sad, which is not what tedious means. The phrase also adds a new 'sad OR tiring' alternative that the source descriptor does not have. A faithful rendering would be along the lines of 'thaka dene wala / ukta dene wala'.\"]\nRecord: {\"case_id\": \"test:88220\", \"age\": 19, \"sex\": \"M\", \"facts\": [{\"id\": \"E_10\", \"question\": \"Are you currently taking or have you recently taken anti-inflammatory drugs (NSAIDs)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_126\", \"question\": \"Do you have liver cirrhosis?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_151\", \"question\": \"Do you have swelling in one or more areas of your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"ankle(R)\", \"ankle(L)\", \"thigh(R)\", \"thigh(L)\", \"dorsal aspect of the foot(R)\"]}, {\"id\": \"E_158\", \"question\": \"Were you diagnosed with endocrine disease or a hormone dysfunction?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_186\", \"question\": \"Have you ever been diagnosed with obstructive sleep apnea (OSA)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_44\", \"question\": \"Do you take corticosteroids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tedious\", \"tugging\", \"heavy\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"ankle(R)\", \"thigh(R)\", \"dorsal aspect of the foot(L)\", \"calf(R)\", \"toe (1)(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"8\"]}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797718767.107847,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":13108,\"stop_reason\":\"end_turn\",\"session_id\":\"40efef77-ca12-4ef5-97a8-f5328b213da7\",\"total_cost_usd\":0.022404,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2665,\"cache_read_input_tokens\":0,\"output_tokens\":1174,\"output_tokens_details\":{\"thinking_tokens\":444},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2665,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1174,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2665,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2665},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1174,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2665,\"webSearchRequests\":0,\"costUSD\":0.022404,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":444,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 19 saal hai aur main mard hoon. Main aaj kal dard aur soojan ki dawaiyan (NSAIDs, yaani soojan kam karne wali dard ki dawaiyan) kha raha hoon ya haal hi mein khayi hain. Mujhe jigar ki cirrhosis hai (jigar ka sakht aur kharab ho jana). Mere jism mein ek ya zyada jagahon par soojan hai: dayen aur bayen dono takhnon (ankle) par, dayen aur bayen dono ranon (thigh) par, aur dayen paon ke upar wale hisse par. Mujhe endocrine bimari ya hormones ki kharabi bataayi gayi hai (hormones jism ke andar ke kimyai paighaam hote hain). Mujhe kabhi obstructive sleep apnea (OSA) bataya gaya hai, yaani neend mein saans ka baar baar rukna. Pichle 4 hafton mein mulk se bahar safar ke sawal par jo jawab likha gaya hai woh sirf 'N' hai. Main corticosteroids (steroid dawaiyan) leta hoon. Jis wajah se main doctor ko dikha raha hoon, us se related mujhe dard bhi hai. Dard thaka dene wala / ukta dene wala hai, khichne wala (tugging) hai, aur bhaari hai. Dard dayen takhne mein, dayen ran mein, bayen paon ke upar wale hisse mein, dayen pindli (taang ke peeche neeche wale hisse) mein, aur bayen paon ke angoothe mein hai. 'Dard kitna tez hai?' ke jawab mein 7 likha hai. 'Kya dard kisi aur jagah tak phailta hai?' ke jawab mein 'nowhere' (kahin nahi) likha hai. 'Dard ki jagah kitni sahi tarah maloom hai?' ke jawab mein 5 likha hai. 'Dard kitni jaldi shuru hua?' ke jawab mein 8 likha hai.\\\"}\",\"ttft_ms\":5215,\"type\":\"result\",\"duration_ms\":19442,\"uuid\":\"1e946698-db28-45aa-b6c6-8b337d03c126\",\"ttft_stream_ms\":1671,\"time_to_request_ms\":766,\"time_to_request_phases_ms\":{\"other\":9,\"system_prompt\":1,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":725,\"tool_schema_build\":2,\"message_normalization\":3,\"client_creation\":14,\"request_build\":4},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":4,\"time_to_request_cpu_ms\":234,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":4,\"major_faults\":0},\"first_content_frame_ms\":1672,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 19 saal hai aur main mard hoon. Main aaj kal dard aur soojan ki dawaiyan (NSAIDs, yaani soojan kam karne wali dard ki dawaiyan) kha raha hoon ya haal hi mein khayi hain. Mujhe jigar ki cirrhosis hai (jigar ka sakht aur kharab ho jana). Mere jism mein ek ya zyada jagahon par soojan hai: dayen aur bayen dono takhnon (ankle) par, dayen aur bayen dono ranon (thigh) par, aur dayen paon ke upar wale hisse par. Mujhe endocrine bimari ya hormones ki kharabi bataayi gayi hai (hormones jism ke andar ke kimyai paighaam hote hain). Mujhe kabhi obstructive sleep apnea (OSA) bataya gaya hai, yaani neend mein saans ka baar baar rukna. Pichle 4 hafton mein mulk se bahar safar ke sawal par jo jawab likha gaya hai woh sirf 'N' hai. Main corticosteroids (steroid dawaiyan) leta hoon. Jis wajah se main doctor ko dikha raha hoon, us se related mujhe dard bhi hai. Dard thaka dene wala / ukta dene wala hai, khichne wala (tugging) hai, aur bhaari hai. Dard dayen takhne mein, dayen ran mein, bayen paon ke upar wale hisse mein, dayen pindli (taang ke peeche neeche wale hisse) mein, aur bayen paon ke angoothe mein hai. 'Dard kitna tez hai?' ke jawab mein 7 likha hai. 'Kya dard kisi aur jagah tak phailta hai?' ke jawab mein 'nowhere' (kahin nahi) likha hai. 'Dard ki jagah kitni sahi tarah maloom hai?' ke jawab mein 5 likha hai. 'Dard kitni jaldi shuru hua?' ke jawab mein 8 likha hai."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2665,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1174,
+    "output_tokens_details": {
+      "thinking_tokens": 444
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2665,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1174,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2665,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2665
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.022404,
+  "seconds": 20.17205845799981
+}

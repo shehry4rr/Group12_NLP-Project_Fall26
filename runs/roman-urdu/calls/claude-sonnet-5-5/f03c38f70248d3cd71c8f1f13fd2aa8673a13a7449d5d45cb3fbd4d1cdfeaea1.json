@@ -1,0 +1,32 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "f03c38f70248d3cd71c8f1f13fd2aa8673a13a7449d5d45cb3fbd4d1cdfeaea1",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Meri umar 12 saal hai aur main ek ladki hoon. Mujhe kabhi (kam az kam ek dafa bhi) aisa laga hai ke mera saans ruk gaya hai, bohat thori der ke liye dam ghutne jaisa laga, aur us waqt main saans nahi le pa rahi thi ya bol nahi pa rahi thi. Haal hi mein mujhe hospital mein matli (ji michlana), bechaini/ghabrahat, nashe ki halat ya agressive (jaarhana) rawaiye ki wajah se ilaaj mila, aur mujhe dawai ya to rag (nas) ke zariye (intravenous) di gayi ya patthe/muscle mein teeke (intramuscular) ke zariye di gayi. Mujhe ek ya dono aankhon ki palken kholne ya uthane mein mushkil hoti hai. Pichle 4 hafton mein mulk se bahar safar karne ke sawal par jo recorded jawab hai woh literally \"N\" hai; main is \"N\" ka matlab apni taraf se haan ya nahi nahi bana rahi. Mujhe achanak munh kholne mein mushkil hoti hai ya bilkul munh khul nahi pata, ya munh kholte waqt jabray (jaw) mein dard hota hai.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797719902.5093,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":1431,\"stop_reason\":\"end_turn\",\"session_id\":\"6f90ac31-68ff-4c96-b843-94a7a995a4bc\",\"total_cost_usd\":0.0034399,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":559,\"cache_read_input_tokens\":1299,\"output_tokens\":107,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":559,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":107,\"cache_read_input_tokens\":1299,\"cache_creation_input_tokens\":559,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":559},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":107,\"cacheReadInputTokens\":1299,\"cacheCreationInputTokens\":559,\"webSearchRequests\":0,\"costUSD\":0.0034399,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Acute dystonic reactions\\\", \\\"Laryngospasm\\\", \\\"Myasthenia gravis\\\"]}\\n\\nWait \u2014 I must use exact labels. Corrected output:\\n\\n{\\\"diagnoses\\\": [\\\"Acute dystonic reactions\\\", \\\"Larygospasm\\\", \\\"Myasthenia gravis\\\"]}\",\"ttft_ms\":2054,\"type\":\"result\",\"duration_ms\":5811,\"uuid\":\"d3c522ea-6054-426f-956f-280f35e61c1c\",\"ttft_stream_ms\":1494,\"time_to_request_ms\":645,\"time_to_request_phases_ms\":{\"other\":9,\"system_prompt\":2,\"resume_other\":0,\"process_user_input\":3,\"input_attachments\":6,\"input_hooks\":3,\"tool_pool_refresh\":2,\"init_message\":1,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":1,\"autocompact\":0,\"query_setup\":1,\"model_gates\":609,\"tool_schema_build\":1,\"message_normalization\":1,\"client_creation\":2,\"request_build\":3},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":34,\"time_to_request_cpu_ms\":250,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":2,\"cpu_ms\":6,\"major_faults\":0},\"first_content_frame_ms\":1494,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "error",
+  "error": "Extra data: line 3 column 1 (char 82)",
+  "seconds": 6.754525333002675
+}

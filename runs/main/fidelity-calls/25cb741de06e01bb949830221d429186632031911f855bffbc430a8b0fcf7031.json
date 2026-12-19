@@ -1,0 +1,183 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "25cb741de06e01bb949830221d429186632031911f855bffbc430a8b0fcf7031",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:124202\", \"age\": 61, \"sex\": \"F\", \"facts\": [{\"id\": \"E_144\", \"question\": \"Do you have diffuse (widespread) muscle pain?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_41\", \"question\": \"Have you been in contact with a person with similar symptoms in the past 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_48\", \"question\": \"Do you live with 4 or more people?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_50\", \"question\": \"Have you had significantly increased sweating?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"heavy\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"top of the head\", \"cheek(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_97\", \"question\": \"Do you have a sore throat?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 61-year-old woman with widespread muscle pain. My nose is stuffed up or has a clear runny discharge, and I have a cough and a sore throat. I have a fever, either one I felt or one measured with a thermometer. I have also been sweating a lot more than usual. In the past 2 weeks, I was in contact with a person who has similar symptoms. I live with 4 or more people, and I smoke cigarettes. I am seeking care partly because of pain. I describe the pain as heavy, and it is on the top of my head and in my right cheek. When asked how intense it is, my recorded answer is 8. When asked whether it spreads anywhere else, my answer is nowhere. When asked how precisely the pain can be located, my recorded answer is 2. When asked how fast the pain appeared, my recorded answer is 4. When asked whether I traveled out of the country in the last 4 weeks, the recorded answer is the code N, which I am not interpreting.\", \"rewrite2\": \"I am a 61-year-old woman. My muscles ache widely rather than in one spot. I have a stuffy nose or a clear runny nose, a cough, and a sore throat. I have a fever, though it is not specified whether I only feel feverish or measured it with a thermometer. I have also been sweating much more than usual. Within the last 2 weeks, I was around someone with similar symptoms. I live with 4 or more people. I smoke cigarettes. I have pain related to why I am seeking care, and it feels heavy. I feel it at the top of my head and in my right cheek. I rated its intensity as 8. It does not radiate anywhere else. The recorded answer for how precisely the pain is located is 2, and the recorded answer for how fast the pain appeared is 4. When asked whether I had traveled out of the country in the last 4 weeks, the recorded response was the code N, with no further meaning given.\", \"normalized1\": \"Demographics: 61-year-old woman.\\n\\nFindings present:\\n- Widespread muscle pain (diffuse myalgia).\\n- Nasal congestion or clear rhinorrhea (nose stuffed up or clear runny discharge).\\n- Cough.\\n- Sore throat.\\n- Fever (felt or measured with a thermometer).\\n- Excessive sweating (more than usual).\\n- Pain related to the reason for seeking care: character heavy; location top of the head and right cheek; intensity 8; radiation: nowhere (does not spread to another location); precision of location 2; speed of onset 4.\\n\\nExposures and social history:\\n- Present: contact in the past 2 weeks with a person who has similar symptoms.\\n- Present: lives with 4 or more people.\\n- Present: smokes cigarettes.\\n- Travel out of the country in the last 4 weeks: recorded answer is code 'N' (not interpreted; status unknown).\\n\\nUnknown/not mentioned: all other findings.\", \"normalized2\": \"Demographics: Female, 61 years old.\\n\\nPresent findings:\\n- Muscle aches (myalgia): present; widespread/diffuse, not localized to one spot.\\n- Nasal symptoms: present; stuffy nose or clear runny nose (congestion/rhinorrhea).\\n- Cough: present.\\n- Sore throat: present.\\n- Fever: present; either subjective feeling feverish or measured by thermometer (not specified which).\\n- Excessive sweating: present; sweating much more than usual.\\n- Pain related to reason for seeking care: present. Character: heavy. Location: top of head and right cheek. Intensity: 8. Radiation: none (does not radiate elsewhere). Precision of location: 2. Speed of onset: 4.\\n\\nExposures and social history:\\n- Contact with someone with similar symptoms within the last 2 weeks: present.\\n- Lives with 4 or more people: yes.\\n- Smoker: yes, cigarettes.\\n- Travel outside the country in the last 4 weeks: recorded response is the literal code 'N' with no further meaning given; status unclear/unknown.\\n\\nUnknown/not reported: all other findings not mentioned.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909315.105218,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":10074,\"stop_reason\":\"end_turn\",\"session_id\":\"ed3e6bef-c53e-445b-a645-bb140f389832\",\"total_cost_usd\":0.045532,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2963,\"cache_read_input_tokens\":0,\"output_tokens\":1091,\"output_tokens_details\":{\"thinking_tokens\":461},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2963,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1091,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2963,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2963},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1091,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2963,\"webSearchRequests\":0,\"costUSD\":0.045532,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":461,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_144\\\", \\\"E_181\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_41\\\", \\\"E_48\\\", \\\"E_50\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\", \\\"E_91\\\", \\\"E_97\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_144\\\", \\\"E_181\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_41\\\", \\\"E_48\\\", \\\"E_50\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\", \\\"E_91\\\", \\\"E_97\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_41 is phrased as 'was around someone' rather than 'in contact with'. This is a minor wording softening and the meaning is substantively preserved.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_144\\\", \\\"E_181\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_41\\\", \\\"E_48\\\", \\\"E_50\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\", \\\"E_91\\\", \\\"E_97\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_144\\\", \\\"E_181\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_41\\\", \\\"E_48\\\", \\\"E_50\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\", \\\"E_91\\\", \\\"E_97\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}}}\",\"ttft_ms\":5920,\"type\":\"result\",\"duration_ms\":10101,\"uuid\":\"cbddf9b8-873b-47e2-9d63-9be090fd21b3\",\"ttft_stream_ms\":2140,\"time_to_request_ms\":26,\"first_content_frame_ms\":2140,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_144",
+          "E_181",
+          "E_201",
+          "E_204",
+          "E_41",
+          "E_48",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79",
+          "E_91",
+          "E_97"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_144",
+          "E_181",
+          "E_201",
+          "E_204",
+          "E_41",
+          "E_48",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79",
+          "E_91",
+          "E_97"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_41 is phrased as 'was around someone' rather than 'in contact with'. This is a minor wording softening and the meaning is substantively preserved."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_144",
+          "E_181",
+          "E_201",
+          "E_204",
+          "E_41",
+          "E_48",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79",
+          "E_91",
+          "E_97"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_144",
+          "E_181",
+          "E_201",
+          "E_204",
+          "E_41",
+          "E_48",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79",
+          "E_91",
+          "E_97"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2963,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1091,
+    "output_tokens_details": {
+      "thinking_tokens": 461
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2963,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1091,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2963,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2963
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.045532,
+  "seconds": 11.153016166994348
+}

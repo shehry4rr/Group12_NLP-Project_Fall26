@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "a7f8e9117f985d26af42297ecc9de8227dfa0de44e36930055d501100127de85",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a woman, 65 years old. The reason I came in is high blood pressure. I have lesions, redness or problems on my skin that I believe are related to the reason I'm seeking help. The rash is red. Asked 'Do your lesions peel off?', my recorded reply was 'N'. Asked 'Is the rash swollen?', my recorded reply was '1'. It is on my right cheek, my left cheek, and my nose. Asked 'Is the lesion (or are the lesions) larger than 1cm?', my recorded reply was 'Y'. Asked 'How severe is the itching?', my recorded reply was '0'. I had my first period before I turned 12. Asked 'Have you traveled out of the country in the last 4 weeks?', my recorded reply was 'N'. I have painful mouth ulcers or sores. I have had pericarditis before, which is inflammation of the sac that surrounds the heart. I have pain linked to why I'm consulting. It is sensitive and sharp. The pain is in my left ankle, behind my right knee, behind my left knee, the top side of my left wrist, and my left shoulder. Asked 'How intense is the pain?', the answer was 5. Asked whether the pain radiates to another location, the answer was 'nowhere'. Asked 'How precisely is the pain located?', the answer was 9. Asked 'How fast did the pain appear?', the answer was 6. I have significant shortness of breath or difficulty breathing. I smoke cigarettes.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906026.806441,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3221,\"stop_reason\":\"end_turn\",\"session_id\":\"0d1eda8f-290a-439e-bb74-ed6cc92770a3\",\"total_cost_usd\":0.008536,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1183,\"cache_read_input_tokens\":0,\"output_tokens\":380,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1183,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":380,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1183,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1183},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":380,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1183,\"webSearchRequests\":0,\"costUSD\":0.008536,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, 65 years old. Menarche before age 12.\\\\n\\\\nChief complaint: High blood pressure.\\\\n\\\\nFindings present:\\\\n- Skin lesions/rash (patient believes related to reason for visit): red; swollen (recorded reply '1'); larger than 1 cm (Y); locations: right cheek, left cheek, nose; itching severity 0.\\\\n- Painful mouth ulcers or sores.\\\\n- Pain linked to reason for consultation: sensitive and sharp; locations: left ankle, behind right knee, behind left knee, top side of left wrist, left shoulder; intensity 5; radiation: nowhere; precision of location 9; speed of onset 6.\\\\n- Significant shortness of breath or difficulty breathing.\\\\n- Past history of pericarditis (inflammation of the sac surrounding the heart).\\\\n- Smoker (cigarettes).\\\\n\\\\nFindings absent:\\\\n- Lesions peeling off: no (N).\\\\n- Travel out of the country in the last 4 weeks: no (N).\\\\n\\\\nUnknown/not reported: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3248,\"type\":\"result\",\"duration_ms\":3272,\"uuid\":\"8311ac49-e75c-4810-9bdd-45eeede362d9\",\"ttft_stream_ms\":756,\"time_to_request_ms\":56,\"first_content_frame_ms\":757,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, 65 years old. Menarche before age 12.\n\nChief complaint: High blood pressure.\n\nFindings present:\n- Skin lesions/rash (patient believes related to reason for visit): red; swollen (recorded reply '1'); larger than 1 cm (Y); locations: right cheek, left cheek, nose; itching severity 0.\n- Painful mouth ulcers or sores.\n- Pain linked to reason for consultation: sensitive and sharp; locations: left ankle, behind right knee, behind left knee, top side of left wrist, left shoulder; intensity 5; radiation: nowhere; precision of location 9; speed of onset 6.\n- Significant shortness of breath or difficulty breathing.\n- Past history of pericarditis (inflammation of the sac surrounding the heart).\n- Smoker (cigarettes).\n\nFindings absent:\n- Lesions peeling off: no (N).\n- Travel out of the country in the last 4 weeks: no (N).\n\nUnknown/not reported: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1183,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 380,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1183,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 380,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1183,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1183
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008536,
+  "seconds": 4.848459082990303
+}

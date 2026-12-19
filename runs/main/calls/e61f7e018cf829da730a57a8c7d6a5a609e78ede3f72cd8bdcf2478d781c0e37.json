@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "e61f7e018cf829da730a57a8c7d6a5a609e78ede3f72cd8bdcf2478d781c0e37",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a male, age 20. For an ear infection, I'm on an oral antibiotic (taken by mouth) now, or I was recently. My mood has been very unstable, or I've been more irritable, lately. I've got a cough. I'm up to date on my vaccinations. I have pain connected to why I'm seeking care. It feels sensitive and sharp, and it is in both my right ear and my left ear. For the question 'How intense is the pain?', the answer recorded is 8. For 'Does the pain radiate to another location?', the answer is nowhere. For 'How precisely is the pain located?', the answer is 6. For 'How fast did the pain appear?', the answer is 4. For the question about traveling out of the country in the last 4 weeks, the recorded response is the letter N, and what N means is not stated.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906425.057365,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2685,\"stop_reason\":\"end_turn\",\"session_id\":\"b120e1bf-f8e6-44c4-9391-01e62a6489a2\",\"total_cost_usd\":0.00671,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":954,\"cache_read_input_tokens\":0,\"output_tokens\":289,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":954,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":289,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":954,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":954},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":289,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":954,\"webSearchRequests\":0,\"costUSD\":0.00671,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, age 20.\\\\n\\\\nPresent findings:\\\\n- Ear infection: currently taking, or recently took, an oral antibiotic (by mouth).\\\\n- Mood instability / irritability: present; mood has been very unstable or more irritable lately.\\\\n- Cough: present.\\\\n- Pain (reason for seeking care): present. Character: sensitive and sharp. Location: both right ear and left ear. Intensity: 8. Radiation: does not radiate anywhere (nowhere). Precision of location: 6. Speed of onset: 4.\\\\n\\\\nVaccination status: up to date.\\\\n\\\\nUnknown / unclear:\\\\n- Travel out of the country in the last 4 weeks: recorded response is 'N'; the meaning of 'N' is not stated, so status is unknown.\\\\n\\\\nAll other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":2697,\"type\":\"result\",\"duration_ms\":2722,\"uuid\":\"75bf49c2-2447-46a6-a65b-049620179b0f\",\"ttft_stream_ms\":766,\"time_to_request_ms\":36,\"first_content_frame_ms\":767,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, age 20.\n\nPresent findings:\n- Ear infection: currently taking, or recently took, an oral antibiotic (by mouth).\n- Mood instability / irritability: present; mood has been very unstable or more irritable lately.\n- Cough: present.\n- Pain (reason for seeking care): present. Character: sensitive and sharp. Location: both right ear and left ear. Intensity: 8. Radiation: does not radiate anywhere (nowhere). Precision of location: 6. Speed of onset: 4.\n\nVaccination status: up to date.\n\nUnknown / unclear:\n- Travel out of the country in the last 4 weeks: recorded response is 'N'; the meaning of 'N' is not stated, so status is unknown.\n\nAll other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 954,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 289,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 954,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 289,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 954,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 954
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00671,
+  "seconds": 4.112780375013244
+}

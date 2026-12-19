@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "537faf4f8febb0905517cb3bf1914de21b79e8739974806e223fceb1ce2b1a35",
+  "prompt": "Rewrite for clarity in ordinary prose, without a structured medical schema. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a male and my age is recorded as 0. I have heart failure (a condition where the heart does not pump blood well). I have had pneumonia (a lung infection) at some point. I have COPD (chronic obstructive pulmonary disease, a long-term lung disease that makes breathing hard). I have Parkinson's disease (a nerve condition that affects movement). I drink alcohol excessively or have an addiction to alcohol. I have skin lesions, redness or problems that I believe are related to why I am seeking care. The rash is pink. When asked 'Do your lesions peel off?', the recorded answer was 'Y'. When asked 'Is the rash swollen?', the answer was 5. The affected areas are my left buttock, the right side of my back at chest level, and my belly. When asked 'How intense is the pain caused by the rash?', the answer was 3. When asked whether the lesion or lesions are larger than 1 cm, the recorded answer was 'N'. When asked 'How severe is the itching?', the answer was 0. I have recently lost my appetite or get full more quickly than usual. I have new tiredness, a vague general unwell feeling, widespread muscle aches, or a change in my general well-being related to this visit. I have a stuffy nose or a clear runny nose. I had surgery within the last month. I have a cough, and it brings up colored sputum (phlegm) or more than usual. My vaccinations are up to date. My symptoms are more noticeable at night. I have pain that gets worse when I breathe in deeply. I have significant shortness of breath or difficulty breathing. I have had chills or shivers. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was 'N'. I have pain related to my reason for consulting, described as 'a knife stroke'. It is in the right side of my chest and the right side of my back at chest level. When asked 'How intense is the pain?', the answer was 2. When asked if the pain spreads to another location, the answer was nowhere. When asked 'How precisely is the pain located?', the answer was 3. When asked 'How fast did the pain appear?', the answer was 5.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906001.4408069,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3944,\"stop_reason\":\"end_turn\",\"session_id\":\"a3228aa7-f4b7-4756-b10d-55f26389a506\",\"total_cost_usd\":0.011703999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1370,\"cache_read_input_tokens\":0,\"output_tokens\":622,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1370,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":622,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1370,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1370},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":622,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1370,\"webSearchRequests\":0,\"costUSD\":0.011703999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"I am a male, and my age is recorded as 0. I have heart failure, which means my heart does not pump blood well. I have had pneumonia, a lung infection, at some point. I also have COPD (chronic obstructive pulmonary disease), a long-term lung disease that makes breathing hard, and Parkinson's disease, a nerve condition that affects movement. I drink alcohol excessively or have an addiction to alcohol.\\\\n\\\\nI have skin lesions, redness, or other skin problems that I believe are related to why I am seeking care. The rash is pink and is on my left buttock, the right side of my back at chest level, and my belly. When asked whether the lesions peel off, the recorded answer was yes. When asked whether the rash is swollen, the answer was 5. The pain from the rash was rated 3. The lesions are not larger than 1 cm, and the itching was rated 0.\\\\n\\\\nI have recently lost my appetite or feel full more quickly than usual. I have new tiredness, a vague general unwell feeling, widespread muscle aches, or a change in my general well-being related to this visit. I have a stuffy nose or a clear runny nose. I have had chills or shivers. I had surgery within the last month. My vaccinations are up to date, and I did not travel out of the country in the last 4 weeks.\\\\n\\\\nI have a cough that brings up colored sputum (phlegm) or more sputum than usual. I have significant shortness of breath or difficulty breathing. My symptoms are more noticeable at night. I also have pain that gets worse when I breathe in deeply.\\\\n\\\\nThe pain related to my reason for consulting is described as 'a knife stroke.' It is in the right side of my chest and the right side of my back at chest level. Its intensity was rated 2, and it does not spread anywhere else. How precisely the pain is located was rated 3, and how fast it appeared was rated 5.\\\"}\",\"ttft_ms\":3950,\"type\":\"result\",\"duration_ms\":3977,\"uuid\":\"7639d33f-3a6e-4416-b4f3-449cd3b4bdc4\",\"ttft_stream_ms\":715,\"time_to_request_ms\":27,\"first_content_frame_ms\":715,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "I am a male, and my age is recorded as 0. I have heart failure, which means my heart does not pump blood well. I have had pneumonia, a lung infection, at some point. I also have COPD (chronic obstructive pulmonary disease), a long-term lung disease that makes breathing hard, and Parkinson's disease, a nerve condition that affects movement. I drink alcohol excessively or have an addiction to alcohol.\n\nI have skin lesions, redness, or other skin problems that I believe are related to why I am seeking care. The rash is pink and is on my left buttock, the right side of my back at chest level, and my belly. When asked whether the lesions peel off, the recorded answer was yes. When asked whether the rash is swollen, the answer was 5. The pain from the rash was rated 3. The lesions are not larger than 1 cm, and the itching was rated 0.\n\nI have recently lost my appetite or feel full more quickly than usual. I have new tiredness, a vague general unwell feeling, widespread muscle aches, or a change in my general well-being related to this visit. I have a stuffy nose or a clear runny nose. I have had chills or shivers. I had surgery within the last month. My vaccinations are up to date, and I did not travel out of the country in the last 4 weeks.\n\nI have a cough that brings up colored sputum (phlegm) or more sputum than usual. I have significant shortness of breath or difficulty breathing. My symptoms are more noticeable at night. I also have pain that gets worse when I breathe in deeply.\n\nThe pain related to my reason for consulting is described as 'a knife stroke.' It is in the right side of my chest and the right side of my back at chest level. Its intensity was rated 2, and it does not spread anywhere else. How precisely the pain is located was rated 3, and how fast it appeared was rated 5."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1370,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 622,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1370,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 622,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1370,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1370
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.011703999999999999,
+  "seconds": 5.344888750012615
+}

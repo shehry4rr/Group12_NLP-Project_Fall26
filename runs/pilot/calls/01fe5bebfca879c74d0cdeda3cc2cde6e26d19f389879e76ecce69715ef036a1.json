@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "01fe5bebfca879c74d0cdeda3cc2cde6e26d19f389879e76ecce69715ef036a1",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:116925\", \"age\": 52, \"sex\": \"M\", \"facts\": [{\"id\": \"E_10\", \"question\": \"Are you currently taking or have you recently taken anti-inflammatory drugs (NSAIDs)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_106\", \"question\": \"Do you have heart failure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_137\", \"question\": \"Have you ever had surgery to remove lymph nodes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_151\", \"question\": \"Do you have swelling in one or more areas of your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"ankle(L)\", \"lateral side of the foot(R)\", \"thigh(L)\", \"sole(R)\", \"sole(L)\"]}, {\"id\": \"E_158\", \"question\": \"Were you diagnosed with endocrine disease or a hormone dysfunction?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_197\", \"question\": \"Do you have a known kidney problem resulting in an inability to retain proteins?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_22\", \"question\": \"Do you have a known issue with one of your heart valves?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_44\", \"question\": \"Do you take corticosteroids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tugging\", \"heavy\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"ankle(R)\", \"ankle(L)\", \"thigh(L)\", \"dorsal aspect of the foot(R)\", \"sole(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_96\", \"question\": \"Have you gained weight recently?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793881506.983339,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":6281,\"stop_reason\":\"end_turn\",\"session_id\":\"87eabb0d-1781-47e5-a3e7-084f4f011249\",\"total_cost_usd\":0.015852,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1727,\"cache_read_input_tokens\":0,\"output_tokens\":894,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1727,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":894,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1727,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1727},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":894,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1727,\"webSearchRequests\":0,\"costUSD\":0.015852,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"52-year-old male. Reports current or recent NSAID use. Heart failure present. History of lymph node removal surgery. Known heart valve problem. Diagnosed endocrine disease or hormone dysfunction. Known kidney problem causing inability to retain proteins. Takes corticosteroids. Recent weight gain. Swelling present, located at the left ankle, right lateral foot, left thigh, right sole and left sole. Pain present related to the reason for consultation, located at the right ankle, left ankle, left thigh, dorsal right foot and right sole; characterized as tugging, heavy and sharp. Pain intensity answer: 4. Radiation: nowhere. Pain localization precision answer: 5. Speed of pain onset answer: 5. No travel out of the country in the last 4 weeks.\\\",\\\"patient1\\\":\\\"I am a 52-year-old man. I am taking, or recently took, anti-inflammatory drugs (NSAIDs). I have heart failure and a known problem with one of my heart valves. I once had surgery to remove lymph nodes. I have been diagnosed with an endocrine or hormone problem, and I have a known kidney problem that keeps me from retaining proteins. I take corticosteroids and I have gained weight recently. I have swelling in my left ankle, the outer side of my right foot, my left thigh, and the soles of both my right and left feet. I have pain related to why I am seeking care, in my right ankle, left ankle, left thigh, the top of my right foot and the sole of my right foot. It feels tugging, heavy and sharp. When asked how intense the pain is, my answer is 4. It does not radiate anywhere. When asked how precisely it is located, my answer is 5, and when asked how fast it appeared, my answer is 5. I have not traveled out of the country in the last 4 weeks.\\\",\\\"patient2\\\":\\\"Male, 52 years old. I use or recently used NSAID anti-inflammatory medicine, and I also take corticosteroids. My health history includes heart failure, a known heart valve issue, an endocrine or hormone disorder diagnosis, a known kidney problem where the body cannot hold on to proteins, and a past operation to remove lymph nodes. I have put on weight lately. Swelling affects my left ankle, left thigh, the outside of my right foot, and both soles. I also have pain tied to my reason for consulting, felt in both ankles, my left thigh, the upper surface of my right foot and my right sole. The pain is tugging, heavy and sharp. Pain intensity: 4. Does it spread elsewhere: nowhere. Precision of location: 5. Speed of onset: 5. No trips abroad in the past 4 weeks.\\\"}\",\"ttft_ms\":6285,\"type\":\"result\",\"duration_ms\":6309,\"uuid\":\"b763350e-4414-4f92-bc65-c42d51ca79e8\",\"ttft_stream_ms\":717,\"time_to_request_ms\":28,\"first_content_frame_ms\":717,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "52-year-old male. Reports current or recent NSAID use. Heart failure present. History of lymph node removal surgery. Known heart valve problem. Diagnosed endocrine disease or hormone dysfunction. Known kidney problem causing inability to retain proteins. Takes corticosteroids. Recent weight gain. Swelling present, located at the left ankle, right lateral foot, left thigh, right sole and left sole. Pain present related to the reason for consultation, located at the right ankle, left ankle, left thigh, dorsal right foot and right sole; characterized as tugging, heavy and sharp. Pain intensity answer: 4. Radiation: nowhere. Pain localization precision answer: 5. Speed of pain onset answer: 5. No travel out of the country in the last 4 weeks.",
+    "patient1": "I am a 52-year-old man. I am taking, or recently took, anti-inflammatory drugs (NSAIDs). I have heart failure and a known problem with one of my heart valves. I once had surgery to remove lymph nodes. I have been diagnosed with an endocrine or hormone problem, and I have a known kidney problem that keeps me from retaining proteins. I take corticosteroids and I have gained weight recently. I have swelling in my left ankle, the outer side of my right foot, my left thigh, and the soles of both my right and left feet. I have pain related to why I am seeking care, in my right ankle, left ankle, left thigh, the top of my right foot and the sole of my right foot. It feels tugging, heavy and sharp. When asked how intense the pain is, my answer is 4. It does not radiate anywhere. When asked how precisely it is located, my answer is 5, and when asked how fast it appeared, my answer is 5. I have not traveled out of the country in the last 4 weeks.",
+    "patient2": "Male, 52 years old. I use or recently used NSAID anti-inflammatory medicine, and I also take corticosteroids. My health history includes heart failure, a known heart valve issue, an endocrine or hormone disorder diagnosis, a known kidney problem where the body cannot hold on to proteins, and a past operation to remove lymph nodes. I have put on weight lately. Swelling affects my left ankle, left thigh, the outside of my right foot, and both soles. I also have pain tied to my reason for consulting, felt in both ankles, my left thigh, the upper surface of my right foot and my right sole. The pain is tugging, heavy and sharp. Pain intensity: 4. Does it spread elsewhere: nowhere. Precision of location: 5. Speed of onset: 5. No trips abroad in the past 4 weeks."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1727,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 894,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1727,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 894,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1727,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1727
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.015852,
+  "seconds": 7.386663750003208
+}

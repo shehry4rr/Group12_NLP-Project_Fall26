@@ -1,0 +1,164 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "7420e1daaf966e45949e9e345eccc0de75884c3f55bd86c7e674b572f456abf6",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:91563\", \"age\": 48, \"sex\": \"F\", \"facts\": [{\"id\": \"E_128\", \"question\": \"Have you ever felt like you were suffocating for a very short time associated with inability to breathe or speak?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_147\", \"question\": \"Have you been treated in hospital recently for nausea, agitation, intoxication or aggressive behavior and received medication via an intravenous or intramuscular route?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_168\", \"question\": \"Do you have trouble keeping your tongue in your mouth?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_172\", \"question\": \"Do you have a hard time opening/raising one or both eyelids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_180\", \"question\": \"Are you unable to control the direction of your eyes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_192\", \"question\": \"Do you feel that muscle spasms or soreness in your neck are keeping you from turning your head to one side?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_193\", \"question\": \"Do you have annoying muscle spasms in your face, neck or any other part of your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_205\", \"question\": \"Do you suddenly have difficulty or an inability to open your mouth or have jaw pain when opening it?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 48-year-old woman. At some point in my life, I felt like I was suffocating for a very short time, and I could not breathe or speak. I was recently treated in a hospital for nausea, agitation, intoxication, or aggressive behavior, and I received medicine either through a vein or by injection into a muscle. Since then, I have had trouble keeping my tongue in my mouth, and I have a hard time opening or raising one or both of my eyelids. I cannot control the direction my eyes point. Muscle spasms or soreness in my neck keep me from turning my head to one side. I also have annoying muscle spasms in my face, neck, or another part of my body. I suddenly have difficulty opening my mouth, or I have jaw pain when I open it. I am having significant shortness of breath or difficulty breathing. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'.\", \"rewrite2\": \"I am a 48-year-old woman. There was a short time when I felt like I was suffocating, and I could not breathe or speak. Recently I was treated at a hospital for nausea, agitation, intoxication, or aggressive behavior, and the medication was given either through an IV (into a vein) or as a shot into a muscle. Since then, I have had trouble keeping my tongue inside my mouth. It is hard to lift or open one or both of my eyelids, and I cannot control where my eyes point. Spasms or soreness in my neck keep me from turning my head to one side. I also get annoying muscle spasms in my face, neck, or other parts of my body. Suddenly I have trouble opening my mouth, or I cannot open it at all, or my jaw hurts when I open it. I also have significant shortness of breath or difficulty breathing. When asked whether I had traveled out of the country in the last 4 weeks, the answer on record is the literal value 'N'.\", \"normalized1\": \"Demographics: 48-year-old woman.\\n\\nPresent findings:\\n- Difficulty keeping tongue in mouth (present).\\n- Difficulty opening or raising one or both eyelids (present).\\n- Cannot control direction of eyes (present).\\n- Neck muscle spasms or soreness preventing turning head to one side (present).\\n- Annoying muscle spasms in face, neck or another body part (present).\\n- Sudden difficulty or inability to open mouth, or jaw pain on opening mouth (present).\\n- Significant shortness of breath or difficulty breathing (present).\\n\\nHistory:\\n- At some point in life, felt like suffocating for a very short time, unable to breathe or speak (present, past episode, timing unspecified).\\n- Recently treated in a hospital for nausea, agitation, intoxication or aggressive behavior, with medicine given intravenously or by intramuscular injection (present, recent).\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown: All other findings not mentioned remain unknown.\", \"normalized2\": \"Demographics: Female, 48 years old.\\n\\nFindings present:\\n- Episode of feeling suffocated for a very short while, with inability to breathe or speak (reported as having occurred).\\n- Recent hospital treatment for nausea, agitation, intoxication or aggressive behavior, with medication given either intravenously (into a vein) or by intramuscular injection (shot into a muscle).\\n- Difficulty keeping tongue inside the mouth.\\n- Difficulty lifting or opening one or both eyelids.\\n- Inability to control where the eyes point.\\n- Neck spasms or soreness preventing turning the head to one side.\\n- Bothersome muscle spasms in the face, neck or elsewhere in the body.\\n- Sudden trouble opening the mouth, or inability to open it, or jaw pain when opening it.\\n- Significant shortness of breath or difficulty breathing.\\n\\nTravel: Asked about travel outside the country in the last 4 weeks, the answer on record is the literal value 'N'.\\n\\nFindings absent: None explicitly stated.\\n\\nUnknown: All other findings not mentioned remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909652.073311,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":17544,\"stop_reason\":\"end_turn\",\"session_id\":\"973324de-1d58-445f-94bf-4dadf00d02c8\",\"total_cost_usd\":0.058912,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2798,\"cache_read_input_tokens\":0,\"output_tokens\":1826,\"output_tokens_details\":{\"thinking_tokens\":1069},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2798,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1826,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2798,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2798},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1826,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2798,\"webSearchRequests\":0,\"costUSD\":0.058912,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1069,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_128\\\", \\\"E_147\\\", \\\"E_172\\\", \\\"E_180\\\", \\\"E_192\\\", \\\"E_193\\\", \\\"E_204\\\", \\\"E_66\\\"], \\\"changed_ids\\\": [\\\"E_168\\\", \\\"E_205\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_168: 'Since then' adds an unsupported timing link that places tongue difficulty after the recent hospital treatment (E_147). The source states no temporal or causal relation. The present-perfect clause scopes only the tongue finding, so E_172 is not affected.\\\", \\\"E_205: 'inability to open the mouth' is omitted. Only 'difficulty opening' or 'jaw pain' is kept, which narrows the source OR disjunction.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_147\\\", \\\"E_172\\\", \\\"E_180\\\", \\\"E_192\\\", \\\"E_193\\\", \\\"E_204\\\", \\\"E_205\\\", \\\"E_66\\\"], \\\"changed_ids\\\": [\\\"E_128\\\", \\\"E_168\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_128: 'very short time' is weakened to 'short time', which loses the duration qualifier.\\\", \\\"E_168: 'Since then' adds an unsupported timing link that places tongue difficulty after the recent hospital treatment (E_147). The source states no temporal or causal relation.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_128\\\", \\\"E_147\\\", \\\"E_168\\\", \\\"E_172\\\", \\\"E_180\\\", \\\"E_192\\\", \\\"E_193\\\", \\\"E_205\\\", \\\"E_66\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented categorical code 'N' is interpreted as 'absent' and listed under Absent findings. The meaning of the code is not documented in the source, so this is an inferred interpretation. The literal 'N' is also kept.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_128\\\", \\\"E_147\\\", \\\"E_168\\\", \\\"E_172\\\", \\\"E_180\\\", \\\"E_192\\\", \\\"E_193\\\", \\\"E_204\\\", \\\"E_205\\\", \\\"E_66\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}}}\",\"ttft_ms\":11883,\"type\":\"result\",\"duration_ms\":17578,\"uuid\":\"66afd327-fabf-475a-88c4-83193195874d\",\"ttft_stream_ms\":1861,\"time_to_request_ms\":32,\"first_content_frame_ms\":1861,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_128",
+          "E_147",
+          "E_172",
+          "E_180",
+          "E_192",
+          "E_193",
+          "E_204",
+          "E_66"
+        ],
+        "changed_ids": [
+          "E_168",
+          "E_205"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_168: 'Since then' adds an unsupported timing link that places tongue difficulty after the recent hospital treatment (E_147). The source states no temporal or causal relation. The present-perfect clause scopes only the tongue finding, so E_172 is not affected.",
+          "E_205: 'inability to open the mouth' is omitted. Only 'difficulty opening' or 'jaw pain' is kept, which narrows the source OR disjunction."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_147",
+          "E_172",
+          "E_180",
+          "E_192",
+          "E_193",
+          "E_204",
+          "E_205",
+          "E_66"
+        ],
+        "changed_ids": [
+          "E_128",
+          "E_168"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_128: 'very short time' is weakened to 'short time', which loses the duration qualifier.",
+          "E_168: 'Since then' adds an unsupported timing link that places tongue difficulty after the recent hospital treatment (E_147). The source states no temporal or causal relation."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_128",
+          "E_147",
+          "E_168",
+          "E_172",
+          "E_180",
+          "E_192",
+          "E_193",
+          "E_205",
+          "E_66"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented categorical code 'N' is interpreted as 'absent' and listed under Absent findings. The meaning of the code is not documented in the source, so this is an inferred interpretation. The literal 'N' is also kept."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_128",
+          "E_147",
+          "E_168",
+          "E_172",
+          "E_180",
+          "E_192",
+          "E_193",
+          "E_204",
+          "E_205",
+          "E_66"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2798,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1826,
+    "output_tokens_details": {
+      "thinking_tokens": 1069
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2798,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1826,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2798,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2798
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.058912,
+  "seconds": 18.598387499994715
+}

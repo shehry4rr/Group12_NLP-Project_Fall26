@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "e6999deb4b0abf0e0f91c0b4505c3dde2bb4e17910e411431e6287ef0f1f1c11",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 62-year-old woman. I feel nauseous or like I might vomit. I have been losing weight without trying or I have lost my appetite. I have new tiredness, a vague general feeling of being unwell, widespread muscle aches, or a change in my overall well-being related to why I am being seen today. I have had diarrhea or I am going to the toilet for stools more often. I have significant shortness of breath or difficulty breathing. I have swollen or painful lymph nodes (the small glands in the body that can swell). I have pain related to why I am seeking care, and it feels sensitive, like a cramp, and exhausting. I feel the pain in the neck (the spine in the neck), the top of my head, my forehead, the back of my head, and the upper middle belly. When asked how intense the pain is, the answer recorded was 4. When asked whether the pain radiates to another location, the answer was nowhere. When asked how precisely the pain is located, the answer was 3. When asked how fast the pain appeared, the answer was 2. When asked where the swelling is located, the answer was nowhere, which is just the recorded response and does not by itself show that I have swelling. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was the code N, and its meaning is not explained.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906491.9184809,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3465,\"stop_reason\":\"end_turn\",\"session_id\":\"c5c5d3d9-d390-460a-99b0-d8ae902aa64b\",\"total_cost_usd\":0.009346,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1108,\"cache_read_input_tokens\":0,\"output_tokens\":491,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1108,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":491,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1108,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1108},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":491,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1108,\"webSearchRequests\":0,\"costUSD\":0.009346,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 62-year-old woman.\\\\n\\\\nPresent findings:\\\\n- Nausea or feeling like vomiting: present.\\\\n- Unintentional weight loss or loss of appetite: present.\\\\n- New tiredness, vague general feeling of being unwell, widespread muscle aches, or change in overall well-being related to the reason for the visit: present.\\\\n- Diarrhea or increased frequency of stools: present.\\\\n- Significant shortness of breath or difficulty breathing: present.\\\\n- Swollen or painful lymph nodes: present.\\\\n- Pain related to the reason for seeking care: present.\\\\n  - Character: sensitive, like a cramp, and exhausting.\\\\n  - Locations: neck (cervical spine), top of head, forehead, back of head, upper middle belly (epigastric region).\\\\n  - Intensity: recorded answer 4.\\\\n  - Radiation: recorded answer was nowhere (no radiation to another location).\\\\n  - Precision of localization: recorded answer 3.\\\\n  - Speed of onset: recorded answer 2.\\\\n\\\\nSwelling: the answer to where the swelling is located was recorded as nowhere. This is only the recorded response and does not by itself indicate swelling is present; swelling status is unknown.\\\\n\\\\nTravel: the answer to travel out of the country in the last 4 weeks was recorded as code N, with its meaning not explained; travel status is unknown.\\\\n\\\\nUnknown: all findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3515,\"type\":\"result\",\"duration_ms\":3538,\"uuid\":\"36c3ab65-aa8e-479e-b5a9-7359c0fad4ce\",\"ttft_stream_ms\":762,\"time_to_request_ms\":69,\"first_content_frame_ms\":762,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 62-year-old woman.\n\nPresent findings:\n- Nausea or feeling like vomiting: present.\n- Unintentional weight loss or loss of appetite: present.\n- New tiredness, vague general feeling of being unwell, widespread muscle aches, or change in overall well-being related to the reason for the visit: present.\n- Diarrhea or increased frequency of stools: present.\n- Significant shortness of breath or difficulty breathing: present.\n- Swollen or painful lymph nodes: present.\n- Pain related to the reason for seeking care: present.\n  - Character: sensitive, like a cramp, and exhausting.\n  - Locations: neck (cervical spine), top of head, forehead, back of head, upper middle belly (epigastric region).\n  - Intensity: recorded answer 4.\n  - Radiation: recorded answer was nowhere (no radiation to another location).\n  - Precision of localization: recorded answer 3.\n  - Speed of onset: recorded answer 2.\n\nSwelling: the answer to where the swelling is located was recorded as nowhere. This is only the recorded response and does not by itself indicate swelling is present; swelling status is unknown.\n\nTravel: the answer to travel out of the country in the last 4 weeks was recorded as code N, with its meaning not explained; travel status is unknown.\n\nUnknown: all findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1108,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 491,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1108,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 491,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1108,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1108
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009346,
+  "seconds": 4.852209832999506
+}

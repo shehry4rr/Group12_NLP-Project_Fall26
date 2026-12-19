@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "b6c4292752627a9d2048d993ea7ed4fcbbaf4026db2809ae25e486367eff7c4d",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 33-year-old woman. I have muscle pain all over my body, a stuffy nose or a clear runny nose, a cough, a fever (either felt or measured with a thermometer), and a sore throat. In the past 2 weeks I have been in contact with a person who has similar symptoms. I attend or work in a daycare. I have pain related to the reason I am seeking care. When asked whether I traveled out of the country in the last 4 weeks, the recorded answer was the code 'N'. I describe the pain as heavy. I feel it at the top of my head, my forehead, my left cheek, my right temple (side of the forehead near the eye), and my left temple. When asked how intense the pain is, the answer was 5. When asked whether the pain spreads to another location, the answer was nowhere. When asked how precisely the pain is located, the answer was 6. When asked how fast the pain appeared, the answer was 2.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906433.912457,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2680,\"stop_reason\":\"end_turn\",\"session_id\":\"75c35b2b-baf4-41da-bdac-ebb77b6bb590\",\"total_cost_usd\":0.0075520000000000006,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":987,\"cache_read_input_tokens\":0,\"output_tokens\":360,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":987,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":360,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":987,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":987},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":360,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":987,\"webSearchRequests\":0,\"costUSD\":0.0075520000000000006,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 33-year-old woman.\\\\n\\\\nPresent findings:\\\\n- Diffuse muscle pain (all over the body): present.\\\\n- Nasal symptoms (stuffy nose or clear runny nose): present.\\\\n- Cough: present.\\\\n- Fever (felt or measured with a thermometer): present.\\\\n- Sore throat: present.\\\\n- Contact with a person with similar symptoms in the past 2 weeks: present.\\\\n- Attends or works in a daycare: present.\\\\n- Pain related to the reason for seeking care: present.\\\\n  - Character: heavy.\\\\n  - Locations: top of the head, forehead, left cheek, right temple (side of forehead near the eye), left temple.\\\\n  - Intensity: 5.\\\\n  - Radiation to another location: none (nowhere).\\\\n  - Precision of location: 6.\\\\n  - Speed of onset: 2.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer code 'N').\\\\n\\\\nUnknown: All findings not mentioned are unknown.\\\"}\",\"ttft_ms\":2709,\"type\":\"result\",\"duration_ms\":2727,\"uuid\":\"19262af3-a4c1-4b7b-9311-91a3a56916ea\",\"ttft_stream_ms\":789,\"time_to_request_ms\":55,\"first_content_frame_ms\":789,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 33-year-old woman.\n\nPresent findings:\n- Diffuse muscle pain (all over the body): present.\n- Nasal symptoms (stuffy nose or clear runny nose): present.\n- Cough: present.\n- Fever (felt or measured with a thermometer): present.\n- Sore throat: present.\n- Contact with a person with similar symptoms in the past 2 weeks: present.\n- Attends or works in a daycare: present.\n- Pain related to the reason for seeking care: present.\n  - Character: heavy.\n  - Locations: top of the head, forehead, left cheek, right temple (side of forehead near the eye), left temple.\n  - Intensity: 5.\n  - Radiation to another location: none (nowhere).\n  - Precision of location: 6.\n  - Speed of onset: 2.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (recorded answer code 'N').\n\nUnknown: All findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 987,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 360,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 987,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 360,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 987,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 987
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.0075520000000000006,
+  "seconds": 5.686729374996503
+}

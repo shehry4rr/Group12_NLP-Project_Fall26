@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "170fde4f0b55d904fe9137f11c7071f9455d4728f2aedde4b11691bf4d809098",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 61-year-old man. I have high blood pressure or I take medicine for high blood pressure, one or the other. I have heart failure, meaning my heart does not pump as well as it should. I have swelling in my right calf (back of the lower leg), my left calf, and my left shin bone area. Related to why I am being seen today, I have noticed new tiredness, a vague general feeling of discomfort, aches in muscles all over, or a change in how I feel overall. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was \"N\". My symptoms get worse when I am physically active and get better when I rest. I have pain related to why I am seeking care, and it feels like tugging. I feel it in my right ankle, left ankle, right side of the chest, left side of the chest, and left breast. When asked how intense the pain is, the answer was 8. The pain spreads to the front of my right upper arm, the front of my left upper arm, the back of my right upper arm, the back of my left upper arm, and my right shoulder. When asked how precisely the pain is located, the answer was 4. When asked how fast the pain appeared, the answer was 7. I have significant shortness of breath or trouble breathing. I have episodes of choking or breathlessness that wake me up at night. I am currently on dialysis, a medical treatment that filters waste from the blood.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905913.006921,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3707,\"stop_reason\":\"end_turn\",\"session_id\":\"49248842-957b-4545-a423-16dd47d1f42f\",\"total_cost_usd\":0.009984,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1130,\"cache_read_input_tokens\":0,\"output_tokens\":546,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1130,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":546,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1130,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1130},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":546,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1130,\"webSearchRequests\":0,\"costUSD\":0.009984,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 61-year-old male.\\\\n\\\\nHistory/comorbidities:\\\\n- Hypertension, or taking medication for hypertension (patient stated one or the other; exact status uncertain): present.\\\\n- Heart failure (heart does not pump as well as it should): present.\\\\n- Currently on dialysis: present.\\\\n\\\\nTravel:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nSymptoms/findings:\\\\n- Swelling (edema): present in right calf (back of lower leg), left calf, and left shin bone area.\\\\n- New tiredness, vague general discomfort (malaise), diffuse muscle aches (myalgias), or change in overall feeling related to the reason for visit: present.\\\\n- Symptoms worsen with physical activity and improve with rest: present.\\\\n- Pain related to reason for visit: present.\\\\n  - Character: tugging.\\\\n  - Locations: right ankle, left ankle, right side of chest, left side of chest, left breast.\\\\n  - Intensity: 8 (scale not specified).\\\\n  - Radiation: front of right upper arm, front of left upper arm, back of right upper arm, back of left upper arm, right shoulder.\\\\n  - Precision of localization: 4 (scale not specified).\\\\n  - Speed of onset: 7 (scale not specified).\\\\n- Significant shortness of breath/trouble breathing (dyspnea): present.\\\\n- Episodes of choking or breathlessness that wake the patient at night (paroxysmal nocturnal dyspnea): present.\\\\n\\\\nUnknown/not mentioned: all other findings remain unknown.\\\"}\",\"ttft_ms\":3721,\"type\":\"result\",\"duration_ms\":3760,\"uuid\":\"493147ed-a5ff-4c2a-b9a5-6ad842ce9121\",\"ttft_stream_ms\":744,\"time_to_request_ms\":49,\"first_content_frame_ms\":745,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 61-year-old male.\n\nHistory/comorbidities:\n- Hypertension, or taking medication for hypertension (patient stated one or the other; exact status uncertain): present.\n- Heart failure (heart does not pump as well as it should): present.\n- Currently on dialysis: present.\n\nTravel:\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\n\nSymptoms/findings:\n- Swelling (edema): present in right calf (back of lower leg), left calf, and left shin bone area.\n- New tiredness, vague general discomfort (malaise), diffuse muscle aches (myalgias), or change in overall feeling related to the reason for visit: present.\n- Symptoms worsen with physical activity and improve with rest: present.\n- Pain related to reason for visit: present.\n  - Character: tugging.\n  - Locations: right ankle, left ankle, right side of chest, left side of chest, left breast.\n  - Intensity: 8 (scale not specified).\n  - Radiation: front of right upper arm, front of left upper arm, back of right upper arm, back of left upper arm, right shoulder.\n  - Precision of localization: 4 (scale not specified).\n  - Speed of onset: 7 (scale not specified).\n- Significant shortness of breath/trouble breathing (dyspnea): present.\n- Episodes of choking or breathlessness that wake the patient at night (paroxysmal nocturnal dyspnea): present.\n\nUnknown/not mentioned: all other findings remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1130,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 546,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1130,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 546,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1130,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1130
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009984,
+  "seconds": 5.167169332999038
+}

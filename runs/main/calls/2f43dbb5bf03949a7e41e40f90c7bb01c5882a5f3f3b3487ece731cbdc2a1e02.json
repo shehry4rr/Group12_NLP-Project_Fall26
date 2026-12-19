@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "2f43dbb5bf03949a7e41e40f90c7bb01c5882a5f3f3b3487ece731cbdc2a1e02",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a woman, 85 years old. My kidneys have chronic failure, meaning they have not been working well over a long time. My poop has recently been black like coal, and I have also seen light red blood or blood clots in my stool. I take a new kind of blood-thinning pill, a new oral anticoagulant (NOAC). Asked if I had been outside the country in the past 4 weeks, the recorded answer was 'N'. I have been told at some point that I had anemia (not enough healthy red blood cells), and relatives in my family have been diagnosed with anemia as well. I have pain connected to why I am seeking help. The pain feels exhausting. I feel it in my forehead and in my right temple (the right side of my head next to the eye). For 'How intense is the pain?' the answer was 5. For 'Does the pain radiate to another location?' the answer was nowhere. For 'How precisely is the pain located?' the answer was 3. For 'How fast did the pain appear?' the answer was 1. My diet is poor. I feel a bit dizzy or lightheaded. I feel lightheaded and dizzy, or like I might faint. I am always worn out, or my sleep does not refresh me.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906229.864693,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3773,\"stop_reason\":\"end_turn\",\"session_id\":\"799b05c5-4083-4f0e-9951-30c3cb78a60d\",\"total_cost_usd\":0.009672,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1077,\"cache_read_input_tokens\":0,\"output_tokens\":536,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1077,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":536,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1077,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1077},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":536,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1077,\"webSearchRequests\":0,\"costUSD\":0.009672,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"DEMOGRAPHICS: Female, 85 years old.\\\\n\\\\nPRESENT FINDINGS:\\\\n- Chronic kidney failure (kidneys not working well over a long time): present.\\\\n- Black stool, coal-black (recent): present.\\\\n- Light red blood or blood clots in stool: present.\\\\n- Current use of a new oral anticoagulant (NOAC; blood-thinning pill): present.\\\\n- Prior anemia (told at some point she had anemia, not enough healthy red blood cells): present.\\\\n- Family history of anemia (relatives diagnosed): present.\\\\n- Pain related to reason for seeking help: present.\\\\n  - Character: exhausting.\\\\n  - Location: forehead and right temple (right side of head next to the eye).\\\\n  - Intensity (How intense is the pain?): 5.\\\\n  - Radiation (Does the pain radiate to another location?): nowhere.\\\\n  - Precision of location (How precisely is the pain located?): 3.\\\\n  - Speed of onset (How fast did the pain appear?): 1.\\\\n- Poor diet: present.\\\\n- Mild dizziness or lightheadedness (a bit dizzy or lightheaded): present.\\\\n- Feeling lightheaded and dizzy, or like might faint: present.\\\\n- Persistent fatigue; always worn out or sleep not refreshing: present.\\\\n\\\\nABSENT FINDINGS:\\\\n- Travel outside the country in the past 4 weeks: absent (recorded answer 'N').\\\\n\\\\nUNKNOWN/NOT MENTIONED: All other findings are not mentioned and remain unknown.\\\"}\",\"ttft_ms\":3781,\"type\":\"result\",\"duration_ms\":3795,\"uuid\":\"1ff2e59f-3d4e-4e07-9577-97533d786d0e\",\"ttft_stream_ms\":675,\"time_to_request_ms\":25,\"first_content_frame_ms\":675,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "DEMOGRAPHICS: Female, 85 years old.\n\nPRESENT FINDINGS:\n- Chronic kidney failure (kidneys not working well over a long time): present.\n- Black stool, coal-black (recent): present.\n- Light red blood or blood clots in stool: present.\n- Current use of a new oral anticoagulant (NOAC; blood-thinning pill): present.\n- Prior anemia (told at some point she had anemia, not enough healthy red blood cells): present.\n- Family history of anemia (relatives diagnosed): present.\n- Pain related to reason for seeking help: present.\n  - Character: exhausting.\n  - Location: forehead and right temple (right side of head next to the eye).\n  - Intensity (How intense is the pain?): 5.\n  - Radiation (Does the pain radiate to another location?): nowhere.\n  - Precision of location (How precisely is the pain located?): 3.\n  - Speed of onset (How fast did the pain appear?): 1.\n- Poor diet: present.\n- Mild dizziness or lightheadedness (a bit dizzy or lightheaded): present.\n- Feeling lightheaded and dizzy, or like might faint: present.\n- Persistent fatigue; always worn out or sleep not refreshing: present.\n\nABSENT FINDINGS:\n- Travel outside the country in the past 4 weeks: absent (recorded answer 'N').\n\nUNKNOWN/NOT MENTIONED: All other findings are not mentioned and remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1077,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 536,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1077,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 536,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1077,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1077
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009672,
+  "seconds": 5.13046333300008
+}

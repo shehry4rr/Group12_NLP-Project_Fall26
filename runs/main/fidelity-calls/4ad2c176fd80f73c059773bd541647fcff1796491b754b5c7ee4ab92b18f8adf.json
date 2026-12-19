@@ -1,0 +1,152 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "4ad2c176fd80f73c059773bd541647fcff1796491b754b5c7ee4ab92b18f8adf",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:20172\", \"age\": 55, \"sex\": \"F\", \"facts\": [{\"id\": \"E_101\", \"question\": \"Have you been hospitalized for an asthma attack in the past year?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_119\", \"question\": \"Have you been diagnosed with chronic sinusitis?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_214\", \"question\": \"Have you noticed a wheezing sound when you exhale?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_222\", \"question\": \"Are you exposed to secondhand cigarette smoke on a daily basis?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_226\", \"question\": \"Are you more likely to develop common allergies than the general population?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 55-year-old woman. Within the past year I was hospitalized for an asthma attack. I have been diagnosed with chronic sinusitis, which is long-lasting inflammation of the sinuses, the air spaces in the face around the nose. I have asthma, or at some point in the past I have used a bronchodilator, an inhaler-type medicine that opens the airways. I have a cough, and I hear a wheezing sound when I breathe out. I have significant shortness of breath or trouble breathing. I am around other people's cigarette smoke every day, and I am more likely than most people to get common allergies. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was the letter 'N'.\", \"normalized1\": \"Demographics: 55-year-old female.\\n\\nFindings (present): Hospitalization for asthma attack within the past year; chronic sinusitis (long-lasting inflammation of the sinuses) diagnosed; asthma or past bronchodilator use; cough; wheezing on exhalation; daily exposure to other people's cigarette smoke (secondhand smoke); increased susceptibility to common allergies compared with most people; significant shortness of breath or trouble breathing.\\n\\nFindings (absent): Travel out of the country in the last 4 weeks (recorded answer 'N').\\n\\nUnknown: All other findings not mentioned remain unknown.\", \"rewrite2\": \"I am a 55-year-old woman. Within the last year, I was admitted to the hospital because of an asthma attack. A doctor has diagnosed me with chronic sinusitis, which is ongoing swelling and irritation of the sinuses, the hollow spaces in the face near the nose. Either I currently have asthma, or I have needed a bronchodilator (a medicine that opens the breathing tubes) in the past. I have a cough, and I hear a wheezing sound when I breathe out. I am exposed to secondhand cigarette smoke, meaning smoke from other people's cigarettes, every day. Compared with people in general, I am more prone to common allergies. I am having significant shortness of breath or difficulty breathing. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was the literal code 'N'.\", \"normalized2\": \"Demographics: Female, 55 years old.\\n\\nFindings:\\n- Hospital admission for asthma attack within the last year: present.\\n- Chronic sinusitis (ongoing swelling and irritation of the sinuses), diagnosed by a doctor: present.\\n- Current asthma or past need for a bronchodilator: present (stated as either current asthma or past bronchodilator need; which one is not specified).\\n- Cough: present.\\n- Wheezing on exhalation: present.\\n- Daily exposure to secondhand cigarette smoke: present.\\n- Greater tendency than people in general to develop common allergies: present.\\n- Shortness of breath or difficulty breathing, significant: present.\\n- Travel outside the country in the last 4 weeks: recorded response was the literal code 'N' (not interpreted further; status unknown).\\n\\nAll other findings not mentioned: unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909615.63606,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":8693,\"stop_reason\":\"end_turn\",\"session_id\":\"10d88c80-c012-4d2d-a8a4-62787a197c2b\",\"total_cost_usd\":0.037040000000000003,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2329,\"cache_read_input_tokens\":0,\"output_tokens\":920,\"output_tokens_details\":{\"thinking_tokens\":464},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2329,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":920,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2329,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2329},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":920,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2329,\"webSearchRequests\":0,\"costUSD\":0.037040000000000003,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":464,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_101\\\",\\\"E_119\\\",\\\"E_124\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_214\\\",\\\"E_222\\\",\\\"E_226\\\",\\\"E_66\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_101\\\",\\\"E_119\\\",\\\"E_124\\\",\\\"E_201\\\",\\\"E_214\\\",\\\"E_222\\\",\\\"E_226\\\",\\\"E_66\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the source value is the undocumented categorical code ['N']. The text lists it under 'Findings (absent)', which infers that N means No/absent. The literal 'N' is quoted, but classifying it as absent is an unsupported interpretation.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_101\\\",\\\"E_119\\\",\\\"E_124\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_214\\\",\\\"E_222\\\",\\\"E_226\\\",\\\"E_66\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_101\\\",\\\"E_119\\\",\\\"E_124\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_214\\\",\\\"E_222\\\",\\\"E_226\\\",\\\"E_66\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]}}}\",\"ttft_ms\":5699,\"type\":\"result\",\"duration_ms\":8736,\"uuid\":\"36ca3e63-5c1f-43ce-b729-e35d56f3555a\",\"ttft_stream_ms\":1770,\"time_to_request_ms\":46,\"first_content_frame_ms\":1771,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_101",
+          "E_119",
+          "E_124",
+          "E_201",
+          "E_204",
+          "E_214",
+          "E_222",
+          "E_226",
+          "E_66"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_101",
+          "E_119",
+          "E_124",
+          "E_201",
+          "E_214",
+          "E_222",
+          "E_226",
+          "E_66"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the source value is the undocumented categorical code ['N']. The text lists it under 'Findings (absent)', which infers that N means No/absent. The literal 'N' is quoted, but classifying it as absent is an unsupported interpretation."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_101",
+          "E_119",
+          "E_124",
+          "E_201",
+          "E_204",
+          "E_214",
+          "E_222",
+          "E_226",
+          "E_66"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_101",
+          "E_119",
+          "E_124",
+          "E_201",
+          "E_204",
+          "E_214",
+          "E_222",
+          "E_226",
+          "E_66"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2329,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 920,
+    "output_tokens_details": {
+      "thinking_tokens": 464
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2329,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 920,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2329,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2329
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.037040000000000003,
+  "seconds": 9.98013016700861
+}

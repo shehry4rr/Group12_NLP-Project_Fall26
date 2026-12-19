@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "91c83e7ce6484c529983f5d32fddfc06493ad9897cc1045ad7a0a1c45f24869d",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a 19-year-old guy. I have sores, spots or marks on my skin (what doctors call lesions), redness or other skin problems that I think are linked to what I'm being seen for. The rash is a pale color. For the question 'Do your lesions peel off?', my recorded response was the letter N, which isn't explained. For 'Is the rash swollen?', my answer was 3, with no scale given. The rash area is in the lower right part of my abdomen, the hollow next to the right hip bone (right iliac fossa). For 'How intense is the pain caused by the rash?', my answer was 2. For 'Is the lesion (or are the lesions) larger than 1cm?', my recorded response was the letter Y, which isn't explained. For 'How severe is the itching?', my answer was 0. I get intense coughing fits. For 'Have you traveled out of the country in the last 4 weeks?', my recorded response was the letter N, which isn't explained. I have pain related to my reason for seeking care, and it feels heavy. It is in the lower right abdomen by the hip bone, my right hip, my left hip, my right testicle and my left testicle. For 'How intense is the pain?', my answer was 5. When asked whether the pain spreads to another location, the answer was nowhere. For 'How precisely is the pain located?', my answer was 5. For 'How fast did the pain appear?', my answer was 7. I weigh significantly more than other people my height.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906334.511293,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3966,\"stop_reason\":\"end_turn\",\"session_id\":\"deef5323-3242-46d6-b5d0-22b0680cd57f\",\"total_cost_usd\":0.00919,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1164,\"cache_read_input_tokens\":0,\"output_tokens\":453,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1164,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":453,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1164,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1164},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":453,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1164,\"webSearchRequests\":0,\"costUSD\":0.00919,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 19-year-old male.\\\\n\\\\nSkin findings (present): Patient reports skin lesions/redness/skin problems that he believes are linked to the reason for being seen. Rash color: pale. Rash location: lower right abdomen, right iliac fossa. Rash swelling: recorded answer 3 (no scale given). Pain from rash intensity: 2 (scale not specified). Itching severity: 0 (scale not specified). Lesions larger than 1 cm: recorded response 'Y' (not explained in the source). Lesions peel off: recorded response 'N' (not explained in the source).\\\\n\\\\nPain (present): Pain related to the reason for seeking care, described as heavy. Locations: lower right abdomen, right hip, left hip, right testicle, left testicle. Pain intensity: 5. Pain radiation: does not spread to another location (radiates nowhere). Pain precisely located: 5. Pain onset speed: 7. (Scales not specified for these numeric answers.)\\\\n\\\\nRespiratory (present): Intense coughing fits.\\\\n\\\\nTravel: Traveled out of the country in the last 4 weeks: recorded response 'N' (not explained in the source).\\\\n\\\\nBody habitus: Weighs significantly more than other people of the same height (reported).\\\\n\\\\nUnknown/not mentioned: All other findings are unknown.\\\"}\",\"ttft_ms\":3970,\"type\":\"result\",\"duration_ms\":3999,\"uuid\":\"0c296261-9cf2-4286-bc10-3ac99b6a797f\",\"ttft_stream_ms\":1072,\"time_to_request_ms\":29,\"first_content_frame_ms\":1072,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 19-year-old male.\n\nSkin findings (present): Patient reports skin lesions/redness/skin problems that he believes are linked to the reason for being seen. Rash color: pale. Rash location: lower right abdomen, right iliac fossa. Rash swelling: recorded answer 3 (no scale given). Pain from rash intensity: 2 (scale not specified). Itching severity: 0 (scale not specified). Lesions larger than 1 cm: recorded response 'Y' (not explained in the source). Lesions peel off: recorded response 'N' (not explained in the source).\n\nPain (present): Pain related to the reason for seeking care, described as heavy. Locations: lower right abdomen, right hip, left hip, right testicle, left testicle. Pain intensity: 5. Pain radiation: does not spread to another location (radiates nowhere). Pain precisely located: 5. Pain onset speed: 7. (Scales not specified for these numeric answers.)\n\nRespiratory (present): Intense coughing fits.\n\nTravel: Traveled out of the country in the last 4 weeks: recorded response 'N' (not explained in the source).\n\nBody habitus: Weighs significantly more than other people of the same height (reported).\n\nUnknown/not mentioned: All other findings are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1164,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 453,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1164,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 453,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1164,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1164
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00919,
+  "seconds": 5.392881374995341
+}

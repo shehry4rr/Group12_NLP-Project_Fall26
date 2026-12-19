@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "65898c9e4795c951e23da7659f849159125cfb4f614b7b9008e5e2935542d7d7",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 49 years old. I have skin problems such as lesions or redness that I think are connected to why I'm seeing someone. The rash looks pale. If asked whether my lesions peel off, the answer on record is N. If asked whether the rash is swollen, the answer on record is 4. The affected spots are the lower gum, the right side of the large outer folds of skin of the genital area (labia majora), the right bottom lip, the right upper lip, and 'palace', which is the word written down and its meaning is unclear. For 'How intense is the pain caused by the rash?' the answer is 6. For 'Is the lesion (or are the lesions) larger than 1cm?' the answer is Y. For 'How severe is the itching?' the answer is 0. I have muscle pain all over my body. For 'Have you traveled out of the country in the last 4 weeks?' the answer is N. I have had a sexually transmitted infection at some point. I've been sweating a great deal more than usual. I have diarrhea or I'm going to the toilet for stool more often. I have pain linked to my reason for consulting, and it feels exhausting. I feel it in the back of my head, the back of my neck, the top of my head, my forehead, and the right temple (the side of the head beside the eye). For 'How intense is the pain?' the answer is 2. For 'Does the pain radiate to another location?' the answer is nowhere. For 'How precisely is the pain located?' the answer is 7. For 'How fast did the pain appear?' the answer is 5. I am currently using drugs by injection into a vein (intravenous drugs). I have swollen or painful lymph nodes (glands that can swell, for example in the neck). I have a fever, whether I felt it or measured it with a thermometer.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906414.774636,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3766,\"stop_reason\":\"end_turn\",\"session_id\":\"5e6ef26f-e875-4aa8-8e79-cdc05227fc5c\",\"total_cost_usd\":0.009736,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1263,\"cache_read_input_tokens\":0,\"output_tokens\":468,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1263,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":468,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1263,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1263},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":468,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1263,\"webSearchRequests\":0,\"costUSD\":0.009736,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 49 years old.\\\\n\\\\nChief complaint context: Skin problems (lesions or redness) that the patient believes are connected to the reason for the visit.\\\\n\\\\nSkin findings (present): Rash/lesions present. Rash color: pale. Lesions peel off: N (no). Rash swelling: record value 4. Lesions larger than 1 cm: Y (yes). Pain intensity caused by the rash: 6. Itching severity: 0. Affected locations: lower gum, right side of the labia majora, right bottom lip, right upper lip, and 'palace' (word as recorded; meaning unclear).\\\\n\\\\nPain findings (present): Pain linked to the reason for consulting, described as exhausting. Locations: back of head, back of neck, top of head, forehead, right temple. Intensity: 2. Radiation to another location: nowhere. Precision of location: 7. Speed of onset: 5.\\\\n\\\\nOther symptoms and history (present): Muscle pain all over the body. Previous sexually transmitted infection at some point. Sweating much more than usual. Diarrhea or more frequent stools. Swollen or painful lymph nodes. Fever (felt or measured by thermometer). Current intravenous drug use.\\\\n\\\\nAbsent: Travel outside the country in the last 4 weeks: N (no).\\\\n\\\\nUnknown: All findings not mentioned are unknown.\\\"}\",\"ttft_ms\":3783,\"type\":\"result\",\"duration_ms\":3808,\"uuid\":\"336683a7-4ede-404d-a70c-4fcfebb48bee\",\"ttft_stream_ms\":1139,\"time_to_request_ms\":37,\"first_content_frame_ms\":1139,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 49 years old.\n\nChief complaint context: Skin problems (lesions or redness) that the patient believes are connected to the reason for the visit.\n\nSkin findings (present): Rash/lesions present. Rash color: pale. Lesions peel off: N (no). Rash swelling: record value 4. Lesions larger than 1 cm: Y (yes). Pain intensity caused by the rash: 6. Itching severity: 0. Affected locations: lower gum, right side of the labia majora, right bottom lip, right upper lip, and 'palace' (word as recorded; meaning unclear).\n\nPain findings (present): Pain linked to the reason for consulting, described as exhausting. Locations: back of head, back of neck, top of head, forehead, right temple. Intensity: 2. Radiation to another location: nowhere. Precision of location: 7. Speed of onset: 5.\n\nOther symptoms and history (present): Muscle pain all over the body. Previous sexually transmitted infection at some point. Sweating much more than usual. Diarrhea or more frequent stools. Swollen or painful lymph nodes. Fever (felt or measured by thermometer). Current intravenous drug use.\n\nAbsent: Travel outside the country in the last 4 weeks: N (no).\n\nUnknown: All findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1263,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 468,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1263,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 468,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1263,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1263
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009736,
+  "seconds": 5.198629665988847
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "ec26e83aff1828696b8a4eaa3c1d45778a1f1cef87ed89e9b3442eca8e14545d",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a woman, 32 years old. There are problems on my skin, such as lesions or redness, and I think they relate to what I'm being seen for. The rash is pale in color. For the question 'Do your lesions peel off?' the recorded response was N. For 'Is the rash swollen?' the recorded response was 2. The rash is in these places: my upper gum, the right and left outer lips of the vulva (labia majora), and the inside of my right cheek and inside of my left cheek. For 'How intense is the pain caused by the rash?' the response was 3. For 'Is the lesion (or are the lesions) larger than 1cm?' the response was Y. For 'How severe is the itching?' the response was 0. My muscles hurt all over, not just in one spot. I feel sick to my stomach or like I might throw up. For 'Have you traveled out of the country in the last 4 weeks?' the response was N. I've been sweating a lot more than normal. I have diarrhea or I'm having bowel movements more often. I have pain linked to the reason I'm seeking care. The pain feels tedious, sensitive, pulsing, and exhausting. It is in the back of my neck, the top of my head, my forehead, and the back of my head. For 'How intense is the pain?' the response was 4. For whether the pain spreads to another place, the response was nowhere. For 'How precisely is the pain located?' the response was 3. For 'How fast did the pain appear?' the response was 3. I feel so worn out that I can't do my normal activities, or I stay in bed all day. I have swollen or painful lymph nodes (glands in the body that can swell). I have a fever, whether I felt it or measured it with a thermometer. My throat is sore.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906041.9424472,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3892,\"stop_reason\":\"end_turn\",\"session_id\":\"516df6ee-8ac6-4ba4-b9f7-c2cb8c2b9b84\",\"total_cost_usd\":0.009884,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1250,\"cache_read_input_tokens\":0,\"output_tokens\":488,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1250,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":488,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1250,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1250},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":488,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1250,\"webSearchRequests\":0,\"costUSD\":0.009884,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, 32 years old.\\\\n\\\\nSkin findings (present): Skin lesions/redness reported, which the patient thinks relate to the reason for being seen. Rash is pale in color. Lesions do not peel off (N). Rash swelling: recorded response 2. Rash locations: upper gum, right and left labia majora, inside of right cheek, inside of left cheek. Rash pain intensity: 3. Lesion(s) larger than 1 cm: Y. Itching severity: 0.\\\\n\\\\nPain (present): Pain linked to the reason for seeking care. Character: tedious, sensitive, pulsing, exhausting. Locations: back of neck, top of head, forehead, back of head. Intensity: 4. Radiation: does not spread anywhere. Precision of location: 3. Speed of onset: 3.\\\\n\\\\nOther symptoms (present): Diffuse muscle pain (myalgia) all over, not localized. Nausea or feeling like vomiting. Increased sweating, more than normal. Diarrhea or increased frequency of bowel movements. Fatigue so severe that normal activities are not possible or patient stays in bed all day. Swollen or painful lymph nodes. Fever (felt or measured by thermometer). Sore throat.\\\\n\\\\nPertinent negatives (absent): Travel outside the country in the last 4 weeks: N.\\\\n\\\\nUnknown/not reported: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3967,\"type\":\"result\",\"duration_ms\":3983,\"uuid\":\"53a9f583-a7b2-4aec-819b-b23dad413321\",\"ttft_stream_ms\":1171,\"time_to_request_ms\":94,\"first_content_frame_ms\":1172,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, 32 years old.\n\nSkin findings (present): Skin lesions/redness reported, which the patient thinks relate to the reason for being seen. Rash is pale in color. Lesions do not peel off (N). Rash swelling: recorded response 2. Rash locations: upper gum, right and left labia majora, inside of right cheek, inside of left cheek. Rash pain intensity: 3. Lesion(s) larger than 1 cm: Y. Itching severity: 0.\n\nPain (present): Pain linked to the reason for seeking care. Character: tedious, sensitive, pulsing, exhausting. Locations: back of neck, top of head, forehead, back of head. Intensity: 4. Radiation: does not spread anywhere. Precision of location: 3. Speed of onset: 3.\n\nOther symptoms (present): Diffuse muscle pain (myalgia) all over, not localized. Nausea or feeling like vomiting. Increased sweating, more than normal. Diarrhea or increased frequency of bowel movements. Fatigue so severe that normal activities are not possible or patient stays in bed all day. Swollen or painful lymph nodes. Fever (felt or measured by thermometer). Sore throat.\n\nPertinent negatives (absent): Travel outside the country in the last 4 weeks: N.\n\nUnknown/not reported: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1250,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 488,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1250,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 488,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1250,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1250
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009884,
+  "seconds": 5.455942208995111
+}

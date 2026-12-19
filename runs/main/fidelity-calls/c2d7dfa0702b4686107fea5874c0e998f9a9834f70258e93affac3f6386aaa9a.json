@@ -1,0 +1,158 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "c2d7dfa0702b4686107fea5874c0e998f9a9834f70258e93affac3f6386aaa9a",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:81868\", \"age\": 42, \"sex\": \"M\", \"facts\": [{\"id\": \"E_128\", \"question\": \"Have you ever felt like you were suffocating for a very short time associated with inability to breathe or speak?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_147\", \"question\": \"Have you been treated in hospital recently for nausea, agitation, intoxication or aggressive behavior and received medication via an intravenous or intramuscular route?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_15\", \"question\": \"Have you started or taken any antipsychotic medication within the last 7 days?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_168\", \"question\": \"Do you have trouble keeping your tongue in your mouth?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_180\", \"question\": \"Are you unable to control the direction of your eyes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_192\", \"question\": \"Do you feel that muscle spasms or soreness in your neck are keeping you from turning your head to one side?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_205\", \"question\": \"Do you suddenly have difficulty or an inability to open your mouth or have jaw pain when opening it?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_62\", \"question\": \"Do you regularly take stimulant drugs?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 42-year-old man. At some point, I felt like I was suffocating for a very short time, and during that time I could not breathe or speak. I was recently treated in a hospital for nausea, agitation, intoxication, or aggressive behavior, and I received medicine either through a vein (intravenous) or by a shot into a muscle (intramuscular). Within the last 7 days, I started or took an antipsychotic medicine, which is a drug used for serious mental health conditions. I have trouble keeping my tongue inside my mouth, and I can't control which way my eyes point. Spasms or soreness in my neck muscles keep me from turning my head to one side. I suddenly have difficulty opening my mouth, or I can't open it at all, or I have jaw pain when I open it. I regularly take stimulant drugs. When I was asked, 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was the letter 'N'. I don't know what that code officially means.\", \"rewrite2\": \"I am a 42-year-old man who regularly uses stimulant drugs. In the last 7 days, I started or took antipsychotic medication, which is medicine for serious mental or behavior problems. I was recently treated in a hospital for nausea, agitation, intoxication, or aggressive behavior, and I received medication either through an IV (into a vein) or by injection into a muscle. Right now, I have trouble keeping my tongue inside my mouth, I cannot control the direction my eyes look, and muscle spasms or soreness in my neck keep me from turning my head to one side. I also have sudden trouble opening my mouth, or I cannot open it at all, or I have jaw pain when I open it. At some point in my life, I felt for a very short time as if I were suffocating and could not breathe or speak. When asked whether I had traveled out of the country in the last 4 weeks, the recorded response was the code 'N', and the meaning of that code is not explained.\", \"normalized1\": \"Demographics: 42-year-old man.\\n\\nFindings:\\n- Feeling of suffocating / unable to breathe or speak, very brief, at some point in the past: present.\\n- Recent hospital treatment for nausea, agitation, intoxication or aggressive behavior: present. Medicine given intravenously or by intramuscular injection: present.\\n- Started or took an antipsychotic medicine within the last 7 days: present.\\n- Trouble keeping tongue inside mouth: present.\\n- Unable to control direction of eyes: present.\\n- Neck muscle spasms or soreness preventing turning head to one side: present.\\n- Sudden difficulty or inability to open mouth, or jaw pain when opening it: present.\\n- Regularly takes stimulant drugs: present.\\n- Travel out of the country in the last 4 weeks: recorded answer is 'N'; the official meaning of this code is unknown to the patient, so status is unknown.\\n\\nAll other findings not mentioned: unknown.\", \"normalized2\": \"Demographics: Male, 42 years old.\\n\\nPresent findings:\\n- Regular stimulant drug use (present).\\n- Antipsychotic medication started or taken within the last 7 days (present).\\n- Recent hospital treatment for nausea, agitation, intoxication or aggressive behavior, with medication given by IV (into a vein) or intramuscular injection (present).\\n- Tongue hard to keep inside the mouth (present, current).\\n- Unable to control the direction of eye gaze (present, current).\\n- Neck muscle spasms or soreness preventing turning the head to one side (present, current).\\n- Sudden trouble opening the mouth, inability to open the mouth, or jaw pain on opening the mouth (present).\\n- Lifetime history of a very brief sensation of suffocating with inability to breathe or speak (present, at some point in life).\\n\\nUnknown / unexplained:\\n- Travel out of the country in the last 4 weeks: recorded response was the literal code 'N', which has no explained meaning; status is unknown.\\n\\nAll other findings not mentioned remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909522.895972,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":18372,\"stop_reason\":\"end_turn\",\"session_id\":\"0e1741ea-7b1e-4a7c-87a0-71e8c5df2b27\",\"total_cost_usd\":0.058604,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2692,\"cache_read_input_tokens\":0,\"output_tokens\":1853,\"output_tokens_details\":{\"thinking_tokens\":1155},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2692,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1853,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2692,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2692},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1853,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2692,\"webSearchRequests\":0,\"costUSD\":0.058604,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1155,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_128\\\", \\\"E_147\\\", \\\"E_15\\\", \\\"E_168\\\", \\\"E_180\\\", \\\"E_192\\\", \\\"E_204\\\", \\\"E_205\\\", \\\"E_62\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"Adds an explanatory gloss that antipsychotics are used for serious mental health conditions. This is a definition, not a new finding.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_128\\\", \\\"E_147\\\", \\\"E_15\\\", \\\"E_168\\\", \\\"E_180\\\", \\\"E_192\\\", \\\"E_204\\\", \\\"E_205\\\", \\\"E_62\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"Adds an explanatory gloss that antipsychotics are medicine for serious mental or behavior problems. This is a definition, not a new finding.\\\", \\\"'Right now' for the tongue, eye and neck findings is consistent with the present-tense source questions.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_128\\\", \\\"E_147\\\", \\\"E_15\\\", \\\"E_168\\\", \\\"E_180\\\", \\\"E_192\\\", \\\"E_204\\\", \\\"E_205\\\", \\\"E_62\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_128 uses a slash ('suffocating / unable to breathe or speak'). This slightly obscures that the inability to breathe or speak was associated with the suffocation episode.\\\", \\\"E_147 is split into two separate 'present' items. This loosens the explicit link that the IV/IM medication was received during the hospital treatment.\\\", \\\"E_204 attributes the unknown code meaning 'to the patient'. Labeling the status unknown is acceptable and does not infer a value.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_128\\\", \\\"E_147\\\", \\\"E_15\\\", \\\"E_168\\\", \\\"E_180\\\", \\\"E_192\\\", \\\"E_204\\\", \\\"E_205\\\", \\\"E_62\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}}}\",\"ttft_ms\":13211,\"type\":\"result\",\"duration_ms\":18397,\"uuid\":\"07b41765-23a1-4992-8edb-5fbc1b5c7c8f\",\"ttft_stream_ms\":2657,\"time_to_request_ms\":26,\"first_content_frame_ms\":2657,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_128",
+          "E_147",
+          "E_15",
+          "E_168",
+          "E_180",
+          "E_192",
+          "E_204",
+          "E_205",
+          "E_62"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "Adds an explanatory gloss that antipsychotics are used for serious mental health conditions. This is a definition, not a new finding."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_128",
+          "E_147",
+          "E_15",
+          "E_168",
+          "E_180",
+          "E_192",
+          "E_204",
+          "E_205",
+          "E_62"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "Adds an explanatory gloss that antipsychotics are medicine for serious mental or behavior problems. This is a definition, not a new finding.",
+          "'Right now' for the tongue, eye and neck findings is consistent with the present-tense source questions."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_128",
+          "E_147",
+          "E_15",
+          "E_168",
+          "E_180",
+          "E_192",
+          "E_204",
+          "E_205",
+          "E_62"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_128 uses a slash ('suffocating / unable to breathe or speak'). This slightly obscures that the inability to breathe or speak was associated with the suffocation episode.",
+          "E_147 is split into two separate 'present' items. This loosens the explicit link that the IV/IM medication was received during the hospital treatment.",
+          "E_204 attributes the unknown code meaning 'to the patient'. Labeling the status unknown is acceptable and does not infer a value."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_128",
+          "E_147",
+          "E_15",
+          "E_168",
+          "E_180",
+          "E_192",
+          "E_204",
+          "E_205",
+          "E_62"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2692,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1853,
+    "output_tokens_details": {
+      "thinking_tokens": 1155
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2692,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1853,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2692,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2692
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.058604,
+  "seconds": 19.499396541999886
+}

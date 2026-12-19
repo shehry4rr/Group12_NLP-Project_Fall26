@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "14e778739d7661f1a34760ca3be3a51b14b046f1d2487f6d783e82d5288fa332",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:129673\", \"age\": 56, \"sex\": \"M\", \"facts\": [{\"id\": \"E_162\", \"question\": \"Have you had an involuntary weight loss over the last 3 months?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_191\", \"question\": \"Are you a former smoker?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_224\", \"question\": \"Do you have family members who have had lung cancer?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\", \"a knife stroke\", \"exhausting\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"posterior chest wall(R)\", \"posterior chest wall(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793882043.049124,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5158,\"stop_reason\":\"end_turn\",\"session_id\":\"24b4af6b-3ab5-4116-8d1b-cfa5c5ff2165\",\"total_cost_usd\":0.012194,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1415,\"cache_read_input_tokens\":0,\"output_tokens\":653,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1415,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":653,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1415,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1415},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":653,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1415,\"webSearchRequests\":0,\"costUSD\":0.012194,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"56-year-old male patient. Reports involuntary weight loss over the last 3 months. Former smoker, and also answers yes to currently smoking cigarettes. Presents with cough. Did not travel out of the country in the last 4 weeks (answer: N). Family history positive for lung cancer in family members. Pain is present and related to the reason for consulting. Pain is characterized as sensitive, a knife stroke, and exhausting. Pain location: posterior chest wall (right) and posterior chest wall (left). Pain intensity: 3. Radiation to another location: nowhere. Precision of pain localization: 0. Speed of pain onset: 2.\\\",\\\"patient1\\\":\\\"I'm a 56-year-old man. I've lost weight over the last 3 months without trying to. I used to smoke, and I also say yes to smoking cigarettes. I have a cough. I haven't traveled out of the country in the last 4 weeks. Family members of mine have had lung cancer. I have pain related to why I'm seeking care. I'd describe it as sensitive, like a knife stroke, and exhausting. It's in my upper back on both the right and left sides (posterior chest wall). On the intensity question I answered 3. It doesn't spread anywhere else. For how precisely the pain is located, I answered 0, and for how fast it appeared, I answered 2.\\\",\\\"patient2\\\":\\\"Male, age 56. I've had unintended weight loss during the past 3 months. I'm a former smoker, and I answered yes to smoking cigarettes as well. I'm coughing. No trips abroad in the last 4 weeks. Relatives of mine have had lung cancer. I have pain connected to my reason for the visit, which feels sensitive, like a knife stroke, and exhausting. I feel it in the back of the chest wall, on the right and on the left. My pain intensity answer is 3, it radiates nowhere, my answer for how precisely it is located is 0, and my answer for how fast it appeared is 2.\\\"}\",\"ttft_ms\":5171,\"type\":\"result\",\"duration_ms\":5187,\"uuid\":\"e23bb7c3-470c-4d45-9362-73663af85d2e\",\"ttft_stream_ms\":746,\"time_to_request_ms\":30,\"first_content_frame_ms\":746,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "56-year-old male patient. Reports involuntary weight loss over the last 3 months. Former smoker, and also answers yes to currently smoking cigarettes. Presents with cough. Did not travel out of the country in the last 4 weeks (answer: N). Family history positive for lung cancer in family members. Pain is present and related to the reason for consulting. Pain is characterized as sensitive, a knife stroke, and exhausting. Pain location: posterior chest wall (right) and posterior chest wall (left). Pain intensity: 3. Radiation to another location: nowhere. Precision of pain localization: 0. Speed of pain onset: 2.",
+    "patient1": "I'm a 56-year-old man. I've lost weight over the last 3 months without trying to. I used to smoke, and I also say yes to smoking cigarettes. I have a cough. I haven't traveled out of the country in the last 4 weeks. Family members of mine have had lung cancer. I have pain related to why I'm seeking care. I'd describe it as sensitive, like a knife stroke, and exhausting. It's in my upper back on both the right and left sides (posterior chest wall). On the intensity question I answered 3. It doesn't spread anywhere else. For how precisely the pain is located, I answered 0, and for how fast it appeared, I answered 2.",
+    "patient2": "Male, age 56. I've had unintended weight loss during the past 3 months. I'm a former smoker, and I answered yes to smoking cigarettes as well. I'm coughing. No trips abroad in the last 4 weeks. Relatives of mine have had lung cancer. I have pain connected to my reason for the visit, which feels sensitive, like a knife stroke, and exhausting. I feel it in the back of the chest wall, on the right and on the left. My pain intensity answer is 3, it radiates nowhere, my answer for how precisely it is located is 0, and my answer for how fast it appeared is 2."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1415,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 653,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1415,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 653,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1415,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1415
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.012194,
+  "seconds": 6.317258415998367
+}

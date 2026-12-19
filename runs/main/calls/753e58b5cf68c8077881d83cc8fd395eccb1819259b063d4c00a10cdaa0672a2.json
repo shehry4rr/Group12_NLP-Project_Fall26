@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "753e58b5cf68c8077881d83cc8fd395eccb1819259b063d4c00a10cdaa0672a2",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 60-year-old woman. I have had a cold in the last 2 weeks. I have a cough. My voice has changed, and it has become deeper, softer or hoarse (rough and raspy). I live with 4 or more people. I have pain related to the reason I am seeking care. The pain is burning. It is in my right tonsil, my left tonsil, and my pharynx (the back of my throat). When asked 'How intense is the pain?', the answer recorded was 3. When asked whether the pain spreads to another location, the answer was nowhere. When asked 'How precisely is the pain located?', the answer recorded was 4. When asked 'How fast did the pain appear?', the answer recorded was 4. When asked 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was the letter 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906290.402276,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2736,\"stop_reason\":\"end_turn\",\"session_id\":\"4ed74e42-8002-4f66-8b13-b48412f1c3c1\",\"total_cost_usd\":0.00716,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":959,\"cache_read_input_tokens\":0,\"output_tokens\":332,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":959,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":332,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":959,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":959},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":332,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":959,\"webSearchRequests\":0,\"costUSD\":0.00716,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 60-year-old woman. Lives with 4 or more people.\\\\n\\\\nPresent findings:\\\\n- Recent cold within the last 2 weeks: present.\\\\n- Cough: present.\\\\n- Voice change (deeper, softer, or hoarse/rough and raspy): present.\\\\n- Pain related to the reason for seeking care: present.\\\\n  - Character: burning.\\\\n  - Location: right tonsil, left tonsil, and pharynx (back of throat).\\\\n  - Intensity ('How intense is the pain?'): 3.\\\\n  - Radiation ('Does the pain spread to another location?'): nowhere.\\\\n  - Precision of location ('How precisely is the pain located?'): 4.\\\\n  - Speed of onset ('How fast did the pain appear?'): 4.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nUnknown: all other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":2856,\"type\":\"result\",\"duration_ms\":2878,\"uuid\":\"e1222a06-568c-4c88-8d71-d046c90103ef\",\"ttft_stream_ms\":910,\"time_to_request_ms\":169,\"first_content_frame_ms\":911,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 60-year-old woman. Lives with 4 or more people.\n\nPresent findings:\n- Recent cold within the last 2 weeks: present.\n- Cough: present.\n- Voice change (deeper, softer, or hoarse/rough and raspy): present.\n- Pain related to the reason for seeking care: present.\n  - Character: burning.\n  - Location: right tonsil, left tonsil, and pharynx (back of throat).\n  - Intensity ('How intense is the pain?'): 3.\n  - Radiation ('Does the pain spread to another location?'): nowhere.\n  - Precision of location ('How precisely is the pain located?'): 4.\n  - Speed of onset ('How fast did the pain appear?'): 4.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\n\nUnknown: all other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 959,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 332,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 959,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 332,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 959,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 959
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00716,
+  "seconds": 4.482713709003292
+}

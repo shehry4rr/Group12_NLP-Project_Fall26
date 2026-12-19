@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "6b7523ad0667debeab0778ad50835c555dac921777f1056e446f359a78a9de3a",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: Male, 45 years old. My circulation is poor. I am an ex-smoker, and I smoke cigarettes too. For the question about whether I traveled abroad in the past 4 weeks, my answer was recorded as 'N'. Close relatives in my family had cardiovascular (heart and blood vessel) disease before they turned 50. I am sweating a lot more than before. I have pain connected to why I am seeking care. It is tedious, heavy, and sharp. It is in the right breast, below the jaw, the left side of the back of the chest, the right shoulder, and the upper middle belly. For 'How intense is the pain?', the answer was 10. The pain also radiates to the front of the right upper arm, the thyroid cartilage (the cartilage at the front of the throat), under the jaw, the windpipe, and the back of the right upper arm. For 'How precisely is the pain located?', the answer was 4. For 'How fast did the pain appear?', the answer was 10. I have diabetes. I have high cholesterol or I take medicine for high cholesterol. I am constantly tired or my sleep does not leave me rested.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906123.014174,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3153,\"stop_reason\":\"end_turn\",\"session_id\":\"9b11d4a6-0c04-482a-b495-d3b5a25a2880\",\"total_cost_usd\":0.008562,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1057,\"cache_read_input_tokens\":0,\"output_tokens\":433,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1057,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":433,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1057,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1057},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":433,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1057,\"webSearchRequests\":0,\"costUSD\":0.008562,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 45 years old.\\\\n\\\\nPresent findings:\\\\n- Poor circulation (reported).\\\\n- Smoking: ex-smoker; also reported as currently smoking cigarettes (both stated).\\\\n- Family history: close relatives had cardiovascular (heart and blood vessel) disease before age 50.\\\\n- Increased sweating: sweating a lot more than before.\\\\n- Pain related to reason for seeking care. Character: tedious, heavy, and sharp. Locations: right breast, below the jaw, left side of the back of the chest, right shoulder, upper middle belly. Intensity ('How intense is the pain?'): 10. Radiation: front of the right upper arm, thyroid cartilage (front of the throat), under the jaw, windpipe, back of the right upper arm. Precision of location ('How precisely is the pain located?'): 4. Speed of onset ('How fast did the pain appear?'): 10.\\\\n- Diabetes.\\\\n- High cholesterol or taking medicine for high cholesterol.\\\\n- Constant tiredness or non-restful sleep.\\\\n\\\\nAbsent findings:\\\\n- Travel abroad in the past 4 weeks: answer recorded as 'N' (no).\\\\n\\\\nUnknown: All other findings not mentioned are unknown.\\\"}\",\"ttft_ms\":3199,\"type\":\"result\",\"duration_ms\":3219,\"uuid\":\"3bf540aa-4072-452b-b0fe-744d65e909d1\",\"ttft_stream_ms\":754,\"time_to_request_ms\":62,\"first_content_frame_ms\":754,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 45 years old.\n\nPresent findings:\n- Poor circulation (reported).\n- Smoking: ex-smoker; also reported as currently smoking cigarettes (both stated).\n- Family history: close relatives had cardiovascular (heart and blood vessel) disease before age 50.\n- Increased sweating: sweating a lot more than before.\n- Pain related to reason for seeking care. Character: tedious, heavy, and sharp. Locations: right breast, below the jaw, left side of the back of the chest, right shoulder, upper middle belly. Intensity ('How intense is the pain?'): 10. Radiation: front of the right upper arm, thyroid cartilage (front of the throat), under the jaw, windpipe, back of the right upper arm. Precision of location ('How precisely is the pain located?'): 4. Speed of onset ('How fast did the pain appear?'): 10.\n- Diabetes.\n- High cholesterol or taking medicine for high cholesterol.\n- Constant tiredness or non-restful sleep.\n\nAbsent findings:\n- Travel abroad in the past 4 weeks: answer recorded as 'N' (no).\n\nUnknown: All other findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1057,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 433,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1057,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 433,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1057,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1057
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008562,
+  "seconds": 4.562519541999791
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "b496ce2a703ac4b02fb035c1487590a4a6252628771af43feaac4d0b51dc6c94",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a woman, 78 years old. I have rheumatoid arthritis, which is a condition where the body's own defenses mistakenly attack the joints. I've got a cough. My body's defenses are weakened, meaning I am immunosuppressed. I'm short of breath or finding it hard to breathe in a significant way. I cough up phlegm that is colored or more plentiful than normal. For the question 'Have you traveled out of the country in the last 4 weeks?', the answer on record is the letter 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906294.885945,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2288,\"stop_reason\":\"end_turn\",\"session_id\":\"496ecb6b-c6f0-4320-aa57-4fddbc574fa2\",\"total_cost_usd\":0.005667999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":856,\"cache_read_input_tokens\":0,\"output_tokens\":224,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":856,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":224,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":856,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":856},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":224,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":856,\"webSearchRequests\":0,\"costUSD\":0.005667999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 78-year-old female.\\\\n\\\\nPresent findings:\\\\n- Rheumatoid arthritis (patient describes it as a condition in which the body's defenses mistakenly attack the joints): present.\\\\n- Cough: present.\\\\n- Immunosuppressed (weakened body defenses): present.\\\\n- Dyspnea (short of breath or significant difficulty breathing): present.\\\\n- Sputum production that is colored or more plentiful than normal: present.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: absent (answer on record: 'N').\\\\n\\\\nUnknown: All other findings not mentioned are unknown.\\\"}\",\"ttft_ms\":2307,\"type\":\"result\",\"duration_ms\":2327,\"uuid\":\"e7a8a0f0-d468-4c75-9695-3326a8478fac\",\"ttft_stream_ms\":705,\"time_to_request_ms\":42,\"first_content_frame_ms\":705,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 78-year-old female.\n\nPresent findings:\n- Rheumatoid arthritis (patient describes it as a condition in which the body's defenses mistakenly attack the joints): present.\n- Cough: present.\n- Immunosuppressed (weakened body defenses): present.\n- Dyspnea (short of breath or significant difficulty breathing): present.\n- Sputum production that is colored or more plentiful than normal: present.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (answer on record: 'N').\n\nUnknown: All other findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 856,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 224,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 856,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 224,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 856,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 856
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.005667999999999999,
+  "seconds": 3.777306457996019
+}

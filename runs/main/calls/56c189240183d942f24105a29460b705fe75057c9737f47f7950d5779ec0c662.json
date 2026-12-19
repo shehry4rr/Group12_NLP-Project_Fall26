@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "56c189240183d942f24105a29460b705fe75057c9737f47f7950d5779ec0c662",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 102-year-old woman. I recently had a viral infection (an illness caused by a virus). I have noticed new tiredness, a general vague feeling of being unwell, widespread muscle aches, or a change in my overall well-being, related to why I am being seen today. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was 'N'. My symptoms get worse when I lie down and get better when I sit up. I also have symptoms that get worse when I exert myself physically and get better when I rest. I have pain related to the reason I am seeking care. I describe the pain as sensitive and like a knife stroke. I feel it on the sides of my chest, right and left, and in my breasts, right and left. When asked how intense the pain is, the recorded answer was 7. When asked whether the pain spreads to another place, the answer was nowhere. When asked how precisely the pain is located, the recorded answer was 1. When asked how fast the pain appeared, the recorded answer was 5. I have significant shortness of breath or difficulty breathing.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906447.152881,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2846,\"stop_reason\":\"end_turn\",\"session_id\":\"eed8f05d-7ed9-4ea0-921a-759082d3da09\",\"total_cost_usd\":0.007653999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1040,\"cache_read_input_tokens\":0,\"output_tokens\":349,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1040,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":349,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1040,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1040},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":349,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1040,\"webSearchRequests\":0,\"costUSD\":0.007653999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 102-year-old woman.\\\\n\\\\nPresent (reported):\\\\n- Recent viral infection (illness caused by a virus).\\\\n- New tiredness, general vague feeling of being unwell, widespread muscle aches, or change in overall well-being; related to the reason for today's visit.\\\\n- Symptoms worse when lying down and better when sitting up.\\\\n- Symptoms worse with physical exertion and better with rest.\\\\n- Pain related to the reason for seeking care:\\\\n  - Character: sensitive; like a knife stroke.\\\\n  - Location: sides of chest (right and left) and breasts (right and left).\\\\n  - Intensity: 7.\\\\n  - Radiation: none (answer: nowhere).\\\\n  - Precision of location: 1.\\\\n  - Speed of onset: 5.\\\\n- Significant shortness of breath or difficulty breathing.\\\\n\\\\nAbsent (reported):\\\\n- Travel out of the country in the last 4 weeks (recorded answer: N).\\\\n\\\\nUnknown/not mentioned: all other findings.\\\"}\",\"ttft_ms\":2866,\"type\":\"result\",\"duration_ms\":2889,\"uuid\":\"2d514d3d-d566-4c74-839d-153533b8a525\",\"ttft_stream_ms\":766,\"time_to_request_ms\":45,\"first_content_frame_ms\":766,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 102-year-old woman.\n\nPresent (reported):\n- Recent viral infection (illness caused by a virus).\n- New tiredness, general vague feeling of being unwell, widespread muscle aches, or change in overall well-being; related to the reason for today's visit.\n- Symptoms worse when lying down and better when sitting up.\n- Symptoms worse with physical exertion and better with rest.\n- Pain related to the reason for seeking care:\n  - Character: sensitive; like a knife stroke.\n  - Location: sides of chest (right and left) and breasts (right and left).\n  - Intensity: 7.\n  - Radiation: none (answer: nowhere).\n  - Precision of location: 1.\n  - Speed of onset: 5.\n- Significant shortness of breath or difficulty breathing.\n\nAbsent (reported):\n- Travel out of the country in the last 4 weeks (recorded answer: N).\n\nUnknown/not mentioned: all other findings."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1040,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 349,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1040,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 349,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1040,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1040
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007653999999999999,
+  "seconds": 4.2485125419916585
+}

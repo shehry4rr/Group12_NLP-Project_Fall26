@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "a74a9a85a94b932914dbb0e4a76e24b0db359acb29ab819754eaa2075b2403d6",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 74-year-old man. I have lost my appetite lately, or I feel full more quickly than I usually do. I have lost weight without trying over the last 3 months. I used to smoke, so I am a former smoker, and I also smoke cigarettes now. Every day I am around other people's cigarette smoke. I have been coughing up blood. I have trouble breathing, or feel short of breath, in a significant way. I feel tired all the time, or my sleep does not leave me rested. I have pain related to the reason I am seeking care. I describe it as sensitive and as a knife stroke. It is in the back of my chest wall, on both the right side and the left side. When asked 'How intense is the pain?', the recorded answer was 4. When asked whether the pain spreads to another place, the answer was nowhere. When asked 'How precisely is the pain located?', the recorded answer was 4. When asked 'How fast did the pain appear?', the recorded answer was 0. When asked if I traveled out of the country in the last 4 weeks, the recorded response was the letter N, and no meaning for that letter was given.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905835.103785,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5685,\"stop_reason\":\"end_turn\",\"session_id\":\"3170c5b9-4df6-4fe5-b653-c507ea1e9ced\",\"total_cost_usd\":0.009182,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1047,\"cache_read_input_tokens\":0,\"output_tokens\":499,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1047,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":499,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1047,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1047},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":499,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1047,\"webSearchRequests\":0,\"costUSD\":0.009182,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 74-year-old male.\\\\n\\\\nFindings (present):\\\\n- Decreased appetite or early satiety (feels full more quickly than usual): present.\\\\n- Unintentional weight loss over the last 3 months: present.\\\\n- Smoking: former smoker, and also currently smokes cigarettes (both stated as reported).\\\\n- Daily exposure to other people's cigarette smoke (secondhand smoke): present.\\\\n- Hemoptysis (coughing up blood): present.\\\\n- Dyspnea (trouble breathing/shortness of breath), described as significant: present.\\\\n- Fatigue (tired all the time or unrefreshing sleep): present.\\\\n- Pain related to the reason for seeking care: present.\\\\n\\\\nPain attributes:\\\\n- Character: sensitive; knife stroke.\\\\n- Location: back of the chest wall, both right and left sides.\\\\n- Intensity ('How intense is the pain?'): recorded answer 4.\\\\n- Radiation ('Does the pain spread to another place?'): nowhere (no radiation).\\\\n- Precision of location ('How precisely is the pain located?'): recorded answer 4.\\\\n- Speed of onset ('How fast did the pain appear?'): recorded answer 0.\\\\n\\\\nTravel:\\\\n- Travel out of the country in the last 4 weeks: recorded response was the letter 'N'; no meaning was given for this letter, so the status is unknown/unclear.\\\\n\\\\nUnknown: All findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":5705,\"type\":\"result\",\"duration_ms\":5722,\"uuid\":\"7e46ad39-5181-4f02-bca5-0e2c2bb5ac71\",\"ttft_stream_ms\":2504,\"time_to_request_ms\":39,\"first_content_frame_ms\":2504,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 74-year-old male.\n\nFindings (present):\n- Decreased appetite or early satiety (feels full more quickly than usual): present.\n- Unintentional weight loss over the last 3 months: present.\n- Smoking: former smoker, and also currently smokes cigarettes (both stated as reported).\n- Daily exposure to other people's cigarette smoke (secondhand smoke): present.\n- Hemoptysis (coughing up blood): present.\n- Dyspnea (trouble breathing/shortness of breath), described as significant: present.\n- Fatigue (tired all the time or unrefreshing sleep): present.\n- Pain related to the reason for seeking care: present.\n\nPain attributes:\n- Character: sensitive; knife stroke.\n- Location: back of the chest wall, both right and left sides.\n- Intensity ('How intense is the pain?'): recorded answer 4.\n- Radiation ('Does the pain spread to another place?'): nowhere (no radiation).\n- Precision of location ('How precisely is the pain located?'): recorded answer 4.\n- Speed of onset ('How fast did the pain appear?'): recorded answer 0.\n\nTravel:\n- Travel out of the country in the last 4 weeks: recorded response was the letter 'N'; no meaning was given for this letter, so the status is unknown/unclear.\n\nUnknown: All findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1047,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 499,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1047,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 499,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1047,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1047
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009182,
+  "seconds": 6.98384950000036
+}

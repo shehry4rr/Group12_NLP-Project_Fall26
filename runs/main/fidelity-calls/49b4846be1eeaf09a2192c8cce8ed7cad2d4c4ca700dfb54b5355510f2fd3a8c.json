@@ -1,0 +1,150 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "49b4846be1eeaf09a2192c8cce8ed7cad2d4c4ca700dfb54b5355510f2fd3a8c",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:82156\", \"age\": 58, \"sex\": \"M\", \"facts\": [{\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_166\", \"question\": \"Did you vomit after coughing?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_209\", \"question\": \"Are your vaccinations up to date?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_40\", \"question\": \"Have you been in contact with someone who has had pertussis (whoooping cough)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 58-year-old man. I have asthma, a long-term lung condition that causes wheezing and trouble breathing, or at least I have needed a bronchodilator (a medicine, often taken through an inhaler, that opens the airways) in the past. I vomited after coughing. When I was asked whether I had traveled outside the country in the last 4 weeks, the recorded answer was the letter 'N', and I am not sure what that means. My vaccinations are up to date. I have been in contact with someone who has had pertussis (whooping cough, a contagious infection that causes severe coughing). I am significantly overweight for my height.\", \"normalized1\": \"Demographics: 58-year-old male.\\n\\nFindings:\\n- Asthma or past bronchodilator use: present (patient describes asthma as a long-term lung condition causing wheezing and breathing trouble; also reports having had to use a bronchodilator in the past; stated as 'asthma ... or' past bronchodilator use).\\n- Post-tussive vomiting (vomited after coughing): present.\\n- Travel out of the country in the last 4 weeks: recorded answer was the letter 'N'; the patient is unsure what the code means. Status unknown/uncertain (the code 'N' is not interpreted).\\n- Vaccinations up to date: present.\\n- Contact with someone who has had pertussis (whooping cough): present.\\n- Significantly overweight compared to others of the same height: present.\\n\\nAll other findings: unknown (not mentioned).\", \"rewrite2\": \"I am a 58-year-old man. I either have asthma (a lung condition that causes wheezing and tight breathing) or, at some point in the past, I needed a bronchodilator (a medicine, often given through an inhaler, that opens the airways). I vomited after coughing. When asked whether I had traveled out of the country in the last 4 weeks, my recorded answer was \\\"N,\\\" but the meaning of that code is not given. My vaccinations are up to date. I have been in contact with someone who had pertussis (whooping cough, a contagious illness with severe coughing fits). Compared with other people of my height, I am significantly overweight.\", \"normalized2\": \"Demographics: Male, 58 years old.\\n\\nFindings:\\n- Asthma or past bronchodilator use: present, uncertain. The patient reports either having asthma (a lung problem with wheezing and tight breathing) or having needed a bronchodilator at some point in the past; which of the two applies is not specified.\\n- Vomiting after coughing (post-tussive vomiting): present.\\n- Travel out of the country in the last 4 weeks: the recorded response was 'N'; the meaning of this code is not given, so status is unknown.\\n- Vaccinations: up to date (present).\\n- Contact with someone who has had pertussis (whooping cough): present.\\n- Weight relative to height: significantly overweight compared with other people of the same height (present).\\n\\nAll other findings not mentioned: unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909319.415658,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":13585,\"stop_reason\":\"end_turn\",\"session_id\":\"98ae2ca8-bff4-47aa-bf61-8e3e1cf1e5af\",\"total_cost_usd\":0.043904,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2107,\"cache_read_input_tokens\":0,\"output_tokens\":1352,\"output_tokens_details\":{\"thinking_tokens\":667},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2107,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1352,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2107,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2107},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1352,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2107,\"webSearchRequests\":0,\"costUSD\":0.043904,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":667,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_124\\\",\\\"E_166\\\",\\\"E_204\\\",\\\"E_209\\\",\\\"E_40\\\",\\\"E_70\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_124 opens with the assertion 'I have asthma' before 'or at least' a bronchodilator. The OR scope is retained, but the wording leans toward asserting asthma.\\\",\\\"The definitions of asthma, bronchodilator and pertussis are explanatory glosses, not new findings.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_166\\\",\\\"E_204\\\",\\\"E_209\\\",\\\"E_40\\\",\\\"E_70\\\"],\\\"changed_ids\\\":[\\\"E_124\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_124: 'also reports having had to use a bronchodilator' turns the source OR into AND, implying both asthma and past bronchodilator use. This contradicts the later note that the finding was stated as an 'or'.\\\",\\\"E_124 attributes the description of asthma as causing wheezing and breathing trouble to the patient. This is an explanatory gloss, not a source finding.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_124\\\",\\\"E_166\\\",\\\"E_204\\\",\\\"E_209\\\",\\\"E_40\\\",\\\"E_70\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_124 uses 'either...or', which may suggest an exclusive or. The OR scope is otherwise preserved.\\\",\\\"The definitions are explanatory glosses, not new findings.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_124\\\",\\\"E_166\\\",\\\"E_204\\\",\\\"E_209\\\",\\\"E_40\\\",\\\"E_70\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_124 is labeled 'present, uncertain', but the disjunction itself is recorded as present. The uncertainty correctly applies only to which disjunct is true; the label is slightly misleading.\\\",\\\"E_124 uses 'either...or', which may suggest an exclusive or.\\\"]}}}\",\"ttft_ms\":8392,\"type\":\"result\",\"duration_ms\":13668,\"uuid\":\"2e76ca0b-4115-446c-a343-1d5fa8d23fc5\",\"ttft_stream_ms\":2096,\"time_to_request_ms\":82,\"first_content_frame_ms\":2097,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_124",
+          "E_166",
+          "E_204",
+          "E_209",
+          "E_40",
+          "E_70"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_124 opens with the assertion 'I have asthma' before 'or at least' a bronchodilator. The OR scope is retained, but the wording leans toward asserting asthma.",
+          "The definitions of asthma, bronchodilator and pertussis are explanatory glosses, not new findings."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_166",
+          "E_204",
+          "E_209",
+          "E_40",
+          "E_70"
+        ],
+        "changed_ids": [
+          "E_124"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_124: 'also reports having had to use a bronchodilator' turns the source OR into AND, implying both asthma and past bronchodilator use. This contradicts the later note that the finding was stated as an 'or'.",
+          "E_124 attributes the description of asthma as causing wheezing and breathing trouble to the patient. This is an explanatory gloss, not a source finding."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_124",
+          "E_166",
+          "E_204",
+          "E_209",
+          "E_40",
+          "E_70"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_124 uses 'either...or', which may suggest an exclusive or. The OR scope is otherwise preserved.",
+          "The definitions are explanatory glosses, not new findings."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_124",
+          "E_166",
+          "E_204",
+          "E_209",
+          "E_40",
+          "E_70"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_124 is labeled 'present, uncertain', but the disjunction itself is recorded as present. The uncertainty correctly applies only to which disjunct is true; the label is slightly misleading.",
+          "E_124 uses 'either...or', which may suggest an exclusive or."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2107,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1352,
+    "output_tokens_details": {
+      "thinking_tokens": 667
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2107,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1352,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2107,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2107
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.043904,
+  "seconds": 14.866658291997737
+}

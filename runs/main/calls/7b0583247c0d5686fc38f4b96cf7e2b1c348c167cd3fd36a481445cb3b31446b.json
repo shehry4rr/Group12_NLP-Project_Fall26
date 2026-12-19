@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "7b0583247c0d5686fc38f4b96cf7e2b1c348c167cd3fd36a481445cb3b31446b",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: I'm a woman, 58 years old. I either feel like I'm dying, or I was afraid I was about to die. I have asthma, or at some point I have had to use a bronchodilator (a medicine that opens up the airways). I'm nauseated or feel like throwing up. My heart seems to be beating fast, beating irregularly (missing a beat), or I notice palpitations (a fluttering or pounding heartbeat). Lately I have had numbness, lost sensation or tingling in both arms and both legs and around my mouth. I feel cut off from my own body or my surroundings. I have had trauma to my head in the past. I have been sweating much more than usual. I feel dizzy and lightheaded, or as if I might pass out. I have been diagnosed with depression (a mood condition with persistent low mood) before. Either I have ever had a migraine (a bad type of headache), or a member of my family is known to have migraines. I have pain connected to the reason I'm seeking care, and it is a cramp-like pain. I feel it in the lower part of my chest, the left side of my chest, the lower right belly near the front of the hip bone, the upper left belly just under the ribs, and the pubic area at the bottom front of my belly. My response to 'How intense is the pain?' was 4. My response to 'Does the pain radiate to another location?' was nowhere. My response to 'How precisely is the pain located?' was 10. My response to 'How fast did the pain appear?' was 10. My response to 'Have you traveled out of the country in the last 4 weeks?' was the literal code 'N', with no stated meaning.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793907048.750331,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":1737,\"stop_reason\":\"end_turn\",\"session_id\":\"84bff19a-4112-40c6-a7d9-896d376480c6\",\"total_cost_usd\":0.0073019999999999995,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1707,\"cache_read_input_tokens\":0,\"output_tokens\":47,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1707,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":47,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1707,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1707},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":47,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1707,\"webSearchRequests\":0,\"costUSD\":0.0073019999999999995,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Panic attack\\\", \\\"Possible NSTEMI / STEMI\\\", \\\"Atrial fibrillation\\\"]}\",\"ttft_ms\":1821,\"type\":\"result\",\"duration_ms\":1842,\"uuid\":\"424531f1-6858-434e-a58e-8b2e501b261b\",\"ttft_stream_ms\":1638,\"time_to_request_ms\":106,\"first_content_frame_ms\":1638,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Panic attack",
+      "Possible NSTEMI / STEMI",
+      "Atrial fibrillation"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1707,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 47,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1707,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 47,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1707,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1707
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.0073019999999999995,
+  "seconds": 3.1883750410052016
+}

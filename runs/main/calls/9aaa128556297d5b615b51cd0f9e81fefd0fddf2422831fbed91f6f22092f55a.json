@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "9aaa128556297d5b615b51cd0f9e81fefd0fddf2422831fbed91f6f22092f55a",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Demographics: 2-year-old male.\n\nPast history/risk factors: Known severe food allergy (present). More likely to develop common allergies than most people (present). Recent contact with or ingestion of something allergic to (present). Travel out of the country in last 4 weeks: absent (N).\n\nSkin findings: Skin lesions/rash related to reason for visit (present). Rash color: pink. Lesions peel off: absent (N). Rash swollen: recorded answer 1 (scale not specified). Affected areas: back of neck, mouth, thyroid cartilage (front of neck near voice box), right ankle, upper/middle back spine. Pain caused by rash intensity: 1. Lesion larger than 1 cm: present (Y). Itching severity: 7.\n\nGeneral/GI/neurologic: Nausea or feeling like vomiting (present). Loss of consciousness/passed out (present).\n\nSwelling: Present in one or more body areas: forehead, right cheek, left cheek, nose.\n\nRespiratory: High-pitched sound on inspiration (present). Wheezing on expiration (present). Shortness of breath or significant difficulty breathing (present).\n\nPain: Present, related to reason for visit. Character: knife-stroke-like, sharp. Locations: right flank and left flank (area between ribs and hip on each side), and left iliac fossa (lower left abdomen near hip bone). Intensity: 6. Radiation: none (nowhere). Precision of location: 2. Speed of onset: 6.\n\nUnknown/not reported: All other findings not mentioned.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793908722.914353,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":1594,\"stop_reason\":\"end_turn\",\"session_id\":\"24693dcc-a84e-4784-b5ea-4576d9fe1051\",\"total_cost_usd\":0.0073160000000000005,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1703,\"cache_read_input_tokens\":0,\"output_tokens\":50,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1703,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":50,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1703,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1703},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":50,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1703,\"webSearchRequests\":0,\"costUSD\":0.0073160000000000005,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Anaphylaxis\\\", \\\"Bronchospasm / acute asthma exacerbation\\\", \\\"Localized edema\\\"]}\",\"ttft_ms\":1649,\"type\":\"result\",\"duration_ms\":1668,\"uuid\":\"64a68bcb-c23e-4a08-b5ce-f76353ed0f95\",\"ttft_stream_ms\":1440,\"time_to_request_ms\":74,\"first_content_frame_ms\":1440,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Anaphylaxis",
+      "Bronchospasm / acute asthma exacerbation",
+      "Localized edema"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1703,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 50,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1703,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 50,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1703,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1703
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.0073160000000000005,
+  "seconds": 2.9686161249992438
+}

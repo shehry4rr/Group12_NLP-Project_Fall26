@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "e318772dec676468088911756ed0b4367761bc3c92a7b4607a68d1e6303c94ec",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 58-year-old woman. I have high blood pressure or I take medicine for high blood pressure. I have had a heart attack or I have angina (chest pain from the heart), as the question asked. My symptoms have gotten worse over the last 2 weeks, and less and less effort is needed to bring them on. I have chest pain even when I am resting. I exercise regularly, 4 times a week or more. I feel nauseous or like I might vomit. My symptoms get worse when I exert myself physically but ease when I rest. I have been sweating a lot more than usual. I have pain related to the reason I am seeking care. I have a lot of trouble breathing or shortness of breath. I have diabetes. I am significantly overweight for my height. I have high cholesterol or I take medicine for high cholesterol. I smoke cigarettes. I constantly feel tired or my sleep does not refresh me. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was the letter 'N'. I describe my pain as tedious, heavy and exhausting. I feel it in my lower chest, the upper part of my right arm at the front (right biceps), my right breast, my left breast, and the upper middle belly. When asked how intense the pain is, the recorded answer was 5. The pain spreads to the front of my right upper arm, the front of my left upper arm, the voice box area at the front of the neck (thyroid cartilage), the spine in my upper/middle back, and my right shoulder. When asked how precisely the pain is located, the recorded answer was 2. When asked how fast the pain appeared, the recorded answer was 6.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906102.450297,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4316,\"stop_reason\":\"end_turn\",\"session_id\":\"bb8b2dd6-2fe7-4792-acdb-9b11a0ee2fe0\",\"total_cost_usd\":0.011264,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1220,\"cache_read_input_tokens\":0,\"output_tokens\":638,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1220,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":638,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1220,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1220},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":638,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1220,\"webSearchRequests\":0,\"costUSD\":0.011264,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 58-year-old woman.\\\\n\\\\nPresent findings:\\\\n- Hypertension or taking medicine for high blood pressure: present.\\\\n- History of heart attack or angina (chest pain from the heart): present.\\\\n- Symptoms worsened over the last 2 weeks, with less and less effort needed to bring them on: present.\\\\n- Chest pain at rest: present.\\\\n- Nausea or feeling like might vomit: present.\\\\n- Symptoms worsen with physical exertion and ease with rest: present.\\\\n- Sweating much more than usual: present.\\\\n- Pain related to the reason for seeking care: present.\\\\n- Marked difficulty breathing or shortness of breath: present.\\\\n- Diabetes: present.\\\\n- Significantly overweight for height: present.\\\\n- High cholesterol or taking medicine for high cholesterol: present.\\\\n- Cigarette smoking: present.\\\\n- Constant tiredness or unrefreshing sleep: present.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nPain attributes:\\\\n- Character: tedious, heavy and exhausting.\\\\n- Location: lower chest, upper part of right arm at the front (right biceps), right breast, left breast, upper middle belly.\\\\n- Intensity: recorded answer 5.\\\\n- Radiation: front of right upper arm, front of left upper arm, voice box area at the front of the neck (thyroid cartilage), spine in the upper/middle back, right shoulder.\\\\n- Precision of location: recorded answer 2.\\\\n- Speed of onset: recorded answer 6.\\\\n\\\\nUncertain/conflicting information:\\\\n- Regular exercise 4 or more times a week is stated, which sits alongside the reported worsening of symptoms with exertion; recorded as stated: present.\\\\n\\\\nUnknown: all findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":4321,\"type\":\"result\",\"duration_ms\":4347,\"uuid\":\"1b019e1b-6b89-4066-9108-f8d6b8231fac\",\"ttft_stream_ms\":670,\"time_to_request_ms\":28,\"first_content_frame_ms\":671,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 58-year-old woman.\n\nPresent findings:\n- Hypertension or taking medicine for high blood pressure: present.\n- History of heart attack or angina (chest pain from the heart): present.\n- Symptoms worsened over the last 2 weeks, with less and less effort needed to bring them on: present.\n- Chest pain at rest: present.\n- Nausea or feeling like might vomit: present.\n- Symptoms worsen with physical exertion and ease with rest: present.\n- Sweating much more than usual: present.\n- Pain related to the reason for seeking care: present.\n- Marked difficulty breathing or shortness of breath: present.\n- Diabetes: present.\n- Significantly overweight for height: present.\n- High cholesterol or taking medicine for high cholesterol: present.\n- Cigarette smoking: present.\n- Constant tiredness or unrefreshing sleep: present.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\n\nPain attributes:\n- Character: tedious, heavy and exhausting.\n- Location: lower chest, upper part of right arm at the front (right biceps), right breast, left breast, upper middle belly.\n- Intensity: recorded answer 5.\n- Radiation: front of right upper arm, front of left upper arm, voice box area at the front of the neck (thyroid cartilage), spine in the upper/middle back, right shoulder.\n- Precision of location: recorded answer 2.\n- Speed of onset: recorded answer 6.\n\nUncertain/conflicting information:\n- Regular exercise 4 or more times a week is stated, which sits alongside the reported worsening of symptoms with exertion; recorded as stated: present.\n\nUnknown: all findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1220,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 638,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1220,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 638,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1220,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1220
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.011264,
+  "seconds": 5.804962374997558
+}

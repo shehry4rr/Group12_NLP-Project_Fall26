@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "cf34277a75b6a3e3dbb7159f86b5d7f121713919eae75bb8a0896f6d604f8855",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 37 years old. Either I have high blood pressure or I take medication for it. I've noticed more saliva (spit) in my mouth than normal. When I breathe in, there is a high-pitched sound. For the question about whether I went abroad in the past 4 weeks, the recorded response was 'N'. The sound of my voice has changed: it is deeper, softer or hoarse (raspy). One thing I notice is that pain gets better when I lean forward. Another separate item is that I have pain related to my reason for seeking care. The pain feels like a knife stroke and is sharp. I feel pain in my right tonsil, my left tonsil, the back of my neck, the right side of my neck, and 'palace', a recorded word whose meaning is unclear. For 'How intense is the pain?' the answer was 5. For 'Does the pain radiate to another location?' the answer was nowhere. For 'How precisely is the pain located?' the answer was 10. For 'How fast did the pain appear?' the answer was 9. Swallowing is difficult, or it feels uncomfortable or blocked when I swallow. I have significant shortness of breath or difficulty breathing. I have diabetes (high blood sugar condition). I drink too much alcohol or am addicted to alcohol. I have a fever, whether I just feel it or measured it with a thermometer.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905597.597023,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":6825,\"stop_reason\":\"end_turn\",\"session_id\":\"b14529df-c9a9-412a-9b0f-c9642e0f8af7\",\"total_cost_usd\":0.008822,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1132,\"cache_read_input_tokens\":0,\"output_tokens\":429,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1132,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":429,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1132,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1132},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":429,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1132,\"webSearchRequests\":0,\"costUSD\":0.008822,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: male, 37 years old.\\\\n\\\\nPresent findings:\\\\n- Hypertension, or taking medication for high blood pressure (patient states either/or; exact status uncertain).\\\\n- Increased saliva in the mouth (more than normal).\\\\n- High-pitched sound when breathing in.\\\\n- Voice change: deeper, softer or hoarse (raspy).\\\\n- Pain improves when leaning forward.\\\\n- Pain related to reason for seeking care. Characteristics: knife-stroke, sharp. Locations: right tonsil, left tonsil, back of neck, right side of neck, and 'palace' (recorded word with unclear meaning). Intensity: 5. Radiation: nowhere. Precision of location: 10. Speed of onset: 9.\\\\n- Difficulty swallowing, or discomfort/blocked sensation when swallowing.\\\\n- Significant shortness of breath or difficulty breathing.\\\\n- Diabetes (high blood sugar condition).\\\\n- Excessive alcohol use or alcohol addiction.\\\\n- Fever, either felt or measured with a thermometer.\\\\n\\\\nAbsent findings:\\\\n- Travel abroad in the past 4 weeks: recorded response 'N' (no).\\\\n\\\\nUnknown: all findings not mentioned.\\\"}\",\"ttft_ms\":6834,\"type\":\"result\",\"duration_ms\":6856,\"uuid\":\"82f20844-b0bc-4ba7-9fc0-d3c3ca6ed50f\",\"ttft_stream_ms\":4150,\"time_to_request_ms\":29,\"first_content_frame_ms\":4151,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: male, 37 years old.\n\nPresent findings:\n- Hypertension, or taking medication for high blood pressure (patient states either/or; exact status uncertain).\n- Increased saliva in the mouth (more than normal).\n- High-pitched sound when breathing in.\n- Voice change: deeper, softer or hoarse (raspy).\n- Pain improves when leaning forward.\n- Pain related to reason for seeking care. Characteristics: knife-stroke, sharp. Locations: right tonsil, left tonsil, back of neck, right side of neck, and 'palace' (recorded word with unclear meaning). Intensity: 5. Radiation: nowhere. Precision of location: 10. Speed of onset: 9.\n- Difficulty swallowing, or discomfort/blocked sensation when swallowing.\n- Significant shortness of breath or difficulty breathing.\n- Diabetes (high blood sugar condition).\n- Excessive alcohol use or alcohol addiction.\n- Fever, either felt or measured with a thermometer.\n\nAbsent findings:\n- Travel abroad in the past 4 weeks: recorded response 'N' (no).\n\nUnknown: all findings not mentioned."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1132,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 429,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1132,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 429,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1132,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1132
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008822,
+  "seconds": 7.922637958006817
+}

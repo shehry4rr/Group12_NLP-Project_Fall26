@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "03a3845951b946e59f466983ad4b2dc7a012389a006396b18717b45e4958ae56",
+  "prompt": "Render the supplied synthetic fact record in three English descriptions. Return JSON with exactly string fields clinical, patient1, patient2. Clinical uses medical wording; patient1 and patient2 use different everyday first-person descriptions. Every recorded fact and demographic must appear in each description. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"validation:34552\", \"age\": 70, \"sex\": \"M\", \"facts\": [{\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"North America\"]}, {\"id\": \"E_51\", \"question\": \"Have you had diarrhea or an increase in stool frequency?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tedious\", \"sensitive\", \"tugging\", \"a pulse\", \"sharp\", \"exhausting\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"back of the neck\", \"top of the head\", \"forehead\", \"occiput\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793903574.215583,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":8118,\"stop_reason\":\"end_turn\",\"session_id\":\"9b2708fc-f09a-40ca-bfa8-a1897b61fe3a\",\"total_cost_usd\":0.018256,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2083,\"cache_read_input_tokens\":0,\"output_tokens\":992,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2083,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":992,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2083,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2083},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":992,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2083,\"webSearchRequests\":0,\"costUSD\":0.018256,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"70-year-old male. Present: nausea or feeling like vomiting; diarrhea or increased stool frequency; pain related to the reason for consulting; shortness of breath or difficulty breathing in a significant way; fever (felt or measured with a thermometer). Pain characterization (question: 'Characterize your pain:'): tedious, sensitive, tugging, a pulse, sharp, exhausting. Pain locations: back of the neck, top of the head, forehead, occiput, epigastric. Response to 'How intense is the pain?': 7. Pain radiation to another location: nowhere. Response to 'How precisely is the pain located?': 4. Response to 'How fast did the pain appear?': 5. Response to 'Where is the swelling located?': nowhere (this is a recorded field response; the presence of swelling is not established). Response to 'Have you traveled out of the country in the last 4 weeks?': North America.\\\",\\\"patient1\\\":\\\"I am a 70-year-old man. I feel nauseous or like I might vomit. I have diarrhea or I am going to the toilet more often than usual. I have pain related to the reason I am seeking care. I have shortness of breath or trouble breathing in a significant way. I have a fever, either felt or measured with a thermometer. I describe my pain as tedious, sensitive, tugging, a pulse, sharp, and exhausting. I feel the pain in the back of my neck, the top of my head, my forehead, the back of my head, and the upper middle belly. When asked how intense the pain is, my answer was 7. When asked whether the pain radiates to another location, my answer was nowhere. When asked how precisely the pain is located, my answer was 4. When asked how fast the pain appeared, my answer was 5. When asked where the swelling is located, my answer was nowhere; this does not tell us that I have swelling. When asked whether I traveled out of the country in the last 4 weeks, my answer was North America.\\\",\\\"patient2\\\":\\\"I'm a man, 70 years old. I've got a queasy stomach, or the feeling that I could throw up. I'm having diarrhea or going to the bathroom for stools more often. I have pain connected to why I came in. I'm significantly short of breath or having difficulty breathing. I have a fever, which I felt or measured with a thermometer. My pain feels tedious, sensitive, tugging, like a pulse, sharp, and exhausting. It hurts in the back of my neck, on top of my head, in my forehead, at the back of my head, and in the upper middle part of my belly. To the question 'How intense is the pain?' I answered 7. To the question 'Does the pain radiate to another location?' I answered nowhere. To the question 'How precisely is the pain located?' I answered 4. To the question 'How fast did the pain appear?' I answered 5. To the question 'Where is the swelling located?' I answered nowhere, which does not establish that I have swelling. To the question 'Have you traveled out of the country in the last 4 weeks?' I answered North America.\\\"}\",\"ttft_ms\":8165,\"type\":\"result\",\"duration_ms\":8184,\"uuid\":\"a5c25fff-0c20-44a5-be48-91219f5653e2\",\"ttft_stream_ms\":2492,\"time_to_request_ms\":65,\"first_content_frame_ms\":2493,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "70-year-old male. Present: nausea or feeling like vomiting; diarrhea or increased stool frequency; pain related to the reason for consulting; shortness of breath or difficulty breathing in a significant way; fever (felt or measured with a thermometer). Pain characterization (question: 'Characterize your pain:'): tedious, sensitive, tugging, a pulse, sharp, exhausting. Pain locations: back of the neck, top of the head, forehead, occiput, epigastric. Response to 'How intense is the pain?': 7. Pain radiation to another location: nowhere. Response to 'How precisely is the pain located?': 4. Response to 'How fast did the pain appear?': 5. Response to 'Where is the swelling located?': nowhere (this is a recorded field response; the presence of swelling is not established). Response to 'Have you traveled out of the country in the last 4 weeks?': North America.",
+    "patient1": "I am a 70-year-old man. I feel nauseous or like I might vomit. I have diarrhea or I am going to the toilet more often than usual. I have pain related to the reason I am seeking care. I have shortness of breath or trouble breathing in a significant way. I have a fever, either felt or measured with a thermometer. I describe my pain as tedious, sensitive, tugging, a pulse, sharp, and exhausting. I feel the pain in the back of my neck, the top of my head, my forehead, the back of my head, and the upper middle belly. When asked how intense the pain is, my answer was 7. When asked whether the pain radiates to another location, my answer was nowhere. When asked how precisely the pain is located, my answer was 4. When asked how fast the pain appeared, my answer was 5. When asked where the swelling is located, my answer was nowhere; this does not tell us that I have swelling. When asked whether I traveled out of the country in the last 4 weeks, my answer was North America.",
+    "patient2": "I'm a man, 70 years old. I've got a queasy stomach, or the feeling that I could throw up. I'm having diarrhea or going to the bathroom for stools more often. I have pain connected to why I came in. I'm significantly short of breath or having difficulty breathing. I have a fever, which I felt or measured with a thermometer. My pain feels tedious, sensitive, tugging, like a pulse, sharp, and exhausting. It hurts in the back of my neck, on top of my head, in my forehead, at the back of my head, and in the upper middle part of my belly. To the question 'How intense is the pain?' I answered 7. To the question 'Does the pain radiate to another location?' I answered nowhere. To the question 'How precisely is the pain located?' I answered 4. To the question 'How fast did the pain appear?' I answered 5. To the question 'Where is the swelling located?' I answered nowhere, which does not establish that I have swelling. To the question 'Have you traveled out of the country in the last 4 weeks?' I answered North America."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2083,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 992,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2083,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 992,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2083,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2083
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.018256,
+  "seconds": 9.254817000008188
+}

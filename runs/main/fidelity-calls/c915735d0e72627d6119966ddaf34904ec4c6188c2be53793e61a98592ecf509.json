@@ -1,0 +1,162 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "c915735d0e72627d6119966ddaf34904ec4c6188c2be53793e61a98592ecf509",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:17313\", \"age\": 80, \"sex\": \"M\", \"facts\": [{\"id\": \"E_172\", \"question\": \"Do you have a hard time opening/raising one or both eyelids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_176\", \"question\": \"Did you previously, or do you currently, have any weakness/paralysis in one or more of your limbs or in your face?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_28\", \"question\": \"Are there any members of your family who have been diagnosed myasthenia gravis?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_52\", \"question\": \"Do you have the perception of seeing two images of a single object seen overlapping or adjacent to each other (double vision)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_63\", \"question\": \"Do you have difficulty articulating words/speaking?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_65\", \"question\": \"Do you have difficulty swallowing, or have a feeling of discomfort/blockage when swallowing?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_90\", \"question\": \"Do your symptoms of muscle weakness increase with fatigue and/or stress?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am an 80-year-old man. I have trouble opening or lifting one or both of my eyelids. I have had, or may still have, weakness or paralysis (loss of movement) in one or more of my arms or legs, or in my face. I see double, meaning two images of a single object that either overlap or sit side by side. I have trouble forming words and speaking clearly. I also have trouble swallowing, or swallowing feels uncomfortable or blocked. I am short of breath or have significant difficulty breathing. My muscle weakness gets worse when I am tired or stressed. A member of my family has been diagnosed with myasthenia gravis, a condition that causes muscle weakness. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'.\", \"normalized1\": \"Demographics: 80-year-old male.\\n\\nFindings present:\\n- Difficulty opening or lifting one or both eyelids: present.\\n- Weakness or paralysis (loss of movement) in one or more of the arms, legs, or face: present (had in the past or currently has).\\n- Double vision (diplopia; two images of a single object, overlapping or side by side): present.\\n- Trouble forming words and speaking clearly: present.\\n- Trouble swallowing, or discomfort or a blocked sensation when swallowing: present.\\n- Shortness of breath or significant difficulty breathing: present.\\n- Muscle weakness that worsens with fatigue and/or stress: present.\\n- Family history of myasthenia gravis (a family member has been diagnosed): present.\\n\\nFindings absent:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown: All other findings not mentioned are unknown.\", \"normalized2\": \"Demographics: male, 80 years old.\\n\\nPresent findings:\\n- Difficulty opening or raising one or both eyelids: present.\\n- Weakness or paralysis (inability to move) in one or more limbs (arms or legs) or in the face: present (at some point before, or currently).\\n- Double vision (two copies of one object that overlap or sit next to each other): present.\\n- Difficulty speaking and pronouncing words: present.\\n- Difficulty swallowing, or discomfort/sensation of blockage when swallowing: present.\\n- Significant shortness of breath or trouble breathing: present.\\n- Muscle weakness that worsens with tiredness and/or stress: present.\\n- Family history: a family member has been diagnosed with myasthenia gravis (an illness where muscles become weak): present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (response on record is the literal code 'N').\\n\\nUnknown: all other findings not mentioned are unknown.\", \"rewrite2\": \"I am an 80-year-old man. I have trouble opening or raising one or both of my eyelids. At some point, either in the past or right now, I have had weakness or paralysis (being unable to move) in one or more of my limbs (arms or legs) or in my face. I see double, meaning two copies of one object that overlap or sit side by side. I find it hard to speak and pronounce words. Swallowing is difficult for me, or I feel discomfort or a sense of something blocking when I swallow. I also have significant shortness of breath or trouble breathing. My muscle weakness gets worse when I am tired or stressed. A member of my family has been diagnosed with myasthenia gravis, an illness in which muscles become weak. When asked whether I had traveled out of the country in the last 4 weeks, the response on record is the code 'N'.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909287.1600268,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":14631,\"stop_reason\":\"end_turn\",\"session_id\":\"4162228e-ed6a-4b1d-a808-bfda623b97e7\",\"total_cost_usd\":0.050496,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2541,\"cache_read_input_tokens\":0,\"output_tokens\":1508,\"output_tokens_details\":{\"thinking_tokens\":755},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2541,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1508,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2541,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2541},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1508,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2541,\"webSearchRequests\":0,\"costUSD\":0.050496,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":755,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_172\\\", \\\"E_176\\\", \\\"E_204\\\", \\\"E_28\\\", \\\"E_52\\\", \\\"E_63\\\", \\\"E_65\\\", \\\"E_90\\\"], \\\"changed_ids\\\": [\\\"E_66\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_66: the source applies 'in a significant way' to the whole item (shortness of breath or difficulty breathing). The text says 'I am short of breath or have significant difficulty breathing', so 'significant' now applies only to difficulty breathing.\\\", \\\"E_204: the undocumented code 'N' is kept literally and not interpreted. This is acceptable.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_172\\\", \\\"E_176\\\", \\\"E_28\\\", \\\"E_52\\\", \\\"E_63\\\", \\\"E_65\\\", \\\"E_90\\\"], \\\"changed_ids\\\": [\\\"E_204\\\", \\\"E_66\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented categorical code 'N' is interpreted as 'absent' and listed under 'Findings absent'. This infers the meaning of an undocumented code.\\\", \\\"E_66: 'Shortness of breath or significant difficulty breathing' applies 'significant' only to difficulty breathing. In the source it qualifies the whole item.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_172\\\", \\\"E_176\\\", \\\"E_28\\\", \\\"E_52\\\", \\\"E_63\\\", \\\"E_65\\\", \\\"E_66\\\", \\\"E_90\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented categorical code 'N' is interpreted as 'absent' and listed under 'Absent findings'. This infers the meaning of an undocumented code, even though the literal code is also noted.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_172\\\", \\\"E_176\\\", \\\"E_204\\\", \\\"E_28\\\", \\\"E_52\\\", \\\"E_63\\\", \\\"E_65\\\", \\\"E_66\\\", \\\"E_90\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented code 'N' is kept literally and not interpreted. This is acceptable.\\\"]}}}\",\"ttft_ms\":9381,\"type\":\"result\",\"duration_ms\":14690,\"uuid\":\"ee337787-67be-483a-928d-a2976a09ee06\",\"ttft_stream_ms\":1911,\"time_to_request_ms\":58,\"first_content_frame_ms\":1911,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_172",
+          "E_176",
+          "E_204",
+          "E_28",
+          "E_52",
+          "E_63",
+          "E_65",
+          "E_90"
+        ],
+        "changed_ids": [
+          "E_66"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_66: the source applies 'in a significant way' to the whole item (shortness of breath or difficulty breathing). The text says 'I am short of breath or have significant difficulty breathing', so 'significant' now applies only to difficulty breathing.",
+          "E_204: the undocumented code 'N' is kept literally and not interpreted. This is acceptable."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_172",
+          "E_176",
+          "E_28",
+          "E_52",
+          "E_63",
+          "E_65",
+          "E_90"
+        ],
+        "changed_ids": [
+          "E_204",
+          "E_66"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented categorical code 'N' is interpreted as 'absent' and listed under 'Findings absent'. This infers the meaning of an undocumented code.",
+          "E_66: 'Shortness of breath or significant difficulty breathing' applies 'significant' only to difficulty breathing. In the source it qualifies the whole item."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_172",
+          "E_176",
+          "E_28",
+          "E_52",
+          "E_63",
+          "E_65",
+          "E_66",
+          "E_90"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented categorical code 'N' is interpreted as 'absent' and listed under 'Absent findings'. This infers the meaning of an undocumented code, even though the literal code is also noted."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_172",
+          "E_176",
+          "E_204",
+          "E_28",
+          "E_52",
+          "E_63",
+          "E_65",
+          "E_66",
+          "E_90"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is kept literally and not interpreted. This is acceptable."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2541,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1508,
+    "output_tokens_details": {
+      "thinking_tokens": 755
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2541,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1508,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2541,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2541
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.050496,
+  "seconds": 15.72887662499852
+}

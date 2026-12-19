@@ -1,0 +1,154 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "a575ddc4c7786144e747a9af689634d7b747e3bff9db0d99bbe5ecfba7f1ba53",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:1521\", \"age\": 32, \"sex\": \"F\", \"facts\": [{\"id\": \"E_144\", \"question\": \"Do you have diffuse (widespread) muscle pain?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_178\", \"question\": \"Have you noticed any unusual bleeding or bruising related to your consultation today?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"West Africa\"]}, {\"id\": \"E_41\", \"question\": \"Have you been in contact with a person with similar symptoms in the past 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_51\", \"question\": \"Have you had diarrhea or an increase in stool frequency?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_73\", \"question\": \"In the last month, have you been in contact with anyone infected with the Ebola virus?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_89\", \"question\": \"Do you constantly feel fatigued or do you have non-restful sleep?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_97\", \"question\": \"Do you have a sore throat?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 32-year-old woman. I have muscle pain all over my body, a cough, and a sore throat. I have diarrhea, or I am going to the toilet to pass stools more often than usual. I feel tired all the time, or my sleep does not leave me feeling rested. I have also noticed unusual bleeding or bruising related to the reason I am being seen today. In the last 4 weeks, I traveled outside the country to West Africa. In the past 2 weeks, I have been in contact with a person who has similar symptoms. In the last month, I have also been in contact with someone infected with the Ebola virus.\", \"normalized1\": \"Demographics: 32-year-old woman.\\n\\nFindings present:\\n- Muscle pain all over the body (diffuse myalgia): present.\\n- Unusual bleeding or bruising: present (noticed in relation to the reason for today's visit).\\n- Cough: present.\\n- Sore throat: present.\\n- Diarrhea or more frequent bowel movements than usual: present.\\n- Constant fatigue or non-restorative sleep: present.\\n\\nExposure and travel history:\\n- Travel out of the country to West Africa within the last 4 weeks: present.\\n- Contact with a person who has similar symptoms within the past 2 weeks: present.\\n- Contact with someone infected with the Ebola virus within the last month: present.\\n\\nAbsent findings: none stated.\\n\\nUnknown: all findings not mentioned (omitted findings remain unknown).\", \"rewrite2\": \"I am a 32-year-old woman. I have aching muscles all over my body, not just in one spot. I came in today partly because of unusual bleeding or bruising. I also have a cough and a sore throat, and my stools are loose or I am passing stool more often than normal. I feel constantly worn out, or I sleep without waking up rested. In the past 4 weeks I traveled to West Africa. In the past 2 weeks I was around someone with symptoms like mine. In the past month I had contact with a person who has an Ebola virus infection.\", \"normalized2\": \"Demographics: Female, 32 years old.\\n\\nFindings present:\\n- Diffuse muscle aches (myalgia), widespread, not localized to one spot.\\n- Unusual bleeding or bruising, related to the reason for today's visit.\\n- Cough.\\n- Sore throat.\\n- Loose stools or increased stool frequency compared with normal (diarrhea).\\n- Persistent fatigue or unrefreshing sleep.\\n\\nExposure/travel history present:\\n- Travel abroad to West Africa within the past 4 weeks.\\n- Contact with a person who has symptoms like hers within the last 2 weeks.\\n- Contact with a person who has Ebola virus infection within the past month.\\n\\nAbsent findings: None stated.\\n\\nUnknown/not reported: All other findings and attributes not mentioned (e.g., fever, vomiting, headache, rash, abdominal pain, symptom onset dates, duration, and severity) are unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909625.90385,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":10537,\"stop_reason\":\"end_turn\",\"session_id\":\"08596ac6-9d8d-4944-882e-8edc7aa85527\",\"total_cost_usd\":0.040596,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2281,\"cache_read_input_tokens\":0,\"output_tokens\":1117,\"output_tokens_details\":{\"thinking_tokens\":496},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2281,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1117,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2281,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2281},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1117,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2281,\"webSearchRequests\":0,\"costUSD\":0.040596,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":496,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_144\\\", \\\"E_178\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_41\\\", \\\"E_51\\\", \\\"E_73\\\", \\\"E_89\\\", \\\"E_97\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_144\\\", \\\"E_178\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_41\\\", \\\"E_51\\\", \\\"E_73\\\", \\\"E_89\\\", \\\"E_97\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_144\\\", \\\"E_178\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_41\\\", \\\"E_51\\\", \\\"E_73\\\", \\\"E_89\\\", \\\"E_97\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_178 is phrased as 'I came in today partly because of unusual bleeding or bruising'. The source says 'related to your consultation today'. This counts as an acceptable paraphrase but leans slightly toward stating a motive for the visit.\\\", \\\"E_41 is phrased as 'was around someone'. The source says 'contact with'. This counts as an acceptable paraphrase.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_144\\\", \\\"E_178\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_41\\\", \\\"E_51\\\", \\\"E_73\\\", \\\"E_89\\\", \\\"E_97\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"The unknown section lists examples that are not in the source (fever, vomiting, headache, rash, abdominal pain, onset, duration, severity). They are labeled as unknown and are not asserted as findings, so they are not counted as added facts.\\\"]}}}\",\"ttft_ms\":6256,\"type\":\"result\",\"duration_ms\":10614,\"uuid\":\"f739ef39-2cfa-4ced-9f53-6a58c2a1c6a6\",\"ttft_stream_ms\":1756,\"time_to_request_ms\":73,\"first_content_frame_ms\":1757,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_144",
+          "E_178",
+          "E_201",
+          "E_204",
+          "E_41",
+          "E_51",
+          "E_73",
+          "E_89",
+          "E_97"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_144",
+          "E_178",
+          "E_201",
+          "E_204",
+          "E_41",
+          "E_51",
+          "E_73",
+          "E_89",
+          "E_97"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_144",
+          "E_178",
+          "E_201",
+          "E_204",
+          "E_41",
+          "E_51",
+          "E_73",
+          "E_89",
+          "E_97"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_178 is phrased as 'I came in today partly because of unusual bleeding or bruising'. The source says 'related to your consultation today'. This counts as an acceptable paraphrase but leans slightly toward stating a motive for the visit.",
+          "E_41 is phrased as 'was around someone'. The source says 'contact with'. This counts as an acceptable paraphrase."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_144",
+          "E_178",
+          "E_201",
+          "E_204",
+          "E_41",
+          "E_51",
+          "E_73",
+          "E_89",
+          "E_97"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "The unknown section lists examples that are not in the source (fever, vomiting, headache, rash, abdominal pain, onset, duration, severity). They are labeled as unknown and are not asserted as findings, so they are not counted as added facts."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2281,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1117,
+    "output_tokens_details": {
+      "thinking_tokens": 496
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2281,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1117,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2281,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2281
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.040596,
+  "seconds": 11.66714658300043
+}

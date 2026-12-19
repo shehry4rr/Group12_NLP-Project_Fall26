@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "65d0de4d0bfed423389b7c50afb17f7e0d7b3a159294a186b8836ed3f059c887",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 99-year-old man. I have chronic obstructive pulmonary disease (COPD), a long-term lung condition. I have been diagnosed with gastroesophageal reflux, which is stomach contents flowing back up toward the throat. I work in agriculture, I work in construction, and I work in the mining sector. I have a cough, and my cough brings up colored sputum (phlegm) or more sputum than usual. I notice a wheezing sound when I breathe out. I have shortness of breath or difficulty breathing in a significant way. In the past year I have had one or several flare-ups of my COPD. I smoke cigarettes. When asked whether I traveled out of the country in the last 4 weeks, the recorded answer was 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906526.6411479,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2597,\"stop_reason\":\"end_turn\",\"session_id\":\"3953959b-03af-4f2f-9e53-d37444cf1579\",\"total_cost_usd\":0.006586,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":933,\"cache_read_input_tokens\":0,\"output_tokens\":285,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":933,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":285,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":933,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":933},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":285,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":933,\"webSearchRequests\":0,\"costUSD\":0.006586,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 99-year-old male.\\\\n\\\\nPresent findings:\\\\n- Chronic obstructive pulmonary disease (COPD): present; one or several COPD exacerbations (flare-ups) in the past year.\\\\n- Gastroesophageal reflux: present (diagnosed).\\\\n- Cough: present; productive of colored sputum or more sputum than usual.\\\\n- Wheezing on expiration: present.\\\\n- Dyspnea (shortness of breath/difficulty breathing): present, significant.\\\\n- Cigarette smoking: present (current smoker).\\\\n- Occupational exposure: works in agriculture, construction, and mining sectors.\\\\n\\\\nAbsent findings:\\\\n- Travel outside the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nUnknown: All findings not mentioned are unknown.\\\"}\",\"ttft_ms\":2657,\"type\":\"result\",\"duration_ms\":2681,\"uuid\":\"519b6a2b-9357-4b67-b305-a33ceb40c35e\",\"ttft_stream_ms\":852,\"time_to_request_ms\":85,\"first_content_frame_ms\":852,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 99-year-old male.\n\nPresent findings:\n- Chronic obstructive pulmonary disease (COPD): present; one or several COPD exacerbations (flare-ups) in the past year.\n- Gastroesophageal reflux: present (diagnosed).\n- Cough: present; productive of colored sputum or more sputum than usual.\n- Wheezing on expiration: present.\n- Dyspnea (shortness of breath/difficulty breathing): present, significant.\n- Cigarette smoking: present (current smoker).\n- Occupational exposure: works in agriculture, construction, and mining sectors.\n\nAbsent findings:\n- Travel outside the country in the last 4 weeks: absent (recorded answer 'N').\n\nUnknown: All findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 933,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 285,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 933,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 285,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 933,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 933
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006586,
+  "seconds": 4.06336874999397
+}

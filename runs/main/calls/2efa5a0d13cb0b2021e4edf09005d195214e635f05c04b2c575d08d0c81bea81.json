@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "2efa5a0d13cb0b2021e4edf09005d195214e635f05c04b2c575d08d0c81bea81",
+  "prompt": "Render the supplied synthetic fact record in three English descriptions. Return JSON with exactly string fields clinical, patient1, patient2. Clinical uses medical wording; patient1 and patient2 use different everyday first-person descriptions. Every recorded fact and demographic must appear in each description. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:81868\", \"age\": 42, \"sex\": \"M\", \"facts\": [{\"id\": \"E_128\", \"question\": \"Have you ever felt like you were suffocating for a very short time associated with inability to breathe or speak?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_147\", \"question\": \"Have you been treated in hospital recently for nausea, agitation, intoxication or aggressive behavior and received medication via an intravenous or intramuscular route?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_15\", \"question\": \"Have you started or taken any antipsychotic medication within the last 7 days?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_168\", \"question\": \"Do you have trouble keeping your tongue in your mouth?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_180\", \"question\": \"Are you unable to control the direction of your eyes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_192\", \"question\": \"Do you feel that muscle spasms or soreness in your neck are keeping you from turning your head to one side?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_205\", \"question\": \"Do you suddenly have difficulty or an inability to open your mouth or have jaw pain when opening it?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_62\", \"question\": \"Do you regularly take stimulant drugs?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793904237.2066078,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":6847,\"stop_reason\":\"end_turn\",\"session_id\":\"dd308e29-f5cf-472e-9ca9-cd3681910cdb\",\"total_cost_usd\":0.016732,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1937,\"cache_read_input_tokens\":0,\"output_tokens\":898,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1937,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":898,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1937,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1937},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":898,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1937,\"webSearchRequests\":0,\"costUSD\":0.016732,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"42-year-old male. Recorded as present: history of a brief episode of feeling of suffocating for a very short time associated with inability to breathe or speak (asked as 'ever'); recent hospital treatment for nausea, agitation, intoxication or aggressive behavior with medication received via an intravenous or intramuscular route; started or taken antipsychotic medication within the last 7 days; trouble keeping the tongue in the mouth; inability to control the direction of the eyes; neck muscle spasms or soreness keeping him from turning the head to one side; sudden difficulty or inability to open the mouth, or jaw pain when opening it; regular use of stimulant drugs. In response to the question 'Have you traveled out of the country in the last 4 weeks?' the recorded response was the literal code 'N' (undocumented meaning, not interpreted).\\\",\\\"patient1\\\":\\\"I am a 42-year-old man. I have at some point felt like I was suffocating for a very short time, along with not being able to breathe or speak. I was recently treated in a hospital for nausea, agitation, intoxication or aggressive behavior, and I was given medicine through a vein (intravenous) or through a shot into a muscle (intramuscular). I started or took an antipsychotic medicine (a drug used for serious mental health conditions) within the last 7 days. I have trouble keeping my tongue inside my mouth. I can't control which way my eyes point. Spasms or soreness in my neck muscles keep me from turning my head to one side. I suddenly have difficulty or can't open my mouth, or I have jaw pain when I open it. I regularly take stimulant drugs. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was the letter 'N', and I don't know what that code officially means.\\\",\\\"patient2\\\":\\\"I'm male and 42 years old. I regularly use stimulant drugs. In the last 7 days I started or took antipsychotic medication (medicine for serious mental or behavior problems). Recently I was treated in a hospital for nausea, agitation, intoxication or aggressive behavior and got medication either through an IV (into a vein) or by injection into a muscle. Right now my tongue is hard to keep inside my mouth, I can't control the direction my eyes look, and muscle spasms or soreness in my neck stop me from turning my head to one side. I also suddenly have trouble opening my mouth, or cannot open it, or I have jaw pain when I open it. Sometime in my life I have felt like I was suffocating for a very short time and could not breathe or speak. For the question 'Have you traveled out of the country in the last 4 weeks?', the recorded response was the literal code 'N', which has no explained meaning.\\\"}\",\"ttft_ms\":6857,\"type\":\"result\",\"duration_ms\":6882,\"uuid\":\"41f17a24-84da-4779-b69b-9a82706da52a\",\"ttft_stream_ms\":1098,\"time_to_request_ms\":32,\"first_content_frame_ms\":1098,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "42-year-old male. Recorded as present: history of a brief episode of feeling of suffocating for a very short time associated with inability to breathe or speak (asked as 'ever'); recent hospital treatment for nausea, agitation, intoxication or aggressive behavior with medication received via an intravenous or intramuscular route; started or taken antipsychotic medication within the last 7 days; trouble keeping the tongue in the mouth; inability to control the direction of the eyes; neck muscle spasms or soreness keeping him from turning the head to one side; sudden difficulty or inability to open the mouth, or jaw pain when opening it; regular use of stimulant drugs. In response to the question 'Have you traveled out of the country in the last 4 weeks?' the recorded response was the literal code 'N' (undocumented meaning, not interpreted).",
+    "patient1": "I am a 42-year-old man. I have at some point felt like I was suffocating for a very short time, along with not being able to breathe or speak. I was recently treated in a hospital for nausea, agitation, intoxication or aggressive behavior, and I was given medicine through a vein (intravenous) or through a shot into a muscle (intramuscular). I started or took an antipsychotic medicine (a drug used for serious mental health conditions) within the last 7 days. I have trouble keeping my tongue inside my mouth. I can't control which way my eyes point. Spasms or soreness in my neck muscles keep me from turning my head to one side. I suddenly have difficulty or can't open my mouth, or I have jaw pain when I open it. I regularly take stimulant drugs. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was the letter 'N', and I don't know what that code officially means.",
+    "patient2": "I'm male and 42 years old. I regularly use stimulant drugs. In the last 7 days I started or took antipsychotic medication (medicine for serious mental or behavior problems). Recently I was treated in a hospital for nausea, agitation, intoxication or aggressive behavior and got medication either through an IV (into a vein) or by injection into a muscle. Right now my tongue is hard to keep inside my mouth, I can't control the direction my eyes look, and muscle spasms or soreness in my neck stop me from turning my head to one side. I also suddenly have trouble opening my mouth, or cannot open it, or I have jaw pain when I open it. Sometime in my life I have felt like I was suffocating for a very short time and could not breathe or speak. For the question 'Have you traveled out of the country in the last 4 weeks?', the recorded response was the literal code 'N', which has no explained meaning."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1937,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 898,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1937,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 898,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1937,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1937
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.016732,
+  "seconds": 8.020862416000455
+}

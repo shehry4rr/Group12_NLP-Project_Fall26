@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "c7078efc17c6a9248b718bc855cf3ccc081e9bf62f68ae5990e92cd531723417",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 25-year-old man. I have a known severe food allergy. I have sores, redness or other skin problems that I believe are connected to the reason I am seeking care. The rash is pink. When asked 'Do your lesions peel off?', my answer was N. When asked 'Is the rash swollen?', my answer was 3. The affected areas are the back of my neck, the front of my upper right arm, the front of my upper left arm, my mouth, and my right ankle. When asked 'How intense is the pain caused by the rash?', my answer was 2. When asked 'Is the lesion (or are the lesions) larger than 1cm?', my answer was Y. When asked 'How severe is the itching?', my answer was 10. I feel nauseous or like I might vomit. I have swelling in one or more areas of my body, located in my left cheek and my nose. I lost consciousness. When asked 'Have you traveled out of the country in the last 4 weeks?', my answer was N. I have noticed a wheezing sound when I breathe out. I am more likely than the general population to develop common allergies. I have been in contact with, or eaten, something I am allergic to. I have had diarrhea or going to the toilet more often for stools. I have pain related to my reason for seeking care. The pain is cramp-like and sharp. I feel it in the lower right belly near the hip bone, the lower left belly near the hip bone, the upper right belly under the ribs, and the belly in general. When asked 'How intense is the pain?', my answer was 3. The pain spreads to nowhere. When asked 'How precisely is the pain located?', my answer was 1. When asked 'How fast did the pain appear?', my answer was 2. I have shortness of breath or difficulty breathing in a significant way. I feel lightheaded and dizzy, or like I am about to faint.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906194.855256,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3682,\"stop_reason\":\"end_turn\",\"session_id\":\"0fe34f72-7959-4d19-8084-63989f337467\",\"total_cost_usd\":0.010288,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1286,\"cache_read_input_tokens\":0,\"output_tokens\":514,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1286,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":514,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1286,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1286},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":514,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1286,\"webSearchRequests\":0,\"costUSD\":0.010288,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 25-year-old man.\\\\n\\\\nPresent findings:\\\\n- Known severe food allergy.\\\\n- Skin lesions/rash (patient believes connected to reason for seeking care): pink; lesions do not peel off (N); swelling of rash rated 3; pain from rash intensity 2; lesions larger than 1 cm (Y); itching severity 10. Locations: back of neck, front of upper right arm, front of upper left arm, mouth, right ankle.\\\\n- Nausea or feeling like might vomit.\\\\n- Swelling in one or more body areas: left cheek and nose.\\\\n- Loss of consciousness.\\\\n- Wheezing sound when breathing out.\\\\n- Increased likelihood versus general population of developing common allergies.\\\\n- Contact with, or ingestion of, something allergic to.\\\\n- Diarrhea or increased frequency of stools.\\\\n- Pain related to reason for seeking care: cramp-like and sharp; locations: lower right belly near hip bone, lower left belly near hip bone, upper right belly under ribs, and belly in general; intensity 3; radiation: spreads to nowhere; precision of location 1; speed of onset 2.\\\\n- Significant shortness of breath or difficulty breathing.\\\\n- Lightheadedness, dizziness, or feeling about to faint.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: no (N).\\\\n- Peeling of lesions: no (N).\\\\n\\\\nUnknown: All findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3695,\"type\":\"result\",\"duration_ms\":3714,\"uuid\":\"0ff2b478-fb16-4f69-8dc4-225b522f85aa\",\"ttft_stream_ms\":705,\"time_to_request_ms\":33,\"first_content_frame_ms\":705,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 25-year-old man.\n\nPresent findings:\n- Known severe food allergy.\n- Skin lesions/rash (patient believes connected to reason for seeking care): pink; lesions do not peel off (N); swelling of rash rated 3; pain from rash intensity 2; lesions larger than 1 cm (Y); itching severity 10. Locations: back of neck, front of upper right arm, front of upper left arm, mouth, right ankle.\n- Nausea or feeling like might vomit.\n- Swelling in one or more body areas: left cheek and nose.\n- Loss of consciousness.\n- Wheezing sound when breathing out.\n- Increased likelihood versus general population of developing common allergies.\n- Contact with, or ingestion of, something allergic to.\n- Diarrhea or increased frequency of stools.\n- Pain related to reason for seeking care: cramp-like and sharp; locations: lower right belly near hip bone, lower left belly near hip bone, upper right belly under ribs, and belly in general; intensity 3; radiation: spreads to nowhere; precision of location 1; speed of onset 2.\n- Significant shortness of breath or difficulty breathing.\n- Lightheadedness, dizziness, or feeling about to faint.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: no (N).\n- Peeling of lesions: no (N).\n\nUnknown: All findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1286,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 514,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1286,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 514,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1286,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1286
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.010288,
+  "seconds": 5.021759541996289
+}

@@ -1,0 +1,170 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "6d8ac342c0dbbd16acd249579c929b92f0d950c17fc3095bae6f2220043e518a",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:63157\", \"age\": 51, \"sex\": \"M\", \"facts\": [{\"id\": \"E_127\", \"question\": \"Do you feel that your eyes produce excessive tears?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_25\", \"question\": \"Have any of your family members been diagnosed with cluster headaches?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"haunting\", \"a knife stroke\", \"tugging\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"cheek(L)\", \"temple(R)\", \"temple(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"9\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"10\"]}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 51-year-old man. My eyes produce too many tears, and I have either a stuffy nose or a clear runny nose. I have not traveled out of the country in the last 4 weeks. A member of my family has been diagnosed with cluster headaches, a type of headache disorder. I am seeking care because of pain, which I describe as haunting, like a knife stroke, tugging, and sharp. I feel it in my left cheek, my right temple (the side of the forehead near the eye), and my left temple. On a scale, I rated the pain's intensity as 9. The pain does not spread anywhere else. I rated how precisely the pain is located as 6, and how fast it appeared as 10. I also drink alcohol excessively or have an addiction to alcohol.\", \"normalized1\": \"Demographics: 51-year-old man.\\n\\nPresent findings:\\n- Excessive tearing (lacrimation) in the eyes: present.\\n- Nasal symptoms: stuffy nose or clear runny nose: present.\\n- Family history: a family member diagnosed with cluster headaches: present.\\n- Pain related to the reason for seeking care: present.\\n  - Character: haunting, knife-stroke-like, tugging, sharp.\\n  - Location: left cheek, right temple, left temple.\\n  - Intensity: 9 (in response to 'How intense is the pain?').\\n  - Radiation: does not spread to another place (answer: nowhere).\\n  - Precision of location: 6 (in response to 'How precisely is the pain located?').\\n  - Speed of onset: 10 (in response to 'How fast did the pain appear?').\\n- Alcohol: drinks excessively or has an addiction to alcohol: present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown: All other findings not mentioned are unknown.\", \"rewrite2\": \"I am a 51-year-old man. My eyes water too much, and my nose is either blocked or has a clear runny discharge. I have not traveled out of the country in the last 4 weeks. A family member has been diagnosed with cluster headaches. I have pain related to why I came in. It feels haunting, like a knife stroke, tugging, and sharp. It is in my left cheek, my right temple, and my left temple. I rated its intensity as 9. When asked whether the pain moves to another place, the answer was that it goes nowhere. I rated how precisely the pain is located as 6, and how fast it appeared as 10. I either drink too much alcohol or have an addiction to alcohol.\", \"normalized2\": \"Demographics: Male, 51 years old.\\n\\nFindings (present):\\n- Excessive tearing (watery eyes).\\n- Nasal congestion or clear runny nose discharge.\\n- Pain related to the reason for visit. Character: haunting, knife-stroke-like, tugging, sharp. Locations: left cheek, right temple (side of head by the eye), left temple (side of head by the eye). Intensity: 9 (scale as reported). Radiation: none (pain does not move to another place). Precision of location: 6. Speed of onset: 10.\\n- Alcohol: drinks too much or has an addiction to alcohol.\\n- Family history: a family member diagnosed with cluster headaches.\\n\\nFindings (absent):\\n- Travel out of the country in the last 4 weeks: recorded answer 'N' (no).\\n\\nUnknown: All other findings not mentioned remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909573.353536,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":12767,\"stop_reason\":\"end_turn\",\"session_id\":\"b073b3b6-fff7-4843-b5d5-88bf309ba51d\",\"total_cost_usd\":0.045532,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2588,\"cache_read_input_tokens\":0,\"output_tokens\":1241,\"output_tokens_details\":{\"thinking_tokens\":595},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2588,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1241,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2588,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2588},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1241,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2588,\"webSearchRequests\":0,\"costUSD\":0.045532,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":595,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_127\\\",\\\"E_181\\\",\\\"E_204\\\",\\\"E_25\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_78\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"Minor: the gloss 'right temple (the side of the forehead near the eye)' is a slightly imprecise anatomical explanation. It is not a new finding, and the location is preserved.\\\",\\\"Minor: E_204 value 'N' is rendered as 'have not traveled'. The source does not define the code 'N'.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_127\\\",\\\"E_181\\\",\\\"E_204\\\",\\\"E_25\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_78\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"Minor: E_204 is classed as 'absent' based on the undefined code 'N'. The raw value 'N' is retained.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_127\\\",\\\"E_181\\\",\\\"E_204\\\",\\\"E_25\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_78\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"Minor: E_204 value 'N' is rendered as 'have not traveled'. The source does not define the code 'N'.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_127\\\",\\\"E_181\\\",\\\"E_204\\\",\\\"E_25\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_78\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"Minor: E_204 'N' is glossed as '(no)'. The source does not define the code 'N'; the raw value is retained.\\\"]}}}\",\"ttft_ms\":8172,\"type\":\"result\",\"duration_ms\":12794,\"uuid\":\"37597201-2d09-4547-8e47-5a8b8da2f870\",\"ttft_stream_ms\":2276,\"time_to_request_ms\":24,\"first_content_frame_ms\":2276,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_127",
+          "E_181",
+          "E_204",
+          "E_25",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_78"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "Minor: the gloss 'right temple (the side of the forehead near the eye)' is a slightly imprecise anatomical explanation. It is not a new finding, and the location is preserved.",
+          "Minor: E_204 value 'N' is rendered as 'have not traveled'. The source does not define the code 'N'."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_127",
+          "E_181",
+          "E_204",
+          "E_25",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_78"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "Minor: E_204 is classed as 'absent' based on the undefined code 'N'. The raw value 'N' is retained."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_127",
+          "E_181",
+          "E_204",
+          "E_25",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_78"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "Minor: E_204 value 'N' is rendered as 'have not traveled'. The source does not define the code 'N'."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_127",
+          "E_181",
+          "E_204",
+          "E_25",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_78"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "Minor: E_204 'N' is glossed as '(no)'. The source does not define the code 'N'; the raw value is retained."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2588,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1241,
+    "output_tokens_details": {
+      "thinking_tokens": 595
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2588,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1241,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2588,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2588
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.045532,
+  "seconds": 13.884945209007128
+}

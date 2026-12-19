@@ -1,0 +1,195 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "fa6f747af0a7b5d535dd5dcba60c97b549224c3b6e46d1f478d5ffc7be9a384e",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:25443\", \"age\": 47, \"sex\": \"M\", \"facts\": [{\"id\": \"E_116\", \"question\": \"Have you had a cold in the last 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_118\", \"question\": \"Have you ever had pneumonia?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_120\", \"question\": \"Do you have polyps in your nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_125\", \"question\": \"Have you ever been diagnosed with gastroesophageal reflux?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_182\", \"question\": \"Do you have greenish or yellowish nasal discharge?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_209\", \"question\": \"Are your vaccinations up to date?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_226\", \"question\": \"Are you more likely to develop common allergies than the general population?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"burning\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"mouth\", \"forehead\", \"cheek(R)\", \"cheek(L)\", \"nose\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"back of head\", \"forehead\", \"nose\", \"temple(L)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 47-year-old man. I had a cold within the last 2 weeks, and I have a cough and a fever, either felt or measured with a thermometer. My nasal discharge is greenish or yellowish. In the past I have had pneumonia (a lung infection). I have polyps in my nose (small soft growths inside the nose). I have asthma (a breathing condition with narrowed airways) or have had to use a bronchodilator (an inhaler-type medicine that opens the airways) in the past. I have been diagnosed with gastroesophageal reflux (stomach acid coming back up into the food pipe). I smoke cigarettes. My vaccinations are up to date, and I am more likely than most people to develop common allergies.\\n\\nI have pain related to the reason I am seeking care, and I describe it as burning and sharp. I feel it in my mouth, forehead, right cheek, left cheek, and nose. It spreads to the back of my head, my forehead, my nose, and my left temple (the side of the head near the eye). When asked how intense the pain is, the recorded answer was 8. When asked how precisely the pain is located, the recorded answer was 6. When asked how fast the pain appeared, the recorded answer was 0.\\n\\nWhen asked whether I have traveled out of the country in the last 4 weeks, the recorded answer was the code N; its meaning is not explained.\", \"normalized1\": \"Demographics: 47-year-old male.\\n\\nPresent findings:\\n- Cold within the last 2 weeks: present.\\n- Prior pneumonia (lifetime history): present.\\n- Nasal polyps: present.\\n- Asthma or past bronchodilator use: present.\\n- Gastroesophageal reflux, diagnosed: present.\\n- Nasal discharge: present; color greenish or yellowish.\\n- Cough: present.\\n- Vaccinations up to date: present.\\n- Increased likelihood of common allergies compared with most people: present.\\n- Cigarette smoking: present.\\n- Fever (felt or measured by thermometer): present.\\n- Pain related to the reason for seeking care: present.\\n  - Character: burning and sharp.\\n  - Locations: mouth, forehead, right cheek, left cheek, nose.\\n  - Intensity ('How intense is the pain?'): 8.\\n  - Radiation: back of head, forehead, nose, left temple.\\n  - Precision of location ('How precisely is the pain located?'): 6.\\n  - Speed of onset ('How fast did the pain appear?'): 0.\\n\\nAbsent findings:\\n- None explicitly stated.\\n\\nUnknown/unclear:\\n- Travel out of the country in the last 4 weeks: recorded answer code was N; its meaning is not explained, so status is unknown.\\n- All findings not mentioned are unknown.\", \"rewrite2\": \"The patient is a 47-year-old man. He has had a cold within the past 2 weeks and has had pneumonia (a lung infection) at some point in his life. He has nasal polyps (small growths inside the nose). Either he has asthma (a condition that causes wheezing and trouble breathing) or he has needed a bronchodilator (a medicine that opens the airways) in the past. He has been diagnosed with gastroesophageal reflux (stomach acid rising toward the throat). He has green or yellow fluid coming from his nose, and he coughs. He is up to date on vaccinations and tends to get common allergies more easily than other people. He smokes cigarettes and has a fever, whether felt or measured with a thermometer.\\n\\nHe has pain related to the reason for this visit. It feels burning and sharp and is located in his mouth, forehead, right cheek, left cheek, and nose. He rated its intensity as 8. The pain also spreads to the back of his head, forehead, nose, and left temple (the left side of the head beside the eye). When asked how precisely the pain is located, he answered 6, and when asked how fast the pain appeared, he answered 0.\\n\\nWhen asked whether he had traveled out of the country in the last 4 weeks, the recorded response was the code N, which has no explained meaning.\", \"normalized2\": \"Demographics: Male, age 47.\\n\\nPresent findings:\\n- Cold during the past 2 weeks: present.\\n- Pneumonia (infection in the lungs) in lifetime: present (history).\\n- Nasal polyps (small growths inside the nose): present.\\n- Gastroesophageal reflux (acid from the stomach rising toward the throat): present (diagnosed).\\n- Nasal discharge: present; green or yellow in color.\\n- Cough: present.\\n- Vaccinations: up to date.\\n- Tendency to get common allergies more easily than other people: present.\\n- Pain related to the reason for the visit: present.\\n  - Character: burning and sharp.\\n  - Locations: mouth, forehead, right cheek, left cheek, nose.\\n  - Intensity ('How intense is the pain?'): 8.\\n  - Radiation: to the back of the head, forehead, nose, and left temple (left side of the head beside the eye).\\n  - Precision of location ('How precisely is the pain located?'): 6.\\n  - Speed of onset ('How fast did the pain appear?'): 0.\\n- Cigarette smoking: present.\\n- Fever (felt or measured by thermometer): present.\\n\\nUncertain findings:\\n- Asthma (condition causing wheezing and trouble breathing) or prior need for a bronchodilator (medicine that opens the airways): the patient reports either one or the other applies; it is not specified which, so each individually is uncertain.\\n\\nUnknown / not interpretable:\\n- Travel out of the country in the last 4 weeks: the recorded response was the code 'N', which has no explained meaning, so status is unknown.\\n\\nAll other findings not mentioned remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909302.718018,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":15231,\"stop_reason\":\"end_turn\",\"session_id\":\"d06eb48b-5d45-4925-a5a0-aa6af76ecce5\",\"total_cost_usd\":0.062240000000000004,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3674,\"cache_read_input_tokens\":0,\"output_tokens\":1642,\"output_tokens_details\":{\"thinking_tokens\":799},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3674,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1642,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3674,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3674},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1642,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3674,\"webSearchRequests\":0,\"costUSD\":0.062240000000000004,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":799,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_116\\\", \\\"E_118\\\", \\\"E_120\\\", \\\"E_124\\\", \\\"E_125\\\", \\\"E_182\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_209\\\", \\\"E_226\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_116\\\", \\\"E_118\\\", \\\"E_120\\\", \\\"E_124\\\", \\\"E_125\\\", \\\"E_182\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_209\\\", \\\"E_226\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_116\\\", \\\"E_118\\\", \\\"E_120\\\", \\\"E_124\\\", \\\"E_125\\\", \\\"E_182\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_209\\\", \\\"E_226\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_182: 'greenish or yellowish' is rendered as 'green or yellow'. This is a minor loss of hedging and is acceptable.\\\", \\\"E_56: 'He rated its intensity as 8' adds rating language, but no scale is stated, so it is acceptable.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_116\\\", \\\"E_118\\\", \\\"E_120\\\", \\\"E_124\\\", \\\"E_125\\\", \\\"E_182\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_209\\\", \\\"E_226\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_124: the asthma-or-bronchodilator item is listed under 'Uncertain findings' rather than 'Present findings'. The text still states that the disjunction applies, so the OR scope and present status are preserved, but the section placement is potentially misleading.\\\", \\\"E_182: 'greenish or yellowish' is rendered as 'green or yellow'. This is a minor loss of hedging and is acceptable.\\\"]}}}\",\"ttft_ms\":9979,\"type\":\"result\",\"duration_ms\":15690,\"uuid\":\"3c2c7068-78d3-419e-905e-935d41e589b1\",\"ttft_stream_ms\":2554,\"time_to_request_ms\":452,\"first_content_frame_ms\":2554,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_116",
+          "E_118",
+          "E_120",
+          "E_124",
+          "E_125",
+          "E_182",
+          "E_201",
+          "E_204",
+          "E_209",
+          "E_226",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_116",
+          "E_118",
+          "E_120",
+          "E_124",
+          "E_125",
+          "E_182",
+          "E_201",
+          "E_204",
+          "E_209",
+          "E_226",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_116",
+          "E_118",
+          "E_120",
+          "E_124",
+          "E_125",
+          "E_182",
+          "E_201",
+          "E_204",
+          "E_209",
+          "E_226",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_182: 'greenish or yellowish' is rendered as 'green or yellow'. This is a minor loss of hedging and is acceptable.",
+          "E_56: 'He rated its intensity as 8' adds rating language, but no scale is stated, so it is acceptable."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_116",
+          "E_118",
+          "E_120",
+          "E_124",
+          "E_125",
+          "E_182",
+          "E_201",
+          "E_204",
+          "E_209",
+          "E_226",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_124: the asthma-or-bronchodilator item is listed under 'Uncertain findings' rather than 'Present findings'. The text still states that the disjunction applies, so the OR scope and present status are preserved, but the section placement is potentially misleading.",
+          "E_182: 'greenish or yellowish' is rendered as 'green or yellow'. This is a minor loss of hedging and is acceptable."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3674,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1642,
+    "output_tokens_details": {
+      "thinking_tokens": 799
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3674,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1642,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3674,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3674
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.062240000000000004,
+  "seconds": 16.65019220901013
+}

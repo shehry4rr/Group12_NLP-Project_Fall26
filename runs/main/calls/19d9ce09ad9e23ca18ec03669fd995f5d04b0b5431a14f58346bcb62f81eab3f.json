@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "19d9ce09ad9e23ca18ec03669fd995f5d04b0b5431a14f58346bcb62f81eab3f",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a male and my age is recorded as 0. I have heart failure (a condition where the heart does not pump blood well). I have had pneumonia (a lung infection) at some point. I have COPD (chronic obstructive pulmonary disease, a long-term lung disease that makes breathing hard). I have Parkinson's disease (a nerve condition that affects movement). I drink alcohol excessively or have an addiction to alcohol. I have skin lesions, redness or problems that I believe are related to why I am seeking care. The rash is pink. When asked 'Do your lesions peel off?', the recorded answer was 'Y'. When asked 'Is the rash swollen?', the answer was 5. The affected areas are my left buttock, the right side of my back at chest level, and my belly. When asked 'How intense is the pain caused by the rash?', the answer was 3. When asked whether the lesion or lesions are larger than 1 cm, the recorded answer was 'N'. When asked 'How severe is the itching?', the answer was 0. I have recently lost my appetite or get full more quickly than usual. I have new tiredness, a vague general unwell feeling, widespread muscle aches, or a change in my general well-being related to this visit. I have a stuffy nose or a clear runny nose. I had surgery within the last month. I have a cough, and it brings up colored sputum (phlegm) or more than usual. My vaccinations are up to date. My symptoms are more noticeable at night. I have pain that gets worse when I breathe in deeply. I have significant shortness of breath or difficulty breathing. I have had chills or shivers. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was 'N'. I have pain related to my reason for consulting, described as 'a knife stroke'. It is in the right side of my chest and the right side of my back at chest level. When asked 'How intense is the pain?', the answer was 2. When asked if the pain spreads to another location, the answer was nowhere. When asked 'How precisely is the pain located?', the answer was 3. When asked 'How fast did the pain appear?', the answer was 5.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906002.565359,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4152,\"stop_reason\":\"end_turn\",\"session_id\":\"af2e7b1d-77b4-4a0e-9caf-27cb7f1faab0\",\"total_cost_usd\":0.011436,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1393,\"cache_read_input_tokens\":0,\"output_tokens\":586,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1393,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":586,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1393,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1393},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":586,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1393,\"webSearchRequests\":0,\"costUSD\":0.011436,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male; age recorded as 0.\\\\n\\\\nPresent findings:\\\\n- Heart failure: present.\\\\n- Pneumonia: present (history of, at some point).\\\\n- COPD: present.\\\\n- Parkinson's disease: present.\\\\n- Excessive alcohol use or alcohol addiction: present.\\\\n- Skin lesions/redness/problems believed related to reason for care (rash): present. Attributes: color pink; lesions peel off: 'Y'; swelling of rash: 5; locations: left buttock, right side of back at chest level, belly; pain intensity from rash: 3; lesion larger than 1 cm: 'N'; itching severity: 0.\\\\n- Recent loss of appetite or early satiety: present.\\\\n- New tiredness, vague general unwell feeling, widespread muscle aches, or change in general well-being related to this visit: present.\\\\n- Nasal congestion or clear runny nose: present.\\\\n- Surgery within the last month: present.\\\\n- Cough with colored or increased sputum: present.\\\\n- Symptoms more noticeable at night: present.\\\\n- Pain worse with deep breathing in: present.\\\\n- Significant shortness of breath or difficulty breathing: present.\\\\n- Chills or shivers: present.\\\\n- Pain related to reason for consulting: present. Attributes: character 'a knife stroke'; locations: right side of chest and right side of back at chest level; intensity: 2; radiation to another location: nowhere; precision of location: 3; speed of onset: 5.\\\\n\\\\nPertinent negatives/other recorded answers:\\\\n- Travel out of the country in the last 4 weeks: absent ('N').\\\\n- Vaccinations up to date: yes.\\\\n\\\\nUnknown: all findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":4157,\"type\":\"result\",\"duration_ms\":4183,\"uuid\":\"c9e0aed9-0912-4c17-9fab-2dcec3bdd574\",\"ttft_stream_ms\":730,\"time_to_request_ms\":24,\"first_content_frame_ms\":730,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male; age recorded as 0.\n\nPresent findings:\n- Heart failure: present.\n- Pneumonia: present (history of, at some point).\n- COPD: present.\n- Parkinson's disease: present.\n- Excessive alcohol use or alcohol addiction: present.\n- Skin lesions/redness/problems believed related to reason for care (rash): present. Attributes: color pink; lesions peel off: 'Y'; swelling of rash: 5; locations: left buttock, right side of back at chest level, belly; pain intensity from rash: 3; lesion larger than 1 cm: 'N'; itching severity: 0.\n- Recent loss of appetite or early satiety: present.\n- New tiredness, vague general unwell feeling, widespread muscle aches, or change in general well-being related to this visit: present.\n- Nasal congestion or clear runny nose: present.\n- Surgery within the last month: present.\n- Cough with colored or increased sputum: present.\n- Symptoms more noticeable at night: present.\n- Pain worse with deep breathing in: present.\n- Significant shortness of breath or difficulty breathing: present.\n- Chills or shivers: present.\n- Pain related to reason for consulting: present. Attributes: character 'a knife stroke'; locations: right side of chest and right side of back at chest level; intensity: 2; radiation to another location: nowhere; precision of location: 3; speed of onset: 5.\n\nPertinent negatives/other recorded answers:\n- Travel out of the country in the last 4 weeks: absent ('N').\n- Vaccinations up to date: yes.\n\nUnknown: all findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1393,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 586,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1393,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 586,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1393,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1393
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.011436,
+  "seconds": 5.56606491599814
+}

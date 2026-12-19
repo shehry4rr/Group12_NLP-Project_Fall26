@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "cd3a4575ad947b9a2fffbf2933f1944b61886b39e5fff5f8964eb89b7cdb99e1",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a woman, age 62. I have nausea, or a feeling that I might throw up. Lately I have thrown up blood or something that resembles coffee beans, and I have vomited several times or tried hard to vomit several times. I have pain connected to the reason I came in. The pain is heartbreaking, haunting, violent, and sickening. It is in my right flank and left flank (the sides of the body between the ribs and hips), my upper chest, my belly, and the upper middle belly (epigastric area). For the question 'How intense is the pain?', my answer was 8. The pain also spreads to the spine in the upper/middle back (thoracic spine). For 'How precisely is the pain located?', my answer was 7, and for 'How fast did the pain appear?', my answer was 6. I drink too much alcohol or have an addiction to alcohol. For the question about traveling out of the country in the last 4 weeks, the recorded answer was N.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906441.7492192,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3356,\"stop_reason\":\"end_turn\",\"session_id\":\"aee1a661-e38f-413e-a176-5d9d8946fa7c\",\"total_cost_usd\":0.008194,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":995,\"cache_read_input_tokens\":0,\"output_tokens\":421,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":995,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":421,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":995,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":995},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":421,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":995,\"webSearchRequests\":0,\"costUSD\":0.008194,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, age 62.\\\\n\\\\nFindings present:\\\\n- Nausea (feeling that she might throw up): present.\\\\n- Hematemesis: vomiting blood or material resembling coffee beans (coffee-ground appearance), recent (\\\\\\\"lately\\\\\\\"): present.\\\\n- Repeated vomiting or retching: vomited several times or tried hard to vomit several times: present.\\\\n- Pain connected to the reason for the visit: present.\\\\n  - Character: heartbreaking, haunting, violent, sickening.\\\\n  - Location: right flank, left flank (sides of the body between the ribs and hips), upper chest, belly, upper middle belly (epigastric area).\\\\n  - Intensity (how intense is the pain): 8.\\\\n  - Radiation: spreads to the spine in the upper/middle back (thoracic spine).\\\\n  - Precision of location (how precisely is the pain located): 7.\\\\n  - Speed of onset (how fast did the pain appear): 6.\\\\n- Alcohol use: drinks too much alcohol or has an addiction to alcohol: present.\\\\n\\\\nFindings absent:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer N).\\\\n\\\\nUnknown: All other findings not mentioned are unknown.\\\"}\",\"ttft_ms\":3387,\"type\":\"result\",\"duration_ms\":3408,\"uuid\":\"a96c3f50-4cab-4769-948e-7299da6c64d7\",\"ttft_stream_ms\":772,\"time_to_request_ms\":55,\"first_content_frame_ms\":772,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, age 62.\n\nFindings present:\n- Nausea (feeling that she might throw up): present.\n- Hematemesis: vomiting blood or material resembling coffee beans (coffee-ground appearance), recent (\"lately\"): present.\n- Repeated vomiting or retching: vomited several times or tried hard to vomit several times: present.\n- Pain connected to the reason for the visit: present.\n  - Character: heartbreaking, haunting, violent, sickening.\n  - Location: right flank, left flank (sides of the body between the ribs and hips), upper chest, belly, upper middle belly (epigastric area).\n  - Intensity (how intense is the pain): 8.\n  - Radiation: spreads to the spine in the upper/middle back (thoracic spine).\n  - Precision of location (how precisely is the pain located): 7.\n  - Speed of onset (how fast did the pain appear): 6.\n- Alcohol use: drinks too much alcohol or has an addiction to alcohol: present.\n\nFindings absent:\n- Travel out of the country in the last 4 weeks: absent (recorded answer N).\n\nUnknown: All other findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 995,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 421,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 995,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 421,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 995,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 995
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008194,
+  "seconds": 5.63241391700285
+}

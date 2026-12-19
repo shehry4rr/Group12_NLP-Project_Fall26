@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "d1f06ccc5be4d7c76e0891d7ed8f9aa3fec5e19c0c68d3d698533fa606fc00c5",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a male toddler, 1 year old. My mom has asthma (a lung condition that affects breathing). I've got a blocked nose or a clear runny nose. We live in a rural area, away from the city. My shots are all up to date. People can hear a whistling wheeze when I breathe out. At times I stop breathing for a moment while sleeping. I'm not eating as much as usual. There are 4 or more people living in my home. I'm having shortness of breath or difficulty breathing in a significant way. I have a fever, either felt or measured with a thermometer. For the question 'Have you traveled out of the country in the last 4 weeks?', the answer on record is just 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906469.777827,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3242,\"stop_reason\":\"end_turn\",\"session_id\":\"1a3fba9a-29ec-44f1-b829-251c868cb894\",\"total_cost_usd\":0.0069440000000000005,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":910,\"cache_read_input_tokens\":0,\"output_tokens\":330,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":910,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":330,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":910,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":910},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":330,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":910,\"webSearchRequests\":0,\"costUSD\":0.0069440000000000005,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male toddler, 1 year old. Residence: rural area, away from the city. Household: 4 or more people living in the home.\\\\n\\\\nFindings present: Nasal congestion or clear rhinorrhea (blocked nose or clear runny nose). Audible expiratory wheeze (whistling sound when breathing out). Episodes of brief apnea during sleep (stops breathing for a moment at times). Decreased appetite (eating less than usual). Significant shortness of breath or difficulty breathing. Fever (felt or measured by thermometer).\\\\n\\\\nFamily history: Mother has asthma (lung condition affecting breathing).\\\\n\\\\nImmunization: Vaccinations up to date.\\\\n\\\\nTravel: Answer on record to 'Have you traveled out of the country in the last 4 weeks?' is 'N' (no recorded international travel in the last 4 weeks).\\\\n\\\\nUnknown/not mentioned: All other findings and attributes not stated above remain unknown.\\\"}\",\"ttft_ms\":3244,\"type\":\"result\",\"duration_ms\":3267,\"uuid\":\"ac2f4c70-9456-49a0-8061-a83fe308f7e9\",\"ttft_stream_ms\":1079,\"time_to_request_ms\":23,\"first_content_frame_ms\":1080,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male toddler, 1 year old. Residence: rural area, away from the city. Household: 4 or more people living in the home.\n\nFindings present: Nasal congestion or clear rhinorrhea (blocked nose or clear runny nose). Audible expiratory wheeze (whistling sound when breathing out). Episodes of brief apnea during sleep (stops breathing for a moment at times). Decreased appetite (eating less than usual). Significant shortness of breath or difficulty breathing. Fever (felt or measured by thermometer).\n\nFamily history: Mother has asthma (lung condition affecting breathing).\n\nImmunization: Vaccinations up to date.\n\nTravel: Answer on record to 'Have you traveled out of the country in the last 4 weeks?' is 'N' (no recorded international travel in the last 4 weeks).\n\nUnknown/not mentioned: All other findings and attributes not stated above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 910,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 330,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 910,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 330,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 910,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 910
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.0069440000000000005,
+  "seconds": 4.562348708001082
+}

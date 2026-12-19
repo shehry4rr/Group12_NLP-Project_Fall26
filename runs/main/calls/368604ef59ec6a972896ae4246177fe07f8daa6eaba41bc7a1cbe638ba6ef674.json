@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "368604ef59ec6a972896ae4246177fe07f8daa6eaba41bc7a1cbe638ba6ef674",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 43 years old. I have chronic obstructive pulmonary disease (COPD), a long-term lung condition. I smoke cigarettes. I have a cough, and the cough produces sputum (mucus) that is colored or more abundant than usual. I have a fever, whether I felt it or measured it with a thermometer. My symptoms stand out more at night. I have pain that relates to why I'm seeing someone, and I'd describe it as burning. The pain is in the lower part of my chest, my left breast, and the back of my chest wall on both the right and left sides. Asked how intense the pain is, I answered 4. Asked whether the pain radiates elsewhere, I answered nowhere. Asked how precisely the pain is located, I answered 1. Asked how fast the pain appeared, I answered 4. Those numbers have no units or scale recorded. Asked whether I traveled out of the country in the last 4 weeks, the recorded response was 'N', with no explanation of what that code means.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906278.346497,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3444,\"stop_reason\":\"end_turn\",\"session_id\":\"71fc4648-f6c7-4e5e-8edd-6a3a4dfbd107\",\"total_cost_usd\":0.008289999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1014,\"cache_read_input_tokens\":0,\"output_tokens\":423,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1014,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":423,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1014,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1014},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":423,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1014,\"webSearchRequests\":0,\"costUSD\":0.008289999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 43 years old.\\\\n\\\\nPresent (history/risk factors):\\\\n- Chronic obstructive pulmonary disease (COPD), a long-term lung condition.\\\\n- Cigarette smoking.\\\\n\\\\nPresent (symptoms/findings):\\\\n- Cough, productive of sputum that is colored or more abundant than usual.\\\\n- Fever, whether felt or measured by thermometer.\\\\n- Symptoms stand out more at night.\\\\n- Pain relating to the reason for the visit.\\\\n\\\\nPain attributes:\\\\n- Character: burning.\\\\n- Location: lower part of the chest, left breast, and back of the chest wall on both right and left sides.\\\\n- Intensity: 4 (no units or scale recorded).\\\\n- Radiation: nowhere (does not radiate).\\\\n- Precision of location: 1 (no units or scale recorded).\\\\n- Speed of onset: 4 (no units or scale recorded).\\\\n\\\\nAbsent/Negative:\\\\n- Pain radiation to other sites: none.\\\\n\\\\nUnknown/Unclear:\\\\n- Recent travel out of the country in the last 4 weeks: recorded response was 'N', with no explanation of what the code means, so status is unclear.\\\\n- All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3462,\"type\":\"result\",\"duration_ms\":3479,\"uuid\":\"eab6164f-fbd2-4b2e-a6fb-0d2bb5bf736e\",\"ttft_stream_ms\":744,\"time_to_request_ms\":40,\"first_content_frame_ms\":744,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 43 years old.\n\nPresent (history/risk factors):\n- Chronic obstructive pulmonary disease (COPD), a long-term lung condition.\n- Cigarette smoking.\n\nPresent (symptoms/findings):\n- Cough, productive of sputum that is colored or more abundant than usual.\n- Fever, whether felt or measured by thermometer.\n- Symptoms stand out more at night.\n- Pain relating to the reason for the visit.\n\nPain attributes:\n- Character: burning.\n- Location: lower part of the chest, left breast, and back of the chest wall on both right and left sides.\n- Intensity: 4 (no units or scale recorded).\n- Radiation: nowhere (does not radiate).\n- Precision of location: 1 (no units or scale recorded).\n- Speed of onset: 4 (no units or scale recorded).\n\nAbsent/Negative:\n- Pain radiation to other sites: none.\n\nUnknown/Unclear:\n- Recent travel out of the country in the last 4 weeks: recorded response was 'N', with no explanation of what the code means, so status is unclear.\n- All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1014,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 423,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1014,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 423,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1014,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1014
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008289999999999999,
+  "seconds": 5.056821292004315
+}

@@ -1,0 +1,147 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "5eed91970a9b471f10c92d55ef1770f396ea63edd771997145b104e24212ee1a",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:82643\", \"age\": 24, \"sex\": \"F\", \"facts\": [{\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_45\", \"question\": \"Have you been coughing up blood?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_69\", \"question\": \"Do you have diabetes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 24-year-old woman. I have a cough and I am coughing up blood. I also have significant shortness of breath or difficulty breathing. I have diabetes, and I have a fever, which may be one I feel or one measured with a thermometer. When I was asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N', and I do not know what that code stands for.\", \"normalized1\": \"Demographics: 24-year-old female.\\n\\nFindings:\\n- Cough: present.\\n- Hemoptysis (coughing up blood): present.\\n- Dyspnea (shortness of breath or difficulty breathing): present; described as significant.\\n- Diabetes: present.\\n- Fever (felt or measured by thermometer): present.\\n- Travel out of the country in the last 4 weeks: the recorded answer to the question was 'N'; the patient does not know what this code stands for, so the meaning of the response is unknown (status unknown).\\n\\nAll other findings not mentioned: unknown.\", \"rewrite2\": \"I am a 24-year-old woman. I have a cough and I am coughing up blood. I am also short of breath or having significant trouble breathing. I have diabetes, which affects my blood sugar. I have a fever, though it is not specified whether it was measured with a thermometer or I just feel hot. When asked, 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was 'N', but what that letter means is not explained.\", \"normalized2\": \"Demographics: Female, 24 years old.\\n\\nFindings:\\n- Cough: present.\\n- Hemoptysis (coughing up blood): present.\\n- Dyspnea (shortness of breath/trouble breathing): present; described as significant.\\n- Diabetes: present; affects blood sugar.\\n- Fever: present; reported as feeling hot or measured with a thermometer (method not specified).\\n- Travel out of the country in the last 4 weeks: the recorded response was 'N'; the meaning of 'N' is not explained, so presence/absence is unknown.\\n\\nAll other findings not mentioned: unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909521.474452,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":12770,\"stop_reason\":\"end_turn\",\"session_id\":\"18dd01c5-2208-4ba1-8da9-3b9ef6f32ba4\",\"total_cost_usd\":0.037604,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1812,\"cache_read_input_tokens\":0,\"output_tokens\":1155,\"output_tokens_details\":{\"thinking_tokens\":546},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1812,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1155,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1812,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1812},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1155,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1812,\"webSearchRequests\":0,\"costUSD\":0.037604,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":546,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_45\\\",\\\"E_66\\\",\\\"E_69\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the text says the patient does not know what 'N' means. This is a framing addition, but it leaves the code uninterpreted, which is acceptable.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_45\\\",\\\"E_66\\\",\\\"E_69\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the text says 'the patient does not know what this code stands for.' The source does not say this about the patient, though the code is correctly left uninterpreted (status unknown).\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_45\\\",\\\"E_69\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[\\\"E_66\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_66: the text says 'short of breath or having significant trouble breathing.' In the source, 'significant' applies to both shortness of breath and difficulty breathing. Here it applies only to trouble breathing, which weakens the shortness-of-breath part.\\\",\\\"E_69: the text adds the explanation 'which affects my blood sugar.' This is general knowledge rather than a new finding, but it is not in the source.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_45\\\",\\\"E_66\\\",\\\"E_69\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_69: the text adds the explanation 'affects blood sugar.' This is general knowledge rather than a new finding, but it is not in the source.\\\"]}}}\",\"ttft_ms\":8391,\"type\":\"result\",\"duration_ms\":12798,\"uuid\":\"45d37d7f-3ec9-417b-baf8-522816883a3d\",\"ttft_stream_ms\":3216,\"time_to_request_ms\":25,\"first_content_frame_ms\":3216,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_201",
+          "E_204",
+          "E_45",
+          "E_66",
+          "E_69",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the text says the patient does not know what 'N' means. This is a framing addition, but it leaves the code uninterpreted, which is acceptable."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_201",
+          "E_204",
+          "E_45",
+          "E_66",
+          "E_69",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the text says 'the patient does not know what this code stands for.' The source does not say this about the patient, though the code is correctly left uninterpreted (status unknown)."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_201",
+          "E_204",
+          "E_45",
+          "E_69",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_66"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_66: the text says 'short of breath or having significant trouble breathing.' In the source, 'significant' applies to both shortness of breath and difficulty breathing. Here it applies only to trouble breathing, which weakens the shortness-of-breath part.",
+          "E_69: the text adds the explanation 'which affects my blood sugar.' This is general knowledge rather than a new finding, but it is not in the source."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_201",
+          "E_204",
+          "E_45",
+          "E_66",
+          "E_69",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_69: the text adds the explanation 'affects blood sugar.' This is general knowledge rather than a new finding, but it is not in the source."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1812,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1155,
+    "output_tokens_details": {
+      "thinking_tokens": 546
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1812,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1155,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1812,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1812
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.037604,
+  "seconds": 14.067042208000203
+}

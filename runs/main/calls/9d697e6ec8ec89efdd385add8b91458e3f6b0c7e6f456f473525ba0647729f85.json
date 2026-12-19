@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "9d697e6ec8ec89efdd385add8b91458e3f6b0c7e6f456f473525ba0647729f85",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am an 11-year-old boy. I have sores, redness or other skin problems that I think are connected to the reason I am seeing the doctor. The rash is pink. When I was asked 'Do your lesions peel off?' (lesions means the spots or sore areas on the skin), the answer recorded was N. When I was asked 'Is the rash swollen?', the answer recorded was 3. The affected areas are the back of my neck, the front of my right upper arm (the muscle called the biceps), the front of my left upper arm (the muscle called the biceps), my right ankle, and the part of my spine in my neck (the cervical spine). When I was asked 'How intense is the pain caused by the rash?', the answer recorded was 3. When I was asked 'Is the lesion (or are the lesions) larger than 1cm?', the answer recorded was Y. When I was asked 'How severe is the itching?', the answer recorded was 9. I feel sick to my stomach or like I might throw up. I feel my heart beating fast (racing), beating irregularly (missing a beat), or I feel palpitations (a noticeable fluttering or pounding of the heart). I ate dark-fleshed fish (such as tuna) or Swiss cheese before the reaction happened. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was N. I have significant shortness of breath or trouble breathing. My cheeks suddenly turned red.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906223.252204,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4039,\"stop_reason\":\"end_turn\",\"session_id\":\"f6b3514d-8a85-4919-b907-5c185975e18c\",\"total_cost_usd\":0.009704,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1165,\"cache_read_input_tokens\":0,\"output_tokens\":504,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1165,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":504,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1165,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1165},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":504,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1165,\"webSearchRequests\":0,\"costUSD\":0.009704,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 11-year-old male.\\\\n\\\\nChief concern: Skin problems (sores, redness, or other skin problems) that the patient believes are related to the reason for the visit.\\\\n\\\\nSkin findings (present):\\\\n- Rash: present; color pink.\\\\n- Lesions peel off: absent (recorded answer N).\\\\n- Rash swelling: recorded answer 3 (scale not specified).\\\\n- Rash pain intensity: recorded answer 3 (scale not specified).\\\\n- Lesion(s) larger than 1 cm: present (recorded answer Y).\\\\n- Itching severity: recorded answer 9 (scale not specified).\\\\n- Sudden cheek redness: present (cheeks suddenly turned red).\\\\n- Rash locations: back of neck; front of right upper arm (biceps); front of left upper arm (biceps); right ankle; cervical spine region (neck).\\\\n\\\\nOther symptoms (present):\\\\n- Nausea (feels sick to stomach or like might throw up).\\\\n- Palpitations: heart racing, beating irregularly (missing beats), or noticeable fluttering/pounding.\\\\n- Significant shortness of breath or trouble breathing.\\\\n\\\\nExposures/history:\\\\n- Ate dark-fleshed fish (such as tuna) or Swiss cheese before the reaction: present.\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer N).\\\\n\\\\nUnknown/not reported: All other findings and attributes not mentioned above remain unknown.\\\"}\",\"ttft_ms\":4074,\"type\":\"result\",\"duration_ms\":4101,\"uuid\":\"02bddf23-a5ec-46aa-bbf0-f5023786b592\",\"ttft_stream_ms\":1117,\"time_to_request_ms\":57,\"first_content_frame_ms\":1117,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 11-year-old male.\n\nChief concern: Skin problems (sores, redness, or other skin problems) that the patient believes are related to the reason for the visit.\n\nSkin findings (present):\n- Rash: present; color pink.\n- Lesions peel off: absent (recorded answer N).\n- Rash swelling: recorded answer 3 (scale not specified).\n- Rash pain intensity: recorded answer 3 (scale not specified).\n- Lesion(s) larger than 1 cm: present (recorded answer Y).\n- Itching severity: recorded answer 9 (scale not specified).\n- Sudden cheek redness: present (cheeks suddenly turned red).\n- Rash locations: back of neck; front of right upper arm (biceps); front of left upper arm (biceps); right ankle; cervical spine region (neck).\n\nOther symptoms (present):\n- Nausea (feels sick to stomach or like might throw up).\n- Palpitations: heart racing, beating irregularly (missing beats), or noticeable fluttering/pounding.\n- Significant shortness of breath or trouble breathing.\n\nExposures/history:\n- Ate dark-fleshed fish (such as tuna) or Swiss cheese before the reaction: present.\n- Travel out of the country in the last 4 weeks: absent (recorded answer N).\n\nUnknown/not reported: All other findings and attributes not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1165,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 504,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1165,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 504,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1165,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1165
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009704,
+  "seconds": 5.5727795000129845
+}

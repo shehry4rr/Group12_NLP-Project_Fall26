@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "11669660668a7933642461711ea909e1ebf2a44a4b6807fc1e01044fd8d57235",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:2675\", \"age\": 9, \"sex\": \"F\", \"facts\": [{\"id\": \"E_172\", \"question\": \"Do you have a hard time opening/raising one or both eyelids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_28\", \"question\": \"Are there any members of your family who have been diagnosed myasthenia gravis?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_52\", \"question\": \"Do you have the perception of seeing two images of a single object seen overlapping or adjacent to each other (double vision)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_63\", \"question\": \"Do you have difficulty articulating words/speaking?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_65\", \"question\": \"Do you have difficulty swallowing, or have a feeling of discomfort/blockage when swallowing?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_84\", \"question\": \"Do you feel weakness in both arms and/or both legs?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793882033.355813,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5147,\"stop_reason\":\"end_turn\",\"session_id\":\"29223f74-ccbf-4dd8-83bf-634db6d6bea3\",\"total_cost_usd\":0.011458,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1201,\"cache_read_input_tokens\":0,\"output_tokens\":665,\"output_tokens_details\":{\"thinking_tokens\":142},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1201,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":665,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1201,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1201},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":665,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1201,\"webSearchRequests\":0,\"costUSD\":0.011458,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":142,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"A 9-year-old female patient presents with difficulty opening or raising one or both eyelids, double vision (perception of two images of a single object, overlapping or adjacent), difficulty articulating words or speaking, difficulty swallowing or a sensation of discomfort or blockage when swallowing, and weakness in both arms and/or both legs. Family history is positive for members diagnosed with myasthenia gravis. In response to the question about travel out of the country in the last 4 weeks, the recorded answer is N (no).\\\",\\\"patient1\\\":\\\"This is a 9-year-old girl. She has a hard time opening or lifting one or both eyelids. She sees two images of a single object, either overlapping or side by side. She has trouble getting words out when speaking. Swallowing is difficult for her, or it feels uncomfortable or blocked when she swallows. She feels weak in both arms and/or both legs. Someone in her family has been diagnosed with myasthenia gravis. When asked whether she had traveled out of the country in the last 4 weeks, the answer given was N (no).\\\",\\\"patient2\\\":\\\"The patient is a girl aged 9. She struggles to open or raise one or both of her eyelids, and she has double vision, where one object looks like two images that overlap or sit next to each other. Speaking clearly is hard for her, and swallowing is difficult or feels uncomfortable or blocked. Both her arms and/or both her legs feel weak. A family member has been diagnosed with myasthenia gravis. Asked whether she had been outside the country in the last 4 weeks, her recorded answer was N (no).\\\"}\",\"ttft_ms\":2009,\"type\":\"result\",\"duration_ms\":5173,\"uuid\":\"7735da40-1aed-4c52-a41f-39a4a47d8ee0\",\"ttft_stream_ms\":765,\"time_to_request_ms\":23,\"first_content_frame_ms\":766,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "A 9-year-old female patient presents with difficulty opening or raising one or both eyelids, double vision (perception of two images of a single object, overlapping or adjacent), difficulty articulating words or speaking, difficulty swallowing or a sensation of discomfort or blockage when swallowing, and weakness in both arms and/or both legs. Family history is positive for members diagnosed with myasthenia gravis. In response to the question about travel out of the country in the last 4 weeks, the recorded answer is N (no).",
+    "patient1": "This is a 9-year-old girl. She has a hard time opening or lifting one or both eyelids. She sees two images of a single object, either overlapping or side by side. She has trouble getting words out when speaking. Swallowing is difficult for her, or it feels uncomfortable or blocked when she swallows. She feels weak in both arms and/or both legs. Someone in her family has been diagnosed with myasthenia gravis. When asked whether she had traveled out of the country in the last 4 weeks, the answer given was N (no).",
+    "patient2": "The patient is a girl aged 9. She struggles to open or raise one or both of her eyelids, and she has double vision, where one object looks like two images that overlap or sit next to each other. Speaking clearly is hard for her, and swallowing is difficult or feels uncomfortable or blocked. Both her arms and/or both her legs feel weak. A family member has been diagnosed with myasthenia gravis. Asked whether she had been outside the country in the last 4 weeks, her recorded answer was N (no)."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1201,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 665,
+    "output_tokens_details": {
+      "thinking_tokens": 142
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1201,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 665,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1201,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1201
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.011458,
+  "seconds": 6.3627060419967165
+}

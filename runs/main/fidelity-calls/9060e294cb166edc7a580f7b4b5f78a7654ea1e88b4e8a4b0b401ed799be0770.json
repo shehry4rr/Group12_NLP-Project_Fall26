@@ -1,0 +1,177 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "9060e294cb166edc7a580f7b4b5f78a7654ea1e88b4e8a4b0b401ed799be0770",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:116538\", \"age\": 34, \"sex\": \"M\", \"facts\": [{\"id\": \"E_103\", \"question\": \"Have you lost your sense of smell?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_116\", \"question\": \"Have you had a cold in the last 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_118\", \"question\": \"Have you ever had pneumonia?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_182\", \"question\": \"Do you have greenish or yellowish nasal discharge?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_226\", \"question\": \"Are you more likely to develop common allergies than the general population?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"burning\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"mouth\", \"forehead\", \"cheek(R)\", \"cheek(L)\", \"nose\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"back of head\", \"temple(R)\", \"temple(L)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 34-year-old man and I have lost my sense of smell. I had a cold within the last 2 weeks. At some point in my life I have had pneumonia (a lung infection). I either have asthma (a breathing condition with narrowed airways) or have had to use a bronchodilator (an inhaler medicine that opens the airways) in the past. My nasal discharge is greenish or yellowish, and I have a cough. I have not traveled out of the country in the last 4 weeks. I am more likely to develop common allergies than most people, and I smoke cigarettes. I also have pain related to the reason I am seeking care. It is burning and sharp, and I feel it in my mouth, forehead, right cheek, left cheek, and nose. It spreads to the back of my head, my right temple (the side of the forehead near the eye), and my left temple. When asked how intense the pain is, I answered 5. When asked how precisely the pain is located, I answered 3. When asked how fast the pain appeared, I answered 0.\", \"normalized1\": \"Demographics: 34-year-old male.\\n\\nPresent findings:\\n- Anosmia (loss of sense of smell): present.\\n- Recent cold within the last 2 weeks: present.\\n- History of pneumonia (lung infection) at some point in life: present.\\n- Asthma or past need for a bronchodilator (inhaler medicine that opens the airways): present.\\n- Nasal discharge: present; color greenish or yellowish.\\n- Cough: present.\\n- Increased likelihood of developing common allergies compared with most people: present.\\n- Smoker (cigarettes): present.\\n- Pain related to the reason for seeking care: present.\\n  - Character: burning and sharp.\\n  - Locations: mouth, forehead, right cheek, left cheek, and nose.\\n  - Intensity ('How intense is the pain?'): 5.\\n  - Radiation: back of the head, right temple (side of the forehead near the eye), and left temple.\\n  - Precision of location ('How precisely is the pain located?'): 3.\\n  - Speed of onset ('How fast did the pain appear?'): 0.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown: All other findings not mentioned are unknown.\", \"rewrite2\": \"I am a 34-year-old man. I have lost my sense of smell. I had a cold within the past 2 weeks. At some point in the past I had pneumonia, which is a lung infection. I either have asthma (a condition that causes wheezing and trouble breathing) or have used a bronchodilator (a medicine that opens the breathing tubes) in the past. The fluid from my nose is greenish or yellowish, and I am coughing. I have not traveled out of the country in the last 4 weeks. I tend to get common allergies more easily than most people, and I smoke cigarettes.\\n\\nI have pain related to the reason I came in. It feels burning and sharp, and it is in my mouth, forehead, both cheeks, and nose. It also travels to the back of my head and to the temples, the areas on the sides of my head beside each eye. I rated the pain's intensity as 5. I rated how precisely it is located as 3. I rated how fast it appeared as 0.\", \"normalized2\": \"Demographics: Male, age 34.\\n\\nPresent findings:\\n- Loss of sense of smell: present.\\n- Cold within the past 2 weeks: present.\\n- Prior pneumonia (at some point): present.\\n- Asthma or past bronchodilator use: present (either asthma or having used a bronchodilator in the past; exact one not specified).\\n- Nasal discharge: present; greenish or yellowish.\\n- Cough: present.\\n- Increased tendency to get common allergies compared with the general population: present.\\n- Cigarette smoker: present.\\n- Pain related to reason for visit: present.\\n  - Character: burning and sharp.\\n  - Locations: mouth, forehead, right cheek, left cheek, nose.\\n  - Intensity ('How intense is the pain?'): 5.\\n  - Radiation: to the back of the head and to the sides of the head beside each eye (right and left temples).\\n  - Precision of location ('How precisely is the pain located?'): 3.\\n  - Speed of onset ('How fast did the pain appear?'): 0.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (answer recorded as 'N').\\n\\nUnknown: All findings not mentioned above are unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909456.215723,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":8606,\"stop_reason\":\"end_turn\",\"session_id\":\"24b3cd11-46c9-4229-b55c-ace3ac0e2a04\",\"total_cost_usd\":0.04228,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3099,\"cache_read_input_tokens\":0,\"output_tokens\":874,\"output_tokens_details\":{\"thinking_tokens\":386},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3099,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":874,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3099,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3099},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":874,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3099,\"webSearchRequests\":0,\"costUSD\":0.04228,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":386,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_103\\\",\\\"E_116\\\",\\\"E_118\\\",\\\"E_124\\\",\\\"E_182\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_226\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_79\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_103\\\",\\\"E_116\\\",\\\"E_118\\\",\\\"E_124\\\",\\\"E_182\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_226\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_79\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_103\\\",\\\"E_116\\\",\\\"E_118\\\",\\\"E_124\\\",\\\"E_182\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_226\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_79\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_103\\\",\\\"E_116\\\",\\\"E_118\\\",\\\"E_124\\\",\\\"E_182\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_226\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_79\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]}}}\",\"ttft_ms\":5572,\"type\":\"result\",\"duration_ms\":8640,\"uuid\":\"b0516224-5879-43fd-8501-7579fd814246\",\"ttft_stream_ms\":2343,\"time_to_request_ms\":30,\"first_content_frame_ms\":2343,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_103",
+          "E_116",
+          "E_118",
+          "E_124",
+          "E_182",
+          "E_201",
+          "E_204",
+          "E_226",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_103",
+          "E_116",
+          "E_118",
+          "E_124",
+          "E_182",
+          "E_201",
+          "E_204",
+          "E_226",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_103",
+          "E_116",
+          "E_118",
+          "E_124",
+          "E_182",
+          "E_201",
+          "E_204",
+          "E_226",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_103",
+          "E_116",
+          "E_118",
+          "E_124",
+          "E_182",
+          "E_201",
+          "E_204",
+          "E_226",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3099,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 874,
+    "output_tokens_details": {
+      "thinking_tokens": 386
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3099,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 874,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3099,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3099
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.04228,
+  "seconds": 9.757994333995157
+}

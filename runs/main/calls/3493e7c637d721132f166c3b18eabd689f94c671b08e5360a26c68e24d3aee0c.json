@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "3493e7c637d721132f166c3b18eabd689f94c671b08e5360a26c68e24d3aee0c",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a boy and I'm 1 year old. Lately I've had a numb, tingly feeling, or a loss of feeling, in both arms and both legs and around my mouth. At some point, either before or now, one or more of my arms or legs, or my face, has been weak or paralyzed (unable to move). Now or in the past, I have had numbness, tingling, or reduced feeling somewhere on my body. The question 'Have you traveled out of the country in the last 4 weeks?' was answered with the literal code 'N', and nothing explains what 'N' stands for. I have noticed weakness in my face muscles and/or my eyes.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906385.9755719,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2520,\"stop_reason\":\"end_turn\",\"session_id\":\"2037e4cb-0762-461a-a451-f077d2f91b15\",\"total_cost_usd\":0.006226000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":893,\"cache_read_input_tokens\":0,\"output_tokens\":265,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":893,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":265,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":893,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":893},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":265,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":893,\"webSearchRequests\":0,\"costUSD\":0.006226000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 1-year-old male.\\\\n\\\\nFindings:\\\\n- Numbness, tingling, or loss of feeling in both arms and both legs and around the mouth: present (recent, 'lately').\\\\n- Numbness, tingling, or reduced feeling somewhere on the body (now or in the past): present.\\\\n- Weakness or paralysis (unable to move) of one or more arms or legs, or the face (at some point, before or now): present; timing (past vs current) not specified.\\\\n- Weakness in face muscles and/or eyes: present (noticed).\\\\n- Travel out of the country in the last 4 weeks: answered with the literal code 'N'; the meaning of 'N' is not explained in the source, so the status is unknown.\\\\n\\\\nAll other findings: unknown (not mentioned).\\\"}\",\"ttft_ms\":2526,\"type\":\"result\",\"duration_ms\":2555,\"uuid\":\"8df67a26-e72a-4629-8744-eb361e20eb3f\",\"ttft_stream_ms\":791,\"time_to_request_ms\":32,\"first_content_frame_ms\":791,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 1-year-old male.\n\nFindings:\n- Numbness, tingling, or loss of feeling in both arms and both legs and around the mouth: present (recent, 'lately').\n- Numbness, tingling, or reduced feeling somewhere on the body (now or in the past): present.\n- Weakness or paralysis (unable to move) of one or more arms or legs, or the face (at some point, before or now): present; timing (past vs current) not specified.\n- Weakness in face muscles and/or eyes: present (noticed).\n- Travel out of the country in the last 4 weeks: answered with the literal code 'N'; the meaning of 'N' is not explained in the source, so the status is unknown.\n\nAll other findings: unknown (not mentioned)."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 893,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 265,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 893,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 265,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 893,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 893
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006226000000000001,
+  "seconds": 3.8699087080021854
+}

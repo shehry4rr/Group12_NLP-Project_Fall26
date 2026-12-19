@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "101e75b9a59429ad651d24f366b4efe1036e9bbd1147b0ec3206818d02f70513",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: I am a 49-year-old man with skin problems, such as lesions or redness, that I think are connected to why I am seeing someone. The rash looks pale. When asked whether the lesions peel off, the answer on record is no. When asked whether the rash is swollen, the answer on record is 4. The affected spots are the lower gum, the right side of the labia majora (the large outer folds of skin of the genital area), the right bottom lip, the right upper lip, and a spot recorded as 'palace', a word whose meaning is unclear. The pain caused by the rash is rated 6 in intensity. The lesions are larger than 1 cm. The itching is rated 0 in severity.\n\nI have muscle pain all over my body. I have not traveled out of the country in the last 4 weeks. I have had a sexually transmitted infection at some point. I have been sweating a great deal more than usual, and I have diarrhea or am going to the toilet for stool more often.\n\nI also have pain linked to my reason for consulting, and it feels exhausting. I feel it in the back of my head, the back of my neck, the top of my head, my forehead, and the right temple (the side of the head beside the eye). Its intensity is rated 2. It does not radiate anywhere else. How precisely it is located is rated 7, and how fast it appeared is rated 5.\n\nI am currently using drugs by injection into a vein. I have swollen or painful lymph nodes (glands that can swell, for example in the neck). I have a fever, whether felt or measured with a thermometer.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793908827.681525,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2887,\"stop_reason\":\"end_turn\",\"session_id\":\"8922b9fc-c223-43d1-b4c8-3c64dba03b93\",\"total_cost_usd\":0.014228000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1675,\"cache_read_input_tokens\":0,\"output_tokens\":41,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1675,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":41,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1675,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1675},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":41,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1675,\"webSearchRequests\":0,\"costUSD\":0.014228000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"HIV (initial infection)\\\", \\\"Influenza\\\", \\\"Viral pharyngitis\\\"]}\",\"ttft_ms\":2960,\"type\":\"result\",\"duration_ms\":2969,\"uuid\":\"1252e839-56d5-4a18-aba5-1b5f47484a36\",\"ttft_stream_ms\":2421,\"time_to_request_ms\":81,\"first_content_frame_ms\":2422,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "HIV (initial infection)",
+      "Influenza",
+      "Viral pharyngitis"
+    ]
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1675,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 41,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1675,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 41,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1675,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1675
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.014228000000000001,
+  "seconds": 4.254829084005905
+}

@@ -1,0 +1,151 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "c2e906f37970b2920361f2033e2afc36069a51c661a617583051bbba61819582",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:127295\", \"age\": 42, \"sex\": \"M\", \"facts\": [{\"id\": \"E_172\", \"question\": \"Do you have a hard time opening/raising one or both eyelids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_52\", \"question\": \"Do you have the perception of seeing two images of a single object seen overlapping or adjacent to each other (double vision)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_63\", \"question\": \"Do you have difficulty articulating words/speaking?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_65\", \"question\": \"Do you have difficulty swallowing, or have a feeling of discomfort/blockage when swallowing?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_84\", \"question\": \"Do you feel weakness in both arms and/or both legs?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_90\", \"question\": \"Do your symptoms of muscle weakness increase with fatigue and/or stress?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 42-year-old man. I have trouble opening or lifting one or both of my eyelids. I see two images of a single object, either overlapping or side by side. I also have difficulty pronouncing words or speaking. Swallowing is a problem for me: I either have trouble swallowing, or I feel discomfort or a blockage when I do. I am significantly short of breath or have real trouble breathing. I feel weakness in both arms and/or both legs, and this muscle weakness gets worse when I am tired or stressed. When I was asked whether I had traveled outside the country in the last 4 weeks, the recorded answer was 'N'.\", \"normalized1\": \"Demographics: 42-year-old male.\\n\\nPresent findings:\\n- Difficulty opening or lifting one or both eyelids: present.\\n- Double vision (two images of a single object, overlapping or side by side): present.\\n- Difficulty pronouncing words or speaking (either one): present.\\n- Trouble swallowing, or discomfort/blockage sensation when swallowing: present.\\n- Shortness of breath or trouble breathing in a significant way: present.\\n- Weakness in both arms and/or both legs: present.\\n- Muscle weakness symptoms worsen with tiredness and/or stress: present (aggravating factors: tiredness, stress).\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown: All other findings not mentioned are unknown.\", \"rewrite2\": \"I am a 42-year-old man. One or both of my eyelids are hard to open or raise. I see two images of a single object, either overlapping or side by side, which is double vision. I have difficulty articulating words or speaking. Swallowing is hard, and it sometimes feels uncomfortable or blocked. I have significant shortness of breath or difficulty breathing. Both of my arms and/or both of my legs feel weak. This muscle weakness gets worse when I am fatigued or stressed. When asked whether I had traveled outside the country in the past 4 weeks, the recorded answer was 'N', but what that letter means is not specified.\", \"normalized2\": \"Demographics: Male, 42 years old.\\n\\nFindings present:\\n- Eyelid(s): one or both eyelids are hard to open or raise.\\n- Double vision (diplopia): perceives two images of a single object, overlapping or side by side.\\n- Speech: difficulty articulating words or speaking.\\n- Swallowing: hard to swallow, or feels uncomfortable or blocked.\\n- Breathing: significant shortness of breath or difficulty breathing.\\n- Limb weakness: both arms and/or both legs feel weak.\\n  - Attribute: muscle weakness symptoms increase when fatigued and/or stressed.\\n\\nTravel history: Question about travel outside the country in the past 4 weeks was recorded with the answer 'N'; the meaning of 'N' is not specified, so travel status is unknown.\\n\\nAll other findings not mentioned: unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909545.215946,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":8475,\"stop_reason\":\"end_turn\",\"session_id\":\"98f49d73-0335-4eb7-93b1-6c2521d49ed7\",\"total_cost_usd\":0.036064,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2287,\"cache_read_input_tokens\":0,\"output_tokens\":888,\"output_tokens_details\":{\"thinking_tokens\":404},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2287,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":888,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2287,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2287},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":888,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2287,\"webSearchRequests\":0,\"costUSD\":0.036064,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":404,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_172\\\",\\\"E_204\\\",\\\"E_52\\\",\\\"E_63\\\",\\\"E_65\\\",\\\"E_66\\\",\\\"E_84\\\",\\\"E_90\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_172\\\",\\\"E_52\\\",\\\"E_63\\\",\\\"E_65\\\",\\\"E_66\\\",\\\"E_84\\\",\\\"E_90\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is interpreted as 'absent' and listed under Absent findings. This infers a meaning the source does not define.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_172\\\",\\\"E_204\\\",\\\"E_52\\\",\\\"E_63\\\",\\\"E_66\\\",\\\"E_84\\\",\\\"E_90\\\"],\\\"changed_ids\\\":[\\\"E_65\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_65: the source's OR (difficulty swallowing OR discomfort/blockage) is changed to AND ('Swallowing is hard, and...'). The text also adds an unsupported frequency qualifier, 'sometimes'.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_172\\\",\\\"E_204\\\",\\\"E_52\\\",\\\"E_63\\\",\\\"E_65\\\",\\\"E_66\\\",\\\"E_84\\\",\\\"E_90\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]}}}\",\"ttft_ms\":5060,\"type\":\"result\",\"duration_ms\":8502,\"uuid\":\"08bc24c8-7a1b-406b-ad54-707dbcdc3b74\",\"ttft_stream_ms\":1706,\"time_to_request_ms\":25,\"first_content_frame_ms\":1706,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_172",
+          "E_204",
+          "E_52",
+          "E_63",
+          "E_65",
+          "E_66",
+          "E_84",
+          "E_90"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_172",
+          "E_52",
+          "E_63",
+          "E_65",
+          "E_66",
+          "E_84",
+          "E_90"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as 'absent' and listed under Absent findings. This infers a meaning the source does not define."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_172",
+          "E_204",
+          "E_52",
+          "E_63",
+          "E_66",
+          "E_84",
+          "E_90"
+        ],
+        "changed_ids": [
+          "E_65"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_65: the source's OR (difficulty swallowing OR discomfort/blockage) is changed to AND ('Swallowing is hard, and...'). The text also adds an unsupported frequency qualifier, 'sometimes'."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_172",
+          "E_204",
+          "E_52",
+          "E_63",
+          "E_65",
+          "E_66",
+          "E_84",
+          "E_90"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2287,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 888,
+    "output_tokens_details": {
+      "thinking_tokens": 404
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2287,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 888,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2287,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2287
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.036064,
+  "seconds": 9.586513624992222
+}

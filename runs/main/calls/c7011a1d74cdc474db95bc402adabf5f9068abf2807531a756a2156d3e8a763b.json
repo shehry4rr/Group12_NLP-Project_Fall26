@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "c7011a1d74cdc474db95bc402adabf5f9068abf2807531a756a2156d3e8a763b",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a woman, 51 years old. My sense of smell is gone. I had a cold within the last 2 weeks. I have had pneumonia (a lung infection) before. There are polyps (small soft lumps) inside my nose. My nose is blocked up or has a clear runny discharge, and I also have nasal discharge that is green or yellow. I cough, and I smoke cigarettes. I have pain that relates to why I am seeking care. The pain feels burning and sharp, and it is in my mouth, my right cheek, my left cheek, my nose, and my right eye. Asked 'How intense is the pain?', my answer was 1. The pain also travels to the back of my head, my forehead, and the temples (the areas at the sides of the head by the eyes) on the right and the left. Asked 'How precisely is the pain located?', my answer was 5. Asked 'How fast did the pain appear?', my answer was 3. Asked if I traveled out of the country in the last 4 weeks, the recorded response was the literal code 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906087.004274,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3370,\"stop_reason\":\"end_turn\",\"session_id\":\"6e39e814-fab0-4096-9fdd-486b62c8dc89\",\"total_cost_usd\":0.008629999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1024,\"cache_read_input_tokens\":0,\"output_tokens\":453,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1024,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":453,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1024,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1024},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":453,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1024,\"webSearchRequests\":0,\"costUSD\":0.008629999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, 51 years old.\\\\n\\\\nPresent findings:\\\\n- Anosmia (loss of sense of smell): present.\\\\n- Recent cold within the last 2 weeks: present.\\\\n- Prior pneumonia (lung infection): present (history).\\\\n- Nasal polyps (small soft lumps inside the nose): present.\\\\n- Nasal congestion or clear rhinorrhea (blocked nose or clear runny discharge): present.\\\\n- Purulent nasal discharge (green or yellow): present.\\\\n- Cough: present.\\\\n- Smoking cigarettes: present.\\\\n- Pain related to the reason for seeking care: present.\\\\n  - Character: burning and sharp.\\\\n  - Locations: mouth, right cheek, left cheek, nose, right eye.\\\\n  - Intensity ('How intense is the pain?'): 1.\\\\n  - Radiation: back of the head, forehead, right temple, left temple.\\\\n  - Precision of location ('How precisely is the pain located?'): 5.\\\\n  - Speed of onset ('How fast did the pain appear?'): 3.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: recorded response was the literal code 'N' (likely meaning no, but recorded only as the code 'N').\\\\n\\\\nUnknown: All findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":3423,\"type\":\"result\",\"duration_ms\":3449,\"uuid\":\"ac35b6bf-e22b-4602-baed-540bd9432872\",\"ttft_stream_ms\":778,\"time_to_request_ms\":79,\"first_content_frame_ms\":779,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, 51 years old.\n\nPresent findings:\n- Anosmia (loss of sense of smell): present.\n- Recent cold within the last 2 weeks: present.\n- Prior pneumonia (lung infection): present (history).\n- Nasal polyps (small soft lumps inside the nose): present.\n- Nasal congestion or clear rhinorrhea (blocked nose or clear runny discharge): present.\n- Purulent nasal discharge (green or yellow): present.\n- Cough: present.\n- Smoking cigarettes: present.\n- Pain related to the reason for seeking care: present.\n  - Character: burning and sharp.\n  - Locations: mouth, right cheek, left cheek, nose, right eye.\n  - Intensity ('How intense is the pain?'): 1.\n  - Radiation: back of the head, forehead, right temple, left temple.\n  - Precision of location ('How precisely is the pain located?'): 5.\n  - Speed of onset ('How fast did the pain appear?'): 3.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: recorded response was the literal code 'N' (likely meaning no, but recorded only as the code 'N').\n\nUnknown: All findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1024,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 453,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1024,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 453,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1024,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1024
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008629999999999999,
+  "seconds": 4.732888666985673
+}

@@ -1,0 +1,135 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "62665c6977687d97f1cb13ec27513b43310bf7d9bb0e66e2f28082d00b94e4cc",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:492\", \"age\": 80, \"sex\": \"F\", \"facts\": [{\"id\": \"E_116\", \"question\": \"Have you had a cold in the last 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_194\", \"question\": \"Have you noticed a high pitched sound when breathing in?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_222\", \"question\": \"Are you exposed to secondhand cigarette smoke on a daily basis?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am an 80-year-old woman. I have had a cold within the last 2 weeks. I either have asthma or have needed a bronchodilator (an inhaler medicine that opens the airways) in the past. I have noticed a high-pitched sound when I breathe in. When I was asked, \\\"Have you traveled out of the country in the last 4 weeks?\\\", the recorded answer was the letter \\\"N,\\\" but what that letter means is not stated. I am exposed to secondhand cigarette smoke (smoke from other people's cigarettes) every day.\", \"rewrite2\": \"I am an 80-year-old woman. I had a cold within the past 2 weeks. I have asthma, or at some point in the past I have needed a bronchodilator (a breathing medicine, usually an inhaler, that opens the airways). I have noticed a high-pitched sound when I breathe in. When asked whether I had traveled out of the country in the last 4 weeks, my recorded answer was \\\"N,\\\" but the meaning of that code is not given, so it is unclear whether it means no or something else. I am around other people's cigarette smoke (secondhand smoke) every day.\", \"normalized1\": \"Demographics: 80-year-old female.\\n\\nFindings:\\n- Cold in the last 2 weeks: present.\\n- Asthma or past use of a bronchodilator (an inhaler medicine that opens the airways): present (reported as asthma or having had to use a bronchodilator in the past; the two are not distinguished).\\n- High pitched sound when breathing in (noticed by the patient): present.\\n- Travel out of the country in the last 4 weeks: recorded answer was the letter 'N'; the meaning of this letter is not stated, so status is unknown.\\n- Exposure to secondhand cigarette smoke (smoke from other people's cigarettes): present, every day.\\n\\nAll other findings not mentioned: unknown.\", \"normalized2\": \"Demographics: Female, 80 years old.\\n\\nFindings:\\n- Recent cold (within past 2 weeks): present.\\n- Asthma or past bronchodilator use (at any point in the past): present.\\n- High-pitched sound on inhalation: present.\\n- Travel out of the country in the last 4 weeks: recorded response 'N'; the meaning of this code is not given, so status is unknown.\\n- Exposure to secondhand cigarette smoke: present, daily.\\n\\nUnknown/not reported: all other findings not mentioned.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909571.913113,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":9564,\"stop_reason\":\"end_turn\",\"session_id\":\"d88af680-355f-42fe-b529-c8ebe15a6b20\",\"total_cost_usd\":0.033588,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1900,\"cache_read_input_tokens\":0,\"output_tokens\":919,\"output_tokens_details\":{\"thinking_tokens\":484},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1900,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":919,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1900,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1900},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":919,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1900,\"webSearchRequests\":0,\"costUSD\":0.033588,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":484,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_116\\\", \\\"E_124\\\", \\\"E_194\\\", \\\"E_204\\\", \\\"E_222\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_116\\\", \\\"E_124\\\", \\\"E_194\\\", \\\"E_204\\\", \\\"E_222\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_116\\\", \\\"E_124\\\", \\\"E_194\\\", \\\"E_204\\\", \\\"E_222\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_116\\\", \\\"E_124\\\", \\\"E_194\\\", \\\"E_204\\\", \\\"E_222\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_124: the placement of the parenthetical '(at any point in the past)' could be read as also applying to asthma, though the source asks about current asthma ('Do you have asthma'). It also shortens 'had to use' to 'use'. Both are minor wording ambiguities and do not change the finding.\\\"]}}}\",\"ttft_ms\":6480,\"type\":\"result\",\"duration_ms\":9685,\"uuid\":\"61102438-1b23-40db-8120-bc15efb04673\",\"ttft_stream_ms\":2104,\"time_to_request_ms\":115,\"first_content_frame_ms\":2104,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_116",
+          "E_124",
+          "E_194",
+          "E_204",
+          "E_222"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_116",
+          "E_124",
+          "E_194",
+          "E_204",
+          "E_222"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_116",
+          "E_124",
+          "E_194",
+          "E_204",
+          "E_222"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_116",
+          "E_124",
+          "E_194",
+          "E_204",
+          "E_222"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_124: the placement of the parenthetical '(at any point in the past)' could be read as also applying to asthma, though the source asks about current asthma ('Do you have asthma'). It also shortens 'had to use' to 'use'. Both are minor wording ambiguities and do not change the finding."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1900,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 919,
+    "output_tokens_details": {
+      "thinking_tokens": 484
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1900,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 919,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1900,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1900
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.033588,
+  "seconds": 10.868043292008224
+}

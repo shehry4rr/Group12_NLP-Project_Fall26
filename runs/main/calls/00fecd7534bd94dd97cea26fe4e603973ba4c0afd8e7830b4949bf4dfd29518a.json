@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "00fecd7534bd94dd97cea26fe4e603973ba4c0afd8e7830b4949bf4dfd29518a",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: I am a 2-year-old boy with a known severe food allergy. I have skin problems that I believe are related to the reason I am being seen. The rash is pink. When asked whether my lesions peel off, the answer recorded was \"N.\" When asked whether the rash is swollen, the answer recorded was \"1.\" The rash affects the back of my neck, my mouth, the cartilage at the front of my neck (the thyroid cartilage, near the voice box), my right ankle, and the spine in my upper or middle back. When asked how intense the pain from the rash is, the answer was 1. When asked whether the lesions are larger than 1 cm, the answer recorded was \"Y.\" When asked how severe the itching is, the answer was 7.\n\nI feel sick to my stomach or feel like I might vomit. I have swelling in my forehead, right cheek, left cheek, and nose. I lost consciousness (passed out). I have noticed a high-pitched sound when I breathe in and a wheezing sound when I breathe out. I am more likely than most people to develop common allergies. I have been in contact with, or ate, something I am allergic to. I have significant shortness of breath or difficulty breathing.\n\nI also have pain related to the reason I am being seen. It feels like a sharp knife stroke. It is located in my right and left sides (the area between the ribs and the hip on each side) and in the lower left part of my belly near the hip bone (left iliac fossa). When asked how intense the pain is, the answer was 6. When asked whether the pain spreads to another location, the answer was nowhere. When asked how precisely the pain is located, the answer was 2. When asked how fast the pain appeared, the answer was 6.\n\nWhen asked whether I have traveled out of the country in the last 4 weeks, the answer recorded was \"N.\"",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793908720.718413,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":1729,\"stop_reason\":\"end_turn\",\"session_id\":\"59047792-f493-4650-a1dd-43796fa5c214\",\"total_cost_usd\":0.007578,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1766,\"cache_read_input_tokens\":0,\"output_tokens\":51,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1766,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":51,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1766,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1766},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":51,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1766,\"webSearchRequests\":0,\"costUSD\":0.007578,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Anaphylaxis\\\", \\\"Bronchospasm / acute asthma exacerbation\\\", \\\"Larygospasm\\\"]}\",\"ttft_ms\":1747,\"type\":\"result\",\"duration_ms\":1759,\"uuid\":\"1aa5c0ea-4b49-4a5e-9d12-b291b906bb79\",\"ttft_stream_ms\":1509,\"time_to_request_ms\":32,\"first_content_frame_ms\":1509,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Anaphylaxis",
+      "Bronchospasm / acute asthma exacerbation",
+      "Larygospasm"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1766,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 51,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1766,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 51,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1766,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1766
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007578,
+  "seconds": 3.0480389170115814
+}

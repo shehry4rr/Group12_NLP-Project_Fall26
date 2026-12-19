@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "5af472ae047e4854f82b0cd9c374a0b04946c9eaa04bbe3cbfa070a48394c6e7",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 76-year-old woman. When I was asked, \"Have you traveled out of the country in the last 4 weeks?\", the recorded answer was the letter \"N\" (I won't guess what that code means). My vaccinations are up to date. I have pain that is related to the reason I am seeking care. I would describe the pain as sensitive. The pain is in my left ear. When asked \"How intense is the pain?\", the answer recorded was 7. The pain does not spread to any other place (the recorded answer was nowhere). When asked \"How precisely is the pain located?\", the answer was 7. When asked \"How fast did the pain appear?\", the answer was 3.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906055.989983,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2569,\"stop_reason\":\"end_turn\",\"session_id\":\"1ae60ed2-7d58-4057-86f5-f4b06297a3d7\",\"total_cost_usd\":0.006418,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":896,\"cache_read_input_tokens\":0,\"output_tokens\":283,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":896,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":283,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":896,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":896},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":283,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":896,\"webSearchRequests\":0,\"costUSD\":0.006418,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 76-year-old woman.\\\\n\\\\nFindings:\\\\n- Travel out of the country in the last 4 weeks: recorded answer was the letter \\\\\\\"N\\\\\\\" (meaning of code not interpreted); status unknown/not interpreted.\\\\n- Vaccinations: up to date (present).\\\\n- Pain: present; related to the reason for seeking care.\\\\n  - Character: described as sensitive.\\\\n  - Location: left ear.\\\\n  - Intensity (\\\\\\\"How intense is the pain?\\\\\\\"): 7.\\\\n  - Radiation: does not spread to any other place (recorded answer: nowhere); absent.\\\\n  - Precision of location (\\\\\\\"How precisely is the pain located?\\\\\\\"): 7.\\\\n  - Speed of onset (\\\\\\\"How fast did the pain appear?\\\\\\\"): 3.\\\\n\\\\nAll other findings: unknown (not mentioned).\\\"}\",\"ttft_ms\":2584,\"type\":\"result\",\"duration_ms\":2602,\"uuid\":\"9f54b3ce-484b-47eb-8329-5b89003c412e\",\"ttft_stream_ms\":725,\"time_to_request_ms\":37,\"first_content_frame_ms\":725,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 76-year-old woman.\n\nFindings:\n- Travel out of the country in the last 4 weeks: recorded answer was the letter \"N\" (meaning of code not interpreted); status unknown/not interpreted.\n- Vaccinations: up to date (present).\n- Pain: present; related to the reason for seeking care.\n  - Character: described as sensitive.\n  - Location: left ear.\n  - Intensity (\"How intense is the pain?\"): 7.\n  - Radiation: does not spread to any other place (recorded answer: nowhere); absent.\n  - Precision of location (\"How precisely is the pain located?\"): 7.\n  - Speed of onset (\"How fast did the pain appear?\"): 3.\n\nAll other findings: unknown (not mentioned)."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 896,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 283,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 896,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 283,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 896,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 896
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006418,
+  "seconds": 4.155151625003782
+}

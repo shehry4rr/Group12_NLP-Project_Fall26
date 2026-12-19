@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "fcbc3b18d43df9d38b4161a69bd0a1544918bad5159a0fc304f790526fdce89e",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 35-year-old man. I have either had a heart attack (a blocked blood supply that damages part of the heart) or I have angina (chest pain from the heart). I feel my heart beating fast (racing), or irregularly (like it misses a beat), or I feel palpitations (being aware of my heartbeat in an uncomfortable way). My answer to the question 'Have you been diagnosed with hyperthyroidism?' (hyperthyroidism means an overactive thyroid, the gland in the front of the neck that helps control how the body uses energy) is yes, it is recorded as present. I have a known problem with one of my heart valves (the flaps that control blood flow through the heart). I am significantly overweight compared to people of the same height as me. I feel slightly dizzy or lightheaded. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was 'N'; its meaning is not specified.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906244.9958138,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3227,\"stop_reason\":\"end_turn\",\"session_id\":\"3db960b1-ad05-450f-a659-9925a9281511\",\"total_cost_usd\":0.00787,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":989,\"cache_read_input_tokens\":0,\"output_tokens\":391,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":989,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":391,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":989,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":989},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":391,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":989,\"webSearchRequests\":0,\"costUSD\":0.00787,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 35-year-old man.\\\\n\\\\nFindings:\\\\n- Heart attack or angina (chest pain from the heart): uncertain which; the patient reports either a heart attack (blocked blood supply damaging part of the heart) or angina. Status: present (either/or, type unspecified).\\\\n- Palpitations/awareness of heartbeat: present. Described as heart beating fast (racing), irregularly (like it misses a beat), or palpitations (uncomfortable awareness of heartbeat).\\\\n- Hyperthyroidism (overactive thyroid): present. Answer to 'Have you been diagnosed with hyperthyroidism?' is yes, recorded as present.\\\\n- Heart valve problem: present. Known problem with one of the heart valves; valve not specified.\\\\n- Overweight: present. Significantly overweight compared to people of the same height.\\\\n- Dizziness/lightheadedness: present. Described as slightly dizzy or lightheaded.\\\\n- Travel out of the country in the last 4 weeks: recorded answer 'N'; its meaning is not specified, so status is unknown.\\\\n\\\\nAll other findings: unknown (not mentioned).\\\"}\",\"ttft_ms\":3273,\"type\":\"result\",\"duration_ms\":3290,\"uuid\":\"bbfd892d-8d31-4520-aaa5-08e6cf4e0a1a\",\"ttft_stream_ms\":734,\"time_to_request_ms\":62,\"first_content_frame_ms\":735,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 35-year-old man.\n\nFindings:\n- Heart attack or angina (chest pain from the heart): uncertain which; the patient reports either a heart attack (blocked blood supply damaging part of the heart) or angina. Status: present (either/or, type unspecified).\n- Palpitations/awareness of heartbeat: present. Described as heart beating fast (racing), irregularly (like it misses a beat), or palpitations (uncomfortable awareness of heartbeat).\n- Hyperthyroidism (overactive thyroid): present. Answer to 'Have you been diagnosed with hyperthyroidism?' is yes, recorded as present.\n- Heart valve problem: present. Known problem with one of the heart valves; valve not specified.\n- Overweight: present. Significantly overweight compared to people of the same height.\n- Dizziness/lightheadedness: present. Described as slightly dizzy or lightheaded.\n- Travel out of the country in the last 4 weeks: recorded answer 'N'; its meaning is not specified, so status is unknown.\n\nAll other findings: unknown (not mentioned)."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 989,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 391,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 989,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 391,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 989,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 989
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00787,
+  "seconds": 4.613598625001032
+}

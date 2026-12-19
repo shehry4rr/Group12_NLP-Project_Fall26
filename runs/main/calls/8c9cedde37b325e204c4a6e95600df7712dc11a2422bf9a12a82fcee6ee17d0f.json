@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "8c9cedde37b325e204c4a6e95600df7712dc11a2422bf9a12a82fcee6ee17d0f",
+  "prompt": "Render the supplied synthetic fact record in three English descriptions. Return JSON with exactly string fields clinical, patient1, patient2. Clinical uses medical wording; patient1 and patient2 use different everyday first-person descriptions. Every recorded fact and demographic must appear in each description. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:129315\", \"age\": 45, \"sex\": \"M\", \"facts\": [{\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_217\", \"question\": \"Are your symptoms worse when lying down and alleviated while sitting up?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\", \"a knife stroke\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"lower chest\", \"side of the chest(R)\", \"upper chest\", \"breast(R)\", \"breast(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_64\", \"question\": \"Do you feel out of breath with minimal physical effort?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793903987.8486679,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":6002,\"stop_reason\":\"end_turn\",\"session_id\":\"5b57a3d5-c283-4cb6-88ea-076fa5907676\",\"total_cost_usd\":0.016562,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1977,\"cache_read_input_tokens\":0,\"output_tokens\":865,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1977,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":865,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1977,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1977},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":865,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1977,\"webSearchRequests\":0,\"costUSD\":0.016562,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"45-year-old male. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded value is the literal code 'N'. The patient reports that symptoms are worse when lying down and alleviated while sitting up (present). Pain related to the reason for consultation is present. Pain is characterized as 'sensitive' and 'a knife stroke'. Pain locations recorded: lower chest, side of the chest (right), upper chest, breast (right), and breast (left). In response to 'How intense is the pain?' the recorded answer is 5. Radiation to another location: nowhere. In response to 'How precisely is the pain located?' the recorded answer is 6. In response to 'How fast did the pain appear?' the recorded answer is 2. Feeling out of breath with minimal physical effort is present. Shortness of breath or difficulty breathing in a significant way is present.\\\",\\\"patient1\\\":\\\"I am a 45-year-old man. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was the code 'N'. My symptoms get worse when I lie down and get better when I sit up. I have pain related to the reason I am seeking care. I describe the pain as 'sensitive' and as 'a knife stroke'. I feel it in the lower chest, the right side of my chest, the upper chest, the right breast, and the left breast. When asked 'How intense is the pain?', the answer recorded was 5. The pain does not spread anywhere else. When asked 'How precisely is the pain located?', the answer recorded was 6. When asked 'How fast did the pain appear?', the answer recorded was 2. I get out of breath with only minimal physical effort, and I have shortness of breath or difficulty breathing in a significant way.\\\",\\\"patient2\\\":\\\"I'm a man, 45 years old. Asked 'Have you traveled out of the country in the last 4 weeks?', my recorded response was the letter 'N'. Lying down makes my symptoms worse, and sitting up eases them. I do have pain connected to why I'm seeking care. The pain is 'sensitive' and 'a knife stroke'. It is in my lower chest, the right side of my chest, my upper chest, my right breast and my left breast. For 'How intense is the pain?', my recorded answer was 5. The pain doesn't travel to any other place. For 'How precisely is the pain located?', the recorded answer was 6. For 'How fast did the pain appear?', the recorded answer was 2. Even a small amount of physical effort leaves me out of breath, and I am having significant shortness of breath or difficulty breathing.\\\"}\",\"ttft_ms\":6029,\"type\":\"result\",\"duration_ms\":6047,\"uuid\":\"69de9023-c487-45d4-a3f6-39f7f7616678\",\"ttft_stream_ms\":1185,\"time_to_request_ms\":43,\"first_content_frame_ms\":1185,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "45-year-old male. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded value is the literal code 'N'. The patient reports that symptoms are worse when lying down and alleviated while sitting up (present). Pain related to the reason for consultation is present. Pain is characterized as 'sensitive' and 'a knife stroke'. Pain locations recorded: lower chest, side of the chest (right), upper chest, breast (right), and breast (left). In response to 'How intense is the pain?' the recorded answer is 5. Radiation to another location: nowhere. In response to 'How precisely is the pain located?' the recorded answer is 6. In response to 'How fast did the pain appear?' the recorded answer is 2. Feeling out of breath with minimal physical effort is present. Shortness of breath or difficulty breathing in a significant way is present.",
+    "patient1": "I am a 45-year-old man. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was the code 'N'. My symptoms get worse when I lie down and get better when I sit up. I have pain related to the reason I am seeking care. I describe the pain as 'sensitive' and as 'a knife stroke'. I feel it in the lower chest, the right side of my chest, the upper chest, the right breast, and the left breast. When asked 'How intense is the pain?', the answer recorded was 5. The pain does not spread anywhere else. When asked 'How precisely is the pain located?', the answer recorded was 6. When asked 'How fast did the pain appear?', the answer recorded was 2. I get out of breath with only minimal physical effort, and I have shortness of breath or difficulty breathing in a significant way.",
+    "patient2": "I'm a man, 45 years old. Asked 'Have you traveled out of the country in the last 4 weeks?', my recorded response was the letter 'N'. Lying down makes my symptoms worse, and sitting up eases them. I do have pain connected to why I'm seeking care. The pain is 'sensitive' and 'a knife stroke'. It is in my lower chest, the right side of my chest, my upper chest, my right breast and my left breast. For 'How intense is the pain?', my recorded answer was 5. The pain doesn't travel to any other place. For 'How precisely is the pain located?', the recorded answer was 6. For 'How fast did the pain appear?', the recorded answer was 2. Even a small amount of physical effort leaves me out of breath, and I am having significant shortness of breath or difficulty breathing."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1977,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 865,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1977,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 865,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1977,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1977
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.016562,
+  "seconds": 7.147356916000717
+}

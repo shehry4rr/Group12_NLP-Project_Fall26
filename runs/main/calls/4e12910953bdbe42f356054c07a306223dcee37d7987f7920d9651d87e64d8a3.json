@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "4e12910953bdbe42f356054c07a306223dcee37d7987f7920d9651d87e64d8a3",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 53 years old. I've noticed I don't feel like eating, or I get full faster than normal. Over the past 3 months I've lost weight without meaning to. I'm a former smoker, and I also said yes to smoking cigarettes. I have a cough and I've coughed up blood. Every day I breathe in smoke from other people's cigarettes. People in my family have had lung cancer. I have pain connected to why I'm seeking care; it is sensitive and like a stab from a knife, felt in the back of my chest wall on both the right and left sides. For the question 'How intense is the pain?' the answer was 4. For 'Does the pain radiate to another location?' the answer was nowhere. For 'How precisely is the pain located?' the answer was 5. For 'How fast did the pain appear?' the answer was 0. I have significant shortness of breath or difficulty breathing. For 'Have you traveled out of the country in the last 4 weeks?' the recorded answer was the code N, which has no explained meaning.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906139.135396,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3354,\"stop_reason\":\"end_turn\",\"session_id\":\"750c7103-7ee9-4585-911b-721dde2b9177\",\"total_cost_usd\":0.008836,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1023,\"cache_read_input_tokens\":0,\"output_tokens\":474,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1023,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":474,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1023,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1023},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":474,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1023,\"webSearchRequests\":0,\"costUSD\":0.008836,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 53 years old.\\\\n\\\\nFindings present:\\\\n- Decreased appetite / early satiety (does not feel like eating or gets full faster than normal).\\\\n- Unintentional weight loss over the past 3 months.\\\\n- Smoking: former smoker; also answered yes to smoking cigarettes (status as recorded, both reported).\\\\n- Cough: present.\\\\n- Hemoptysis (coughing up blood): present.\\\\n- Secondhand smoke exposure: present, daily exposure to other people's cigarette smoke.\\\\n- Family history: family members have had lung cancer.\\\\n- Dyspnea: significant shortness of breath or difficulty breathing, present.\\\\n- Pain (related to reason for seeking care): present.\\\\n  - Character: sensitive, like a knife stab.\\\\n  - Location: back of the chest wall, both right and left sides.\\\\n  - Intensity ('How intense is the pain?'): 4.\\\\n  - Radiation ('Does the pain radiate to another location?'): nowhere.\\\\n  - Precision of location ('How precisely is the pain located?'): 5.\\\\n  - Speed of onset ('How fast did the pain appear?'): 0.\\\\n\\\\nFindings unknown:\\\\n- Travel out of the country in the last 4 weeks: recorded answer was the code 'N', which has no explained meaning, so status is unknown.\\\\n\\\\nAll other findings not mentioned are unknown.\\\"}\",\"ttft_ms\":3365,\"type\":\"result\",\"duration_ms\":3380,\"uuid\":\"d0d7fa9a-8f76-4146-b01e-5e8d24c6404d\",\"ttft_stream_ms\":707,\"time_to_request_ms\":28,\"first_content_frame_ms\":707,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 53 years old.\n\nFindings present:\n- Decreased appetite / early satiety (does not feel like eating or gets full faster than normal).\n- Unintentional weight loss over the past 3 months.\n- Smoking: former smoker; also answered yes to smoking cigarettes (status as recorded, both reported).\n- Cough: present.\n- Hemoptysis (coughing up blood): present.\n- Secondhand smoke exposure: present, daily exposure to other people's cigarette smoke.\n- Family history: family members have had lung cancer.\n- Dyspnea: significant shortness of breath or difficulty breathing, present.\n- Pain (related to reason for seeking care): present.\n  - Character: sensitive, like a knife stab.\n  - Location: back of the chest wall, both right and left sides.\n  - Intensity ('How intense is the pain?'): 4.\n  - Radiation ('Does the pain radiate to another location?'): nowhere.\n  - Precision of location ('How precisely is the pain located?'): 5.\n  - Speed of onset ('How fast did the pain appear?'): 0.\n\nFindings unknown:\n- Travel out of the country in the last 4 weeks: recorded answer was the code 'N', which has no explained meaning, so status is unknown.\n\nAll other findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1023,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 474,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1023,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 474,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1023,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1023
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008836,
+  "seconds": 4.661559708009008
+}

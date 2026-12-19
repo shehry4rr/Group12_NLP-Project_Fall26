@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "26119ca5b557dae821e33224db7deba51fdcaf1d1f299c4b2d0ef533e75cbb2f",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 48-year-old woman. When I was asked 'Where is the swelling located?', the recorded answer was 'nowhere', which is just the answer on the form and does not mean I have swelling. When asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was the letter 'N'. I do have pain related to the reason I am seeking care. I would describe the pain as tedious, sensitive, tugging, like a cramp, like a pulse, and exhausting. I feel it in the back of my head, the back of my head at the base of the skull (the occiput), my right temple (side of the forehead), my left temple, and the upper middle part of my belly (epigastric area). When asked 'How intense is the pain?', my answer was 5. When asked whether the pain spreads to another location, the answer was 'nowhere'. When asked 'How precisely is the pain located?', my answer was 4. When asked 'How fast did the pain appear?', my answer was 6. I have significant shortness of breath or difficulty breathing. I have swollen or painful lymph nodes (small glands that can swell, such as in the neck). I have a fever, either felt or measured with a thermometer.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905861.998282,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3665,\"stop_reason\":\"end_turn\",\"session_id\":\"0750ff91-025f-4cbe-958d-cd800b1f664e\",\"total_cost_usd\":0.008082,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1077,\"cache_read_input_tokens\":0,\"output_tokens\":377,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1077,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":377,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1077,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1077},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":377,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1077,\"webSearchRequests\":0,\"costUSD\":0.008082,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 48-year-old woman.\\\\n\\\\nPresent findings:\\\\n- Pain related to the reason for seeking care: present. Character: tedious, sensitive, tugging, cramp-like, pulsing, exhausting. Locations: back of head, occiput (back of head at base of skull), right temple, left temple, epigastric area (upper middle belly). Intensity: 5. Radiation to another location: none ('nowhere'). Precision of location: 4. Speed of onset: 6.\\\\n- Significant shortness of breath or difficulty breathing: present.\\\\n- Swollen or painful lymph nodes (e.g., in the neck): present.\\\\n- Fever (felt or measured): present.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nUnknown/not stated:\\\\n- Swelling: the recorded answer to 'Where is the swelling located?' was 'nowhere'; this is only a form answer and does not indicate swelling is present. Swelling status is otherwise unknown.\\\\n- All other findings not mentioned are unknown.\\\"}\",\"ttft_ms\":3672,\"type\":\"result\",\"duration_ms\":3692,\"uuid\":\"bbd87df2-cf05-4fae-bb9c-69429d3a57ef\",\"ttft_stream_ms\":1286,\"time_to_request_ms\":29,\"first_content_frame_ms\":1286,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 48-year-old woman.\n\nPresent findings:\n- Pain related to the reason for seeking care: present. Character: tedious, sensitive, tugging, cramp-like, pulsing, exhausting. Locations: back of head, occiput (back of head at base of skull), right temple, left temple, epigastric area (upper middle belly). Intensity: 5. Radiation to another location: none ('nowhere'). Precision of location: 4. Speed of onset: 6.\n- Significant shortness of breath or difficulty breathing: present.\n- Swollen or painful lymph nodes (e.g., in the neck): present.\n- Fever (felt or measured): present.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\n\nUnknown/not stated:\n- Swelling: the recorded answer to 'Where is the swelling located?' was 'nowhere'; this is only a form answer and does not indicate swelling is present. Swelling status is otherwise unknown.\n- All other findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1077,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 377,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1077,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 377,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1077,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1077
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008082,
+  "seconds": 4.997979374995339
+}

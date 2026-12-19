@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "9a96e402184070f9908107d6d0e42cca1e806c29d13c2737942cc20fd165895a",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 41-year-old woman. In the last 4 weeks I was unable to move or get up for more than 3 days in a row. I have swelling in more than one part of my body: the back of my right ankle, the back of my left ankle, my right calf, and my left calf. I lost consciousness (passed out). I had surgery within the last month. In the last 4 weeks I traveled out of the country, to North America. I have pain that gets worse when I breathe in deeply, and I have been coughing up blood. I have pain related to the reason I am seeking care. It feels like a knife stroke. I feel it on the right side of my chest, the upper chest, my left shoulder blade, my left breast, and the back of my right chest wall. When asked how intense the pain is, the answer recorded was 7. The pain spreads to the left side of my chest, my right shoulder blade, my left shoulder blade, the back of my right chest wall, and the back of my left chest wall. When asked how precisely the pain is located, the answer was 10. When asked how fast the pain appeared, the answer was 4.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906172.819884,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2827,\"stop_reason\":\"end_turn\",\"session_id\":\"ad4e2e5f-2c30-44e3-a0f7-f9435b8cae21\",\"total_cost_usd\":0.008074,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1035,\"cache_read_input_tokens\":0,\"output_tokens\":393,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1035,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":393,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1035,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1035},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":393,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1035,\"webSearchRequests\":0,\"costUSD\":0.008074,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 41-year-old woman.\\\\n\\\\nPresent findings:\\\\n- Immobilization: unable to move or get up for more than 3 days in a row within the last 4 weeks.\\\\n- Swelling in more than one body part: back of right ankle, back of left ankle, right calf, left calf.\\\\n- Syncope: lost consciousness (passed out).\\\\n- Recent surgery: within the last month.\\\\n- Recent travel: within the last 4 weeks, out of the country to North America.\\\\n- Pain worsening with deep inspiration.\\\\n- Hemoptysis: coughing up blood.\\\\n- Pain related to the reason for seeking care:\\\\n  - Character: knife stroke.\\\\n  - Location: right side of chest, upper chest, left shoulder blade, left breast, back of right chest wall.\\\\n  - Intensity: 7.\\\\n  - Radiation: left side of chest, right shoulder blade, left shoulder blade, back of right chest wall, back of left chest wall.\\\\n  - Precision of location: 10.\\\\n  - Speed of onset: 4.\\\\n\\\\nAbsent findings: none stated.\\\\n\\\\nUnknown: all other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":2882,\"type\":\"result\",\"duration_ms\":2897,\"uuid\":\"75049772-ebb4-4122-81dc-a592d3ad4ccf\",\"ttft_stream_ms\":773,\"time_to_request_ms\":70,\"first_content_frame_ms\":773,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 41-year-old woman.\n\nPresent findings:\n- Immobilization: unable to move or get up for more than 3 days in a row within the last 4 weeks.\n- Swelling in more than one body part: back of right ankle, back of left ankle, right calf, left calf.\n- Syncope: lost consciousness (passed out).\n- Recent surgery: within the last month.\n- Recent travel: within the last 4 weeks, out of the country to North America.\n- Pain worsening with deep inspiration.\n- Hemoptysis: coughing up blood.\n- Pain related to the reason for seeking care:\n  - Character: knife stroke.\n  - Location: right side of chest, upper chest, left shoulder blade, left breast, back of right chest wall.\n  - Intensity: 7.\n  - Radiation: left side of chest, right shoulder blade, left shoulder blade, back of right chest wall, back of left chest wall.\n  - Precision of location: 10.\n  - Speed of onset: 4.\n\nAbsent findings: none stated.\n\nUnknown: all other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1035,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 393,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1035,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 393,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1035,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1035
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008074,
+  "seconds": 4.3267790420068195
+}

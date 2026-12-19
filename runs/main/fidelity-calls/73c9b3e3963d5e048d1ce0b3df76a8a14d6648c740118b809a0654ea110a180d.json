@@ -1,0 +1,145 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "73c9b3e3963d5e048d1ce0b3df76a8a14d6648c740118b809a0654ea110a180d",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:98930\", \"age\": 74, \"sex\": \"F\", \"facts\": [{\"id\": \"E_166\", \"question\": \"Did you vomit after coughing?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_209\", \"question\": \"Are your vaccinations up to date?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_40\", \"question\": \"Have you been in contact with someone who has had pertussis (whoooping cough)?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 74-year-old woman. I have thrown up after coughing. My vaccinations are up to date. I have been in contact with someone who has had pertussis (whooping cough), a respiratory infection. When asked whether I had traveled out of the country in the last 4 weeks, my answer was recorded as \\\"no.\\\"\", \"normalized1\": \"Demographics: 74-year-old woman. Findings: Vomiting after coughing (post-tussive emesis): present. Vaccinations up to date: present. Contact with a person who has had pertussis (whooping cough, a respiratory infection): present. Travel out of the country in the last 4 weeks: absent (recorded answer 'N'). All other findings: unknown.\", \"rewrite2\": \"I am a 74-year-old woman. I vomited after coughing. I am up to date on all my vaccinations. I have been around someone who has had whooping cough (pertussis). When asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was \\\"N.\\\"\", \"normalized2\": \"Demographics: Female, aged 74 years.\\n\\nFindings:\\n- Post-tussive vomiting (vomiting after coughing): present.\\n- Vaccination status: up to date on all vaccinations (present).\\n- Exposure to a person with whooping cough (pertussis): present (contact with a person who has had pertussis).\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown/not reported: all other findings are unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909451.433944,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":10974,\"stop_reason\":\"end_turn\",\"session_id\":\"5cb9fa7b-c82b-4cc5-b4f5-28c2da3c9655\",\"total_cost_usd\":0.035500000000000004,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1529,\"cache_read_input_tokens\":0,\"output_tokens\":1163,\"output_tokens_details\":{\"thinking_tokens\":452},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1529,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1163,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1529,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1529},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1163,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1529,\"webSearchRequests\":0,\"costUSD\":0.035500000000000004,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":452,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_166\\\", \\\"E_209\\\", \\\"E_40\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the source value is the undocumented code 'N'. The text renders it as \\\\\\\"no\\\\\\\", which infers what the code means instead of keeping it verbatim.\\\", \\\"E_40: the text adds the gloss 'a respiratory infection'. This is general background, not a new finding.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_166\\\", \\\"E_209\\\", \\\"E_40\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented code 'N' is interpreted as 'absent'. The raw 'N' is kept in parentheses, but the label 'absent' is an inference.\\\", \\\"E_40: the text adds the gloss 'a respiratory infection'. This is general background, not a new finding.\\\", \\\"The statement 'All other findings: unknown' is a meta-statement, not a source fact.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_166\\\", \\\"E_209\\\", \\\"E_204\\\", \\\"E_40\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_209: 'up to date on all my vaccinations' adds a slight emphasis ('all') but has the same meaning as the source.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_166\\\", \\\"E_209\\\", \\\"E_40\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented code 'N' is interpreted as 'absent'. The raw 'N' is kept in parentheses, but the label 'absent' is an inference.\\\", \\\"E_40: 'a person with whooping cough' could suggest a current infection, but the parenthetical 'who has had pertussis' keeps the source wording.\\\", \\\"The statement 'all other findings are unknown' is a meta-statement, not a source fact.\\\"]}}}\",\"ttft_ms\":5885,\"type\":\"result\",\"duration_ms\":11005,\"uuid\":\"32ca3435-1923-478e-b8eb-729a0116c80f\",\"ttft_stream_ms\":1666,\"time_to_request_ms\":29,\"first_content_frame_ms\":1666,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_166",
+          "E_209",
+          "E_40"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the source value is the undocumented code 'N'. The text renders it as \"no\", which infers what the code means instead of keeping it verbatim.",
+          "E_40: the text adds the gloss 'a respiratory infection'. This is general background, not a new finding."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_166",
+          "E_209",
+          "E_40"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as 'absent'. The raw 'N' is kept in parentheses, but the label 'absent' is an inference.",
+          "E_40: the text adds the gloss 'a respiratory infection'. This is general background, not a new finding.",
+          "The statement 'All other findings: unknown' is a meta-statement, not a source fact."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_166",
+          "E_209",
+          "E_204",
+          "E_40"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_209: 'up to date on all my vaccinations' adds a slight emphasis ('all') but has the same meaning as the source."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_166",
+          "E_209",
+          "E_40"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as 'absent'. The raw 'N' is kept in parentheses, but the label 'absent' is an inference.",
+          "E_40: 'a person with whooping cough' could suggest a current infection, but the parenthetical 'who has had pertussis' keeps the source wording.",
+          "The statement 'all other findings are unknown' is a meta-statement, not a source fact."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1529,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1163,
+    "output_tokens_details": {
+      "thinking_tokens": 452
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1529,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1163,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1529,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1529
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.035500000000000004,
+  "seconds": 12.069011958010378
+}

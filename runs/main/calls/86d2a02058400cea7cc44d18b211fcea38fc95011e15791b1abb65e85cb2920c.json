@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "86d2a02058400cea7cc44d18b211fcea38fc95011e15791b1abb65e85cb2920c",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a 29-year-old guy. Either I have high blood pressure or I'm taking medication for high blood pressure. I've had a heart attack, or I have angina, which is chest pain from the heart. I work out regularly, at least 4 times each week. Asked if I'd been abroad in the past 4 weeks, my recorded response was \"N\". I get symptoms that increase when I physically exert myself and ease when I rest. Close relatives of mine had heart or blood vessel disease before age 50. I have pain connected to why I'm seeking care. The pain feels tedious, heavy, and exhausting. It is in my lower chest, the left side of my chest, my upper chest, my right breast, and my left breast. Asked how intense the pain is, the recorded answer was 4. It radiates to the front of my left upper arm (biceps), my Adam's apple area (thyroid cartilage), the spine in my upper and middle back, my right shoulder, and my left shoulder. Asked how precisely the pain is located, the recorded answer was 6. Asked how fast the pain appeared, the recorded answer was 5. I'm short of breath or have difficulty breathing in a significant way. I have diabetes. I weigh significantly more than other people of my height. I either drink too much alcohol or have an addiction to alcohol. I smoke cigarettes.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905998.603138,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3688,\"stop_reason\":\"end_turn\",\"session_id\":\"63c0bf41-46d4-4ea2-acac-7a4d4ab276c1\",\"total_cost_usd\":0.009796,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1128,\"cache_read_input_tokens\":0,\"output_tokens\":528,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1128,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":528,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1128,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1128},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":528,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1128,\"webSearchRequests\":0,\"costUSD\":0.009796,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 29-year-old male.\\\\n\\\\nPresent findings:\\\\n- Hypertension, or taking medication for hypertension (stated as either/or; exact status uncertain).\\\\n- History of heart attack or angina (chest pain from the heart) (stated as either/or; exact status uncertain).\\\\n- Exercises regularly, at least 4 times per week.\\\\n- Symptoms that increase with physical exertion and ease with rest.\\\\n- Family history: close relatives with heart or blood vessel disease before age 50.\\\\n- Pain related to the reason for seeking care.\\\\n  - Character: tedious, heavy, exhausting.\\\\n  - Location: lower chest, left side of chest, upper chest, right breast, left breast.\\\\n  - Intensity: 4 (recorded answer).\\\\n  - Radiation: front of left upper arm (biceps), Adam's apple area (thyroid cartilage), upper and middle back spine, right shoulder, left shoulder.\\\\n  - Precision of location: 6 (recorded answer).\\\\n  - Speed of onset: 5 (recorded answer).\\\\n- Significant shortness of breath or difficulty breathing.\\\\n- Diabetes.\\\\n- Weighs significantly more than others of the same height (overweight).\\\\n- Excessive alcohol use or alcohol addiction (stated as either/or; exact status uncertain).\\\\n- Cigarette smoking.\\\\n\\\\nAbsent findings:\\\\n- Travel abroad in the past 4 weeks: recorded response \\\\\\\"N\\\\\\\" (no).\\\\n\\\\nUnknown: All findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":3702,\"type\":\"result\",\"duration_ms\":3726,\"uuid\":\"f646ae40-472c-4b75-b813-6643d319f39d\",\"ttft_stream_ms\":739,\"time_to_request_ms\":37,\"first_content_frame_ms\":739,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 29-year-old male.\n\nPresent findings:\n- Hypertension, or taking medication for hypertension (stated as either/or; exact status uncertain).\n- History of heart attack or angina (chest pain from the heart) (stated as either/or; exact status uncertain).\n- Exercises regularly, at least 4 times per week.\n- Symptoms that increase with physical exertion and ease with rest.\n- Family history: close relatives with heart or blood vessel disease before age 50.\n- Pain related to the reason for seeking care.\n  - Character: tedious, heavy, exhausting.\n  - Location: lower chest, left side of chest, upper chest, right breast, left breast.\n  - Intensity: 4 (recorded answer).\n  - Radiation: front of left upper arm (biceps), Adam's apple area (thyroid cartilage), upper and middle back spine, right shoulder, left shoulder.\n  - Precision of location: 6 (recorded answer).\n  - Speed of onset: 5 (recorded answer).\n- Significant shortness of breath or difficulty breathing.\n- Diabetes.\n- Weighs significantly more than others of the same height (overweight).\n- Excessive alcohol use or alcohol addiction (stated as either/or; exact status uncertain).\n- Cigarette smoking.\n\nAbsent findings:\n- Travel abroad in the past 4 weeks: recorded response \"N\" (no).\n\nUnknown: All findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1128,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 528,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1128,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 528,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1128,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1128
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009796,
+  "seconds": 5.153601750003872
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "61ceb2d6fad57c27258e376fc1339e7fc5aa52ba8fa04ec05bf516f677e96f1c",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm male and 42 years old. I regularly use stimulant drugs. In the last 7 days I started or took antipsychotic medication (medicine for serious mental or behavior problems). Recently I was treated in a hospital for nausea, agitation, intoxication or aggressive behavior and got medication either through an IV (into a vein) or by injection into a muscle. Right now my tongue is hard to keep inside my mouth, I can't control the direction my eyes look, and muscle spasms or soreness in my neck stop me from turning my head to one side. I also suddenly have trouble opening my mouth, or cannot open it, or I have jaw pain when I open it. Sometime in my life I have felt like I was suffocating for a very short time and could not breathe or speak. For the question 'Have you traveled out of the country in the last 4 weeks?', the recorded response was the literal code 'N', which has no explained meaning.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906358.207972,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2954,\"stop_reason\":\"end_turn\",\"session_id\":\"b95b8cb2-2542-4157-946f-04d65b4814e6\",\"total_cost_usd\":0.007674,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":985,\"cache_read_input_tokens\":0,\"output_tokens\":373,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":985,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":373,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":985,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":985},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":373,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":985,\"webSearchRequests\":0,\"costUSD\":0.007674,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 42 years old.\\\\n\\\\nPresent findings:\\\\n- Regular stimulant drug use (present).\\\\n- Antipsychotic medication started or taken within the last 7 days (present).\\\\n- Recent hospital treatment for nausea, agitation, intoxication or aggressive behavior, with medication given by IV (into a vein) or intramuscular injection (present).\\\\n- Tongue hard to keep inside the mouth (present, current).\\\\n- Unable to control the direction of eye gaze (present, current).\\\\n- Neck muscle spasms or soreness preventing turning the head to one side (present, current).\\\\n- Sudden trouble opening the mouth, inability to open the mouth, or jaw pain on opening the mouth (present).\\\\n- Lifetime history of a very brief sensation of suffocating with inability to breathe or speak (present, at some point in life).\\\\n\\\\nUnknown / unexplained:\\\\n- Travel out of the country in the last 4 weeks: recorded response was the literal code 'N', which has no explained meaning; status is unknown.\\\\n\\\\nAll other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":2959,\"type\":\"result\",\"duration_ms\":2979,\"uuid\":\"b77dd7eb-ebc8-4772-bf7d-1d7c0dfb7ed6\",\"ttft_stream_ms\":765,\"time_to_request_ms\":25,\"first_content_frame_ms\":765,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 42 years old.\n\nPresent findings:\n- Regular stimulant drug use (present).\n- Antipsychotic medication started or taken within the last 7 days (present).\n- Recent hospital treatment for nausea, agitation, intoxication or aggressive behavior, with medication given by IV (into a vein) or intramuscular injection (present).\n- Tongue hard to keep inside the mouth (present, current).\n- Unable to control the direction of eye gaze (present, current).\n- Neck muscle spasms or soreness preventing turning the head to one side (present, current).\n- Sudden trouble opening the mouth, inability to open the mouth, or jaw pain on opening the mouth (present).\n- Lifetime history of a very brief sensation of suffocating with inability to breathe or speak (present, at some point in life).\n\nUnknown / unexplained:\n- Travel out of the country in the last 4 weeks: recorded response was the literal code 'N', which has no explained meaning; status is unknown.\n\nAll other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 985,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 373,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 985,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 373,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 985,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 985
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007674,
+  "seconds": 4.268244582999614
+}

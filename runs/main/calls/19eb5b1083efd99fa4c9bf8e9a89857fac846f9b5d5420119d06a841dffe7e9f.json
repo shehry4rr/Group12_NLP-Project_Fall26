@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "19eb5b1083efd99fa4c9bf8e9a89857fac846f9b5d5420119d06a841dffe7e9f",
+  "prompt": "Render the supplied synthetic fact record in three English descriptions. Return JSON with exactly string fields clinical, patient1, patient2. Clinical uses medical wording; patient1 and patient2 use different everyday first-person descriptions. Every recorded fact and demographic must appear in each description. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:228\", \"age\": 48, \"sex\": \"F\", \"facts\": [{\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tedious\", \"sensitive\", \"tugging\", \"a cramp\", \"a pulse\", \"exhausting\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"back of head\", \"occiput\", \"temple(R)\", \"temple(L)\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_9\", \"question\": \"Do you have swollen or painful lymph nodes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793903865.307905,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":8409,\"stop_reason\":\"end_turn\",\"session_id\":\"7e8d3d30-1014-4105-b780-9f365f907b7f\",\"total_cost_usd\":0.019266,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2028,\"cache_read_input_tokens\":0,\"output_tokens\":1115,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2028,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1115,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2028,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2028},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1115,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2028,\"webSearchRequests\":0,\"costUSD\":0.019266,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"48-year-old female. Reported swelling location: the response to 'Where is the swelling located?' was 'nowhere' (this is a recorded field response and does not establish that swelling is present). Response to 'Have you traveled out of the country in the last 4 weeks?' was the literal recorded value 'N'. Pain related to the reason for consultation is present. Pain character ('Characterize your pain:'): tedious, sensitive, tugging, a cramp, a pulse, exhausting. Pain locations ('Do you feel pain somewhere?'): back of head, occiput, right temple, left temple, epigastric. Response to 'How intense is the pain?' was 5. Response to 'Does the pain radiate to another location?' was 'nowhere'. Response to 'How precisely is the pain located?' was 4. Response to 'How fast did the pain appear?' was 6. Shortness of breath or difficulty breathing in a significant way is present. Swollen or painful lymph nodes are present. Fever (felt or measured with a thermometer) is present.\\\",\\\"patient1\\\":\\\"I am a 48-year-old woman. When I was asked 'Where is the swelling located?', the recorded answer was 'nowhere', which is just the answer on the form and does not mean I have swelling. When asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was the letter 'N'. I do have pain related to the reason I am seeking care. I would describe the pain as tedious, sensitive, tugging, like a cramp, like a pulse, and exhausting. I feel it in the back of my head, the back of my head at the base of the skull (the occiput), my right temple (side of the forehead), my left temple, and the upper middle part of my belly (epigastric area). When asked 'How intense is the pain?', my answer was 5. When asked whether the pain spreads to another location, the answer was 'nowhere'. When asked 'How precisely is the pain located?', my answer was 4. When asked 'How fast did the pain appear?', my answer was 6. I have significant shortness of breath or difficulty breathing. I have swollen or painful lymph nodes (small glands that can swell, such as in the neck). I have a fever, either felt or measured with a thermometer.\\\",\\\"patient2\\\":\\\"I'm a woman, 48 years old. On the question 'Where is the swelling located?' I was recorded as answering 'nowhere'; that is only the form's answer and doesn't say I have any swelling. On the question 'Have you traveled out of the country in the last 4 weeks?' the answer written down was 'N'. I have pain connected to why I'm seeking help. The pain feels tedious, sensitive, tugging, crampy, pulsing, and exhausting. It is in the back of my head, the occiput (the bump at the lower back of the head), my right temple, my left temple, and the upper middle of my belly (epigastric). For 'How intense is the pain?' I answered 5. For 'Does the pain radiate to another location?' the answer was 'nowhere'. For 'How precisely is the pain located?' I answered 4. For 'How fast did the pain appear?' I answered 6. I am having significant trouble with shortness of breath or difficulty breathing. I have swollen or painful lymph nodes (glands in the body that can swell or hurt). I have a fever, whether I felt it or measured it with a thermometer.\\\"}\",\"ttft_ms\":8462,\"type\":\"result\",\"duration_ms\":8483,\"uuid\":\"5054663f-3b00-46b8-b8b0-2e53f24242c2\",\"ttft_stream_ms\":1221,\"time_to_request_ms\":70,\"first_content_frame_ms\":1221,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "48-year-old female. Reported swelling location: the response to 'Where is the swelling located?' was 'nowhere' (this is a recorded field response and does not establish that swelling is present). Response to 'Have you traveled out of the country in the last 4 weeks?' was the literal recorded value 'N'. Pain related to the reason for consultation is present. Pain character ('Characterize your pain:'): tedious, sensitive, tugging, a cramp, a pulse, exhausting. Pain locations ('Do you feel pain somewhere?'): back of head, occiput, right temple, left temple, epigastric. Response to 'How intense is the pain?' was 5. Response to 'Does the pain radiate to another location?' was 'nowhere'. Response to 'How precisely is the pain located?' was 4. Response to 'How fast did the pain appear?' was 6. Shortness of breath or difficulty breathing in a significant way is present. Swollen or painful lymph nodes are present. Fever (felt or measured with a thermometer) is present.",
+    "patient1": "I am a 48-year-old woman. When I was asked 'Where is the swelling located?', the recorded answer was 'nowhere', which is just the answer on the form and does not mean I have swelling. When asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was the letter 'N'. I do have pain related to the reason I am seeking care. I would describe the pain as tedious, sensitive, tugging, like a cramp, like a pulse, and exhausting. I feel it in the back of my head, the back of my head at the base of the skull (the occiput), my right temple (side of the forehead), my left temple, and the upper middle part of my belly (epigastric area). When asked 'How intense is the pain?', my answer was 5. When asked whether the pain spreads to another location, the answer was 'nowhere'. When asked 'How precisely is the pain located?', my answer was 4. When asked 'How fast did the pain appear?', my answer was 6. I have significant shortness of breath or difficulty breathing. I have swollen or painful lymph nodes (small glands that can swell, such as in the neck). I have a fever, either felt or measured with a thermometer.",
+    "patient2": "I'm a woman, 48 years old. On the question 'Where is the swelling located?' I was recorded as answering 'nowhere'; that is only the form's answer and doesn't say I have any swelling. On the question 'Have you traveled out of the country in the last 4 weeks?' the answer written down was 'N'. I have pain connected to why I'm seeking help. The pain feels tedious, sensitive, tugging, crampy, pulsing, and exhausting. It is in the back of my head, the occiput (the bump at the lower back of the head), my right temple, my left temple, and the upper middle of my belly (epigastric). For 'How intense is the pain?' I answered 5. For 'Does the pain radiate to another location?' the answer was 'nowhere'. For 'How precisely is the pain located?' I answered 4. For 'How fast did the pain appear?' I answered 6. I am having significant trouble with shortness of breath or difficulty breathing. I have swollen or painful lymph nodes (glands in the body that can swell or hurt). I have a fever, whether I felt it or measured it with a thermometer."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2028,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1115,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2028,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1115,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2028,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2028
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.019266,
+  "seconds": 9.549133666005218
+}

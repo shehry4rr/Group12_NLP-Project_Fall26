@@ -1,0 +1,179 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "79d6fdeb83d8f1389cbc38f92749b351550ba5da6227b4bee1c63cc71229507b",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:85985\", \"age\": 55, \"sex\": \"M\", \"facts\": [{\"id\": \"E_127\", \"question\": \"Do you feel that your eyes produce excessive tears?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_184\", \"question\": \"Do you take medication that dilates your blood vessels?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_25\", \"question\": \"Have any of your family members been diagnosed with cluster headaches?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"violent\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"forehead\", \"cheek(R)\", \"temple(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"9\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"normalized1\": \"Demographics: 55-year-old male.\\n\\nPresent findings:\\n- Excessive tearing (lacrimation): present.\\n- Nasal congestion or clear rhinorrhea: present.\\n- Taking vasodilator medication: present.\\n- Family history of cluster headache: present (a family member has been diagnosed).\\n- Pain related to reason for seeking care: present.\\n  - Character: 'violent'.\\n  - Location: forehead, right cheek, right temple.\\n  - Intensity: 9.\\n  - Radiation: nowhere (does not spread to another place).\\n  - Precision of location: 6.\\n  - Speed of onset: 7.\\n- Excessive alcohol use or alcohol addiction: present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown: All findings not mentioned are unknown.\", \"normalized2\": \"Demographics: Male, 55 years old.\\n\\nPresent findings:\\n- Excessive tearing of the eyes (patient feels too much tearing): present.\\n- Nasal symptoms: blocked nose or clear runny nose: present.\\n- Use of a vasodilator medicine (opens up/dilates blood vessels): present.\\n- Family history of cluster headache (a family member diagnosed): present.\\n- Pain related to reason for visit: present.\\n  - Character: 'violent'.\\n  - Location: forehead, right cheek, right temple (area beside the right eye).\\n  - Intensity ('How intense is the pain?'): 9.\\n  - Radiation ('Does the pain radiate to another location?'): nowhere.\\n  - Precision of location ('How precisely is the pain located?'): 6.\\n  - Speed of onset ('How fast did the pain appear?'): 7.\\n- Alcohol: excessive drinking or alcohol addiction: present.\\n\\nAbsent findings:\\n- Travel outside the country in the past 4 weeks: absent (answer recorded as 'N').\\n\\nUnknown: All other findings not mentioned remain unknown.\", \"rewrite1\": \"I am a 55-year-old man. My eyes are producing too many tears, and my nose is either stuffed up or has a clear runny discharge. I take medication that widens my blood vessels. When I was asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'. A member of my family has been diagnosed with cluster headaches, a type of headache disorder. I am seeking care because of pain, which I describe as 'violent'. The pain is in my forehead, my right cheek, and my right temple (the side of the head beside the eye). When asked how intense the pain is, my answer was 9. When asked whether the pain spreads to another place, the answer was nowhere. When asked how precisely the pain is located, my answer was 6. When asked how fast the pain appeared, my answer was 7. I drink alcohol excessively or I have an addiction to alcohol.\", \"rewrite2\": \"I am a 55-year-old man. My eyes seem to tear too much, and I have either a blocked nose or a clear runny nose. I take a medicine that dilates (opens up) my blood vessels. When I was asked whether I had been outside the country in the past 4 weeks, my answer was recorded as 'N'. A family member has been diagnosed with cluster headaches, a type of headache condition. I also either drink too much alcohol or have an addiction to alcohol.\\n\\nI have pain related to the reason I came in, and I describe it as 'violent'. I feel it in my forehead, my right cheek, and my right temple (the area of the head beside the right eye). When asked how intense the pain is, my answer was 9. When asked whether the pain radiates to another location, my answer was nowhere. When asked how precisely the pain is located, my answer was 6. When asked how fast the pain appeared, my answer was 7.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909186.800769,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":15422,\"stop_reason\":\"end_turn\",\"session_id\":\"c1f2953e-414c-44b8-a14f-b30948dc34c6\",\"total_cost_usd\":0.052704,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2747,\"cache_read_input_tokens\":0,\"output_tokens\":1536,\"output_tokens_details\":{\"thinking_tokens\":740},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2747,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1536,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2747,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2747},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1536,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2747,\"webSearchRequests\":0,\"costUSD\":0.052704,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":740,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_127\\\",\\\"E_181\\\",\\\"E_184\\\",\\\"E_25\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_78\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the text labels the travel answer as 'absent', which assumes 'N' means 'no'. The source does not document what 'N' means. The text does keep 'N' verbatim alongside the label.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_127\\\",\\\"E_181\\\",\\\"E_184\\\",\\\"E_25\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_78\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the text labels the travel answer as 'absent', which assumes 'N' means 'no'. The source does not document what 'N' means. The text does keep 'N' verbatim alongside the label.\\\",\\\"E_55: the gloss of 'right temple' as 'area beside the right eye' is an added anatomical explanation, not a new finding (minor).\\\"]},\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_127\\\",\\\"E_181\\\",\\\"E_184\\\",\\\"E_204\\\",\\\"E_25\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_78\\\"],\\\"changed_ids\\\":[\\\"E_53\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_53: 'I am seeking care because of pain' makes pain the reason for the visit. The source says only that the pain is related to the reason for consulting.\\\",\\\"E_25: the gloss of cluster headache as 'a type of headache disorder' is explanatory only (minor).\\\",\\\"E_55: the gloss of 'temple' as 'side of the head beside the eye' is explanatory only (minor).\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_127\\\",\\\"E_181\\\",\\\"E_184\\\",\\\"E_204\\\",\\\"E_25\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_78\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_25 and E_55: the text adds explanatory glosses ('a type of headache condition'; 'area of the head beside the right eye'). These are not new findings (minor).\\\"]}}}\",\"ttft_ms\":9687,\"type\":\"result\",\"duration_ms\":15519,\"uuid\":\"75e789f2-3c52-4b6e-a3e6-f5660cb039ca\",\"ttft_stream_ms\":1822,\"time_to_request_ms\":93,\"first_content_frame_ms\":1822,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_127",
+          "E_181",
+          "E_184",
+          "E_25",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_78"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the text labels the travel answer as 'absent', which assumes 'N' means 'no'. The source does not document what 'N' means. The text does keep 'N' verbatim alongside the label."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_127",
+          "E_181",
+          "E_184",
+          "E_25",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_78"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the text labels the travel answer as 'absent', which assumes 'N' means 'no'. The source does not document what 'N' means. The text does keep 'N' verbatim alongside the label.",
+          "E_55: the gloss of 'right temple' as 'area beside the right eye' is an added anatomical explanation, not a new finding (minor)."
+        ]
+      },
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_127",
+          "E_181",
+          "E_184",
+          "E_204",
+          "E_25",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_78"
+        ],
+        "changed_ids": [
+          "E_53"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_53: 'I am seeking care because of pain' makes pain the reason for the visit. The source says only that the pain is related to the reason for consulting.",
+          "E_25: the gloss of cluster headache as 'a type of headache disorder' is explanatory only (minor).",
+          "E_55: the gloss of 'temple' as 'side of the head beside the eye' is explanatory only (minor)."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_127",
+          "E_181",
+          "E_184",
+          "E_204",
+          "E_25",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_78"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_25 and E_55: the text adds explanatory glosses ('a type of headache condition'; 'area of the head beside the right eye'). These are not new findings (minor)."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2747,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1536,
+    "output_tokens_details": {
+      "thinking_tokens": 740
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2747,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1536,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2747,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2747
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.052704,
+  "seconds": 16.601858916998026
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "b37d5be17802a173fc5c01bbbc88e89db354ca562e6b63ff8b3e6c6b97dc666f",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 37 years old. Yes, I have noticed unusual bleeding or bruising connected to why I'm being seen today. I'm coughing. Within the last 4 weeks I went abroad, outside my country, and the place was West Africa. Lately I have felt confused or disorientated. During the past 2 weeks I was around someone who has symptoms similar to mine. I have loose stools or I'm passing stool more frequently than normal. I'm having trouble breathing, or feeling short of breath, in a significant way. During the past month I was in contact with a person who has the Ebola virus.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906325.959369,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2617,\"stop_reason\":\"end_turn\",\"session_id\":\"23d5c506-c0c1-4f04-8ef4-9f725eb4bf97\",\"total_cost_usd\":0.006192,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":882,\"cache_read_input_tokens\":0,\"output_tokens\":266,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":882,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":266,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":882,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":882},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":266,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":882,\"webSearchRequests\":0,\"costUSD\":0.006192,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 37 years old.\\\\n\\\\nFindings present:\\\\n- Unusual bleeding or bruising, related to the reason for today's visit.\\\\n- Cough.\\\\n- Confusion or disorientation (recent).\\\\n- Loose stools or increased stool frequency compared with normal.\\\\n- Significant difficulty breathing or shortness of breath.\\\\n\\\\nExposure and travel history (present):\\\\n- Travel outside own country within the last 4 weeks; destination: West Africa.\\\\n- Contact within the past 2 weeks with someone who has symptoms similar to his.\\\\n- Contact within the past month with a person who has the Ebola virus.\\\\n\\\\nAbsent findings: None stated.\\\\n\\\\nUnknown/not mentioned: All other findings and attributes not listed above remain unknown.\\\"}\",\"ttft_ms\":2615,\"type\":\"result\",\"duration_ms\":2639,\"uuid\":\"5b88c63c-d8ab-4372-a53a-c72d7bb2aa80\",\"ttft_stream_ms\":1061,\"time_to_request_ms\":22,\"first_content_frame_ms\":1062,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 37 years old.\n\nFindings present:\n- Unusual bleeding or bruising, related to the reason for today's visit.\n- Cough.\n- Confusion or disorientation (recent).\n- Loose stools or increased stool frequency compared with normal.\n- Significant difficulty breathing or shortness of breath.\n\nExposure and travel history (present):\n- Travel outside own country within the last 4 weeks; destination: West Africa.\n- Contact within the past 2 weeks with someone who has symptoms similar to his.\n- Contact within the past month with a person who has the Ebola virus.\n\nAbsent findings: None stated.\n\nUnknown/not mentioned: All other findings and attributes not listed above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 882,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 266,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 882,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 266,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 882,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 882
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006192,
+  "seconds": 4.036036290999618
+}

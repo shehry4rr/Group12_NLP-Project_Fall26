@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "b3e0cd7ccf61547886140f28ba680268c32d3a4d55da57dbfa657751ce07d335",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:93336\", \"age\": 65, \"sex\": \"F\", \"facts\": [{\"id\": \"E_104\", \"question\": \"Do you have high blood pressure or do you take medications to treat high blood pressure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_218\", \"question\": \"Do you have symptoms that are increased with physical exertion but alleviated with rest?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_225\", \"question\": \"Do you have close family members who had a cardiovascular disease problem before the age of 50?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"heavy\", \"exhausting\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"lower chest\", \"biceps(R)\", \"thoracic spine\", \"breast(L)\", \"under the jaw\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"thyroid cartilage\", \"thoracic spine\", \"under the jaw\", \"trachea\", \"shoulder(L)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_69\", \"question\": \"Do you have diabetes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_71\", \"question\": \"Do you have high cholesterol or do you take medications to treat high cholesterol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_89\", \"question\": \"Do you constantly feel fatigued or do you have non-restful sleep?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797717582.0090592,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":14630,\"stop_reason\":\"end_turn\",\"session_id\":\"eae929d3-707b-4ca3-aeaf-52988aefc127\",\"total_cost_usd\":0.015654800000000003,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":555,\"cache_read_input_tokens\":2108,\"output_tokens\":1322,\"output_tokens_details\":{\"thinking_tokens\":452},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":555,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1322,\"cache_read_input_tokens\":2108,\"cache_creation_input_tokens\":555,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":555},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1322,\"cacheReadInputTokens\":2108,\"cacheCreationInputTokens\":555,\"webSearchRequests\":0,\"costUSD\":0.015654800000000003,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":452,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 65 saal hai aur main aurat hoon. Mujhe high blood pressure (bloon ka dabao zyada hona) hai ya main uske liye dawai leti hoon. Mujhe seene ya jism mein dard hai jo meri doctor ko dikhane ki wajah se juda hai, aur ye dard bhari bhari (heavy) aur thaka dene wala hai. Dard seene ke neeche wale hisse mein hota hai, dayen bazu ke upar wale hisse ke samne wale muscle (biceps) mein, reerh ki haddi ke upar/beech wale hisse (peeth ke upar aur beech) mein, bayen seene (breast) mein aur thori ke neeche (jabray ke neeche) hota hai. Ye dard doosri jagahon par bhi phailta hai: gale ke samne wali sakht cartilage (thyroid cartilage, yaani Adam's apple wali jagah), peeth ke upar/beech wali reerh ki haddi, thori ke neeche, saans ki nali (trachea) aur bayen kandhe tak. Jab mujhse poocha gaya ke dard kitna shadeed hai to jawab 7 likha gaya. Dard kitni sahi tarah ek jagah par mehsoos hota hai is sawal ka jawab 4 likha gaya. Dard kitni tezi se shuru hua is sawal ka jawab 3 likha gaya. Mujhe aise symptoms hain jo jismani mehnat se barh jate hain lekin aaram karne se kam ho jate hain. Mujhe saans phoolne ya saans lene mein kafi dushwari hoti hai. Mujhe diabetes (sugar ki bimari) hai. Main apne qad ke doosre logon ke muqable mein kafi zyada motap mein hoon. Mujhe high cholesterol (khoon mein chikna'i zyada) hai ya main uske liye dawai leti hoon. Main zyada sharab peeti hoon ya mujhe sharab ki lat hai. Main cigarette peeti hoon. Mujhe hamesha thakan rehti hai ya meri neend taazgi wali nahi hoti. Mere qareebi ghar walon (immediate family) mein kisi ko 50 saal ki umar se pehle dil ya khoon ki naliyon ki bimari hui hai. Pichle 4 hafton mein mulk se bahar safar karne ke sawal par recorded jawab sirf \\\\\\\"N\\\\\\\" hai.\\\"}\",\"ttft_ms\":3984,\"type\":\"result\",\"duration_ms\":17337,\"uuid\":\"81b7df21-f2cf-420b-b738-676ce9148437\",\"ttft_stream_ms\":1095,\"time_to_request_ms\":218,\"time_to_request_phases_ms\":{\"other\":44,\"system_prompt\":4,\"resume_other\":0,\"process_user_input\":3,\"input_attachments\":10,\"input_hooks\":2,\"tool_pool_refresh\":1,\"init_message\":1,\"engine_pickup\":3,\"message_prep\":1,\"model_config_wait\":1,\"autocompact\":1,\"query_setup\":1,\"model_gates\":104,\"tool_schema_build\":9,\"message_normalization\":2,\"client_creation\":23,\"request_build\":8},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":91,\"time_to_request_cpu_ms\":196,\"time_to_request_major_faults\":94,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":5,\"cpu_ms\":7,\"major_faults\":14},\"first_content_frame_ms\":1095,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 65 saal hai aur main aurat hoon. Mujhe high blood pressure (bloon ka dabao zyada hona) hai ya main uske liye dawai leti hoon. Mujhe seene ya jism mein dard hai jo meri doctor ko dikhane ki wajah se juda hai, aur ye dard bhari bhari (heavy) aur thaka dene wala hai. Dard seene ke neeche wale hisse mein hota hai, dayen bazu ke upar wale hisse ke samne wale muscle (biceps) mein, reerh ki haddi ke upar/beech wale hisse (peeth ke upar aur beech) mein, bayen seene (breast) mein aur thori ke neeche (jabray ke neeche) hota hai. Ye dard doosri jagahon par bhi phailta hai: gale ke samne wali sakht cartilage (thyroid cartilage, yaani Adam's apple wali jagah), peeth ke upar/beech wali reerh ki haddi, thori ke neeche, saans ki nali (trachea) aur bayen kandhe tak. Jab mujhse poocha gaya ke dard kitna shadeed hai to jawab 7 likha gaya. Dard kitni sahi tarah ek jagah par mehsoos hota hai is sawal ka jawab 4 likha gaya. Dard kitni tezi se shuru hua is sawal ka jawab 3 likha gaya. Mujhe aise symptoms hain jo jismani mehnat se barh jate hain lekin aaram karne se kam ho jate hain. Mujhe saans phoolne ya saans lene mein kafi dushwari hoti hai. Mujhe diabetes (sugar ki bimari) hai. Main apne qad ke doosre logon ke muqable mein kafi zyada motap mein hoon. Mujhe high cholesterol (khoon mein chikna'i zyada) hai ya main uske liye dawai leti hoon. Main zyada sharab peeti hoon ya mujhe sharab ki lat hai. Main cigarette peeti hoon. Mujhe hamesha thakan rehti hai ya meri neend taazgi wali nahi hoti. Mere qareebi ghar walon (immediate family) mein kisi ko 50 saal ki umar se pehle dil ya khoon ki naliyon ki bimari hui hai. Pichle 4 hafton mein mulk se bahar safar karne ke sawal par recorded jawab sirf \"N\" hai."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 555,
+    "cache_read_input_tokens": 2108,
+    "output_tokens": 1322,
+    "output_tokens_details": {
+      "thinking_tokens": 452
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 555,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1322,
+        "cache_read_input_tokens": 2108,
+        "cache_creation_input_tokens": 555,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 555
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.015654800000000003,
+  "seconds": 18.927702417000546
+}

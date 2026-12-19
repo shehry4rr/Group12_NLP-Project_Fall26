@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "dd1cccdcbfaa75b94e840ee9bd06a91f251b056e790623d1f6046ccc6959cee5",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a 14-year-old male. Among my answers: I have high blood pressure or I'm on medication to treat high blood pressure; I notice extra saliva (spit) in my mouth compared with usual; I hear a high-pitched noise as I breathe in; my voice sounds deeper, softer or hoarse (raspy); leaning forward makes my pain feel better; I have pain connected to why I came in; I use stimulant drugs regularly; I have significant shortness of breath or difficulty breathing; I have diabetes; I drink too much alcohol or am addicted to alcohol; and I have a fever, whether I felt it or measured it with a thermometer. For the question about traveling out of the country in the last 4 weeks, my recorded response was 'N'. The pain feels sharp and is in the right tonsil, left tonsil (the lumps at the sides of the back of the throat), the back of the neck, the left side of the neck, and the pharynx (the throat behind the mouth). For 'How intense is the pain?' the answer was 10. The pain spreads nowhere else. For 'How precisely is the pain located?' the answer was 9. For 'How fast did the pain appear?' the answer was 4.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906367.532597,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3417,\"stop_reason\":\"end_turn\",\"session_id\":\"beb3ee93-8772-47a0-bcb3-defee02b85e4\",\"total_cost_usd\":0.009176,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1083,\"cache_read_input_tokens\":0,\"output_tokens\":484,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1083,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":484,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1083,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1083},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":484,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1083,\"webSearchRequests\":0,\"costUSD\":0.009176,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 14-year-old male.\\\\n\\\\nPresent (reported):\\\\n- Hypertension or on medication to treat high blood pressure.\\\\n- Increased saliva in the mouth compared with usual.\\\\n- High-pitched noise on breathing in (inspiratory stridor-like sound, as described by patient).\\\\n- Voice sounds deeper, softer or hoarse (raspy).\\\\n- Pain connected to the reason for presentation.\\\\n- Leaning forward makes the pain feel better.\\\\n- Regular use of stimulant drugs.\\\\n- Significant shortness of breath or difficulty breathing.\\\\n- Diabetes.\\\\n- Excessive alcohol use or alcohol addiction.\\\\n- Fever (felt or measured by thermometer).\\\\n\\\\nAbsent:\\\\n- Travel out of the country in the last 4 weeks (recorded response 'N').\\\\n\\\\nPain attributes:\\\\n- Character: sharp.\\\\n- Location: right tonsil, left tonsil (lumps at the sides of the back of the throat), back of the neck, left side of the neck, and pharynx (throat behind the mouth).\\\\n- Radiation: does not spread anywhere else.\\\\n- Intensity: 10 (How intense is the pain?).\\\\n- Precision of location: 9 (How precisely is the pain located?).\\\\n- Speed of onset: 4 (How fast did the pain appear?).\\\\n\\\\nUnknown: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3506,\"type\":\"result\",\"duration_ms\":3516,\"uuid\":\"434e990e-b7a2-4824-ab07-887beddaa89a\",\"ttft_stream_ms\":815,\"time_to_request_ms\":99,\"first_content_frame_ms\":815,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 14-year-old male.\n\nPresent (reported):\n- Hypertension or on medication to treat high blood pressure.\n- Increased saliva in the mouth compared with usual.\n- High-pitched noise on breathing in (inspiratory stridor-like sound, as described by patient).\n- Voice sounds deeper, softer or hoarse (raspy).\n- Pain connected to the reason for presentation.\n- Leaning forward makes the pain feel better.\n- Regular use of stimulant drugs.\n- Significant shortness of breath or difficulty breathing.\n- Diabetes.\n- Excessive alcohol use or alcohol addiction.\n- Fever (felt or measured by thermometer).\n\nAbsent:\n- Travel out of the country in the last 4 weeks (recorded response 'N').\n\nPain attributes:\n- Character: sharp.\n- Location: right tonsil, left tonsil (lumps at the sides of the back of the throat), back of the neck, left side of the neck, and pharynx (throat behind the mouth).\n- Radiation: does not spread anywhere else.\n- Intensity: 10 (How intense is the pain?).\n- Precision of location: 9 (How precisely is the pain located?).\n- Speed of onset: 4 (How fast did the pain appear?).\n\nUnknown: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1083,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 484,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1083,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 484,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1083,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1083
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009176,
+  "seconds": 4.787650041005691
+}

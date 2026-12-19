@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "7d5384de41170614b0e6677d15407e1cb2a9a8e236da55650c5621a5e396e8b3",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Meri umar 74 saal hai aur main mard hoon. Mujhe haal hi mein bhook kam lag rahi hai ya phir thora sa khane par hi pet bhara bhara lagne lagta hai. Pichle 3 mahine mein mera wazan apne aap kam hua hai, maine koshish nahi ki. Main pehle cigarette peeta tha (ab purana cigarette peene wala hoon), aur saath hi yeh bhi theek hai ke main abhi cigarette peeta hoon. Mere aas-paas koi na koi roz cigarette peeta hai aur main roz doosron ke cigarette ka dhuan saans mein leta hoon. Pichle 4 hafton mein kya main mulk se bahar gaya? Is sawal ka darj jawab 'N' hai. Mujhe khansi mein khoon aata hai. Mujhe jis wajah se doctor ko dikhana hai, us se judi koi jagah dard hai. Dard ko 'sensitive' (is lafz ka matlab record mein wazeh nahi, shayad nazuk ya chhune par mehsoos hone wala) aur 'a knife stroke' (yaani chaaqu ke waar jaisa) likha gaya hai. Dard seene ki pichli deewar mein, yaani peeth ki taraf, dayen aur bayen dono taraf hai. 'How intense is the pain?' (dard kitna shadeed hai) is sawal ka jawab 4 hai. 'Does the pain radiate to another location?' (kya dard kisi aur jagah tak phailta hai) is ka jawab 'nowhere' hai, yaani kahin nahi. 'How precisely is the pain located?' (dard ki jagah kitni sahi batai ja sakti hai) is ka jawab 4 hai. 'How fast did the pain appear?' (dard kitni jaldi shuru hua) is ka jawab 0 hai. Mujhe saans phoolne ki ya saans lene mein kaafi numayan mushkil hai. Mujhe hamesha thakan rehti hai ya meri neend aisi hoti hai jis se aram nahi milta.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797719163.7908401,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":1192,\"stop_reason\":\"end_turn\",\"session_id\":\"4183817b-7cdd-494b-a49d-a3f16609bd4d\",\"total_cost_usd\":0.008982,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2137,\"cache_read_input_tokens\":0,\"output_tokens\":43,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2137,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":43,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2137,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2137},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":43,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2137,\"webSearchRequests\":0,\"costUSD\":0.008982,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Pulmonary neoplasm\\\", \\\"Tuberculosis\\\", \\\"Pneumonia\\\"]}\",\"ttft_ms\":1596,\"type\":\"result\",\"duration_ms\":3811,\"uuid\":\"d2bd145c-6fb1-42b8-beb8-cf8a93c3fb09\",\"ttft_stream_ms\":1410,\"time_to_request_ms\":415,\"time_to_request_phases_ms\":{\"other\":7,\"system_prompt\":2,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":2,\"tool_pool_refresh\":0,\"init_message\":1,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":1,\"autocompact\":0,\"query_setup\":0,\"model_gates\":379,\"tool_schema_build\":1,\"message_normalization\":5,\"client_creation\":2,\"request_build\":10},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":9,\"time_to_request_cpu_ms\":193,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":2,\"cpu_ms\":5,\"major_faults\":0},\"first_content_frame_ms\":1410,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Pulmonary neoplasm",
+      "Tuberculosis",
+      "Pneumonia"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2137,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 43,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2137,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 43,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2137,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2137
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008982,
+  "seconds": 4.929769583002781
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "eee261701aed032b54a3a77508207086fef08a1d95d4a72b4af5032aeacef72c",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a woman, 69 years old. I have some skin sores or abnormal spots on my skin, redness or skin trouble that I think is connected to why I'm seeking care. The rash color is pale. To the question about whether my lesions (the sores or abnormal skin spots) peel off, the recorded response was N. To the question about whether the rash is swollen, my answer was 5. The skin area involved is on both sides of the lower belly: the right and left iliac fossae (the hollows inside the hip bones, low on each side of the belly). To the question about how intense the pain from the rash is, my answer was 4. To the question about whether the lesion(s), meaning the sore or abnormal spot or spots, are larger than 1cm, the recorded response was Y. To the question about how severe the itching is, my answer was 0. Since my symptoms got worse, I have been able to pass stools or gas. I was born early or had a problem at birth. To the question about whether I traveled outside the country in the past 4 weeks, the recorded response was N. Coughing, physical effort such as lifting something heavy, or straining to have a bowel movement makes my symptoms or pain increase. My abdomen feels bloated or distended, meaning swollen from pressure inside. I have pain linked to my reason for consulting. It feels heavy. The pain is in the lower right belly (right iliac fossa), right hip, left hip, right testicle and left testicle. To the question about how intense the pain is, my answer was 5. To the question about whether the pain radiates, meaning spreads, to another place, my answer was nowhere. To the question about how precisely the pain is located, my answer was 6. To the question about how fast the pain appeared, my answer was 5.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906186.462605,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4139,\"stop_reason\":\"end_turn\",\"session_id\":\"2edee4fa-2a1c-4cf8-a7df-6e644e9e8ede\",\"total_cost_usd\":0.010314,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1245,\"cache_read_input_tokens\":0,\"output_tokens\":533,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1245,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":533,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1245,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1245},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":533,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1245,\"webSearchRequests\":0,\"costUSD\":0.010314,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, 69 years old.\\\\n\\\\nChief complaint context: Skin lesions/abnormal skin spots, redness or skin trouble, believed by patient to be related to reason for seeking care.\\\\n\\\\nSkin findings (present):\\\\n- Rash/lesions present.\\\\n- Rash color: pale.\\\\n- Lesions peel: No (N).\\\\n- Rash swelling: rated 5.\\\\n- Rash location: both sides of the lower abdomen, right and left iliac fossae.\\\\n- Rash pain intensity: 4.\\\\n- Lesions larger than 1 cm: Yes (Y).\\\\n- Itching severity: 0.\\\\n\\\\nPain findings (present):\\\\n- Pain linked to reason for consultation: present.\\\\n- Character: heavy.\\\\n- Locations: right iliac fossa (lower right abdomen), right hip, left hip, right testicle, left testicle.\\\\n- Pain intensity: 5.\\\\n- Radiation: nowhere.\\\\n- Precision of pain location: 6.\\\\n- Speed of pain onset: 5.\\\\n- Aggravating factors: coughing, physical effort such as lifting a heavy object, and straining for a bowel movement increase symptoms/pain.\\\\n\\\\nOther symptoms and history:\\\\n- Abdominal bloating/distension: present.\\\\n- Since symptoms worsened, able to pass stools or gas: yes (present).\\\\n- Born prematurely or had a birth problem: present.\\\\n- Travel outside the country in the past 4 weeks: No (N).\\\\n\\\\nUnknown/not reported: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":4148,\"type\":\"result\",\"duration_ms\":4164,\"uuid\":\"e0c91f35-cc3c-4235-8c49-f301dc160d74\",\"ttft_stream_ms\":1062,\"time_to_request_ms\":27,\"first_content_frame_ms\":1062,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, 69 years old.\n\nChief complaint context: Skin lesions/abnormal skin spots, redness or skin trouble, believed by patient to be related to reason for seeking care.\n\nSkin findings (present):\n- Rash/lesions present.\n- Rash color: pale.\n- Lesions peel: No (N).\n- Rash swelling: rated 5.\n- Rash location: both sides of the lower abdomen, right and left iliac fossae.\n- Rash pain intensity: 4.\n- Lesions larger than 1 cm: Yes (Y).\n- Itching severity: 0.\n\nPain findings (present):\n- Pain linked to reason for consultation: present.\n- Character: heavy.\n- Locations: right iliac fossa (lower right abdomen), right hip, left hip, right testicle, left testicle.\n- Pain intensity: 5.\n- Radiation: nowhere.\n- Precision of pain location: 6.\n- Speed of pain onset: 5.\n- Aggravating factors: coughing, physical effort such as lifting a heavy object, and straining for a bowel movement increase symptoms/pain.\n\nOther symptoms and history:\n- Abdominal bloating/distension: present.\n- Since symptoms worsened, able to pass stools or gas: yes (present).\n- Born prematurely or had a birth problem: present.\n- Travel outside the country in the past 4 weeks: No (N).\n\nUnknown/not reported: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1245,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 533,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1245,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 533,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1245,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1245
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.010314,
+  "seconds": 5.468170874999487
+}

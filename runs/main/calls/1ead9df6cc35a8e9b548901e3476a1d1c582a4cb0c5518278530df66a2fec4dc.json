@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "1ead9df6cc35a8e9b548901e3476a1d1c582a4cb0c5518278530df66a2fec4dc",
+  "prompt": "Render the supplied synthetic fact record in three English descriptions. Return JSON with exactly string fields clinical, patient1, patient2. Clinical uses medical wording; patient1 and patient2 use different everyday first-person descriptions. Every recorded fact and demographic must appear in each description. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:77861\", \"age\": 21, \"sex\": \"M\", \"facts\": [{\"id\": \"E_155\", \"question\": \"Do you feel your heart is beating fast (racing), irregularly (missing a beat) or do you feel palpitations?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_16\", \"question\": \"Do you feel anxious?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_35\", \"question\": \"Do you regularly drink coffee or tea?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tedious\", \"a knife stroke\", \"tugging\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"top of the head\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_62\", \"question\": \"Do you regularly take stimulant drugs?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_82\", \"question\": \"Do you feel lightheaded and dizzy or do you feel like you are about to faint?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793903762.480885,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":16458,\"stop_reason\":\"end_turn\",\"session_id\":\"40782681-ef4d-43a4-a58e-2b8e048ba410\",\"total_cost_usd\":0.01777,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2099,\"cache_read_input_tokens\":0,\"output_tokens\":937,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2099,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":937,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2099,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2099},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":937,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2099,\"webSearchRequests\":0,\"costUSD\":0.01777,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"21-year-old male. Recorded as present: palpitations, described as feeling the heart beating fast (racing), irregularly (missing a beat), or palpitations; anxiety; regular coffee or tea drinking; regular use of stimulant drugs; shortness of breath or difficulty breathing in a significant way; lightheadedness and dizziness or feeling about to faint. Pain somewhere related to the reason for consulting is present. Pain character (characterize your pain): tedious, a knife stroke, tugging. Pain location (do you feel pain somewhere): top of the head. Response to 'How intense is the pain?' was 2. Response to 'Does the pain radiate to another location?' was nowhere. Response to 'How precisely is the pain located?' was 4. Response to 'How fast did the pain appear?' was 8. Response to 'Have you traveled out of the country in the last 4 weeks?' was the literal recorded value N.\\\",\\\"patient1\\\":\\\"I am a 21-year-old man. My heart feels like it is beating fast (racing), beating irregularly (missing a beat), or I feel palpitations (awareness of my heartbeat). I feel anxious. I regularly drink coffee or tea. I regularly take stimulant drugs. I have shortness of breath or difficulty breathing in a significant way. I feel lightheaded and dizzy, or like I am about to faint. I have pain related to my reason for consulting. I describe the pain as tedious, a knife stroke, and tugging. The pain is at the top of my head. When asked how intense the pain is, the answer recorded was 2. When asked whether the pain radiates to another location, the answer was nowhere. When asked how precisely the pain is located, the answer was 4. When asked how fast the pain appeared, the answer was 8. When asked whether I have traveled out of the country in the last 4 weeks, the recorded answer was the literal value N.\\\",\\\"patient2\\\":\\\"I'm a 21-year-old guy. I notice my heart racing, skipping a beat (irregular), or pounding as palpitations. I feel anxious. I drink coffee or tea on a regular basis, and I regularly use stimulant drugs (substances that speed up the body). I'm significantly short of breath or having difficulty breathing. I feel lightheaded and dizzy, or as if I might faint. I have pain connected to why I'm seeking care. I'd describe it as tedious, like a knife stroke, and tugging. The pain is on the top of my head. For 'How intense is the pain?' my answer was 2. For 'Does the pain radiate to another location?' the answer was nowhere. For 'How precisely is the pain located?' my answer was 4. For 'How fast did the pain appear?' my answer was 8. For 'Have you traveled out of the country in the last 4 weeks?' the response was the literal code N.\\\"}\",\"ttft_ms\":16477,\"type\":\"result\",\"duration_ms\":16488,\"uuid\":\"79f1e055-993a-4527-a77b-0cf96436f10f\",\"ttft_stream_ms\":11073,\"time_to_request_ms\":31,\"first_content_frame_ms\":11074,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "21-year-old male. Recorded as present: palpitations, described as feeling the heart beating fast (racing), irregularly (missing a beat), or palpitations; anxiety; regular coffee or tea drinking; regular use of stimulant drugs; shortness of breath or difficulty breathing in a significant way; lightheadedness and dizziness or feeling about to faint. Pain somewhere related to the reason for consulting is present. Pain character (characterize your pain): tedious, a knife stroke, tugging. Pain location (do you feel pain somewhere): top of the head. Response to 'How intense is the pain?' was 2. Response to 'Does the pain radiate to another location?' was nowhere. Response to 'How precisely is the pain located?' was 4. Response to 'How fast did the pain appear?' was 8. Response to 'Have you traveled out of the country in the last 4 weeks?' was the literal recorded value N.",
+    "patient1": "I am a 21-year-old man. My heart feels like it is beating fast (racing), beating irregularly (missing a beat), or I feel palpitations (awareness of my heartbeat). I feel anxious. I regularly drink coffee or tea. I regularly take stimulant drugs. I have shortness of breath or difficulty breathing in a significant way. I feel lightheaded and dizzy, or like I am about to faint. I have pain related to my reason for consulting. I describe the pain as tedious, a knife stroke, and tugging. The pain is at the top of my head. When asked how intense the pain is, the answer recorded was 2. When asked whether the pain radiates to another location, the answer was nowhere. When asked how precisely the pain is located, the answer was 4. When asked how fast the pain appeared, the answer was 8. When asked whether I have traveled out of the country in the last 4 weeks, the recorded answer was the literal value N.",
+    "patient2": "I'm a 21-year-old guy. I notice my heart racing, skipping a beat (irregular), or pounding as palpitations. I feel anxious. I drink coffee or tea on a regular basis, and I regularly use stimulant drugs (substances that speed up the body). I'm significantly short of breath or having difficulty breathing. I feel lightheaded and dizzy, or as if I might faint. I have pain connected to why I'm seeking care. I'd describe it as tedious, like a knife stroke, and tugging. The pain is on the top of my head. For 'How intense is the pain?' my answer was 2. For 'Does the pain radiate to another location?' the answer was nowhere. For 'How precisely is the pain located?' my answer was 4. For 'How fast did the pain appear?' my answer was 8. For 'Have you traveled out of the country in the last 4 weeks?' the response was the literal code N."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2099,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 937,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2099,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 937,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2099,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2099
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.01777,
+  "seconds": 17.532294458011165
+}

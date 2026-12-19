@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "abb8980c1c02a047be70d43361f4d098f8509dc90cdb63828d3c0dfc4b1209ee",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am an 8-year-old girl. I have some marks, redness or other problems on my skin that I believe are connected to why I am seeing the doctor. The rash is pink. When asked 'Do your lesions peel off?' the answer recorded was N. When asked 'Is the rash swollen?' the answer was 5. The rash is on the back of my neck and on the left side of my neck. When asked 'How intense is the pain caused by the rash?' the answer was 1. When asked 'Is the lesion (or are the lesions) larger than 1cm?' the answer was Y. When asked 'How severe is the itching?' the answer was 0. I have muscle pain all over my body. I have a stuffy nose or a clear runny nose, and I have a cough. I have been sweating a lot more than usual, and I have had chills or shivers. I have pain related to why I am seeing the doctor, and it feels sensitive, heavy and exhausting. I feel it in the back of my head, the back of my neck, the right side of my neck, the top of my head and my forehead. When asked 'How intense is the pain?' the answer was 7. The pain does not spread anywhere else (the answer to whether it radiates was nowhere). When asked 'How precisely is the pain located?' the answer was 8. When asked 'How fast did the pain appear?' the answer was 4. I smoke cigarettes. When asked 'Have you traveled out of the country in the last 4 weeks?' the answer was N.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906239.23908,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3586,\"stop_reason\":\"end_turn\",\"session_id\":\"f725fc29-c62c-4c73-bc23-4c371e4c1508\",\"total_cost_usd\":0.009392000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1167,\"cache_read_input_tokens\":0,\"output_tokens\":472,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1167,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":472,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1167,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1167},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":472,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1167,\"webSearchRequests\":0,\"costUSD\":0.009392000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 8-year-old female.\\\\n\\\\nFindings:\\\\n- Skin complaint (marks/redness/other skin problems) believed related to the visit reason: present.\\\\n  - Rash color: pink.\\\\n  - Lesions peel off: no (N).\\\\n  - Rash swollen: answer recorded as 5.\\\\n  - Rash location: back of neck and left side of neck.\\\\n  - Pain from rash intensity: 1.\\\\n  - Lesion(s) larger than 1 cm: yes (Y).\\\\n  - Itching severity: 0.\\\\n- Muscle pain, all over the body: present.\\\\n- Nasal symptoms (stuffy nose or clear runny nose): present.\\\\n- Cough: present.\\\\n- Increased sweating compared with usual: present.\\\\n- Chills or shivers: present.\\\\n- Pain related to the visit reason: present.\\\\n  - Character: sensitive, heavy, exhausting.\\\\n  - Locations: back of head, back of neck, right side of neck, top of head, forehead.\\\\n  - Intensity: 7.\\\\n  - Radiation: does not spread anywhere else (nowhere).\\\\n  - Precision of location: 8.\\\\n  - Speed of onset: 4.\\\\n- Cigarette smoking: present (smokes cigarettes).\\\\n- Travel out of the country in the last 4 weeks: no (N).\\\\n\\\\nUnknown/not reported: all other findings not mentioned.\\\"}\",\"ttft_ms\":3610,\"type\":\"result\",\"duration_ms\":3631,\"uuid\":\"9e80be8b-4b40-44e9-9519-6623394ef9da\",\"ttft_stream_ms\":767,\"time_to_request_ms\":46,\"first_content_frame_ms\":767,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 8-year-old female.\n\nFindings:\n- Skin complaint (marks/redness/other skin problems) believed related to the visit reason: present.\n  - Rash color: pink.\n  - Lesions peel off: no (N).\n  - Rash swollen: answer recorded as 5.\n  - Rash location: back of neck and left side of neck.\n  - Pain from rash intensity: 1.\n  - Lesion(s) larger than 1 cm: yes (Y).\n  - Itching severity: 0.\n- Muscle pain, all over the body: present.\n- Nasal symptoms (stuffy nose or clear runny nose): present.\n- Cough: present.\n- Increased sweating compared with usual: present.\n- Chills or shivers: present.\n- Pain related to the visit reason: present.\n  - Character: sensitive, heavy, exhausting.\n  - Locations: back of head, back of neck, right side of neck, top of head, forehead.\n  - Intensity: 7.\n  - Radiation: does not spread anywhere else (nowhere).\n  - Precision of location: 8.\n  - Speed of onset: 4.\n- Cigarette smoking: present (smokes cigarettes).\n- Travel out of the country in the last 4 weeks: no (N).\n\nUnknown/not reported: all other findings not mentioned."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1167,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 472,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1167,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 472,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1167,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1167
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009392000000000001,
+  "seconds": 5.112885333990562
+}

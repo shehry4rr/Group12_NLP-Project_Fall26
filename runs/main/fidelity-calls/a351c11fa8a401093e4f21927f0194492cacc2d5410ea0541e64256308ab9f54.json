@@ -1,0 +1,245 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "a351c11fa8a401093e4f21927f0194492cacc2d5410ea0541e64256308ab9f54",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:83488\", \"age\": 31, \"sex\": \"F\", \"facts\": [{\"id\": \"E_106\", \"question\": \"Do you have heart failure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_118\", \"question\": \"Have you ever had pneumonia?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_123\", \"question\": \"Do you have a chronic obstructive pulmonary disease (COPD)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_129\", \"question\": \"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"pink\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"Y\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"back of the neck\", \"side of the neck(R)\", \"posterior chest wall(L)\", \"belly\", \"shoulder(R)\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_161\", \"question\": \"Have you recently had a loss of appetite or do you get full more quickly then usually?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_175\", \"question\": \"Have you noticed any new fatigue, generalized and vague discomfort, diffuse (widespread) muscle aches or a change in your general well-being related to your consultation today?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_208\", \"question\": \"Is your BMI less than 18.5, or are you underweight?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_209\", \"question\": \"Are your vaccinations up to date?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_45\", \"question\": \"Have you been coughing up blood?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"side of the chest(R)\", \"side of the chest(L)\", \"upper chest\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_77\", \"question\": \"Do you have a cough that produces colored or more abundant sputum than usual?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_94\", \"question\": \"Have you had chills or shivers?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_95\", \"question\": \"Do you have Parkinson\\u2019s disease?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 31-year-old woman with heart failure (my heart does not pump as well as it should) and COPD (chronic obstructive pulmonary disease, a long-term lung condition that makes breathing hard). I have had pneumonia (a lung infection) at some point. I also have Parkinson's disease (a brain condition that affecting movement). I smoke cigarettes and drink alcohol excessively or have an addiction to alcohol. My BMI (body mass index, a weight-for-height measure) is under 18.5, or I am underweight. My vaccinations are up to date, and I have not traveled out of the country in the last 4 weeks.\\n\\nI have a pink rash, which I believe is related to the reason for my visit. The affected areas are the back of my neck, the right side of my neck, the left side of my back chest wall (the back of my ribcage), my belly, and my right shoulder. The lesions peel off (recorded as 'Y'). Asked whether the rash is swollen, the recorded answer was '4'. The pain from the rash was rated '5', and the itching was also rated '5'. The lesions are not larger than 1 cm (recorded as 'N').\\n\\nI have a cough and am coughing up blood. My cough brings up colored sputum (phlegm) or more than usual. I have a fever, either felt or measured with a thermometer, and I have had chills or shivers. I have recently lost my appetite or get full more quickly than usual. I also have new tiredness, a vague general feeling of being unwell, widespread muscle aches, or a change in my general well-being related to today's visit.\\n\\nI have sharp pain related to my reason for visiting, in the right side of my chest, the left side of my chest, and the upper chest. The pain does not spread anywhere else. Its intensity was recorded as '4', how precisely it is located as '7', and how fast it appeared as '5'.\", \"rewrite2\": \"I am a 31-year-old woman. I have heart failure (a weak heart pump), COPD (chronic obstructive pulmonary disease, a lasting lung disease), and Parkinson's disease (a nervous system condition that affects movement). I have also had pneumonia (a lung infection) in the past. My vaccinations are up to date. I drink alcohol excessively or have an addiction to alcohol, and I smoke cigarettes. My body mass index (BMI, weight compared to height) is below 18.5, which means I am underweight.\\n\\nI have a rash that I think is connected to why I am being seen. It is pink, and when asked whether the lesions peel off, the recorded answer was yes. When asked whether the rash is swollen, the recorded answer was 4. The rash is on the back of my neck, the right side of my neck, the left back of my chest wall (the rear part of my ribcage), my belly, and my right shoulder. When asked how intense the pain from the rash is, I answered 5. When asked whether the lesions are larger than 1 cm, I answered no. When asked how severe the itching is, I answered 5.\\n\\nRecently I have lost my appetite or felt full faster than normal. I have also noticed new fatigue, a vague general unwell feeling, widespread muscle aches, or a change in how I feel overall, connected to today's visit. I have a cough, and I have been coughing up blood. My cough also produces colored sputum (spit from the lungs) or more sputum than usual. I have a fever, either felt or measured with a thermometer, and I have had chills or shivers.\\n\\nI also have pain related to why I am here, and it feels sharp. I feel it on the right side of my chest, the left side of my chest, and the upper chest. When asked how intense the pain is, I answered 4. When asked whether it radiates to another location, the answer was nowhere. When asked how precisely the pain is located, I answered 7. When asked how fast the pain appeared, I answered 5.\\n\\nWhen asked whether I had traveled out of the country in the last 4 weeks, I answered no.\", \"normalized1\": \"Demographics: 31-year-old woman.\\n\\nPast history / comorbidities:\\n- Heart failure: present.\\n- Pneumonia: present (history of, at some point).\\n- COPD: present.\\n- Parkinson's disease: present.\\n\\nSkin findings:\\n- Skin lesions/redness/problems related to the visit: present.\\n- Rash color: pink.\\n- Lesions peel off: Y (yes).\\n- Rash swollen: recorded answer '4'.\\n- Affected locations: back of neck, right side of neck, left side of back chest wall (posterior ribcage), belly, right shoulder.\\n- Pain caused by rash intensity: 5.\\n- Lesion(s) larger than 1 cm: N (no).\\n- Itching severity: 5.\\n\\nConstitutional / general symptoms:\\n- Recent loss of appetite or early satiety: present.\\n- New tiredness, vague general feeling of being unwell, widespread muscle aches, or change in general well-being related to today's visit: present.\\n- Fever (felt or measured): present.\\n- Chills or shivers: present.\\n- BMI under 18.5 / underweight: present.\\n\\nRespiratory:\\n- Cough: present.\\n- Coughing up blood: present.\\n- Colored sputum or more sputum than usual: present.\\n\\nPain related to reason for visit:\\n- Present; character: sharp.\\n- Locations: right side of chest, left side of chest, upper chest.\\n- Intensity: 4.\\n- Radiation: does not spread elsewhere (absent).\\n- Precision of location: 7.\\n- Speed of onset: 5.\\n\\nSocial / exposure history:\\n- Excessive alcohol use or alcohol addiction: present.\\n- Cigarette smoking: present.\\n- Travel out of the country in last 4 weeks: N (no, absent).\\n- Vaccinations up to date: present.\\n\\nUnknown / not mentioned: all other findings remain unknown.\", \"normalized2\": \"DEMOGRAPHICS: Female, 31 years old.\\n\\nPAST MEDICAL HISTORY (present): heart failure (weak heart pump); COPD (chronic obstructive pulmonary disease); Parkinson's disease; prior pneumonia.\\n\\nSKIN FINDINGS (present): Skin lesions/redness/problems thought to be related to the reason for visit.\\n- Color: pink.\\n- Peeling ('Do your lesions peel off?'): Y.\\n- Swelling ('Is the rash swollen?'): 4.\\n- Locations: back of neck, right side of neck, left posterior chest wall (rear ribcage), belly, right shoulder.\\n- Pain from rash intensity: 5.\\n- Lesion larger than 1 cm: N.\\n- Itching severity: 5.\\n\\nCONSTITUTIONAL / SYMPTOMS:\\n- Appetite loss or early satiety: present.\\n- New fatigue, malaise, diffuse muscle aches, or change in general feeling related to today's visit: present.\\n- Fever (felt or measured): present.\\n- Chills/shivers: present.\\n\\nRESPIRATORY (present):\\n- Cough: present.\\n- Hemoptysis (coughing up blood): present.\\n- Sputum: colored or increased amount.\\n\\nCHEST PAIN (present):\\n- Related to reason for visit; character: sharp.\\n- Locations: right chest, left chest, upper chest.\\n- Intensity: 4.\\n- Radiation: none (nowhere).\\n- Precision of location: 7.\\n- Speed of onset: 5.\\n\\nSOCIAL / RISK FACTORS:\\n- Excessive alcohol use or alcohol addiction: present.\\n- Cigarette smoking: present.\\n- Travel out of the country in last 4 weeks: N (absent).\\n\\nOTHER:\\n- BMI below 18.5 / underweight: present.\\n- Vaccinations up to date: present.\\n\\nUNKNOWN: All findings not mentioned above remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909414.74968,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":18798,\"stop_reason\":\"end_turn\",\"session_id\":\"c726a029-b0c5-4125-8793-368a9139c20b\",\"total_cost_usd\":0.08144,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":4994,\"cache_read_input_tokens\":0,\"output_tokens\":2074,\"output_tokens_details\":{\"thinking_tokens\":1115},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":4994,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2074,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":4994,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":4994},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":2074,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":4994,\"webSearchRequests\":0,\"costUSD\":0.08144,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1115,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_106\\\",\\\"E_118\\\",\\\"E_123\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_161\\\",\\\"E_175\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_208\\\",\\\"E_209\\\",\\\"E_45\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_77\\\",\\\"E_78\\\",\\\"E_79\\\",\\\"E_91\\\",\\\"E_94\\\",\\\"E_95\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"Minor grammar error ('a brain condition that affecting movement') with no factual impact.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_106\\\",\\\"E_118\\\",\\\"E_123\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_161\\\",\\\"E_175\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_209\\\",\\\"E_45\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_77\\\",\\\"E_78\\\",\\\"E_79\\\",\\\"E_91\\\",\\\"E_94\\\",\\\"E_95\\\"],\\\"changed_ids\\\":[\\\"E_208\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_208: The source finding is a disjunction ('BMI less than 18.5, OR underweight'). The rewrite states 'below 18.5, which means I am underweight', which asserts the BMI value definitively and changes the OR scope into an implication.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_106\\\",\\\"E_118\\\",\\\"E_123\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_161\\\",\\\"E_175\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_208\\\",\\\"E_209\\\",\\\"E_45\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_77\\\",\\\"E_78\\\",\\\"E_79\\\",\\\"E_91\\\",\\\"E_94\\\",\\\"E_95\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_106\\\",\\\"E_118\\\",\\\"E_123\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_161\\\",\\\"E_175\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_208\\\",\\\"E_209\\\",\\\"E_45\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_77\\\",\\\"E_78\\\",\\\"E_79\\\",\\\"E_91\\\",\\\"E_94\\\",\\\"E_95\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_55: The source says 'side of the chest(R)' and 'side of the chest(L)'. The text gives 'right chest' and 'left chest', dropping the lateral 'side' qualifier. This is a minor loss of precision.\\\",\\\"E_77: The sputum finding is listed as 'colored or increased amount' without restating that it is produced by a cough. The meaning is retained in context.\\\"]}}}\",\"ttft_ms\":12154,\"type\":\"result\",\"duration_ms\":18859,\"uuid\":\"71b87b89-7a32-4bc3-b7c9-de7b5329595d\",\"ttft_stream_ms\":2180,\"time_to_request_ms\":57,\"first_content_frame_ms\":2180,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_106",
+          "E_118",
+          "E_123",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_161",
+          "E_175",
+          "E_201",
+          "E_204",
+          "E_208",
+          "E_209",
+          "E_45",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_77",
+          "E_78",
+          "E_79",
+          "E_91",
+          "E_94",
+          "E_95"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "Minor grammar error ('a brain condition that affecting movement') with no factual impact."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_106",
+          "E_118",
+          "E_123",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_161",
+          "E_175",
+          "E_201",
+          "E_204",
+          "E_209",
+          "E_45",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_77",
+          "E_78",
+          "E_79",
+          "E_91",
+          "E_94",
+          "E_95"
+        ],
+        "changed_ids": [
+          "E_208"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_208: The source finding is a disjunction ('BMI less than 18.5, OR underweight'). The rewrite states 'below 18.5, which means I am underweight', which asserts the BMI value definitively and changes the OR scope into an implication."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_106",
+          "E_118",
+          "E_123",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_161",
+          "E_175",
+          "E_201",
+          "E_204",
+          "E_208",
+          "E_209",
+          "E_45",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_77",
+          "E_78",
+          "E_79",
+          "E_91",
+          "E_94",
+          "E_95"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_106",
+          "E_118",
+          "E_123",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_161",
+          "E_175",
+          "E_201",
+          "E_204",
+          "E_208",
+          "E_209",
+          "E_45",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_77",
+          "E_78",
+          "E_79",
+          "E_91",
+          "E_94",
+          "E_95"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_55: The source says 'side of the chest(R)' and 'side of the chest(L)'. The text gives 'right chest' and 'left chest', dropping the lateral 'side' qualifier. This is a minor loss of precision.",
+          "E_77: The sputum finding is listed as 'colored or increased amount' without restating that it is produced by a cough. The meaning is retained in context."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4994,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2074,
+    "output_tokens_details": {
+      "thinking_tokens": 1115
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4994,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2074,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 4994,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4994
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.08144,
+  "seconds": 19.850322291007615
+}

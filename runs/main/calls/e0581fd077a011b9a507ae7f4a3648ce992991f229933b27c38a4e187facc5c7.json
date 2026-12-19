@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "e0581fd077a011b9a507ae7f4a3648ce992991f229933b27c38a4e187facc5c7",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 39-year-old woman. I have breastfed one of my children for more than 9 months. I have spots, sores or patches on my skin, redness, or other skin problems that I believe are related to the reason I am seeing the doctor. The rash is red. When asked 'Do your lesions peel off?', my answer was recorded as 'N'. When asked 'Is the rash swollen?', my answer was recorded as '0'. The affected area is my left cheek. When asked 'Is the lesion (or are the lesions) larger than 1cm?', my answer was recorded as 'Y'. When asked 'How severe is the itching?', my answer was recorded as '0'. My first period came before I was 12 years old. When asked 'Have you traveled out of the country in the last 4 weeks?', my answer was recorded as 'N'. I have painful mouth ulcers or sores. I have pain related to the reason I am seeking care. The pain feels sensitive (tender) and sharp. I feel it in my right ankle, the back of my left wrist (the side in line with the back of the hand), the palm side of my right wrist, the palm side of my left wrist, and my left shoulder. When asked 'How intense is the pain?', my answer was recorded as 5. When asked whether the pain spreads to another location, the recorded answer was nowhere. When asked 'How precisely is the pain located?', my answer was recorded as 7. When asked 'How fast did the pain appear?', my answer was recorded as 4. I have shortness of breath or difficulty breathing in a significant way. I smoke cigarettes.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906224.9122849,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3636,\"stop_reason\":\"end_turn\",\"session_id\":\"8cbe2dd4-3706-4639-9953-5b18eb9001c9\",\"total_cost_usd\":0.009703999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1205,\"cache_read_input_tokens\":0,\"output_tokens\":488,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1205,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":488,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1205,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1205},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":488,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1205,\"webSearchRequests\":0,\"costUSD\":0.009703999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 39-year-old woman.\\\\n\\\\nReproductive/history: Breastfed one child for more than 9 months (present). Menarche before age 12 (present).\\\\n\\\\nSocial/risk: Current cigarette smoker (present). Travel out of the country in the last 4 weeks: absent (recorded 'N').\\\\n\\\\nSkin findings: Skin lesions (spots, sores, patches), redness, or other skin problems believed related to the reason for visit: present.\\\\n- Rash color: red (present).\\\\n- Location: left cheek.\\\\n- Lesions peel off: absent (recorded 'N').\\\\n- Rash swollen: absent (recorded '0').\\\\n- Lesions larger than 1 cm: present (recorded 'Y').\\\\n- Itching severity: 0 (no itching).\\\\n\\\\nMouth: Painful mouth ulcers or sores: present.\\\\n\\\\nPain: Pain related to the reason for seeking care: present.\\\\n- Character: sensitive (tender) and sharp.\\\\n- Locations: right ankle; back of left wrist (dorsal side); palm side of right wrist; palm side of left wrist; left shoulder.\\\\n- Intensity: 5.\\\\n- Radiation: none (recorded as nowhere).\\\\n- Precision of location: 7.\\\\n- Speed of onset: 4.\\\\n\\\\nRespiratory: Shortness of breath or difficulty breathing in a significant way: present.\\\\n\\\\nAll other findings not mentioned: unknown.\\\"}\",\"ttft_ms\":3674,\"type\":\"result\",\"duration_ms\":3686,\"uuid\":\"cf364080-6b62-4ad2-85bb-9e50a61128a1\",\"ttft_stream_ms\":886,\"time_to_request_ms\":51,\"first_content_frame_ms\":887,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 39-year-old woman.\n\nReproductive/history: Breastfed one child for more than 9 months (present). Menarche before age 12 (present).\n\nSocial/risk: Current cigarette smoker (present). Travel out of the country in the last 4 weeks: absent (recorded 'N').\n\nSkin findings: Skin lesions (spots, sores, patches), redness, or other skin problems believed related to the reason for visit: present.\n- Rash color: red (present).\n- Location: left cheek.\n- Lesions peel off: absent (recorded 'N').\n- Rash swollen: absent (recorded '0').\n- Lesions larger than 1 cm: present (recorded 'Y').\n- Itching severity: 0 (no itching).\n\nMouth: Painful mouth ulcers or sores: present.\n\nPain: Pain related to the reason for seeking care: present.\n- Character: sensitive (tender) and sharp.\n- Locations: right ankle; back of left wrist (dorsal side); palm side of right wrist; palm side of left wrist; left shoulder.\n- Intensity: 5.\n- Radiation: none (recorded as nowhere).\n- Precision of location: 7.\n- Speed of onset: 4.\n\nRespiratory: Shortness of breath or difficulty breathing in a significant way: present.\n\nAll other findings not mentioned: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1205,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 488,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1205,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 488,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1205,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1205
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009703999999999999,
+  "seconds": 4.951752499997383
+}

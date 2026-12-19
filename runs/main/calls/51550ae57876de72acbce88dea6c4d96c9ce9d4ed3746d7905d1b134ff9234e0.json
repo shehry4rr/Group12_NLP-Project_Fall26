@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "51550ae57876de72acbce88dea6c4d96c9ce9d4ed3746d7905d1b134ff9234e0",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a woman, 64 years old. I either have high blood pressure or take medication to treat high blood pressure (it is recorded as one combined question). I have had a heart attack or I have angina, which is chest pain from the heart. My heart failure is present, which means my heart is weak at pumping. One or more areas of my body are swollen: my left ankle, my right shin bone area, and my left shin bone area. Asked if I had traveled outside the country in the past 4 weeks, my answer was recorded as \"N\". Some of my symptoms get stronger when I physically exert myself and get better when I rest. At some point I have had fluid in my lungs. I have pain connected to why I am seeking care. I describe it as tugging and heavy. It is in my left ankle, the right side of my chest, the left side of my chest, my right calf (back of lower leg), and the back of my left chest wall. For how intense the pain is, the recorded answer is 8. The pain radiates to my left upper arm (front, biceps), chin, jaw, right shoulder blade, and right shoulder. For how precisely the pain is located, the recorded answer is 1. For how fast the pain appeared, the recorded answer is 8. I have significant shortness of breath or trouble breathing, and I have episodes of choking or breathlessness that wake me up at night.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906329.996228,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3171,\"stop_reason\":\"end_turn\",\"session_id\":\"f7320ace-bc3e-49b8-8068-50cef52c63b7\",\"total_cost_usd\":0.009248,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1116,\"cache_read_input_tokens\":0,\"output_tokens\":478,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1116,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":478,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1116,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1116},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":478,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1116,\"webSearchRequests\":0,\"costUSD\":0.009248,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, 64 years old.\\\\n\\\\nPresent findings:\\\\n- Hypertension or on antihypertensive medication (recorded as one combined question): present.\\\\n- Prior heart attack or angina (chest pain from the heart): present.\\\\n- Heart failure (weak heart pumping): present.\\\\n- Swelling (edema): present. Locations: left ankle, right shin bone area, left shin bone area.\\\\n- Symptoms worsen with physical exertion and improve with rest: present.\\\\n- History of fluid in the lungs (at some point): present.\\\\n- Pain related to the reason for seeking care: present.\\\\n  - Character: tugging, heavy.\\\\n  - Locations: left ankle, right side of chest, left side of chest, right calf (back of lower leg), back of left chest wall.\\\\n  - Intensity: recorded answer 8.\\\\n  - Radiation: left upper arm (front, biceps), chin, jaw, right shoulder blade, right shoulder.\\\\n  - Precision of location: recorded answer 1.\\\\n  - Speed of onset: recorded answer 8.\\\\n- Significant shortness of breath or trouble breathing: present.\\\\n- Episodes of choking or breathlessness that wake me at night: present.\\\\n\\\\nAbsent findings:\\\\n- Travel outside the country in the past 4 weeks: recorded answer \\\\\\\"N\\\\\\\" (absent).\\\\n\\\\nUnknown: All findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":3168,\"type\":\"result\",\"duration_ms\":3197,\"uuid\":\"d4c13180-03c8-4144-a3e6-8a308072dfbf\",\"ttft_stream_ms\":703,\"time_to_request_ms\":22,\"first_content_frame_ms\":704,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, 64 years old.\n\nPresent findings:\n- Hypertension or on antihypertensive medication (recorded as one combined question): present.\n- Prior heart attack or angina (chest pain from the heart): present.\n- Heart failure (weak heart pumping): present.\n- Swelling (edema): present. Locations: left ankle, right shin bone area, left shin bone area.\n- Symptoms worsen with physical exertion and improve with rest: present.\n- History of fluid in the lungs (at some point): present.\n- Pain related to the reason for seeking care: present.\n  - Character: tugging, heavy.\n  - Locations: left ankle, right side of chest, left side of chest, right calf (back of lower leg), back of left chest wall.\n  - Intensity: recorded answer 8.\n  - Radiation: left upper arm (front, biceps), chin, jaw, right shoulder blade, right shoulder.\n  - Precision of location: recorded answer 1.\n  - Speed of onset: recorded answer 8.\n- Significant shortness of breath or trouble breathing: present.\n- Episodes of choking or breathlessness that wake me at night: present.\n\nAbsent findings:\n- Travel outside the country in the past 4 weeks: recorded answer \"N\" (absent).\n\nUnknown: All findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1116,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 478,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1116,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 478,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1116,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1116
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009248,
+  "seconds": 4.513354541006265
+}

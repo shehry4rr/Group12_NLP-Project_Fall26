@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "4dd289471603b5946a88f1515b1ecf903ac1385d424107ec857d776409b87bae",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Meri umar 19 saal hai aur main mard hoon. Meri jild par daane ya nishan, surkhi ya koi masla hai jo mere khayal mein isi takleef se juda hai jiske liye main doctor ko dikha raha hoon. Is rash ka rang pala (halka, phika) hai. Jab mujhse poocha gaya ke kya mere nishan ya zakhm ki jild utarti hai (peel hoti hai), to jawab sirf \"N\" likha hai; is \"N\" ka matlab mujhe saaf nahi pata, isliye main usay waisa hi likh raha hoon. Jab poocha gaya ke kya rash soja hua hai, to jawab \"3\" likha hai. Rash wali jagah pet ke neeche daayen (right) taraf hai, yaani daayen taraf pet ka nichla hissa jo kuulhe ki haddi ke qareeb hota hai (right iliac fossa). Rash ki wajah se hone wale dard ki shiddat ke sawal par jawab \"2\" hai. Jab poocha gaya ke kya nishan ya nishanaat 1 centimeter se bade hain, to jawab \"Y\" likha hai; is \"Y\" ka matlab bhi saaf nahi hai, isliye main usay waisa hi likh raha hoon. Khujli kitni sakht hai is sawal ka jawab \"0\" hai. Mujhe khansi ke shadeed daure (bohat zor ki khansi ke fits) paDte hain. Pichle 4 hafton mein kya main mulk se bahar gaya, is sawal ke jawab mein \"N\" likha hai; is \"N\" ka matlab bhi mujhe saaf nahi pata, isliye main usay waisa hi likh raha hoon. Mujhe apni isi takleef se judA dard bhi hai. Dard bhaari (bojhal, bhaari-bhaari) mehsoos hota hai. Ye dard daayen taraf pet ke nichle hisse mein (right iliac fossa), daayen kooolhe (hip) mein, bayen kooolhe mein, daayen testicle (khusiyon/andkosh) mein aur bayen testicle mein hota hai. Dard ki shiddat ke sawal par jawab \"5\" hai. Ye dard kisi aur jagah nahi phailta (kahin nahi jata). Dard ki jagah kitni sahi tarah maloom hoti hai is sawal ka jawab \"5\" hai. Dard kitni tezi se shuru hua is sawal ka jawab \"7\" hai. Mera wazan apne jaise qad wale logon ke muqable mein kaafi zyada hai.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797719569.256223,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2451,\"stop_reason\":\"end_turn\",\"session_id\":\"a9f41b36-d5b2-48ff-995d-9294fa8e37a1\",\"total_cost_usd\":0.011474,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2310,\"cache_read_input_tokens\":0,\"output_tokens\":223,\"output_tokens_details\":{\"thinking_tokens\":185},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2310,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":223,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2310,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2310},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":223,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2310,\"webSearchRequests\":0,\"costUSD\":0.011474,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":185,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Inguinal hernia\\\", \\\"Localized edema\\\", \\\"Whooping cough\\\"]}\",\"ttft_ms\":2491,\"type\":\"result\",\"duration_ms\":4578,\"uuid\":\"b7a721ed-4f3c-4c00-8fd7-42dc51266a44\",\"ttft_stream_ms\":1083,\"time_to_request_ms\":215,\"time_to_request_phases_ms\":{\"other\":7,\"system_prompt\":1,\"resume_other\":1,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":1,\"engine_pickup\":0,\"message_prep\":1,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":192,\"tool_schema_build\":1,\"message_normalization\":1,\"client_creation\":1,\"request_build\":2},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":1,\"time_to_request_cpu_ms\":143,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":4,\"major_faults\":0},\"first_content_frame_ms\":1083,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Inguinal hernia",
+      "Localized edema",
+      "Whooping cough"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2310,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 223,
+    "output_tokens_details": {
+      "thinking_tokens": 185
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2310,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 223,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2310,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2310
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.011474,
+  "seconds": 5.728285290999338
+}

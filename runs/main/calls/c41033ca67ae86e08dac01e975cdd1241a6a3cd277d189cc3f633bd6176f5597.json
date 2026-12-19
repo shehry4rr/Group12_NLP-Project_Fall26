@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "c41033ca67ae86e08dac01e975cdd1241a6a3cd277d189cc3f633bd6176f5597",
+  "prompt": "Rewrite for clarity in ordinary prose, without a structured medical schema. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 78-year-old woman. I have rheumatoid arthritis, a long-term condition where the immune system causes joint problems. I have a cough. My immune system is weakened (I am immunosuppressed). I am having shortness of breath or difficulty breathing in a significant way. My cough brings up colored sputum (mucus from the lungs) or more sputum than usual. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was the code 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906293.62978,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2016,\"stop_reason\":\"end_turn\",\"session_id\":\"a190b34a-d64b-4727-b1e2-546fb55ca481\",\"total_cost_usd\":0.004961999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":832,\"cache_read_input_tokens\":0,\"output_tokens\":163,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":832,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":163,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":832,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":832},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":163,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":832,\"webSearchRequests\":0,\"costUSD\":0.004961999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"I am a 78-year-old woman with rheumatoid arthritis, a long-term condition in which the immune system causes joint problems. My immune system is weakened (I am immunosuppressed). I have a cough that brings up colored sputum (mucus from the lungs) or more sputum than usual. I am also having significant shortness of breath or difficulty breathing. When I was asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was the code 'N'.\\\"}\",\"ttft_ms\":2038,\"type\":\"result\",\"duration_ms\":2058,\"uuid\":\"9705615f-b178-401a-bd40-76a44ec4eb27\",\"ttft_stream_ms\":1184,\"time_to_request_ms\":46,\"first_content_frame_ms\":1185,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "I am a 78-year-old woman with rheumatoid arthritis, a long-term condition in which the immune system causes joint problems. My immune system is weakened (I am immunosuppressed). I have a cough that brings up colored sputum (mucus from the lungs) or more sputum than usual. I am also having significant shortness of breath or difficulty breathing. When I was asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was the code 'N'."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 832,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 163,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 832,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 163,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 832,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 832
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.004961999999999999,
+  "seconds": 3.5725993330124766
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "c672ccc5d7797868e645dc2639cdbb1b248e544bf5d4126040348ba9e719cf55",
+  "prompt": "Rewrite for clarity in ordinary prose, without a structured medical schema. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 21 years old. I've got a cough. The question 'Have you traveled out of the country in the last 4 weeks?' was answered with the code 'N', written exactly like that. I'm having pain connected to why I came in. The pain feels sensitive and sharp, and it is in both my right ear and my left ear. For 'How intense is the pain?', the recorded answer is 7. For 'Does the pain radiate to another location?', the answer is nowhere. For 'How precisely is the pain located?', the answer is 10. For 'How fast did the pain appear?', the answer is 6.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905773.9573498,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5349,\"stop_reason\":\"end_turn\",\"session_id\":\"a2345c0b-b6ab-444b-b32e-d69a378a2709\",\"total_cost_usd\":0.005202,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":862,\"cache_read_input_tokens\":0,\"output_tokens\":175,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":862,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":175,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":862,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":862},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":175,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":862,\"webSearchRequests\":0,\"costUSD\":0.005202,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"I'm a 21-year-old man with a cough. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'. I'm also having pain connected to the reason I came in. It feels sensitive and sharp, and it is in both my right ear and my left ear. I rated the pain's intensity as 7. The pain does not radiate anywhere else. For how precisely the pain is located, the recorded answer is 10, and for how fast the pain appeared, the recorded answer is 6.\\\"}\",\"ttft_ms\":5383,\"type\":\"result\",\"duration_ms\":5398,\"uuid\":\"52c49ab7-8951-4a5a-aedf-ad65b2565eb9\",\"ttft_stream_ms\":4060,\"time_to_request_ms\":56,\"first_content_frame_ms\":4060,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "I'm a 21-year-old man with a cough. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'. I'm also having pain connected to the reason I came in. It feels sensitive and sharp, and it is in both my right ear and my left ear. I rated the pain's intensity as 7. The pain does not radiate anywhere else. For how precisely the pain is located, the recorded answer is 10, and for how fast the pain appeared, the recorded answer is 6."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 862,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 175,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 862,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 175,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 862,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 862
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.005202,
+  "seconds": 6.610588875002577
+}

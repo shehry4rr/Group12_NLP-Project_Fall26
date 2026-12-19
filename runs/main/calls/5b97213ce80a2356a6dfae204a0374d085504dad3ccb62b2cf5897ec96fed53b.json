@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "5b97213ce80a2356a6dfae204a0374d085504dad3ccb62b2cf5897ec96fed53b",
+  "prompt": "Render the supplied synthetic fact record in three English descriptions. Return JSON with exactly string fields clinical, patient1, patient2. Clinical uses medical wording; patient1 and patient2 use different everyday first-person descriptions. Every recorded fact and demographic must appear in each description. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:28692\", \"age\": 82, \"sex\": \"M\", \"facts\": [{\"id\": \"E_105\", \"question\": \"Have you ever had a heart attack or do you have angina (chest pain)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_225\", \"question\": \"Do you have close family members who had a cardiovascular disease problem before the age of 50?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tedious\", \"heavy\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"biceps(R)\", \"side of the chest(R)\", \"upper chest\", \"breast(R)\", \"breast(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"biceps(R)\", \"thoracic spine\", \"under the jaw\", \"trachea\", \"shoulder(R)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_69\", \"question\": \"Do you have diabetes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_71\", \"question\": \"Do you have high cholesterol or do you take medications to treat high cholesterol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_89\", \"question\": \"Do you constantly feel fatigued or do you have non-restful sleep?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793904081.661165,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":7281,\"stop_reason\":\"end_turn\",\"session_id\":\"ca1d02f4-6224-49ae-94eb-ef4dde581209\",\"total_cost_usd\":0.019084000000000004,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2150,\"cache_read_input_tokens\":0,\"output_tokens\":1048,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2150,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1048,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2150,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2150},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1048,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2150,\"webSearchRequests\":0,\"costUSD\":0.019084000000000004,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"82-year-old male. Reports a history of myocardial infarction or angina (chest pain) (present). Response to 'Have you traveled out of the country in the last 4 weeks?' is the literal recorded value 'N'. Close family members had a cardiovascular disease problem before the age of 50 (present). Pain related to the reason for consultation is present. Pain character: tedious, heavy. Pain location: right biceps, right lateral chest, upper chest, right breast, left breast. Response to 'How intense is the pain?' is 3. Radiation to another location: right biceps, thoracic spine, under the jaw, trachea, right shoulder. Response to 'How precisely is the pain located?' is 3. Response to 'How fast did the pain appear?' is 3. Diabetes is present. Significantly overweight compared with people of the same height is present. High cholesterol or taking medication to treat high cholesterol is present. Constant fatigue or non-restful sleep is present.\\\",\\\"patient1\\\":\\\"I am an 82-year-old man. I have had a heart attack or angina (chest pain from the heart). When I was asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was the letter 'N'. Close family members of mine had a heart or blood vessel problem before the age of 50. I have pain related to the reason I am seeking care. The pain feels tedious and heavy. I feel it in the front of my right upper arm (right biceps), the right side of my chest, the upper chest, and both my right breast and my left breast. When asked 'How intense is the pain?', my answer was 3. The pain spreads to the right biceps, the spine in the upper/middle back, under the jaw, the windpipe (trachea), and the right shoulder. When asked 'How precisely is the pain located?', my answer was 3. When asked 'How fast did the pain appear?', my answer was 3. I have diabetes. I am significantly overweight compared with other people my height. I have high cholesterol or I take medicine to treat high cholesterol. I constantly feel tired or my sleep does not leave me rested.\\\",\\\"patient2\\\":\\\"I'm a man, 82 years old. I have had a heart attack or I have angina, which is chest pain linked to the heart. Asked whether I had traveled out of the country in the last 4 weeks, the recorded response was 'N'. Close relatives in my family had a heart or circulation problem before they turned 50. I have pain connected to why I came in. I would describe it as tedious and heavy. It is in the front of my right upper arm (right biceps), the side of my right chest, my upper chest, my right breast and my left breast. On the question 'How intense is the pain?', I answered 3. The pain also travels to the front of my right upper arm (right biceps), my spine in the upper/middle back, the area under my jaw, my windpipe (trachea), and my right shoulder. On 'How precisely is the pain located?', I answered 3. On 'How fast did the pain appear?', I answered 3. I have diabetes. I weigh a lot more than other people of my height. I have high cholesterol or I take medication for high cholesterol. I always feel worn out, or my sleep does not refresh me.\\\"}\",\"ttft_ms\":7283,\"type\":\"result\",\"duration_ms\":7306,\"uuid\":\"7e09e8be-cceb-4b63-aa55-cb9acbc5367f\",\"ttft_stream_ms\":1046,\"time_to_request_ms\":22,\"first_content_frame_ms\":1047,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "82-year-old male. Reports a history of myocardial infarction or angina (chest pain) (present). Response to 'Have you traveled out of the country in the last 4 weeks?' is the literal recorded value 'N'. Close family members had a cardiovascular disease problem before the age of 50 (present). Pain related to the reason for consultation is present. Pain character: tedious, heavy. Pain location: right biceps, right lateral chest, upper chest, right breast, left breast. Response to 'How intense is the pain?' is 3. Radiation to another location: right biceps, thoracic spine, under the jaw, trachea, right shoulder. Response to 'How precisely is the pain located?' is 3. Response to 'How fast did the pain appear?' is 3. Diabetes is present. Significantly overweight compared with people of the same height is present. High cholesterol or taking medication to treat high cholesterol is present. Constant fatigue or non-restful sleep is present.",
+    "patient1": "I am an 82-year-old man. I have had a heart attack or angina (chest pain from the heart). When I was asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was the letter 'N'. Close family members of mine had a heart or blood vessel problem before the age of 50. I have pain related to the reason I am seeking care. The pain feels tedious and heavy. I feel it in the front of my right upper arm (right biceps), the right side of my chest, the upper chest, and both my right breast and my left breast. When asked 'How intense is the pain?', my answer was 3. The pain spreads to the right biceps, the spine in the upper/middle back, under the jaw, the windpipe (trachea), and the right shoulder. When asked 'How precisely is the pain located?', my answer was 3. When asked 'How fast did the pain appear?', my answer was 3. I have diabetes. I am significantly overweight compared with other people my height. I have high cholesterol or I take medicine to treat high cholesterol. I constantly feel tired or my sleep does not leave me rested.",
+    "patient2": "I'm a man, 82 years old. I have had a heart attack or I have angina, which is chest pain linked to the heart. Asked whether I had traveled out of the country in the last 4 weeks, the recorded response was 'N'. Close relatives in my family had a heart or circulation problem before they turned 50. I have pain connected to why I came in. I would describe it as tedious and heavy. It is in the front of my right upper arm (right biceps), the side of my right chest, my upper chest, my right breast and my left breast. On the question 'How intense is the pain?', I answered 3. The pain also travels to the front of my right upper arm (right biceps), my spine in the upper/middle back, the area under my jaw, my windpipe (trachea), and my right shoulder. On 'How precisely is the pain located?', I answered 3. On 'How fast did the pain appear?', I answered 3. I have diabetes. I weigh a lot more than other people of my height. I have high cholesterol or I take medication for high cholesterol. I always feel worn out, or my sleep does not refresh me."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2150,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1048,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2150,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1048,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2150,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2150
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.019084000000000004,
+  "seconds": 8.343455207999796
+}

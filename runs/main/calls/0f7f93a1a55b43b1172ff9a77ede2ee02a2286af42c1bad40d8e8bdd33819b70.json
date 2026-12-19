@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "0f7f93a1a55b43b1172ff9a77ede2ee02a2286af42c1bad40d8e8bdd33819b70",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 28-year-old man. I have chronic kidney failure, which means my kidneys are not working properly over the long term. I have seen light red blood or blood clots in my stool. In the last 4 weeks I traveled out of the country, to West Africa. I have been diagnosed with anemia in the past (a low level of red blood cells or of the part of the blood that carries oxygen), and family members of mine have also been diagnosed with anemia. I have pain related to the reason I am seeking care. The pain feels like tugging and is exhausting. I feel it at the back of my head, the top of my head, and the left side of my forehead near the eye and ear (my left temple). When asked how intense the pain is, the answer recorded was 2. When asked whether the pain spreads to another location, the answer was nowhere. When asked how precisely the pain is located, the answer was 8. When asked how fast the pain appeared, the answer was 2. I have significant shortness of breath or difficulty breathing. I have a poor diet. I feel slightly dizzy or lightheaded. I feel so tired that I cannot do my usual activities, or I am stuck in bed all day. I constantly feel fatigued OR I have non-restful sleep.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905663.004691,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":10051,\"stop_reason\":\"end_turn\",\"session_id\":\"0f9ca008-b7f4-4ff2-994c-865464161267\",\"total_cost_usd\":0.008686,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1083,\"cache_read_input_tokens\":0,\"output_tokens\":435,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1083,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":435,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1083,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1083},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":435,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1083,\"webSearchRequests\":0,\"costUSD\":0.008686,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 28-year-old male.\\\\n\\\\nPresent findings:\\\\n- Chronic kidney failure (long-term impaired kidney function): present.\\\\n- Light red blood or blood clots in stool: present.\\\\n- Travel outside the country in the last 4 weeks, to West Africa: present.\\\\n- Past diagnosis of anemia (low red blood cells or low oxygen-carrying component of blood): present.\\\\n- Family history of anemia: present.\\\\n- Pain related to reason for seeking care: present.\\\\n  - Character: tugging; exhausting.\\\\n  - Location: back of head, top of head, left side of forehead near eye and ear (left temple).\\\\n  - Intensity: 2.\\\\n  - Radiation: none (does not spread anywhere).\\\\n  - Precision of location: 8.\\\\n  - Speed of onset: 2.\\\\n- Significant shortness of breath or difficulty breathing: present.\\\\n- Poor diet: present.\\\\n- Slight dizziness or lightheadedness: present.\\\\n- Fatigue so severe that usual activities cannot be done or stuck in bed all day: present.\\\\n- Constant fatigue or non-restful sleep: present.\\\\n\\\\nAbsent findings: none stated other than pain radiation (none).\\\\n\\\\nUnknown: all findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":10107,\"type\":\"result\",\"duration_ms\":10130,\"uuid\":\"bdfcc2c6-15d9-4cde-bfc8-3fff5198f168\",\"ttft_stream_ms\":7436,\"time_to_request_ms\":76,\"first_content_frame_ms\":7436,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 28-year-old male.\n\nPresent findings:\n- Chronic kidney failure (long-term impaired kidney function): present.\n- Light red blood or blood clots in stool: present.\n- Travel outside the country in the last 4 weeks, to West Africa: present.\n- Past diagnosis of anemia (low red blood cells or low oxygen-carrying component of blood): present.\n- Family history of anemia: present.\n- Pain related to reason for seeking care: present.\n  - Character: tugging; exhausting.\n  - Location: back of head, top of head, left side of forehead near eye and ear (left temple).\n  - Intensity: 2.\n  - Radiation: none (does not spread anywhere).\n  - Precision of location: 8.\n  - Speed of onset: 2.\n- Significant shortness of breath or difficulty breathing: present.\n- Poor diet: present.\n- Slight dizziness or lightheadedness: present.\n- Fatigue so severe that usual activities cannot be done or stuck in bed all day: present.\n- Constant fatigue or non-restful sleep: present.\n\nAbsent findings: none stated other than pain radiation (none).\n\nUnknown: all findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1083,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 435,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1083,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 435,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1083,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1083
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008686,
+  "seconds": 11.205067708986462
+}

@@ -1,0 +1,85 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "b4972d8ddbb1485cb3f9a6aa1d7c04ebb9a27d404eda5272cb6620580e849c07",
+  "prompt": "Independently check factual equivalence of each description against the fact record. Check every supplied finding, number, demographic, and categorical value. Unlisted findings are UNKNOWN. Added absent findings, interpreted unlabelled numbers, inferred timing or severity, and omitted facts are errors. Return JSON with clinical, patient1, patient2; each maps to {\"equivalent\": boolean, \"issues\": [strings]}. Do not propose a diagnosis. Fact record: {\"case_id\": \"validation:33390\", \"age\": 33, \"sex\": \"F\", \"facts\": [{\"id\": \"E_12\", \"question\": \"Do you have a known severe food allergy?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_129\", \"question\": \"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"pink\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"back of the neck\", \"biceps(L)\", \"mouth\", \"thyroid cartilage\", \"ankle(R)\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"Y\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_151\", \"question\": \"Do you have swelling in one or more areas of your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"forehead\", \"cheek(R)\", \"cheek(L)\", \"nose\"]}, {\"id\": \"E_194\", \"question\": \"Have you noticed a high pitched sound when breathing in?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_214\", \"question\": \"Have you noticed a wheezing sound when you exhale?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_226\", \"question\": \"Are you more likely to develop common allergies than the general population?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_51\", \"question\": \"Have you had diarrhea or an increase in stool frequency?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"a knife stroke\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"flank(L)\", \"hypochondrium(L)\", \"pubis\", \"belly\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_82\", \"question\": \"Do you feel lightheaded and dizzy or do you feel like you are about to faint?\", \"type\": \"B\", \"value\": \"present\"}]}\nDescriptions: {\"clinical\": \"33-year-old female. Reports a known severe food allergy and a greater likelihood than the general population of developing common allergies. Reports skin lesions, redness or problems believed related to the consulting condition: rash is pink; lesions do not peel (answer N); rash swelling rated 4; affected regions are the back of the neck, left biceps, mouth, thyroid cartilage and right ankle; rash pain intensity 3; lesions larger than 1 cm (answer Y); itching severity 7. Reports swelling in one or more areas, located at the forehead, right cheek, left cheek and nose. Reports a high-pitched sound on inspiration, wheezing on exhalation, and significant shortness of breath or difficulty breathing. Reports nausea or urge to vomit, diarrhea or increased stool frequency, and lightheadedness, dizziness or feeling about to faint. Reports pain related to the reason for consulting, characterized as a knife stroke and sharp, located at the left flank, left hypochondrium, pubis, belly and epigastric region; pain intensity 5; radiation: nowhere; pain localization precision 0; speed of pain onset 2. No travel out of the country in the last 4 weeks (answer N).\", \"patient1\": \"I'm a 33-year-old woman. I have a known severe food allergy, and I'm more likely than most people to develop common allergies. I have a pink rash, and I think it's connected to why I'm here. The lesions don't peel (answer N). On the swelling question for the rash I answered 4. It's on the back of my neck, my left biceps, my mouth, the thyroid cartilage area and my right ankle. For pain from the rash I said 3, and for itching I said 7. The lesions are bigger than 1 cm (answer Y). I also have swelling on my forehead, both cheeks and my nose. When I breathe in I hear a high-pitched sound, and I wheeze when I breathe out. I have significant shortness of breath or difficulty breathing. I feel nauseous or like vomiting, I have diarrhea or more frequent stools, and I feel lightheaded and dizzy, as if I might faint. I also have pain related to why I'm consulting, described as a knife stroke and sharp, in my left flank, left hypochondrium, pubis, belly and epigastric area. I rated its intensity 5, it doesn't radiate anywhere, its location precision is 0, and its speed of appearance is 2. I haven't traveled out of the country in the last 4 weeks (answer N).\", \"patient2\": \"This is a 33-year-old female patient. She has a known severe food allergy and is more prone to common allergies than the general population. She has skin problems she believes are linked to her visit: a pink rash, with lesions that don't peel (answer N), a rash swelling score of 4, a rash pain score of 3, an itching score of 7, and lesions larger than 1 cm (answer Y). The affected areas are the back of the neck, left biceps, mouth, thyroid cartilage and right ankle. She also has swelling of the forehead, right cheek, left cheek and nose. She notices a high-pitched sound when breathing in and wheezing when breathing out, and has significant shortness of breath or trouble breathing. She feels nauseous or like vomiting, has diarrhea or increased stool frequency, and feels lightheaded, dizzy or close to fainting. She has pain related to her consultation that is like a knife stroke and sharp, felt in the left flank, left hypochondrium, pubis, belly and epigastric area. Pain intensity is 5, it radiates nowhere, precision of location is 0, and speed of onset is 2. She has not traveled out of the country in the last 4 weeks (answer N).\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793881546.125748,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":7581,\"stop_reason\":\"end_turn\",\"session_id\":\"3f079b04-92d5-4ca9-8e66-fdd796283314\",\"total_cost_usd\":0.040736,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3281,\"cache_read_input_tokens\":0,\"output_tokens\":724,\"output_tokens_details\":{\"thinking_tokens\":575},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3281,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":724,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3281,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3281},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":724,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3281,\"webSearchRequests\":0,\"costUSD\":0.040736,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":575,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\": {\\\"equivalent\\\": true, \\\"issues\\\": []}, \\\"patient1\\\": {\\\"equivalent\\\": false, \\\"issues\\\": [\\\"E_82 is a disjunctive item ('lightheaded and dizzy OR feel like you are about to faint'). The description 'I feel lightheaded and dizzy, as if I might faint' asserts both parts together, which overstates the recorded finding.\\\"]}, \\\"patient2\\\": {\\\"equivalent\\\": true, \\\"issues\\\": []}}\",\"ttft_ms\":6379,\"type\":\"result\",\"duration_ms\":7609,\"uuid\":\"5b167aed-34d2-4ae6-ae6e-0c9746a78152\",\"ttft_stream_ms\":1267,\"time_to_request_ms\":25,\"first_content_frame_ms\":1267,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": {
+      "equivalent": true,
+      "issues": []
+    },
+    "patient1": {
+      "equivalent": false,
+      "issues": [
+        "E_82 is a disjunctive item ('lightheaded and dizzy OR feel like you are about to faint'). The description 'I feel lightheaded and dizzy, as if I might faint' asserts both parts together, which overstates the recorded finding."
+      ]
+    },
+    "patient2": {
+      "equivalent": true,
+      "issues": []
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3281,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 724,
+    "output_tokens_details": {
+      "thinking_tokens": 575
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3281,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 724,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3281,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3281
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.040736,
+  "seconds": 8.697077749995515
+}

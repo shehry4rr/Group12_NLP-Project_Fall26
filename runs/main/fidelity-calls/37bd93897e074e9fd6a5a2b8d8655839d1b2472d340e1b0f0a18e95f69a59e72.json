@@ -1,0 +1,203 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "37bd93897e074e9fd6a5a2b8d8655839d1b2472d340e1b0f0a18e95f69a59e72",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:21221\", \"age\": 19, \"sex\": \"M\", \"facts\": [{\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"NA\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_198\", \"question\": \"Do you work in agriculture?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_43\", \"question\": \"Have you lost consciousness associated with violent and sustained muscle contractions or had an absence episode?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"burning\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"finger (ring finger)(R)\", \"finger (ring finger)(L)\", \"finger (little finger)(L)\", \"finger (index)(R)\", \"finger (middle)(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_9\", \"question\": \"Do you have swollen or painful lymph nodes?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 19-year-old man and I work in agriculture. When I was asked about a rash, my answers suggested I don't have one: the color was recorded as 'NA', the lesions do not peel off ('N'), the rash is not swollen ('0'), the affected region was 'nowhere', the rash pain was '0', the lesions are not larger than 1 cm ('N'), and the itching was '0'. I have not traveled out of the country in the last 4 weeks ('N').\\n\\nI have lost consciousness along with violent, sustained muscle contractions (strong, long-lasting muscle tightening), or I have had an absence episode (a brief spell of blanking out). The question was worded to cover either one, so it is not clear which of the two applies.\\n\\nI have pain related to the reason I am seeking care. The pain is burning, and I feel it in my right ring finger, left ring finger, left little finger, right index finger (pointer finger), and left middle finger. I rated the pain's intensity as 6. The pain does not spread to another place ('nowhere'). I rated how precisely the pain is located as 8, and how fast it appeared as 3.\\n\\nI also have swollen or painful lymph nodes (the small glands of the immune system, such as in the neck, armpit or groin). The question was worded as 'swollen or painful,' so it is not clear which of the two applies, or whether both do.\", \"normalized1\": \"Demographics: 19-year-old man; works in agriculture.\\n\\nRash/skin findings: Rash color recorded as 'NA' (unknown). Lesions peeling off: absent (answer 'N'). Rash swollen: absent (answer '0'). Rash location: 'nowhere' (no affected region reported). Pain from the rash: intensity 0 (absent). Lesion(s) larger than 1 cm: absent (answer 'N'). Itching severity: 0 (absent).\\n\\nTravel: No travel out of the country in the last 4 weeks (answer 'N').\\n\\nNeurological: Reports loss of consciousness with violent, sustained muscle contractions (strong, long-lasting muscle tightening), or an absence episode (brief spell of blanking out); the question was worded as either/or, so which one occurred is not specified. Present (either/or).\\n\\nPain (related to the reason for seeking care): Present. Character: burning. Locations: right ring finger, left ring finger, left little finger, right index finger (pointer finger), left middle finger. Intensity: 6. Radiation to another place: 'nowhere' (does not spread). Precision of pain location: 8. Speed of onset: 3.\\n\\nLymph nodes: Reports swollen or painful lymph nodes (small glands of the immune system, such as in the neck, armpit or groin); the question was worded as either swollen or painful, so which one is not specified. Present (either/or).\\n\\nAll other findings not mentioned: unknown.\", \"rewrite2\": \"I am a 19-year-old man, and my job is farming or agricultural work. On the rash questionnaire, I gave answers that indicate no rash: the color was 'NA', the lesions do not peel off ('N'), swelling was '0', the location of the affected region was 'nowhere', rash pain was '0', the lesions are not larger than 1 cm ('N'), and itching severity was '0'. I have not traveled out of the country in the last 4 weeks ('N').\\n\\nI have had either a loss of consciousness with violent, sustained muscle contractions (strong, long-lasting muscle tightening) or an absence episode (a short blank-out spell where I am not responsive), but I am not specifying which of the two. I also have pain related to the reason I came in. It feels burning and is located in these fingers: the right ring finger, left ring finger, left little finger (pinky), right index finger (the one next to the thumb), and left middle finger. I rated the pain intensity as 6. The pain does not radiate to another location ('nowhere'). I rated how precisely the pain is located as 8, and how fast it appeared as 3. In addition, I have swollen or painful lymph nodes (small immune glands under the skin), but I am not specifying which of the two.\", \"normalized2\": \"Demographics: Male, 19 years old. Occupation: farming/agricultural work.\\n\\nRash form responses: Rash color: 'NA' (not applicable/unknown). Lesions peel off: No ('N'). Rash swollen: '0' (no swelling). Affected region location: 'nowhere'. Rash pain intensity: 0. Lesion(s) larger than 1 cm: No ('N'). Itching severity: 0.\\n\\nTravel: No travel out of the country in the last 4 weeks ('N').\\n\\nPositive findings:\\n- Loss of consciousness with violent, sustained muscle contractions (strong, long-lasting muscle tightening), or an absence episode (short blank-out spell with unresponsiveness): present (either one; not specified which).\\n- Pain related to the reason for visit: present. Character: burning. Location: right ring finger, left ring finger, left little finger (pinky), right index finger, left middle finger. Intensity: 6. Radiation: none ('nowhere'). Precision of location: 8. Speed of onset: 3.\\n- Swollen or painful lymph nodes (small immune glands under the skin): present (either swollen or painful; not specified which).\\n\\nNegative/absent findings: Rash with no reported color, no peeling, no swelling, no affected region, no rash pain (0), no itching (0), lesions not larger than 1 cm; no recent international travel; pain does not radiate.\\n\\nUnknown: All other findings not mentioned remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909373.694145,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":20555,\"stop_reason\":\"end_turn\",\"session_id\":\"585ae334-1047-49b1-8f25-ad485370fdc2\",\"total_cost_usd\":0.072116,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3551,\"cache_read_input_tokens\":0,\"output_tokens\":2185,\"output_tokens_details\":{\"thinking_tokens\":1075},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3551,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2185,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3551,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3551},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":2185,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3551,\"webSearchRequests\":0,\"costUSD\":0.072116,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1075,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_130\\\", \\\"E_131\\\", \\\"E_132\\\", \\\"E_133\\\", \\\"E_134\\\", \\\"E_135\\\", \\\"E_136\\\", \\\"E_198\\\", \\\"E_204\\\", \\\"E_43\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_9\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"Framing sentence 'my answers suggested I don't have one' is an interpretive summary of the rash responses, though each raw value is kept verbatim.\\\", \\\"Explanatory glosses (lymph node locations, muscle contraction description) are lay explanations, not new findings.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_131\\\", \\\"E_132\\\", \\\"E_133\\\", \\\"E_134\\\", \\\"E_135\\\", \\\"E_136\\\", \\\"E_198\\\", \\\"E_204\\\", \\\"E_43\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_9\\\"], \\\"changed_ids\\\": [\\\"E_130\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_130: the undocumented code 'NA' is glossed definitively as 'unknown'. This infers the meaning of the code; it could equally mean not applicable.\\\", \\\"E_9: 'which one is not specified' frames swollen/painful as mutually exclusive, but the source OR could include both.\\\", \\\"Interpreting 0 values as 'absent' is a mild scale inference, but it is consistent with the source.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_130\\\", \\\"E_131\\\", \\\"E_132\\\", \\\"E_133\\\", \\\"E_134\\\", \\\"E_135\\\", \\\"E_136\\\", \\\"E_198\\\", \\\"E_204\\\", \\\"E_43\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_9\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_43: the gloss 'where I am not responsive' adds descriptive detail to 'absence episode' beyond the source wording.\\\", \\\"E_9: 'which of the two' frames swollen/painful as exclusive, but the source OR could include both.\\\", \\\"Framing 'answers that indicate no rash' is an interpretive summary.\\\", \\\"'I am not specifying' casts the source uncertainty as a patient choice.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_130\\\", \\\"E_131\\\", \\\"E_132\\\", \\\"E_133\\\", \\\"E_134\\\", \\\"E_135\\\", \\\"E_136\\\", \\\"E_198\\\", \\\"E_204\\\", \\\"E_43\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_9\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_130: 'NA' is glossed as 'not applicable/unknown'. The gloss is hedged but still interprets an undocumented code; the raw value is retained.\\\", \\\"E_43: 'with unresponsiveness' adds descriptive detail to 'absence episode'.\\\", \\\"E_9: 'either swollen or painful; not specified which' frames the OR as exclusive; the source could include both.\\\", \\\"The negative summary recasts the rash responses as absent findings, which is an interpretive restatement.\\\"]}}}\",\"ttft_ms\":12074,\"type\":\"result\",\"duration_ms\":20575,\"uuid\":\"d4a3db4e-e596-4e07-be6d-9f511d21c7bd\",\"ttft_stream_ms\":2012,\"time_to_request_ms\":21,\"first_content_frame_ms\":2012,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_198",
+          "E_204",
+          "E_43",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_9"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "Framing sentence 'my answers suggested I don't have one' is an interpretive summary of the rash responses, though each raw value is kept verbatim.",
+          "Explanatory glosses (lymph node locations, muscle contraction description) are lay explanations, not new findings."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_198",
+          "E_204",
+          "E_43",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_9"
+        ],
+        "changed_ids": [
+          "E_130"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_130: the undocumented code 'NA' is glossed definitively as 'unknown'. This infers the meaning of the code; it could equally mean not applicable.",
+          "E_9: 'which one is not specified' frames swollen/painful as mutually exclusive, but the source OR could include both.",
+          "Interpreting 0 values as 'absent' is a mild scale inference, but it is consistent with the source."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_198",
+          "E_204",
+          "E_43",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_9"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_43: the gloss 'where I am not responsive' adds descriptive detail to 'absence episode' beyond the source wording.",
+          "E_9: 'which of the two' frames swollen/painful as exclusive, but the source OR could include both.",
+          "Framing 'answers that indicate no rash' is an interpretive summary.",
+          "'I am not specifying' casts the source uncertainty as a patient choice."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_198",
+          "E_204",
+          "E_43",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_9"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_130: 'NA' is glossed as 'not applicable/unknown'. The gloss is hedged but still interprets an undocumented code; the raw value is retained.",
+          "E_43: 'with unresponsiveness' adds descriptive detail to 'absence episode'.",
+          "E_9: 'either swollen or painful; not specified which' frames the OR as exclusive; the source could include both.",
+          "The negative summary recasts the rash responses as absent findings, which is an interpretive restatement."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3551,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2185,
+    "output_tokens_details": {
+      "thinking_tokens": 1075
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3551,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2185,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3551,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3551
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.072116,
+  "seconds": 21.630231083006947
+}

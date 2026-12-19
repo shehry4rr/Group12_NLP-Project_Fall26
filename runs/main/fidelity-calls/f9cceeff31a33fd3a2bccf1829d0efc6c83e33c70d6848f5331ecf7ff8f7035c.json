@@ -1,0 +1,171 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "f9cceeff31a33fd3a2bccf1829d0efc6c83e33c70d6848f5331ecf7ff8f7035c",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:65665\", \"age\": 26, \"sex\": \"M\", \"facts\": [{\"id\": \"E_123\", \"question\": \"Do you have a chronic obstructive pulmonary disease (COPD)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_165\", \"question\": \"Have any of your family members ever had a pneumothorax?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_220\", \"question\": \"Do you have pain that is increased when you breathe in deeply?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"heartbreaking\", \"a knife stroke\", \"violent\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"upper chest\", \"breast(R)\", \"breast(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 26-year-old man with chronic obstructive pulmonary disease (COPD), a long-term lung condition. I smoke cigarettes. Someone in my family has had a pneumothorax, which is air leaking into the space around the lung. When I was asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was no.\\n\\nI have pain related to the reason I came in. It gets worse when I breathe in deeply. I describe it as heartbreaking, like a knife stroke, and violent. I feel it in the upper chest, in my right breast, and in my left breast. When asked how intense the pain is, I answered 8. When asked whether the pain spreads to another place, I said it goes nowhere. When asked how precisely the pain is located, the answer was 3, and when asked how fast the pain appeared, the answer was 6. I also have significant shortness of breath or difficulty breathing.\", \"normalized1\": \"Demographics: 26-year-old male.\\n\\nHistory/risk factors:\\n- COPD (chronic obstructive pulmonary disease): present.\\n- Family history of pneumothorax: present (a family member has had a pneumothorax).\\n- Smoker (cigarettes): present.\\n- Travel outside the country in the last 4 weeks: absent (answer 'N').\\n\\nFindings:\\n- Pain related to the reason for visit: present.\\n  - Aggravating factor: worsens with deep inspiration.\\n  - Character: heartbreaking, knife-stroke-like, violent.\\n  - Location: upper chest, right breast, left breast.\\n  - Intensity: 8 (answer to 'How intense is the pain?').\\n  - Radiation: does not spread; answer 'nowhere'.\\n  - Precision of location: 3 (answer to 'How precisely is the pain located?').\\n  - Speed of onset: 6 (answer to 'How fast did the pain appear?').\\n- Shortness of breath/difficulty breathing: present, significant.\\n\\nAll other findings: unknown (not mentioned).\", \"rewrite2\": \"I am a 26-year-old man with COPD (chronic obstructive pulmonary disease, a lasting lung disease). I smoke cigarettes. A relative of mine has had a pneumothorax (a collapsed lung caused by air in the space around the lung). I have not traveled out of the country in the last 4 weeks.\\n\\nI am seeking care because of pain that gets worse when I take a deep breath in. I describe the pain as heartbreaking, like a knife stroke, and violent. It is in the upper part of my chest, my right breast area, and my left breast area. I rate its intensity as 8. It does not radiate anywhere else. When asked how precisely the pain is located, my answer was 3, and when asked how fast the pain appeared, my answer was 6. I am also short of breath or having significant difficulty breathing.\", \"normalized2\": \"Demographics: Male, 26 years old.\\n\\nPast medical history / risk factors:\\n- COPD (chronic obstructive pulmonary disease): present.\\n- Cigarette smoker: present.\\n- Family history of pneumothorax (a relative has had a collapsed lung): present.\\n- Travel out of the country in the last 4 weeks: absent (answer recorded 'N').\\n\\nSymptoms and findings:\\n- Pain related to reason for seeking care: present.\\n  - Character: heartbreaking, knife stroke, violent.\\n  - Location: upper part of chest, right breast area, left breast area.\\n  - Intensity ('How intense is the pain?'): 8.\\n  - Radiation ('Does the pain radiate to another location?'): nowhere (no radiation).\\n  - Precision of location ('How precisely is the pain located?'): 3.\\n  - Speed of onset ('How fast did the pain appear?'): 6.\\n  - Aggravating factor: increases with a deep breath in.\\n- Shortness of breath or significant difficulty breathing: present.\\n\\nAll other findings not mentioned: unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909328.3914392,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":13620,\"stop_reason\":\"end_turn\",\"session_id\":\"3ad5e4ad-11c4-4009-83d7-abbb53505e79\",\"total_cost_usd\":0.04914,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2804,\"cache_read_input_tokens\":0,\"output_tokens\":1335,\"output_tokens_details\":{\"thinking_tokens\":707},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2804,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1335,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2804,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2804},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1335,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2804,\"webSearchRequests\":0,\"costUSD\":0.04914,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":707,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_123\\\",\\\"E_165\\\",\\\"E_204\\\",\\\"E_220\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_79\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_123\\\",\\\"E_165\\\",\\\"E_204\\\",\\\"E_220\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_79\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_123\\\",\\\"E_165\\\",\\\"E_204\\\",\\\"E_220\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_79\\\"],\\\"changed_ids\\\":[\\\"E_66\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_66: In the source, 'in a significant way' qualifies the whole item ('shortness of breath or difficulty breathing'). The rewrite applies 'significant' only to difficulty breathing ('short of breath or having significant difficulty breathing'), which leaves shortness of breath unqualified and narrows the scope of the qualifier.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_123\\\",\\\"E_165\\\",\\\"E_204\\\",\\\"E_220\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_79\\\"],\\\"changed_ids\\\":[\\\"E_66\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_66: 'Shortness of breath or significant difficulty breathing' attaches 'significant' only to difficulty breathing. In the source, the qualifier covers both shortness of breath and difficulty breathing, so its scope has shifted.\\\"]}}}\",\"ttft_ms\":9412,\"type\":\"result\",\"duration_ms\":13895,\"uuid\":\"284c9813-e6bf-4623-a686-42583ed1b24f\",\"ttft_stream_ms\":2738,\"time_to_request_ms\":269,\"first_content_frame_ms\":2738,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_123",
+          "E_165",
+          "E_204",
+          "E_220",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_79"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_123",
+          "E_165",
+          "E_204",
+          "E_220",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_79"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_123",
+          "E_165",
+          "E_204",
+          "E_220",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_66"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_66: In the source, 'in a significant way' qualifies the whole item ('shortness of breath or difficulty breathing'). The rewrite applies 'significant' only to difficulty breathing ('short of breath or having significant difficulty breathing'), which leaves shortness of breath unqualified and narrows the scope of the qualifier."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_123",
+          "E_165",
+          "E_204",
+          "E_220",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_66"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_66: 'Shortness of breath or significant difficulty breathing' attaches 'significant' only to difficulty breathing. In the source, the qualifier covers both shortness of breath and difficulty breathing, so its scope has shifted."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2804,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1335,
+    "output_tokens_details": {
+      "thinking_tokens": 707
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2804,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1335,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2804,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2804
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.04914,
+  "seconds": 14.953824791999068
+}

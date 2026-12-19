@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "e4a160b0dda659a7323189e040df5a9313e428874f16ef1dd635f255645b5f56",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 57 years old. In the last 2 weeks I had a cold. Either I have asthma or I have used a bronchodilator (a medicine, often an inhaler, that opens up the breathing tubes) at some time in the past. At some point I was told I have acid reflux, meaning gastroesophageal reflux, where stomach acid comes back up toward the throat. I've heard a high-pitched sound as I breathe in. I'm exposed to secondhand cigarette smoke (smoke from other people's cigarettes) every day. For the question 'Have you traveled out of the country in the last 4 weeks?', the response written down was 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905786.079956,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4377,\"stop_reason\":\"end_turn\",\"session_id\":\"880e9858-8723-4305-b1ab-79c33fbd6d05\",\"total_cost_usd\":0.006192,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":902,\"cache_read_input_tokens\":0,\"output_tokens\":258,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":902,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":258,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":902,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":902},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":258,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":902,\"webSearchRequests\":0,\"costUSD\":0.006192,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 57-year-old male.\\\\n\\\\nFindings:\\\\n- Cold in the last 2 weeks: present.\\\\n- Asthma or past use of a bronchodilator (medicine, often an inhaler, that opens the breathing tubes): present (either asthma or prior bronchodilator use, at some time in the past; which one is not specified).\\\\n- Acid reflux (gastroesophageal reflux): present (told at some point in the past).\\\\n- High-pitched sound on breathing in (inspiratory high-pitched sound): present.\\\\n- Exposure to secondhand cigarette smoke: present, every day.\\\\n- Travel out of the country in the last 4 weeks: absent (recorded response 'N').\\\\n\\\\nAll other findings: unknown (not mentioned).\\\"}\",\"ttft_ms\":4448,\"type\":\"result\",\"duration_ms\":4474,\"uuid\":\"4790c14c-591a-4bc3-bbe4-4249f5b66f2b\",\"ttft_stream_ms\":2487,\"time_to_request_ms\":92,\"first_content_frame_ms\":2487,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 57-year-old male.\n\nFindings:\n- Cold in the last 2 weeks: present.\n- Asthma or past use of a bronchodilator (medicine, often an inhaler, that opens the breathing tubes): present (either asthma or prior bronchodilator use, at some time in the past; which one is not specified).\n- Acid reflux (gastroesophageal reflux): present (told at some point in the past).\n- High-pitched sound on breathing in (inspiratory high-pitched sound): present.\n- Exposure to secondhand cigarette smoke: present, every day.\n- Travel out of the country in the last 4 weeks: absent (recorded response 'N').\n\nAll other findings: unknown (not mentioned)."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 902,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 258,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 902,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 258,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 902,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 902
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006192,
+  "seconds": 5.739900625005248
+}

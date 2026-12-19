@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "968b6688e1bc3d10f658f42d9d281c8164989eea470cf7c85f109fe9d61078a9",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: This is a 34-year-old female patient. She has asthma or has needed a bronchodilator before. She believes she is pregnant or is currently pregnant. She has a burning sensation going from her stomach up to her throat, which may come with a bitter taste in her mouth. She has not been out of the country in the past 4 weeks. Her symptoms are worse lying down and ease when she sits up. She has pain related to her reason for consulting. She describes it as haunting, sensitive, a knife stroke, and burning, and it is located in the lower chest, upper chest, belly, and epigastric region, with radiation to the upper chest. Her answer for pain intensity is 9, for how precisely the pain is located is 4, and for how fast the pain appeared is 2. She is significantly overweight compared with others of her height. She drinks alcohol excessively or has an alcohol addiction. She has a hiatal hernia.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793881621.133038,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5041,\"stop_reason\":\"end_turn\",\"session_id\":\"f316b2f0-27f9-41da-9e60-414363a33da5\",\"total_cost_usd\":0.007796,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":983,\"cache_read_input_tokens\":0,\"output_tokens\":386,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":983,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":386,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":983,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":983},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":386,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":983,\"webSearchRequests\":0,\"costUSD\":0.007796,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 34-year-old female.\\\\n\\\\nPresent findings:\\\\n- Asthma or prior need for a bronchodilator: present.\\\\n- Believes she is pregnant or is currently pregnant: present.\\\\n- Burning sensation rising from the stomach to the throat, which may come with a bitter taste in the mouth: present.\\\\n- Symptoms worse lying down and easing when sitting up: present.\\\\n- Pain related to the reason for consultation: present.\\\\n  - Character: haunting, sensitive, a knife stroke, burning.\\\\n  - Location: lower chest, upper chest, belly, epigastric region.\\\\n  - Radiation: to the upper chest.\\\\n  - Intensity: 9.\\\\n  - How precisely the pain is located: 4.\\\\n  - How fast the pain appeared: 2.\\\\n- Significantly overweight compared with others of her height: present.\\\\n- Excessive alcohol use or alcohol addiction: present.\\\\n- Hiatal hernia: present.\\\\n\\\\nAbsent findings:\\\\n- Travel outside the country in the past 4 weeks: absent.\\\\n\\\\nUnknown: all findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":5096,\"type\":\"result\",\"duration_ms\":5126,\"uuid\":\"006380fd-bae0-41af-80c0-94829908399b\",\"ttft_stream_ms\":2888,\"time_to_request_ms\":79,\"first_content_frame_ms\":2888,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 34-year-old female.\n\nPresent findings:\n- Asthma or prior need for a bronchodilator: present.\n- Believes she is pregnant or is currently pregnant: present.\n- Burning sensation rising from the stomach to the throat, which may come with a bitter taste in the mouth: present.\n- Symptoms worse lying down and easing when sitting up: present.\n- Pain related to the reason for consultation: present.\n  - Character: haunting, sensitive, a knife stroke, burning.\n  - Location: lower chest, upper chest, belly, epigastric region.\n  - Radiation: to the upper chest.\n  - Intensity: 9.\n  - How precisely the pain is located: 4.\n  - How fast the pain appeared: 2.\n- Significantly overweight compared with others of her height: present.\n- Excessive alcohol use or alcohol addiction: present.\n- Hiatal hernia: present.\n\nAbsent findings:\n- Travel outside the country in the past 4 weeks: absent.\n\nUnknown: all findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 983,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 386,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 983,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 386,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 983,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 983
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007796,
+  "seconds": 6.311312666999584
+}

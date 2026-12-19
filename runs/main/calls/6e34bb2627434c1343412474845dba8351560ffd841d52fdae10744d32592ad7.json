@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "6e34bb2627434c1343412474845dba8351560ffd841d52fdae10744d32592ad7",
+  "prompt": "Rewrite for clarity in ordinary prose, without a structured medical schema. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a woman, 45 years old. I've had a cold within the past 2 weeks. Either I have asthma (a long-term lung condition that affects breathing) or I have needed a bronchodilator (medicine that opens the airways, often an inhaler) at some time before. Doctors have diagnosed me with gastroesophageal reflux, which is when acid from the stomach flows back up toward the throat. I've noticed a high pitched sound as I breathe in. Every day I'm exposed to smoke from other people's cigarettes, and I also smoke cigarettes. For the question about whether I'd traveled outside the country in the last 4 weeks, the response written down was 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906060.431494,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2167,\"stop_reason\":\"end_turn\",\"session_id\":\"16960d49-f453-495f-a293-3d80af786f1c\",\"total_cost_usd\":0.00581,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":889,\"cache_read_input_tokens\":0,\"output_tokens\":225,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":889,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":225,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":889,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":889},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":225,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":889,\"webSearchRequests\":0,\"costUSD\":0.00581,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"I am a 45-year-old woman. I had a cold within the past 2 weeks. Either I have asthma (a long-term lung condition that affects breathing) or I have needed a bronchodilator (a medicine, often an inhaler, that opens the airways) at some point in the past. Doctors have diagnosed me with gastroesophageal reflux, which is when stomach acid flows back up toward the throat. I have noticed a high-pitched sound when I breathe in. I smoke cigarettes, and I am also exposed to other people's cigarette smoke every day. When asked whether I had traveled outside the country in the last 4 weeks, the recorded answer was 'N'.\\\"}\",\"ttft_ms\":2188,\"type\":\"result\",\"duration_ms\":2204,\"uuid\":\"ef573a2f-400f-4fd2-96c4-c409eba203e5\",\"ttft_stream_ms\":769,\"time_to_request_ms\":41,\"first_content_frame_ms\":769,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "I am a 45-year-old woman. I had a cold within the past 2 weeks. Either I have asthma (a long-term lung condition that affects breathing) or I have needed a bronchodilator (a medicine, often an inhaler, that opens the airways) at some point in the past. Doctors have diagnosed me with gastroesophageal reflux, which is when stomach acid flows back up toward the throat. I have noticed a high-pitched sound when I breathe in. I smoke cigarettes, and I am also exposed to other people's cigarette smoke every day. When asked whether I had traveled outside the country in the last 4 weeks, the recorded answer was 'N'."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 889,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 225,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 889,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 225,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 889,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 889
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00581,
+  "seconds": 3.710454582993407
+}

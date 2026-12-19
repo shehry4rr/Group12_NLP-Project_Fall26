@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "8c0c9317583c615e8abb275acf6fe1335564fd1ec6eedcba8a0e78c728a7f8dc",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: I'm a man, 67 years old. I have a sense that I'm dying, or I was scared I was about to die. I live with fibromyalgia (a condition involving widespread body pain). Lately there has been numbness, lost sensation or tingling in both my arms and both my legs, and around my mouth. I feel nervous and anxious. I feel cut off from my body or from what's around me. At present or in the past, I have had numbness, reduced feeling or tingling somewhere on my body. I have had a blow or injury to my head before. I have been sweating a great deal more. I have pain linked to why I came in, and it's a cramping kind of pain. I feel it in the right side of my belly area toward my back (right flank), the lower right part of my belly by the hip bone, the lower left part of my belly by the hip bone, the upper right part of my belly just under the ribs, and the belly in general. For the question 'How intense is the pain?', the recorded answer is 4. When asked if the pain moves to another place, the answer is nowhere. For 'How precisely is the pain located?', the recorded answer is 7. For 'How fast did the pain appear?', the recorded answer is 7. I have shortness of breath or difficulty breathing in a significant way. I drink too much alcohol or I am addicted to alcohol. I have been diagnosed with depression in the past. I have long-term anxiety. I feel lightheaded and dizzy, or like I might faint. I have had a migraine (a severe type of headache) myself, or someone in my family is known to have migraines. For the question about travelling outside the country in the last 4 weeks, the response recorded was 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793907280.140497,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2246,\"stop_reason\":\"end_turn\",\"session_id\":\"c0798892-07ff-4d29-ada6-28ad4e5a9b49\",\"total_cost_usd\":0.007333999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1715,\"cache_read_input_tokens\":0,\"output_tokens\":47,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1715,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":47,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1715,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1715},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":47,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1715,\"webSearchRequests\":0,\"costUSD\":0.007333999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Panic attack\\\", \\\"Acute COPD exacerbation / infection\\\", \\\"Pulmonary embolism\\\"]}\",\"ttft_ms\":2248,\"type\":\"result\",\"duration_ms\":2283,\"uuid\":\"93732ae4-c9f3-4adf-a739-1dd03e71fe44\",\"ttft_stream_ms\":2034,\"time_to_request_ms\":23,\"first_content_frame_ms\":2034,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Panic attack",
+      "Acute COPD exacerbation / infection",
+      "Pulmonary embolism"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1715,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 47,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1715,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 47,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1715,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1715
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007333999999999999,
+  "seconds": 3.6647185829933733
+}

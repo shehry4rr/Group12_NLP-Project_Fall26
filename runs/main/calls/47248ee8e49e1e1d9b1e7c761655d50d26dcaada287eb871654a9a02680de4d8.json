@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "47248ee8e49e1e1d9b1e7c761655d50d26dcaada287eb871654a9a02680de4d8",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 35 years old. Yes, I have had a heart attack (a blocked blood supply that damages part of the heart) or I have angina (chest pain from the heart); the question covers either one. Yes, I feel my heart beating fast (racing), or beating irregularly (missing a beat), or I feel palpitations (noticing my heartbeat, such as it fluttering or thumping). Yes, to the question of having been diagnosed with hyperthyroidism (an overactive thyroid, which is a gland in the front of the neck). Yes, I have a known issue with one of my heart valves (the parts that open and close to keep blood flowing the right way in the heart). Yes, I am significantly overweight compared to others my height. Yes, I feel slightly dizzy or lightheaded. For the question about whether I traveled out of the country in the last 4 weeks, my recorded answer was the letter 'N', with no stated meaning.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906246.810068,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2504,\"stop_reason\":\"end_turn\",\"session_id\":\"84848b3a-d1f8-4205-a801-5d36be54b1f7\",\"total_cost_usd\":0.006492,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":992,\"cache_read_input_tokens\":0,\"output_tokens\":252,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":992,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":252,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":992,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":992},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":252,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":992,\"webSearchRequests\":0,\"costUSD\":0.006492,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 35 years old.\\\\n\\\\nFindings:\\\\n- History of heart attack or angina (question covers either): present.\\\\n- Palpitations (heart racing, beating irregularly/missing beats, or noticeable fluttering/thumping): present.\\\\n- Hyperthyroidism diagnosis: present.\\\\n- Known heart valve problem (one valve): present.\\\\n- Significantly overweight compared to others of same height: present.\\\\n- Dizziness/lightheadedness (slight): present.\\\\n- Travel outside the country in the last 4 weeks: unknown. The recorded answer was the letter 'N' with no stated meaning, so it cannot be interpreted as absent or present.\\\\n\\\\nAll other findings not mentioned: unknown.\\\"}\",\"ttft_ms\":2547,\"type\":\"result\",\"duration_ms\":2564,\"uuid\":\"31165cdd-fa24-4975-8946-8ccb07a1be46\",\"ttft_stream_ms\":762,\"time_to_request_ms\":60,\"first_content_frame_ms\":762,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 35 years old.\n\nFindings:\n- History of heart attack or angina (question covers either): present.\n- Palpitations (heart racing, beating irregularly/missing beats, or noticeable fluttering/thumping): present.\n- Hyperthyroidism diagnosis: present.\n- Known heart valve problem (one valve): present.\n- Significantly overweight compared to others of same height: present.\n- Dizziness/lightheadedness (slight): present.\n- Travel outside the country in the last 4 weeks: unknown. The recorded answer was the letter 'N' with no stated meaning, so it cannot be interpreted as absent or present.\n\nAll other findings not mentioned: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 992,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 252,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 992,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 252,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 992,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 992
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006492,
+  "seconds": 3.850719082998694
+}

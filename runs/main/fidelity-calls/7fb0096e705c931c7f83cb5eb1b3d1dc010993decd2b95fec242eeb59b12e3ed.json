@@ -1,0 +1,162 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "7fb0096e705c931c7f83cb5eb1b3d1dc010993decd2b95fec242eeb59b12e3ed",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:116121\", \"age\": 50, \"sex\": \"F\", \"facts\": [{\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_169\", \"question\": \"Is your nose or the back of your throat itchy?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_170\", \"question\": \"Do you have severe itching in one or both eyes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_207\", \"question\": \"Do you live in in a big city?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_226\", \"question\": \"Are you more likely to develop common allergies than the general population?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_86\", \"question\": \"Do you have any close family members who suffer from allergies (any type), hay fever or eczema?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_87\", \"question\": \"Do you have any family members who have asthma?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 50-year-old woman. I have asthma, or at least I have needed a bronchodilator (a medicine that widens the airways in the lungs) in the past. My nose or the back of my throat is itchy, and I have severe itching in one or both eyes. My nose is stuffy or has a clear runny discharge. I live in a big city. I am more likely than most people to develop common allergies. Close family members of mine have allergies of some kind, hay fever, or eczema (an itchy skin condition), and some of them have asthma. When I was asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was the letter 'N'.\", \"normalized1\": \"Demographics: 50-year-old woman. Lives in a big city (present).\\n\\nFindings:\\n- Asthma or past need for a bronchodilator: present.\\n- Itchy nose or back of throat: present.\\n- Severe itching in one or both eyes: present.\\n- Stuffy nose or clear runny nose: present.\\n- More likely than most people to develop common allergies: present.\\n- Close family members with allergies of any type, hay fever, or eczema: present.\\n- Family members with asthma: present (some).\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nAll other findings not mentioned: unknown.\", \"rewrite2\": \"I am a 50-year-old woman. I either have asthma or have needed a bronchodilator (a medicine that helps open the breathing tubes) at some point in the past. My nose or the back of my throat feels itchy, and one or both of my eyes itch severely. My nose is either blocked up or has a clear runny discharge. I live in a big city. Compared with the general population, I am more prone to common allergies. Close family members have allergies of some kind, hay fever, or eczema (an itchy, inflamed skin condition), and some family members have asthma. When asked whether I had traveled out of the country in the last 4 weeks, the answer on record is 'N' (no).\", \"normalized2\": \"Demographics: Female, age 50. Lives in a big city.\\n\\nFindings:\\n- Asthma or prior need for a bronchodilator: present (patient reports either has asthma or has needed a bronchodilator at some point before; exact one uncertain).\\n- Itchy nose or back of throat: present.\\n- Itchy eyes: present (one or both eyes, severe).\\n- Nasal congestion or clear runny nasal discharge: present.\\n- Increased proneness to common allergies compared with the general population: present.\\n- Family history of allergies (any kind), hay fever, or eczema in close family: present.\\n- Family history of asthma: present.\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown: all other findings not mentioned.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909344.0470872,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":10786,\"stop_reason\":\"end_turn\",\"session_id\":\"7b503b89-8748-4f49-a1d6-dbee38b19581\",\"total_cost_usd\":0.041620000000000004,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2194,\"cache_read_input_tokens\":0,\"output_tokens\":1203,\"output_tokens_details\":{\"thinking_tokens\":585},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2194,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1203,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2194,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2194},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1203,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2194,\"webSearchRequests\":0,\"costUSD\":0.041620000000000004,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":585,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_124\\\", \\\"E_169\\\", \\\"E_170\\\", \\\"E_181\\\", \\\"E_204\\\", \\\"E_207\\\", \\\"E_226\\\", \\\"E_86\\\"], \\\"changed_ids\\\": [\\\"E_87\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_87: 'some of them have asthma' refers back to 'close family members', which narrows the source scope of 'any family members' to close family only.\\\", \\\"E_204: The undocumented code 'N' is kept literally and is not interpreted. This is acceptable.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_124\\\", \\\"E_169\\\", \\\"E_170\\\", \\\"E_181\\\", \\\"E_207\\\", \\\"E_226\\\", \\\"E_86\\\", \\\"E_87\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: The undocumented code 'N' is interpreted as 'absent'. The source does not document what 'N' means.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_124\\\", \\\"E_169\\\", \\\"E_170\\\", \\\"E_181\\\", \\\"E_207\\\", \\\"E_226\\\", \\\"E_86\\\", \\\"E_87\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: The undocumented code 'N' is glossed as '(no)'. The source does not document this meaning.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_124\\\", \\\"E_169\\\", \\\"E_170\\\", \\\"E_181\\\", \\\"E_207\\\", \\\"E_226\\\", \\\"E_86\\\", \\\"E_87\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: The undocumented code 'N' is interpreted as 'absent'. The source does not document what 'N' means.\\\"]}}}\",\"ttft_ms\":6690,\"type\":\"result\",\"duration_ms\":10810,\"uuid\":\"acb296bd-1b18-43d2-a874-d16a9737dc02\",\"ttft_stream_ms\":1756,\"time_to_request_ms\":22,\"first_content_frame_ms\":1756,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_124",
+          "E_169",
+          "E_170",
+          "E_181",
+          "E_204",
+          "E_207",
+          "E_226",
+          "E_86"
+        ],
+        "changed_ids": [
+          "E_87"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_87: 'some of them have asthma' refers back to 'close family members', which narrows the source scope of 'any family members' to close family only.",
+          "E_204: The undocumented code 'N' is kept literally and is not interpreted. This is acceptable."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_124",
+          "E_169",
+          "E_170",
+          "E_181",
+          "E_207",
+          "E_226",
+          "E_86",
+          "E_87"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: The undocumented code 'N' is interpreted as 'absent'. The source does not document what 'N' means."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_124",
+          "E_169",
+          "E_170",
+          "E_181",
+          "E_207",
+          "E_226",
+          "E_86",
+          "E_87"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: The undocumented code 'N' is glossed as '(no)'. The source does not document this meaning."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_124",
+          "E_169",
+          "E_170",
+          "E_181",
+          "E_207",
+          "E_226",
+          "E_86",
+          "E_87"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: The undocumented code 'N' is interpreted as 'absent'. The source does not document what 'N' means."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2194,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1203,
+    "output_tokens_details": {
+      "thinking_tokens": 585
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2194,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1203,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2194,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2194
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.041620000000000004,
+  "seconds": 11.846885249993647
+}

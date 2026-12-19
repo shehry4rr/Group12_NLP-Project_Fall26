@@ -1,0 +1,226 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "9c57cf98856a97fe0d63daafb8ff2533ece12c1268c31957c1369e61b31642a9",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:65477\", \"age\": 2, \"sex\": \"M\", \"facts\": [{\"id\": \"E_12\", \"question\": \"Do you have a known severe food allergy?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_129\", \"question\": \"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"pink\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"back of the neck\", \"mouth\", \"thyroid cartilage\", \"ankle(R)\", \"thoracic spine\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"Y\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_151\", \"question\": \"Do you have swelling in one or more areas of your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"forehead\", \"cheek(R)\", \"cheek(L)\", \"nose\"]}, {\"id\": \"E_159\", \"question\": \"Did you lose consciousness?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_194\", \"question\": \"Have you noticed a high pitched sound when breathing in?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_214\", \"question\": \"Have you noticed a wheezing sound when you exhale?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_226\", \"question\": \"Are you more likely to develop common allergies than the general population?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_42\", \"question\": \"Have you been in contact with or ate something that you have an allergy to?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"a knife stroke\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"flank(R)\", \"flank(L)\", \"iliac fossa(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite2\": \"I am a 2-year-old boy with a known severe food allergy. I came into contact with, or ate, something I am allergic to. I am also more likely than the general population to develop common allergies.\\n\\nI have a pink rash, which I think is connected to why I am seeking care. The lesions do not peel off. They are larger than 1 cm. The rash is recorded as swollen, with a response of 1. It affects the back of my neck, my mouth, the cartilage at the front of my throat (thyroid cartilage), my right ankle, and the spine in my upper or middle back. The pain from the rash is rated 1, and the itching is rated 7.\\n\\nI also have swelling in my forehead, right cheek, left cheek, and nose. I feel nauseous, as if I want to throw up. I lost consciousness. When I breathe in I make a high-pitched sound, and when I breathe out I make a wheezing sound. I have significant shortness of breath or trouble breathing.\\n\\nI also have pain related to why I am being seen. It is described as sharp, like a knife stroke. It is in my right and left sides (between the ribs and hips) and in the lower left belly near the hip bone (left iliac fossa). The pain intensity is 6. It does not radiate anywhere. How precisely it is located is rated 2, and how fast it appeared is rated 6.\\n\\nI have not traveled out of the country in the last 4 weeks.\", \"rewrite1\": \"I am a 2-year-old boy with a known severe food allergy. I have skin problems that I believe are related to the reason I am being seen. The rash is pink. When asked whether my lesions peel off, the answer recorded was \\\"N.\\\" When asked whether the rash is swollen, the answer recorded was \\\"1.\\\" The rash affects the back of my neck, my mouth, the cartilage at the front of my neck (the thyroid cartilage, near the voice box), my right ankle, and the spine in my upper or middle back. When asked how intense the pain from the rash is, the answer was 1. When asked whether the lesions are larger than 1 cm, the answer recorded was \\\"Y.\\\" When asked how severe the itching is, the answer was 7.\\n\\nI feel sick to my stomach or feel like I might vomit. I have swelling in my forehead, right cheek, left cheek, and nose. I lost consciousness (passed out). I have noticed a high-pitched sound when I breathe in and a wheezing sound when I breathe out. I am more likely than most people to develop common allergies. I have been in contact with, or ate, something I am allergic to. I have significant shortness of breath or difficulty breathing.\\n\\nI also have pain related to the reason I am being seen. It feels like a sharp knife stroke. It is located in my right and left sides (the area between the ribs and the hip on each side) and in the lower left part of my belly near the hip bone (left iliac fossa). When asked how intense the pain is, the answer was 6. When asked whether the pain spreads to another location, the answer was nowhere. When asked how precisely the pain is located, the answer was 2. When asked how fast the pain appeared, the answer was 6.\\n\\nWhen asked whether I have traveled out of the country in the last 4 weeks, the answer recorded was \\\"N.\\\"\", \"normalized1\": \"Demographics: 2-year-old male.\\n\\nPast history/risk factors: Known severe food allergy (present). More likely to develop common allergies than most people (present). Recent contact with or ingestion of something allergic to (present). Travel out of the country in last 4 weeks: absent (N).\\n\\nSkin findings: Skin lesions/rash related to reason for visit (present). Rash color: pink. Lesions peel off: absent (N). Rash swollen: recorded answer 1 (scale not specified). Affected areas: back of neck, mouth, thyroid cartilage (front of neck near voice box), right ankle, upper/middle back spine. Pain caused by rash intensity: 1. Lesion larger than 1 cm: present (Y). Itching severity: 7.\\n\\nGeneral/GI/neurologic: Nausea or feeling like vomiting (present). Loss of consciousness/passed out (present).\\n\\nSwelling: Present in one or more body areas: forehead, right cheek, left cheek, nose.\\n\\nRespiratory: High-pitched sound on inspiration (present). Wheezing on expiration (present). Shortness of breath or significant difficulty breathing (present).\\n\\nPain: Present, related to reason for visit. Character: knife-stroke-like, sharp. Locations: right flank and left flank (area between ribs and hip on each side), and left iliac fossa (lower left abdomen near hip bone). Intensity: 6. Radiation: none (nowhere). Precision of location: 2. Speed of onset: 6.\\n\\nUnknown/not reported: All other findings not mentioned.\", \"normalized2\": \"Demographics: 2-year-old male.\\n\\nPresent findings:\\n- Known severe food allergy (pre-existing).\\n- Skin lesions/rash (sores, spots, redness or other skin problems) thought to be related to reason for seeking care. Rash is pink. Lesions do not peel (answer 'N'). Rash swelling answer: '1'. Lesions larger than 1 cm: 'Y'. Rash pain intensity: 1. Itching severity: 7.\\n- Rash locations: back of neck, mouth, thyroid cartilage (front of throat), right ankle, spine in upper/middle back.\\n- Nausea / feeling of wanting to vomit.\\n- Swelling in forehead, right cheek, left cheek, and nose.\\n- Loss of consciousness.\\n- Inspiratory high-pitched sound (when breathing in) and expiratory wheezing (when breathing out).\\n- More likely than general population to develop common allergies (atopic predisposition).\\n- Contact with or ingestion of something allergic to.\\n- Significant shortness of breath / trouble breathing.\\n- Pain related to reason for visit: character described as knife stroke and sharp. Locations: right flank and left flank (sides between ribs and hips), and left iliac fossa (lower left abdomen near hip bone). Pain intensity: 6. Radiation: nowhere. Precision of pain location: 2. Speed of pain onset: 6.\\n\\nPertinent negatives:\\n- No travel outside the country in the last 4 weeks ('N').\\n\\nUnknown/not reported: all other findings, including those not mentioned above, remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909513.5961118,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":21109,\"stop_reason\":\"end_turn\",\"session_id\":\"4e25f1eb-cdc0-46c1-94d8-6cf1214c71c2\",\"total_cost_usd\":0.079212,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":4258,\"cache_read_input_tokens\":0,\"output_tokens\":2257,\"output_tokens_details\":{\"thinking_tokens\":1424},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":4258,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2257,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":4258,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":4258},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":2257,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":4258,\"webSearchRequests\":0,\"costUSD\":0.079212,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1424,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_12\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_151\\\",\\\"E_152\\\",\\\"E_159\\\",\\\"E_194\\\",\\\"E_204\\\",\\\"E_214\\\",\\\"E_226\\\",\\\"E_42\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\"],\\\"changed_ids\\\":[\\\"E_132\\\",\\\"E_148\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_132: the source value '1' is an undocumented code. 'The rash is recorded as swollen' reads it as an affirmative swelling finding, which the source does not support.\\\",\\\"E_148: the source asks about nausea OR feeling like vomiting. 'I feel nauseous, as if I want to throw up' asserts nausea definitively and collapses the OR scope.\\\"]},\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_12\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_148\\\",\\\"E_151\\\",\\\"E_152\\\",\\\"E_159\\\",\\\"E_194\\\",\\\"E_204\\\",\\\"E_214\\\",\\\"E_226\\\",\\\"E_42\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_12\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_148\\\",\\\"E_151\\\",\\\"E_152\\\",\\\"E_159\\\",\\\"E_194\\\",\\\"E_204\\\",\\\"E_214\\\",\\\"E_226\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\"],\\\"changed_ids\\\":[\\\"E_42\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_42: 'Recent contact' adds a timing qualifier that the source does not contain.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_12\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_148\\\",\\\"E_151\\\",\\\"E_152\\\",\\\"E_159\\\",\\\"E_194\\\",\\\"E_204\\\",\\\"E_214\\\",\\\"E_226\\\",\\\"E_42\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_226: the parenthetical label 'atopic predisposition' is an interpretive gloss, not source wording (minor).\\\"]}}}\",\"ttft_ms\":15494,\"type\":\"result\",\"duration_ms\":21151,\"uuid\":\"264cf12b-4d7a-4ef3-abcb-973d67596c31\",\"ttft_stream_ms\":2131,\"time_to_request_ms\":41,\"first_content_frame_ms\":2131,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_12",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_151",
+          "E_152",
+          "E_159",
+          "E_194",
+          "E_204",
+          "E_214",
+          "E_226",
+          "E_42",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66"
+        ],
+        "changed_ids": [
+          "E_132",
+          "E_148"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_132: the source value '1' is an undocumented code. 'The rash is recorded as swollen' reads it as an affirmative swelling finding, which the source does not support.",
+          "E_148: the source asks about nausea OR feeling like vomiting. 'I feel nauseous, as if I want to throw up' asserts nausea definitively and collapses the OR scope."
+        ]
+      },
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_12",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_151",
+          "E_152",
+          "E_159",
+          "E_194",
+          "E_204",
+          "E_214",
+          "E_226",
+          "E_42",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_12",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_151",
+          "E_152",
+          "E_159",
+          "E_194",
+          "E_204",
+          "E_214",
+          "E_226",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66"
+        ],
+        "changed_ids": [
+          "E_42"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_42: 'Recent contact' adds a timing qualifier that the source does not contain."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_12",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_151",
+          "E_152",
+          "E_159",
+          "E_194",
+          "E_204",
+          "E_214",
+          "E_226",
+          "E_42",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_226: the parenthetical label 'atopic predisposition' is an interpretive gloss, not source wording (minor)."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4258,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2257,
+    "output_tokens_details": {
+      "thinking_tokens": 1424
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4258,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2257,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 4258,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4258
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.079212,
+  "seconds": 22.126380290996167
+}

@@ -1,0 +1,186 @@
+{
+  "summary": {
+    "requested_patients": 200,
+    "checker_accepted_patients": 199,
+    "results": [
+      {
+        "model": "gpt-6-luna",
+        "condition": "clinical",
+        "responses": 199,
+        "patients": 199,
+        "top1_pct": 74.37,
+        "top3_pct": 87.44,
+        "invalid": 0,
+        "macro_f1_all_49": 0.7061
+      },
+      {
+        "model": "gpt-6-luna",
+        "condition": "patient",
+        "responses": 398,
+        "patients": 199,
+        "top1_pct": 73.37,
+        "top3_pct": 88.94,
+        "invalid": 1,
+        "macro_f1_all_49": 0.6948
+      },
+      {
+        "model": "gpt-6-luna",
+        "condition": "rewrite",
+        "responses": 398,
+        "patients": 199,
+        "top1_pct": 74.12,
+        "top3_pct": 89.2,
+        "invalid": 2,
+        "macro_f1_all_49": 0.7006
+      },
+      {
+        "model": "gpt-6-luna",
+        "condition": "normalized",
+        "responses": 398,
+        "patients": 199,
+        "top1_pct": 73.62,
+        "top3_pct": 89.95,
+        "invalid": 1,
+        "macro_f1_all_49": 0.7016
+      },
+      {
+        "model": "gpt-6.1-sol",
+        "condition": "clinical",
+        "responses": 199,
+        "patients": 199,
+        "top1_pct": 81.91,
+        "top3_pct": 91.96,
+        "invalid": 0,
+        "macro_f1_all_49": 0.7821
+      },
+      {
+        "model": "gpt-6.1-sol",
+        "condition": "patient",
+        "responses": 398,
+        "patients": 199,
+        "top1_pct": 81.66,
+        "top3_pct": 93.47,
+        "invalid": 0,
+        "macro_f1_all_49": 0.7773
+      },
+      {
+        "model": "gpt-6.1-sol",
+        "condition": "rewrite",
+        "responses": 398,
+        "patients": 199,
+        "top1_pct": 82.41,
+        "top3_pct": 93.97,
+        "invalid": 0,
+        "macro_f1_all_49": 0.7921
+      },
+      {
+        "model": "gpt-6.1-sol",
+        "condition": "normalized",
+        "responses": 398,
+        "patients": 199,
+        "top1_pct": 81.91,
+        "top3_pct": 94.72,
+        "invalid": 0,
+        "macro_f1_all_49": 0.7848
+      }
+    ],
+    "interpretation": "Post-original-study model extension; fixed original texts and scoring. Requested model IDs recorded; actual backend routing not independently exposed by CLI."
+  },
+  "paired_contrasts": {
+    "gpt-6-luna: patient minus clinical": {
+      "patients": 199,
+      "change_pp": -1.01,
+      "ci95_pp": [
+        -5.03,
+        2.76
+      ]
+    },
+    "gpt-6-luna: rewrite minus patient": {
+      "patients": 199,
+      "change_pp": 0.75,
+      "ci95_pp": [
+        -1.76,
+        3.02
+      ]
+    },
+    "gpt-6-luna: normalized minus patient": {
+      "patients": 199,
+      "change_pp": 0.25,
+      "ci95_pp": [
+        -2.76,
+        3.27
+      ]
+    },
+    "gpt-6-luna: normalized minus rewrite": {
+      "patients": 199,
+      "change_pp": -0.5,
+      "ci95_pp": [
+        -3.52,
+        2.51
+      ]
+    },
+    "gpt-6.1-sol: patient minus clinical": {
+      "patients": 199,
+      "change_pp": -0.25,
+      "ci95_pp": [
+        -1.51,
+        1.26
+      ]
+    },
+    "gpt-6.1-sol: rewrite minus patient": {
+      "patients": 199,
+      "change_pp": 0.75,
+      "ci95_pp": [
+        -1.01,
+        2.26
+      ]
+    },
+    "gpt-6.1-sol: normalized minus patient": {
+      "patients": 199,
+      "change_pp": 0.25,
+      "ci95_pp": [
+        -0.75,
+        1.26
+      ]
+    },
+    "gpt-6.1-sol: normalized minus rewrite": {
+      "patients": 199,
+      "change_pp": -0.5,
+      "ci95_pp": [
+        -2.01,
+        1.01
+      ]
+    }
+  },
+  "consistency": {
+    "gpt-6-luna": {
+      "patients": 199,
+      "same_valid_top1": 177
+    },
+    "gpt-6.1-sol": {
+      "patients": 199,
+      "same_valid_top1": 194
+    }
+  },
+  "usage": {
+    "unique_calls": 2786,
+    "malformed_json": 0,
+    "connection_fallback_calls": 422,
+    "input_tokens": 22456312,
+    "output_tokens": 137976,
+    "aggregate_call_seconds": 18330.6,
+    "wall_span_seconds": 2457.5
+  },
+  "error_patterns": {
+    "gpt-6-luna": {
+      "invalid_ranked_list": 4,
+      "reference_in_top3": 213,
+      "reference_outside_top3": 148
+    },
+    "gpt-6.1-sol": {
+      "invalid_ranked_list": 0,
+      "reference_in_top3": 164,
+      "reference_outside_top3": 87
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "be9fc14993aeb3d522262a8401486b4efee0402182e4006f6a5e24dbeaf75a96",
+  "prompt": "Rewrite for clarity in ordinary prose, without a structured medical schema. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 58-year-old man. I have asthma (a long-term lung condition that causes wheezing and breathing trouble), or I have had to use a bronchodilator (a type of medicine that opens up the airways, often taken through an inhaler) in the past. I vomited after coughing. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N', and I am not sure what that code means. My vaccinations are up to date. I have been in contact with someone who has had pertussis (whooping cough, a contagious infection that causes severe coughing). I am significantly overweight compared to other people my height.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906074.283241,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2022,\"stop_reason\":\"end_turn\",\"session_id\":\"d402c57b-b4fa-415d-afff-18c44152e3a7\",\"total_cost_usd\":0.005602,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":877,\"cache_read_input_tokens\":0,\"output_tokens\":209,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":877,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":209,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":877,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":877},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":209,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":877,\"webSearchRequests\":0,\"costUSD\":0.005602,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"I am a 58-year-old man. I have asthma, a long-term lung condition that causes wheezing and trouble breathing, or at least I have needed a bronchodilator (a medicine, often taken through an inhaler, that opens the airways) in the past. I vomited after coughing. When I was asked whether I had traveled outside the country in the last 4 weeks, the recorded answer was the letter 'N', and I am not sure what that means. My vaccinations are up to date. I have been in contact with someone who has had pertussis (whooping cough, a contagious infection that causes severe coughing). I am significantly overweight for my height.\\\"}\",\"ttft_ms\":2031,\"type\":\"result\",\"duration_ms\":2047,\"uuid\":\"89c328cb-90d0-4251-9c5a-bcd024d53955\",\"ttft_stream_ms\":743,\"time_to_request_ms\":26,\"first_content_frame_ms\":743,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "I am a 58-year-old man. I have asthma, a long-term lung condition that causes wheezing and trouble breathing, or at least I have needed a bronchodilator (a medicine, often taken through an inhaler, that opens the airways) in the past. I vomited after coughing. When I was asked whether I had traveled outside the country in the last 4 weeks, the recorded answer was the letter 'N', and I am not sure what that means. My vaccinations are up to date. I have been in contact with someone who has had pertussis (whooping cough, a contagious infection that causes severe coughing). I am significantly overweight for my height."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 877,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 209,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 877,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 209,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 877,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 877
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.005602,
+  "seconds": 3.326137416996062
+}

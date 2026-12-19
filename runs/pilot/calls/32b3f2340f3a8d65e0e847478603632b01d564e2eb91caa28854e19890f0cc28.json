@@ -1,0 +1,83 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "32b3f2340f3a8d65e0e847478603632b01d564e2eb91caa28854e19890f0cc28",
+  "prompt": "Independently check factual equivalence of each description against the fact record. Check every supplied finding, number, demographic, and categorical value. Unlisted findings are UNKNOWN. Added absent findings, interpreted unlabelled numbers, inferred timing or severity, and omitted facts are errors. Return JSON with clinical, patient1, patient2; each maps to {\"equivalent\": boolean, \"issues\": [strings]}. Do not propose a diagnosis. Fact record: {\"case_id\": \"validation:53777\", \"age\": 53, \"sex\": \"M\", \"facts\": [{\"id\": \"E_1\", \"question\": \"Are you currently being treated or have you recently been treated with an oral antibiotic for an ear infection?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_114\", \"question\": \"Are you more irritable or has your mood been very unstable recently?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"ear(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"1\"]}]}\nDescriptions: {\"clinical\": \"53-year-old male. Currently or recently treated with an oral antibiotic for an ear infection: present. Increased irritability or markedly unstable mood recently: present. Nasal congestion or clear rhinorrhea: present. Cough: present. Travel out of the country in the last 4 weeks: N. Pain related to the reason for consultation: present. Pain character: sensitive. Pain location: left ear. Pain intensity (raw value for 'How intense is the pain?'): 8. Pain radiation: nowhere. Precision of pain localization (raw value for 'How precisely is the pain located?'): 8. Speed of pain onset (raw value for 'How fast did the pain appear?'): 1.\", \"patient1\": \"I am a 53-year-old man. I am being treated, or recently was treated, with an antibiotic taken by mouth for an ear infection. I have been more irritable, or my mood has been very unstable lately. I have a stuffy nose or a clear runny nose. I have a cough. When asked if I traveled out of the country in the last 4 weeks, the answer was N. I have pain related to the reason I am seeking care. The pain is sensitive, and it is in my left ear. When asked how intense the pain is, the answer was 8. It does not spread anywhere else. When asked how precisely the pain is located, the answer was 8. When asked how fast the pain appeared, the answer was 1.\", \"patient2\": \"This is a man aged 53. He has had, or is having, an oral antibiotic for an ear infection. Lately he is more irritable, or his mood is very unstable. He has nasal congestion or a clear runny nose, and he has a cough. His answer about traveling abroad in the past 4 weeks is N. He reports pain connected to why he is consulting. He describes it as sensitive and located in the left ear. For pain intensity his answer is 8, and the pain does not radiate anywhere. For how precisely it is located his answer is 8, and for how fast it appeared his answer is 1.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793881542.0355608,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3371,\"stop_reason\":\"end_turn\",\"session_id\":\"854dabc2-a2f5-4115-aba0-b6583768722c\",\"total_cost_usd\":0.019483999999999998,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1982,\"cache_read_input_tokens\":0,\"output_tokens\":181,\"output_tokens_details\":{\"thinking_tokens\":115},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1982,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":181,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1982,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1982},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":181,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1982,\"webSearchRequests\":0,\"costUSD\":0.019483999999999998,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":115,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\": {\\\"equivalent\\\": true, \\\"issues\\\": []}, \\\"patient1\\\": {\\\"equivalent\\\": true, \\\"issues\\\": []}, \\\"patient2\\\": {\\\"equivalent\\\": true, \\\"issues\\\": []}}\",\"ttft_ms\":3173,\"type\":\"result\",\"duration_ms\":3433,\"uuid\":\"84891650-20ee-4ba7-9ded-3d8bdbc1cf93\",\"ttft_stream_ms\":1969,\"time_to_request_ms\":62,\"first_content_frame_ms\":1969,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": {
+      "equivalent": true,
+      "issues": []
+    },
+    "patient1": {
+      "equivalent": true,
+      "issues": []
+    },
+    "patient2": {
+      "equivalent": true,
+      "issues": []
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1982,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 181,
+    "output_tokens_details": {
+      "thinking_tokens": 115
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1982,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 181,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1982,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1982
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.019483999999999998,
+  "seconds": 4.8168586249958025
+}

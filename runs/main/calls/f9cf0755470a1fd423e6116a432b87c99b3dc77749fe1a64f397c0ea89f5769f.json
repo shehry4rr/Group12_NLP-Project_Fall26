@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "f9cf0755470a1fd423e6116a432b87c99b3dc77749fe1a64f397c0ea89f5769f",
+  "prompt": "Rewrite for clarity in ordinary prose, without a structured medical schema. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 45-year-old woman. In the last 2 weeks I have had a cold. I have asthma, or I have at some point in the past had to use a bronchodilator (a rescue inhaler that opens up the airways). I have been diagnosed with gastroesophageal reflux (stomach contents or acid coming back up into the food pipe). I have noticed a high pitched sound when I breathe in. I am around other people's cigarette smoke every day, and I smoke cigarettes myself. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906058.3132448,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2079,\"stop_reason\":\"end_turn\",\"session_id\":\"8e58d40d-b67e-4895-8b4b-9ec730a5e341\",\"total_cost_usd\":0.005588,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":866,\"cache_read_input_tokens\":0,\"output_tokens\":212,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":866,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":212,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":866,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":866},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":212,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":866,\"webSearchRequests\":0,\"costUSD\":0.005588,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"I am a 45-year-old woman. I have had a cold for the last 2 weeks. I either have asthma or have at some point in the past needed to use a bronchodilator, which is a rescue inhaler that opens up the airways. I have been diagnosed with gastroesophageal reflux, meaning stomach contents or acid come back up into the food pipe. I have noticed a high-pitched sound when I breathe in. I smoke cigarettes myself, and I am also around other people's cigarette smoke every day. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'.\\\"}\",\"ttft_ms\":2087,\"type\":\"result\",\"duration_ms\":2104,\"uuid\":\"1664f2c4-043a-477d-b3ea-5b2dfd378511\",\"ttft_stream_ms\":713,\"time_to_request_ms\":25,\"first_content_frame_ms\":713,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "I am a 45-year-old woman. I have had a cold for the last 2 weeks. I either have asthma or have at some point in the past needed to use a bronchodilator, which is a rescue inhaler that opens up the airways. I have been diagnosed with gastroesophageal reflux, meaning stomach contents or acid come back up into the food pipe. I have noticed a high-pitched sound when I breathe in. I smoke cigarettes myself, and I am also around other people's cigarette smoke every day. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 866,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 212,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 866,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 212,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 866,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 866
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.005588,
+  "seconds": 3.3910394170088693
+}

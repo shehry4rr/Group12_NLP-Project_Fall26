@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "58122b996ea0ed9c8eb1cf05cd5779e1bd9c9a17c4aca0c00c7daaa4687ae6de",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 58-year-old woman. Either I feel like I am dying right now, or I was afraid that I was about to die. I have asthma, or I have had to use a bronchodilator (a medicine, often taken by inhaler, that opens the airways) in the past. I feel sick to my stomach or like I might vomit. My heart feels like it is racing, beating unevenly (missing a beat), or pounding (palpitations). Recently I have had numbness, loss of feeling or tingling in both of my arms and legs and around my mouth. I feel detached from my own body or from what is around me. I have had a head injury before. I have been sweating a lot more than usual. I feel lightheaded and dizzy, or like I am about to faint. I have been diagnosed with depression (a long-lasting low mood condition). I have had a migraine (a severe type of headache), or someone in my family is known to have migraines. I have pain related to why I am seeking care, and it feels like a cramp. It is in my lower chest, the left side of my chest, the lower right belly near the front of the hip bone, the upper left belly just under the ribs, and the pubic area at the front of my lower belly. When asked how intense the pain is, the answer recorded was 4. When asked if the pain spreads to another place, the answer was nowhere. When asked how precisely the pain is located, the answer was 10. When asked how fast the pain appeared, the answer was 10. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was the code 'N', and its meaning was not explained.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906163.863868,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4800,\"stop_reason\":\"end_turn\",\"session_id\":\"cebb6b46-343d-43fe-ba9e-13b2873aaeb5\",\"total_cost_usd\":0.010886,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1193,\"cache_read_input_tokens\":0,\"output_tokens\":611,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1193,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":611,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1193,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1193},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":611,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1193,\"webSearchRequests\":0,\"costUSD\":0.010886,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"DEMOGRAPHICS: 58-year-old female.\\\\n\\\\nPRESENT FINDINGS:\\\\n- Sense of impending death: present (either feels like dying now, or was afraid of being about to die; timing ambiguous).\\\\n- Nausea: present (feels sick to stomach or like might vomit).\\\\n- Palpitations: present (heart feels racing, beating unevenly/missing a beat, or pounding).\\\\n- Sensory symptoms: present (recent numbness, loss of feeling or tingling in both arms and legs and around the mouth).\\\\n- Depersonalization/derealization: present (feels detached from own body or surroundings).\\\\n- Diaphoresis: present (sweating a lot more than usual).\\\\n- Lightheadedness/dizziness: present (lightheaded and dizzy, or like about to faint).\\\\n- Pain: present, related to reason for seeking care.\\\\n  - Character: cramp.\\\\n  - Locations: lower chest, left side of chest, lower right abdomen near front of hip bone (right iliac region), upper left abdomen just under ribs (left hypochondrium), pubic area at front of lower abdomen (suprapubic).\\\\n  - Intensity: 4.\\\\n  - Radiation: nowhere.\\\\n  - Precision of location: 10.\\\\n  - Speed of onset: 10.\\\\n\\\\nPAST HISTORY (present):\\\\n- Asthma, or past need for a bronchodilator (ambiguous which).\\\\n- Prior head injury.\\\\n- Depression diagnosis.\\\\n- Migraine, or family member with migraines (ambiguous which).\\\\n\\\\nUNKNOWN/UNCLEAR:\\\\n- Travel outside the country in the last 4 weeks: recorded answer was code 'N'; meaning not explained, so status is unknown.\\\\n- All findings not mentioned are unknown.\\\"}\",\"ttft_ms\":4903,\"type\":\"result\",\"duration_ms\":4923,\"uuid\":\"d62898e7-abed-49b5-8eab-d94959c42d66\",\"ttft_stream_ms\":864,\"time_to_request_ms\":121,\"first_content_frame_ms\":865,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "DEMOGRAPHICS: 58-year-old female.\n\nPRESENT FINDINGS:\n- Sense of impending death: present (either feels like dying now, or was afraid of being about to die; timing ambiguous).\n- Nausea: present (feels sick to stomach or like might vomit).\n- Palpitations: present (heart feels racing, beating unevenly/missing a beat, or pounding).\n- Sensory symptoms: present (recent numbness, loss of feeling or tingling in both arms and legs and around the mouth).\n- Depersonalization/derealization: present (feels detached from own body or surroundings).\n- Diaphoresis: present (sweating a lot more than usual).\n- Lightheadedness/dizziness: present (lightheaded and dizzy, or like about to faint).\n- Pain: present, related to reason for seeking care.\n  - Character: cramp.\n  - Locations: lower chest, left side of chest, lower right abdomen near front of hip bone (right iliac region), upper left abdomen just under ribs (left hypochondrium), pubic area at front of lower abdomen (suprapubic).\n  - Intensity: 4.\n  - Radiation: nowhere.\n  - Precision of location: 10.\n  - Speed of onset: 10.\n\nPAST HISTORY (present):\n- Asthma, or past need for a bronchodilator (ambiguous which).\n- Prior head injury.\n- Depression diagnosis.\n- Migraine, or family member with migraines (ambiguous which).\n\nUNKNOWN/UNCLEAR:\n- Travel outside the country in the last 4 weeks: recorded answer was code 'N'; meaning not explained, so status is unknown.\n- All findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1193,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 611,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1193,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 611,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1193,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1193
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.010886,
+  "seconds": 6.220382917003008
+}

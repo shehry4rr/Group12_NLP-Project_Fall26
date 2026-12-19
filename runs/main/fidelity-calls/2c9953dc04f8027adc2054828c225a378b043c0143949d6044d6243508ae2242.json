@@ -1,0 +1,194 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "2c9953dc04f8027adc2054828c225a378b043c0143949d6044d6243508ae2242",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:13226\", \"age\": 31, \"sex\": \"M\", \"facts\": [{\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_173\", \"question\": \"Do you have a burning sensation that starts in your stomach then goes up into your throat, and can be associated with a bitter taste in your mouth?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_210\", \"question\": \"Have you recently thrown up blood or something resembling coffee beans?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_215\", \"question\": \"Do you have symptoms that get worse after eating?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"haunting\", \"sensitive\", \"a knife stroke\", \"burning\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"lower chest\", \"hypochondrium(L)\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"upper chest\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_98\", \"question\": \"Do you have a hiatal hernia?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 31-year-old man. I have asthma, or at some point I have needed a bronchodilator, which is a rescue inhaler that opens the airways. I get a burning feeling that starts in my stomach and rises into my throat, and it can come with a bitter taste in my mouth. I also have a cough. I have not traveled out of the country in the last 4 weeks (the recorded answer was 'N'). I recently threw up blood or material that looked like coffee beans. My symptoms get worse after I eat.\\n\\nI have pain related to the reason I am seeking care. I describe it as haunting, sensitive, like a knife stroke, and burning. I feel it in my lower chest, the upper left part of my belly just under the ribs, and the upper middle part of my belly. The pain spreads to my upper chest. I rated the pain's intensity as 8. The answer recorded for how precisely the pain is located was 4, and the answer recorded for how fast the pain appeared was 6.\\n\\nI am significantly overweight compared with other people my height. I drink alcohol excessively, or I have an addiction to alcohol. I smoke cigarettes. I have a hiatal hernia, which means part of the stomach pushes up through the diaphragm, the muscle between the chest and belly.\", \"normalized1\": \"Demographics: 31-year-old male.\\n\\nPRESENT findings:\\n- Asthma (or history of having needed a bronchodilator/rescue inhaler).\\n- Heartburn-type burning sensation starting in the stomach and rising to the throat; may be accompanied by a bitter taste in the mouth.\\n- Cough.\\n- Recent hematemesis: vomited blood or material resembling coffee beans.\\n- Symptoms worsen after eating.\\n- Pain related to the reason for seeking care. Character: haunting, sensitive, knife stroke, burning. Locations: lower chest, upper left abdomen just under the ribs (left hypochondrium), upper middle abdomen (epigastrium). Intensity: 8. Radiation: spreads to the upper chest. Precision of location: 4. Speed of onset: 6.\\n- Significantly overweight compared with others of the same height.\\n- Excessive alcohol use or alcohol addiction.\\n- Cigarette smoking.\\n- Hiatal hernia.\\n\\nABSENT findings:\\n- Travel outside the country in the last 4 weeks: answer recorded as 'N' (no).\\n\\nUNKNOWN: All findings not mentioned above are unknown/not reported.\", \"normalized2\": \"Demographics: Male, 31 years old.\\n\\nFindings present:\\n- Asthma, or past use of a bronchodilator (uncertain which; either is reported).\\n- Burning sensation starting in the stomach and traveling up to the throat; may be accompanied by a bitter taste in the mouth.\\n- Cough.\\n- Vomited blood or material resembling coffee beans (recent).\\n- Symptoms worse after eating.\\n- Pain related to the reason for consultation:\\n  - Character: haunting, sensitive, like a knife stroke, burning.\\n  - Location: lower part of chest, left side under the ribs at the top of the belly, upper middle of the belly.\\n  - Intensity: 8 (answer to 'How intense is the pain?').\\n  - Radiation: moves out to the upper chest.\\n  - Precision of location: 4 (answer to 'How precisely is the pain located?').\\n  - Speed of onset: 6 (answer to 'How fast did the pain appear?').\\n- Weighs a lot more than most people of the same height (overweight).\\n- Drinks too much alcohol, or is addicted to alcohol (uncertain which).\\n- Smokes cigarettes.\\n- Hiatal hernia (part of the stomach bulges up through the opening in the diaphragm).\\n\\nFindings absent:\\n- Travel out of the country in the last 4 weeks (answer recorded as 'N').\\n\\nUnknown: All other findings not mentioned remain unknown.\", \"rewrite2\": \"I am a 31-year-old man. I may have asthma, or I may have needed a bronchodilator (a medicine that opens the breathing tubes) in the past. I feel a burning that starts in my stomach and travels up to my throat, and it may come with a bitter taste in my mouth. I am also coughing. I have not traveled out of the country in the last 4 weeks. Lately I have vomited blood or something that looks like coffee beans. Things feel worse after I eat. I have pain related to the reason I am seeking care. I describe it as haunting, sensitive, like a knife stroke, and burning. It is in the lower part of my chest, on the left side under the ribs at the top of my belly, and in the upper middle of my belly. The pain moves out to my upper chest. I rated its intensity as 8, how precisely it is located as 4, and how fast it appeared as 6. I weigh a lot more than most people my height. I drink too much alcohol, or I may be addicted to alcohol. I smoke cigarettes. I have a hiatal hernia, where part of the stomach bulges up through the opening in the diaphragm, the muscle that separates the chest from the belly.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909497.2002938,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":22560,\"stop_reason\":\"end_turn\",\"session_id\":\"5c46c062-9541-4d0d-b286-214c692f9a75\",\"total_cost_usd\":0.072888,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3395,\"cache_read_input_tokens\":0,\"output_tokens\":2286,\"output_tokens_details\":{\"thinking_tokens\":1376},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3395,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2286,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3395,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3395},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":2286,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3395,\"webSearchRequests\":0,\"costUSD\":0.072888,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1376,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_124\\\",\\\"E_173\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_210\\\",\\\"E_215\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_70\\\",\\\"E_78\\\",\\\"E_79\\\",\\\"E_98\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_124: the gloss 'a rescue inhaler that opens the airways' narrows 'bronchodilator', since not all bronchodilators are rescue inhalers. This is a minor gloss and the core OR statement is preserved.\\\",\\\"E_204: the text reads code 'N' as 'have not traveled'. That interpretation is not documented, but the raw recorded code 'N' is kept, so this is flagged only.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_124\\\",\\\"E_173\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_210\\\",\\\"E_215\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_70\\\",\\\"E_78\\\",\\\"E_79\\\",\\\"E_98\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_124: the text equates 'bronchodilator' with 'rescue inhaler', which is a minor narrowing gloss.\\\",\\\"E_173: the 'Heartburn-type' label is an interpretive addition. The described content is preserved.\\\",\\\"E_204: 'N' is glossed as '(no)' and the finding is placed under ABSENT. This interpretation is not documented, but the raw code is retained.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_124\\\",\\\"E_173\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_210\\\",\\\"E_215\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_70\\\",\\\"E_78\\\",\\\"E_79\\\",\\\"E_98\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the finding is placed under 'Findings absent' on the basis of the undocumented code 'N'. The raw code is retained.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_173\\\",\\\"E_201\\\",\\\"E_210\\\",\\\"E_215\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_70\\\",\\\"E_78\\\",\\\"E_79\\\",\\\"E_98\\\"],\\\"changed_ids\\\":[\\\"E_124\\\",\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_124: 'I may have asthma, or I may have needed' adds hedging uncertainty. The source reports the asthma-or-bronchodilator disjunction as present.\\\",\\\"E_204: the text asserts 'I have not traveled' and drops the raw recorded code 'N', which is an undocumented interpretation of the code.\\\"]}}}\",\"ttft_ms\":16031,\"type\":\"result\",\"duration_ms\":22592,\"uuid\":\"16728be2-e0cb-4ada-aa01-097fd4bc0edf\",\"ttft_stream_ms\":2900,\"time_to_request_ms\":29,\"first_content_frame_ms\":2900,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_124",
+          "E_173",
+          "E_201",
+          "E_204",
+          "E_210",
+          "E_215",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_70",
+          "E_78",
+          "E_79",
+          "E_98"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_124: the gloss 'a rescue inhaler that opens the airways' narrows 'bronchodilator', since not all bronchodilators are rescue inhalers. This is a minor gloss and the core OR statement is preserved.",
+          "E_204: the text reads code 'N' as 'have not traveled'. That interpretation is not documented, but the raw recorded code 'N' is kept, so this is flagged only."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_124",
+          "E_173",
+          "E_201",
+          "E_204",
+          "E_210",
+          "E_215",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_70",
+          "E_78",
+          "E_79",
+          "E_98"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_124: the text equates 'bronchodilator' with 'rescue inhaler', which is a minor narrowing gloss.",
+          "E_173: the 'Heartburn-type' label is an interpretive addition. The described content is preserved.",
+          "E_204: 'N' is glossed as '(no)' and the finding is placed under ABSENT. This interpretation is not documented, but the raw code is retained."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_124",
+          "E_173",
+          "E_201",
+          "E_204",
+          "E_210",
+          "E_215",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_70",
+          "E_78",
+          "E_79",
+          "E_98"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the finding is placed under 'Findings absent' on the basis of the undocumented code 'N'. The raw code is retained."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_173",
+          "E_201",
+          "E_210",
+          "E_215",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_70",
+          "E_78",
+          "E_79",
+          "E_98"
+        ],
+        "changed_ids": [
+          "E_124",
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_124: 'I may have asthma, or I may have needed' adds hedging uncertainty. The source reports the asthma-or-bronchodilator disjunction as present.",
+          "E_204: the text asserts 'I have not traveled' and drops the raw recorded code 'N', which is an undocumented interpretation of the code."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3395,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2286,
+    "output_tokens_details": {
+      "thinking_tokens": 1376
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3395,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2286,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3395,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3395
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.072888,
+  "seconds": 24.272085584001616
+}

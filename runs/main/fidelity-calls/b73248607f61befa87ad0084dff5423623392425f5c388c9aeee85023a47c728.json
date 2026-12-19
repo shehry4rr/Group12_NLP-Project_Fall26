@@ -1,0 +1,171 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "b73248607f61befa87ad0084dff5423623392425f5c388c9aeee85023a47c728",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:51315\", \"age\": 99, \"sex\": \"M\", \"facts\": [{\"id\": \"E_123\", \"question\": \"Do you have a chronic obstructive pulmonary disease (COPD)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_125\", \"question\": \"Have you ever been diagnosed with gastroesophageal reflux?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_198\", \"question\": \"Do you work in agriculture?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_199\", \"question\": \"Do you work in construction?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_200\", \"question\": \"Do you work in the mining sector?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_214\", \"question\": \"Have you noticed a wheezing sound when you exhale?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_72\", \"question\": \"Have you had one or several flare ups of chronic obstructive pulmonary disease (COPD) in the past year?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_77\", \"question\": \"Do you have a cough that produces colored or more abundant sputum than usual?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"normalized1\": \"Demographics: 99-year-old male.\\n\\nPresent findings:\\n- Chronic obstructive pulmonary disease (COPD): present; one or several COPD exacerbations (flare-ups) in the past year.\\n- Gastroesophageal reflux: present (diagnosed).\\n- Cough: present; productive of colored sputum or more sputum than usual.\\n- Wheezing on expiration: present.\\n- Dyspnea (shortness of breath/difficulty breathing): present, significant.\\n- Cigarette smoking: present (current smoker).\\n- Occupational exposure: works in agriculture, construction, and mining sectors.\\n\\nAbsent findings:\\n- Travel outside the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown: All findings not mentioned are unknown.\", \"rewrite2\": \"I am a 99-year-old man with COPD (chronic obstructive pulmonary disease, a long-term lung disease). At some point I was also diagnosed with acid reflux (gastroesophageal reflux, where stomach acid comes back up). I have worked in agriculture, construction, and mining. I have a cough that brings up phlegm that is colored or more plentiful than usual, and I hear a wheeze when I breathe out. I am significantly short of breath or have trouble breathing. Over the last year I have had one or several COPD flare-ups. I smoke cigarettes. When asked whether I had traveled out of the country in the last 4 weeks, my recorded answer was no.\", \"normalized2\": \"Demographics: Male, 99 years old.\\n\\nFindings present:\\n- COPD (chronic obstructive pulmonary disease, a long-term lung disease): present.\\n- Acid reflux (gastroesophageal reflux): present; diagnosed at some point (timing not specified).\\n- Occupational exposure: works in agriculture, construction, and mining: present.\\n- Cough producing phlegm that is colored or more plentiful than usual: present.\\n- Wheeze on exhalation: present.\\n- Shortness of breath or trouble breathing, significant: present.\\n- COPD exacerbations (flare-ups): one or several over the last year: present.\\n- Cigarette smoking: present (current smoker).\\n\\nFindings absent:\\n- Travel out of the country in the last 4 weeks: absent (answer recorded as 'N').\\n\\nUnknown: All other findings not mentioned are unknown.\", \"rewrite1\": \"I am a 99-year-old man with chronic obstructive pulmonary disease (COPD), a long-term lung condition. I have also been diagnosed with gastroesophageal reflux, where stomach contents flow back up toward the throat. I work in agriculture, construction, and the mining sector. I smoke cigarettes. I have a cough that brings up colored sputum (phlegm) or more sputum than usual. I hear a wheezing sound when I breathe out, and I have significant shortness of breath or difficulty breathing. In the past year, I have had one or several flare-ups of my COPD. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909637.571816,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":13168,\"stop_reason\":\"end_turn\",\"session_id\":\"e7db2a99-6978-4067-8365-86c2ea3d5066\",\"total_cost_usd\":0.049136,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2456,\"cache_read_input_tokens\":0,\"output_tokens\":1474,\"output_tokens_details\":{\"thinking_tokens\":773},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2456,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1474,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2456,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2456},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1474,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2456,\"webSearchRequests\":0,\"costUSD\":0.049136,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":773,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_123\\\", \\\"E_125\\\", \\\"E_198\\\", \\\"E_199\\\", \\\"E_200\\\", \\\"E_201\\\", \\\"E_214\\\", \\\"E_66\\\", \\\"E_72\\\", \\\"E_77\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the source value is the undocumented code ['N']. The text interprets it as 'absent' (travel denied). That meaning is not documented, although the raw 'N' is also quoted.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_123\\\", \\\"E_125\\\", \\\"E_201\\\", \\\"E_214\\\", \\\"E_66\\\", \\\"E_72\\\", \\\"E_77\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_198\\\", \\\"E_199\\\", \\\"E_200\\\", \\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_198/E_199/E_200: the source asks about current work ('Do you work in...'). The text says 'I have worked in', which shifts the timing toward past or ever-worked.\\\", \\\"E_204: the undocumented code ['N'] is rendered as 'my recorded answer was no', which infers a meaning for the code.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_123\\\", \\\"E_125\\\", \\\"E_198\\\", \\\"E_199\\\", \\\"E_200\\\", \\\"E_201\\\", \\\"E_214\\\", \\\"E_66\\\", \\\"E_72\\\", \\\"E_77\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented code ['N'] is interpreted as 'absent' (travel denied). That meaning is not documented, although the raw 'N' is also quoted.\\\"]}, \\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_123\\\", \\\"E_125\\\", \\\"E_198\\\", \\\"E_199\\\", \\\"E_200\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_214\\\", \\\"E_66\\\", \\\"E_72\\\", \\\"E_77\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}}}\",\"ttft_ms\":8520,\"type\":\"result\",\"duration_ms\":13265,\"uuid\":\"57304135-15da-4786-b9fe-6316f2ebb547\",\"ttft_stream_ms\":1741,\"time_to_request_ms\":97,\"first_content_frame_ms\":1741,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_123",
+          "E_125",
+          "E_198",
+          "E_199",
+          "E_200",
+          "E_201",
+          "E_214",
+          "E_66",
+          "E_72",
+          "E_77",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the source value is the undocumented code ['N']. The text interprets it as 'absent' (travel denied). That meaning is not documented, although the raw 'N' is also quoted."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_123",
+          "E_125",
+          "E_201",
+          "E_214",
+          "E_66",
+          "E_72",
+          "E_77",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_198",
+          "E_199",
+          "E_200",
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_198/E_199/E_200: the source asks about current work ('Do you work in...'). The text says 'I have worked in', which shifts the timing toward past or ever-worked.",
+          "E_204: the undocumented code ['N'] is rendered as 'my recorded answer was no', which infers a meaning for the code."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_123",
+          "E_125",
+          "E_198",
+          "E_199",
+          "E_200",
+          "E_201",
+          "E_214",
+          "E_66",
+          "E_72",
+          "E_77",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code ['N'] is interpreted as 'absent' (travel denied). That meaning is not documented, although the raw 'N' is also quoted."
+        ]
+      },
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_123",
+          "E_125",
+          "E_198",
+          "E_199",
+          "E_200",
+          "E_201",
+          "E_204",
+          "E_214",
+          "E_66",
+          "E_72",
+          "E_77",
+          "E_79"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2456,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1474,
+    "output_tokens_details": {
+      "thinking_tokens": 773
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2456,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1474,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2456,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2456
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.049136,
+  "seconds": 14.500135041002068
+}

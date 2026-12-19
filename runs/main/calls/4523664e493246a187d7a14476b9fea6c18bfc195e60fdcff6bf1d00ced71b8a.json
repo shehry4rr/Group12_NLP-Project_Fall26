@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "4523664e493246a187d7a14476b9fea6c18bfc195e60fdcff6bf1d00ced71b8a",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: Female, age 33. My nose is blocked or has a clear runny discharge. Within the last 2 weeks I was in contact with a person who has similar symptoms. I have been bringing up blood when I cough. I go to or work at a daycare. I have pain connected to why I am seeking medical help. The pain feels sensitive and burning, and it is in my right tonsil (the lump of tissue at the right side of the back of the throat), my left tonsil, my pharynx (the throat), and the area under my jaw. For the question 'How intense is the pain?', my recorded answer is 7. For 'Does the pain radiate to another location?', my recorded answer is nowhere. For 'How precisely is the pain located?', my recorded answer is 4. For 'How fast did the pain appear?', my recorded answer is 3. For 'Have you traveled out of the country in the last 4 weeks?', the recorded response is the literal value 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906142.678296,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3142,\"stop_reason\":\"end_turn\",\"session_id\":\"b498f461-1af0-4411-8bd1-ce991bd36cf5\",\"total_cost_usd\":0.007886,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":993,\"cache_read_input_tokens\":0,\"output_tokens\":391,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":993,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":391,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":993,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":993},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":391,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":993,\"webSearchRequests\":0,\"costUSD\":0.007886,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, age 33.\\\\n\\\\nPresent findings:\\\\n- Nasal symptoms: nose blocked or clear runny discharge (present).\\\\n- Sick contact: contact within the last 2 weeks with a person who has similar symptoms (present).\\\\n- Hemoptysis: bringing up blood when coughing (present).\\\\n- Daycare exposure: goes to or works at a daycare (present).\\\\n- Pain: present, connected to the reason for seeking medical care.\\\\n  - Character: sensitive and burning.\\\\n  - Locations: right tonsil, left tonsil, pharynx (throat), area under the jaw.\\\\n  - Intensity: 7 (answer to 'How intense is the pain?').\\\\n  - Radiation: nowhere (does not radiate to another location).\\\\n  - Precision of location: 4 (answer to 'How precisely is the pain located?').\\\\n  - Speed of onset: 3 (answer to 'How fast did the pain appear?').\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: recorded response 'N' (absent).\\\\n\\\\nUnknown: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3206,\"type\":\"result\",\"duration_ms\":3239,\"uuid\":\"70440f88-82c0-47c7-929b-261727361380\",\"ttft_stream_ms\":946,\"time_to_request_ms\":92,\"first_content_frame_ms\":947,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, age 33.\n\nPresent findings:\n- Nasal symptoms: nose blocked or clear runny discharge (present).\n- Sick contact: contact within the last 2 weeks with a person who has similar symptoms (present).\n- Hemoptysis: bringing up blood when coughing (present).\n- Daycare exposure: goes to or works at a daycare (present).\n- Pain: present, connected to the reason for seeking medical care.\n  - Character: sensitive and burning.\n  - Locations: right tonsil, left tonsil, pharynx (throat), area under the jaw.\n  - Intensity: 7 (answer to 'How intense is the pain?').\n  - Radiation: nowhere (does not radiate to another location).\n  - Precision of location: 4 (answer to 'How precisely is the pain located?').\n  - Speed of onset: 3 (answer to 'How fast did the pain appear?').\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: recorded response 'N' (absent).\n\nUnknown: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 993,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 391,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 993,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 391,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 993,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 993
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007886,
+  "seconds": 4.523683542007348
+}

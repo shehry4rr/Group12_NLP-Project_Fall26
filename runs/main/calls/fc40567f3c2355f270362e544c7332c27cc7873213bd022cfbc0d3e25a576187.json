@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "fc40567f3c2355f270362e544c7332c27cc7873213bd022cfbc0d3e25a576187",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 51-year-old man. My eyes make too many tears. I have a stuffy nose or a clear runny nose. When asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was 'N'. A member of my family has been diagnosed with cluster headaches (a type of headache disorder). I have pain related to the reason I am seeking care. I describe the pain as haunting, like a knife stroke, tugging, and sharp. I feel it in my left cheek, my right temple (side of the forehead near the eye), and my left temple. When asked 'How intense is the pain?', my answer was 9. When asked whether the pain spreads to another place, the answer was nowhere. When asked 'How precisely is the pain located?', my answer was 6. When asked 'How fast did the pain appear?', my answer was 10. I drink alcohol excessively or I have an addiction to alcohol.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906437.051584,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3056,\"stop_reason\":\"end_turn\",\"session_id\":\"3c5fa52b-6370-492a-9d90-5ffdb84cc2d6\",\"total_cost_usd\":0.0078000000000000005,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":989,\"cache_read_input_tokens\":0,\"output_tokens\":384,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":989,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":384,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":989,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":989},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":384,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":989,\"webSearchRequests\":0,\"costUSD\":0.0078000000000000005,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 51-year-old man.\\\\n\\\\nPresent findings:\\\\n- Excessive tearing (lacrimation) in the eyes: present.\\\\n- Nasal symptoms: stuffy nose or clear runny nose: present.\\\\n- Family history: a family member diagnosed with cluster headaches: present.\\\\n- Pain related to the reason for seeking care: present.\\\\n  - Character: haunting, knife-stroke-like, tugging, sharp.\\\\n  - Location: left cheek, right temple, left temple.\\\\n  - Intensity: 9 (in response to 'How intense is the pain?').\\\\n  - Radiation: does not spread to another place (answer: nowhere).\\\\n  - Precision of location: 6 (in response to 'How precisely is the pain located?').\\\\n  - Speed of onset: 10 (in response to 'How fast did the pain appear?').\\\\n- Alcohol: drinks excessively or has an addiction to alcohol: present.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nUnknown: All other findings not mentioned are unknown.\\\"}\",\"ttft_ms\":3064,\"type\":\"result\",\"duration_ms\":3098,\"uuid\":\"bc290481-db3b-479e-9507-59e5a5a5c2c4\",\"ttft_stream_ms\":756,\"time_to_request_ms\":44,\"first_content_frame_ms\":757,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 51-year-old man.\n\nPresent findings:\n- Excessive tearing (lacrimation) in the eyes: present.\n- Nasal symptoms: stuffy nose or clear runny nose: present.\n- Family history: a family member diagnosed with cluster headaches: present.\n- Pain related to the reason for seeking care: present.\n  - Character: haunting, knife-stroke-like, tugging, sharp.\n  - Location: left cheek, right temple, left temple.\n  - Intensity: 9 (in response to 'How intense is the pain?').\n  - Radiation: does not spread to another place (answer: nowhere).\n  - Precision of location: 6 (in response to 'How precisely is the pain located?').\n  - Speed of onset: 10 (in response to 'How fast did the pain appear?').\n- Alcohol: drinks excessively or has an addiction to alcohol: present.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\n\nUnknown: All other findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 989,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 384,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 989,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 384,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 989,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 989
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.0078000000000000005,
+  "seconds": 4.695211541999015
+}

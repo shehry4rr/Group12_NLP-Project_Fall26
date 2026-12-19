@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "cc1dcd55ad05e21ddba3207dd48c4d08bc897c8f400e75dc06067f3aa1156a60",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: Female, age 4. My history includes having had a stroke (brain blood-flow problem) and having had pneumonia (lung infection). I have COPD (long-term lung disease causing breathing trouble) and Parkinson's disease (a nerve condition affecting movement). I notice skin spots or areas where the skin looks abnormal (lesions), redness, or other skin trouble that I think connects to why I am here. The rash looks pink. My answer to 'Do your lesions peel off?' (lesions meaning those abnormal skin spots or areas) was 'Y'. My answer to 'Is the rash swollen?' was '5'. The rash area is on the back of my neck, my neck spine (cervical spine), the right side of my neck, my right buttock, and my belly. My answer to 'How intense is the pain caused by the rash?' was '5'. My answer to 'Is the lesion (or are the lesions) larger than 1cm?' (1 cm is about the width of a fingertip) was 'N'. My answer to 'How severe is the itching?' was '2'. I have muscle pain all over. Lately I have had less appetite or feel full faster than normal. I have new tiredness, a vague general uncomfortable feeling, widespread muscle aches or a change in how I feel overall, related to today's visit. I had an operation in the past month. Either my BMI (body mass index, a weight-for-height number) is less than 18.5, or I am underweight. My symptoms stand out more at night. Breathing in deeply makes my pain worse. I have a fever, whether felt or measured, and chills or shivers. I smoke cigarettes. My answer to 'Have you traveled out of the country in the last 4 weeks?' was 'N'. I have pain tied to my reason for consulting; it is sharp and is on the right side and left side of my chest. My answer to 'How intense is the pain?' was '1'. When asked whether the pain moves to another place, the answer was 'nowhere'. My answer to 'How precisely is the pain located?' was '7'. My answer to 'How fast did the pain appear?' was '0'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905607.930978,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":9885,\"stop_reason\":\"end_turn\",\"session_id\":\"2339a300-6190-4578-a263-d4cda5a8129a\",\"total_cost_usd\":0.010461999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1377,\"cache_read_input_tokens\":0,\"output_tokens\":495,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1377,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":495,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1377,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1377},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":495,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1377,\"webSearchRequests\":0,\"costUSD\":0.010461999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, age 4.\\\\n\\\\nPast history (present): stroke; pneumonia; COPD; Parkinson's disease.\\\\n\\\\nSkin findings (present): Skin lesions/redness/other skin trouble related to the reason for visit. Rash color: pink. Lesions peel off: yes ('Y'). Rash swelling: rated 5. Rash locations: back of neck, cervical spine area of neck, right side of neck, right buttock, belly. Rash pain intensity: 5. Lesions larger than 1 cm: no ('N'). Itching severity: 2.\\\\n\\\\nOther symptoms (present): Muscle pain all over. Decreased appetite or early fullness. New tiredness, vague general discomfort, widespread muscle aches or change in overall feeling related to today's visit. Fever (felt or measured). Chills or shivers. Symptoms stand out more at night.\\\\n\\\\nChest pain (present): Pain tied to reason for consulting; sharp quality; located on right and left sides of chest. Pain intensity: 1. Radiation: nowhere. Precision of pain location: 7. Speed of pain onset: 0. Deep breathing worsens the pain.\\\\n\\\\nRisk factors/exposures: Operation in the past month (present). BMI less than 18.5 or underweight (present). Current cigarette smoker (present). Travel out of the country in the last 4 weeks: absent ('N').\\\\n\\\\nAll other findings not mentioned: unknown.\\\"}\",\"ttft_ms\":9889,\"type\":\"result\",\"duration_ms\":9911,\"uuid\":\"efb3b731-edea-4c28-8ef3-1d8e26dabf4c\",\"ttft_stream_ms\":6551,\"time_to_request_ms\":23,\"first_content_frame_ms\":6552,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, age 4.\n\nPast history (present): stroke; pneumonia; COPD; Parkinson's disease.\n\nSkin findings (present): Skin lesions/redness/other skin trouble related to the reason for visit. Rash color: pink. Lesions peel off: yes ('Y'). Rash swelling: rated 5. Rash locations: back of neck, cervical spine area of neck, right side of neck, right buttock, belly. Rash pain intensity: 5. Lesions larger than 1 cm: no ('N'). Itching severity: 2.\n\nOther symptoms (present): Muscle pain all over. Decreased appetite or early fullness. New tiredness, vague general discomfort, widespread muscle aches or change in overall feeling related to today's visit. Fever (felt or measured). Chills or shivers. Symptoms stand out more at night.\n\nChest pain (present): Pain tied to reason for consulting; sharp quality; located on right and left sides of chest. Pain intensity: 1. Radiation: nowhere. Precision of pain location: 7. Speed of pain onset: 0. Deep breathing worsens the pain.\n\nRisk factors/exposures: Operation in the past month (present). BMI less than 18.5 or underweight (present). Current cigarette smoker (present). Travel out of the country in the last 4 weeks: absent ('N').\n\nAll other findings not mentioned: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1377,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 495,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1377,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 495,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1377,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1377
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.010461999999999999,
+  "seconds": 10.997081541994703
+}

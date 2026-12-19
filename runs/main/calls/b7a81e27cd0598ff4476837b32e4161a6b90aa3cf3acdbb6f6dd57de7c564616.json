@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "b7a81e27cd0598ff4476837b32e4161a6b90aa3cf3acdbb6f6dd57de7c564616",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 69-year-old man. I am being treated for osteoporosis (weak, thinning bones). I have intense coughing fits. I have metastatic cancer (cancer that has spread to other parts of the body). I have pain related to the reason I am seeking care, and it gets worse when I move and when I breathe in deeply. I have significant shortness of breath or difficulty breathing. When asked whether I traveled out of the country in the last 4 weeks, the recorded answer was 'N'. I describe the pain as heartbreaking, haunting, a knife stroke, violent, and sharp. I feel it in the lower chest, the left side of the chest, and the right breast. When asked how intense the pain is, my answer was 6. The pain spreads to the right back part of the ribcage and the left back part of the ribcage. When asked how precisely the pain is located, my answer was 8. When asked how fast the pain appeared, my answer was 9.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905852.351022,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":8467,\"stop_reason\":\"end_turn\",\"session_id\":\"e119b230-2c26-43e5-8d1c-d4af942a2e7d\",\"total_cost_usd\":0.007104,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":995,\"cache_read_input_tokens\":0,\"output_tokens\":312,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":995,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":312,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":995,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":995},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":312,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":995,\"webSearchRequests\":0,\"costUSD\":0.007104,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 69-year-old male.\\\\n\\\\nPresent findings:\\\\n- Osteoporosis: present; currently being treated.\\\\n- Intense coughing fits: present.\\\\n- Metastatic cancer (cancer spread to other parts of the body): present.\\\\n- Pain related to reason for seeking care: present. Worsens with movement and with deep inspiration. Character: heartbreaking, haunting, knife stroke, violent, sharp. Location: lower chest, left side of chest, right breast. Intensity: 6. Radiation: right back part of the ribcage and left back part of the ribcage. Precision of location: 8. Speed of onset: 9.\\\\n- Significant shortness of breath or difficulty breathing: present.\\\\n\\\\nAbsent findings:\\\\n- Travel outside the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nUnknown: all findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":8488,\"type\":\"result\",\"duration_ms\":8510,\"uuid\":\"02b48a41-ad02-4f99-8f00-647dfced9e1b\",\"ttft_stream_ms\":6470,\"time_to_request_ms\":41,\"first_content_frame_ms\":6471,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 69-year-old male.\n\nPresent findings:\n- Osteoporosis: present; currently being treated.\n- Intense coughing fits: present.\n- Metastatic cancer (cancer spread to other parts of the body): present.\n- Pain related to reason for seeking care: present. Worsens with movement and with deep inspiration. Character: heartbreaking, haunting, knife stroke, violent, sharp. Location: lower chest, left side of chest, right breast. Intensity: 6. Radiation: right back part of the ribcage and left back part of the ribcage. Precision of location: 8. Speed of onset: 9.\n- Significant shortness of breath or difficulty breathing: present.\n\nAbsent findings:\n- Travel outside the country in the last 4 weeks: absent (recorded answer 'N').\n\nUnknown: all findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 995,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 312,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 995,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 312,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 995,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 995
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007104,
+  "seconds": 9.64613329200074
+}

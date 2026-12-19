@@ -1,0 +1,138 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "0535be10b637ab57aa1586c1385a17458ee7af065f9e5849643f8dec77c7d9c9",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:90932\", \"age\": 1, \"sex\": \"M\", \"facts\": [{\"id\": \"E_157\", \"question\": \"Have you recently had numbness, loss of sensation or tingling, in both arms and legs and around your mouth?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_176\", \"question\": \"Did you previously, or do you currently, have any weakness/paralysis in one or more of your limbs or in your face?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_177\", \"question\": \"Do you currently, or did you ever, have numbness, loss of sensitivity or tingling anywhere on your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_83\", \"question\": \"Have you noticed weakness in your facial muscles and/or eyes?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 1-year-old boy. Recently I have had numbness, loss of feeling, or tingling in both arms, both legs, and around my mouth. At some point, either in the past or right now, I have had weakness or paralysis (being unable to move) in one or more of my arms or legs, or in my face. I have also had numbness, loss of feeling, or tingling somewhere on my body, either now or at some earlier time. I have noticed weakness in the muscles of my face and/or my eyes. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was the letter 'N', but the record does not say what that letter means.\", \"rewrite2\": \"I am a 1-year-old boy. Recently I have had numbness, tingling, or a loss of feeling in both arms, both legs, and around my mouth. At some point, either in the past or now, one or more of my arms or legs, or my face, has been weak or paralyzed, meaning unable to move. I have also noticed weakness in my face muscles and/or my eyes. When asked whether I had traveled out of the country in the last 4 weeks, the answer given was the code 'N', but nothing explains what 'N' means, so its meaning is unclear.\", \"normalized1\": \"Demographics: 1-year-old male.\\n\\nFindings:\\n- Numbness, loss of feeling, or tingling in both arms, both legs, and around the mouth: present (recent).\\n- Numbness, loss of feeling, or tingling somewhere on the body: present (current or past).\\n- Weakness or paralysis (inability to move) in one or more arms or legs, or in the face: present (current or past).\\n- Weakness in the muscles of the face and/or eyes: present (noticed).\\n- Travel out of the country in the last 4 weeks: recorded answer was the letter 'N'; the meaning of this letter is not stated in the record, so status is unknown.\\n\\nAll other findings not mentioned: unknown.\", \"normalized2\": \"Demographics: 1-year-old male.\\n\\nFindings:\\n- Numbness, tingling, or loss of feeling in both arms and both legs and around the mouth: present (recent, 'lately').\\n- Numbness, tingling, or reduced feeling somewhere on the body (now or in the past): present.\\n- Weakness or paralysis (unable to move) of one or more arms or legs, or the face (at some point, before or now): present; timing (past vs current) not specified.\\n- Weakness in face muscles and/or eyes: present (noticed).\\n- Travel out of the country in the last 4 weeks: answered with the literal code 'N'; the meaning of 'N' is not explained in the source, so the status is unknown.\\n\\nAll other findings: unknown (not mentioned).\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909535.723319,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":8318,\"stop_reason\":\"end_turn\",\"session_id\":\"594d8cc9-ba4c-4bd1-b7c7-e4e8d573a31a\",\"total_cost_usd\":0.032692,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2038,\"cache_read_input_tokens\":0,\"output_tokens\":819,\"output_tokens_details\":{\"thinking_tokens\":393},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2038,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":819,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2038,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2038},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":819,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2038,\"webSearchRequests\":0,\"costUSD\":0.032692,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":393,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_157\\\", \\\"E_176\\\", \\\"E_177\\\", \\\"E_204\\\", \\\"E_83\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_157\\\", \\\"E_176\\\", \\\"E_204\\\", \\\"E_83\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [\\\"E_177\\\"], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_177 (numbness, loss of sensitivity or tingling anywhere on the body, now or ever) is omitted.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_157\\\", \\\"E_176\\\", \\\"E_177\\\", \\\"E_204\\\", \\\"E_83\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_157\\\", \\\"E_176\\\", \\\"E_177\\\", \\\"E_204\\\", \\\"E_83\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_177 paraphrases 'loss of sensitivity' as 'reduced feeling'. This is a minor softening but acceptable.\\\"]}}}\",\"ttft_ms\":5530,\"type\":\"result\",\"duration_ms\":8379,\"uuid\":\"59c5d307-7201-4289-a116-79bae72f5375\",\"ttft_stream_ms\":1843,\"time_to_request_ms\":62,\"first_content_frame_ms\":1843,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_157",
+          "E_176",
+          "E_177",
+          "E_204",
+          "E_83"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_157",
+          "E_176",
+          "E_204",
+          "E_83"
+        ],
+        "changed_ids": [],
+        "missing_ids": [
+          "E_177"
+        ],
+        "added_facts": [],
+        "issues": [
+          "E_177 (numbness, loss of sensitivity or tingling anywhere on the body, now or ever) is omitted."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_157",
+          "E_176",
+          "E_177",
+          "E_204",
+          "E_83"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_157",
+          "E_176",
+          "E_177",
+          "E_204",
+          "E_83"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_177 paraphrases 'loss of sensitivity' as 'reduced feeling'. This is a minor softening but acceptable."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2038,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 819,
+    "output_tokens_details": {
+      "thinking_tokens": 393
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2038,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 819,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2038,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2038
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.032692,
+  "seconds": 9.491018790999078
+}

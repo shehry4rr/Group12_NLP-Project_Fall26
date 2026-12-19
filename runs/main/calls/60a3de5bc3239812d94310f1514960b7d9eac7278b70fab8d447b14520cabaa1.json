@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "60a3de5bc3239812d94310f1514960b7d9eac7278b70fab8d447b14520cabaa1",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: I am a 70-year-old man. In the last 6 months, I have had unprotected sex with more than one partner. In the past 12 months, I had sex with a partner who has HIV. I have had a sexually transmitted infection at some point. I am currently injecting drugs into a vein. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was \"N.\"\n\nI have skin sores or spots, redness, or other skin problems that I believe are related to the reason for my visit. The rash is pale. When asked whether my skin sores peel off, the recorded answer was \"N.\" When asked whether the rash is swollen, the recorded answer was 2. The affected areas are my lower gum, my upper gum, the right outer fold of the female genital area (recorded as the labia majora), the inside of my right cheek, and the inside of my left cheek. When asked how intense the pain from the rash is, the answer was 2. When asked whether the sore or sores are larger than 1 cm, the recorded answer was \"Y.\" When asked how severe the itching is, the answer was 0.\n\nI have muscle pain all over my body. I have lost weight without trying over the last 3 months. I have been sweating much more than usual. I have diarrhea or am going to the toilet for stool more often than usual.\n\nI also have pain related to the reason for my visit. I describe it as pulsing, like a pulse, and exhausting. The pain is at the top of my head, the back of my head, my right temple, and my left temple. When asked how intense the pain is, the answer was 2. When asked whether the pain spreads anywhere else, the answer was nowhere. When asked how precisely the pain is located, the answer was 2. When asked how fast the pain appeared, the answer was 0.\n\nI am so tired that I cannot do my usual activities, or I am stuck in bed all day. I have swollen or painful lymph glands (lymph nodes). I have a fever, either felt or measured with a thermometer. I have a sore throat.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793907723.496885,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2724,\"stop_reason\":\"end_turn\",\"session_id\":\"d0e76300-a55e-47ff-afa2-04922993dc9f\",\"total_cost_usd\":0.0077220000000000006,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1827,\"cache_read_input_tokens\":0,\"output_tokens\":41,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1827,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":41,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1827,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1827},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":41,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1827,\"webSearchRequests\":0,\"costUSD\":0.0077220000000000006,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"HIV (initial infection)\\\", \\\"Influenza\\\", \\\"Viral pharyngitis\\\"]}\",\"ttft_ms\":2772,\"type\":\"result\",\"duration_ms\":2787,\"uuid\":\"c12e97d0-ea75-449d-bedc-5ec4a4f237fd\",\"ttft_stream_ms\":2599,\"time_to_request_ms\":64,\"first_content_frame_ms\":2600,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "HIV (initial infection)",
+      "Influenza",
+      "Viral pharyngitis"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1827,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 41,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1827,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 41,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1827,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1827
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.0077220000000000006,
+  "seconds": 4.1351886249904055
+}

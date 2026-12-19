@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "90762c797e0f59bf7025a14067396309213131b2ef67848e236a2ff2e553e790",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 19-year-old man. I have some skin problems, like marks or redness, that I believe are connected to the reason I am seeking care. The color of the rash is pale. When asked 'Do your lesions peel off?', the recorded answer was N, a code whose meaning isn't spelled out. When asked 'Is the rash swollen?', the answer was 3 (no scale given). The affected area is the lower right side of my belly, near the front of the right hip bone (right iliac fossa). When asked 'How intense is the pain caused by the rash?', the answer was 2. When asked 'Is the lesion (or are the lesions) larger than 1cm?', the recorded answer was Y, a code whose meaning isn't spelled out. When asked 'How severe is the itching?', the answer was 0. I have intense coughing fits. When asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was N, a code whose meaning isn't spelled out. I have pain related to why I am seeking care. The pain feels heavy. I feel it in the lower right belly near the hip bone, in my right hip, my left hip, my right testicle, and my left testicle. When asked 'How intense is the pain?', the answer was 5. When asked whether the pain spreads to another place, the answer was nowhere. When asked 'How precisely is the pain located?', the answer was 5. When asked 'How fast did the pain appear?', the answer was 7. I am significantly overweight compared to other people of my height.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906332.255635,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3877,\"stop_reason\":\"end_turn\",\"session_id\":\"8f015dea-f3ea-44af-a77c-dfd5ba59f77c\",\"total_cost_usd\":0.010114,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1180,\"cache_read_input_tokens\":0,\"output_tokens\":539,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1180,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":539,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1180,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1180},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":539,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1180,\"webSearchRequests\":0,\"costUSD\":0.010114,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"DEMOGRAPHICS: 19-year-old male.\\\\n\\\\nPRESENT FINDINGS:\\\\n- Skin lesions (marks/redness), which the patient believes are related to the reason for seeking care.\\\\n  - Color: pale.\\\\n  - Location: lower right abdomen, right iliac fossa.\\\\n  - Peeling ('Do your lesions peel off?'): recorded answer N (code meaning not specified).\\\\n  - Swelling ('Is the rash swollen?'): answer 3 (scale not given).\\\\n  - Pain from rash intensity: 2 (scale not given).\\\\n  - Larger than 1 cm: recorded answer Y (code meaning not specified).\\\\n  - Itching severity: 0 (scale not given).\\\\n- Intense coughing fits: present.\\\\n- Pain related to reason for care: present.\\\\n  - Character: heavy.\\\\n  - Sites: lower right abdomen near hip bone (right iliac fossa), right hip, left hip, right testicle, left testicle.\\\\n  - Intensity: 5.\\\\n  - Radiation: does not spread to another place (nowhere).\\\\n  - Precision of location: 5.\\\\n  - Speed of onset: 7.\\\\n- Significantly overweight relative to others of the same height: present.\\\\n\\\\nRECORDED ANSWERS WITH UNSPECIFIED CODE MEANING:\\\\n- Travel out of the country in the last 4 weeks: recorded answer N (code meaning not specified; presence or absence of travel is unknown).\\\\n\\\\nUNKNOWN/NOT REPORTED: All other findings not mentioned are unknown.\\\"}\",\"ttft_ms\":3909,\"type\":\"result\",\"duration_ms\":3936,\"uuid\":\"cbe73cf6-6bf7-4c44-96c8-977b5a89f895\",\"ttft_stream_ms\":826,\"time_to_request_ms\":58,\"first_content_frame_ms\":826,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "DEMOGRAPHICS: 19-year-old male.\n\nPRESENT FINDINGS:\n- Skin lesions (marks/redness), which the patient believes are related to the reason for seeking care.\n  - Color: pale.\n  - Location: lower right abdomen, right iliac fossa.\n  - Peeling ('Do your lesions peel off?'): recorded answer N (code meaning not specified).\n  - Swelling ('Is the rash swollen?'): answer 3 (scale not given).\n  - Pain from rash intensity: 2 (scale not given).\n  - Larger than 1 cm: recorded answer Y (code meaning not specified).\n  - Itching severity: 0 (scale not given).\n- Intense coughing fits: present.\n- Pain related to reason for care: present.\n  - Character: heavy.\n  - Sites: lower right abdomen near hip bone (right iliac fossa), right hip, left hip, right testicle, left testicle.\n  - Intensity: 5.\n  - Radiation: does not spread to another place (nowhere).\n  - Precision of location: 5.\n  - Speed of onset: 7.\n- Significantly overweight relative to others of the same height: present.\n\nRECORDED ANSWERS WITH UNSPECIFIED CODE MEANING:\n- Travel out of the country in the last 4 weeks: recorded answer N (code meaning not specified; presence or absence of travel is unknown).\n\nUNKNOWN/NOT REPORTED: All other findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1180,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 539,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1180,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 539,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1180,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1180
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.010114,
+  "seconds": 5.26387862500269
+}

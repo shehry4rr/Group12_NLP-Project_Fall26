@@ -1,0 +1,198 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "3b4a1ad4d0f0bf89906fe93e7a3365216b0f2182add800fbb0d1c4067ad48909",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:98016\", \"age\": 37, \"sex\": \"M\", \"facts\": [{\"id\": \"E_104\", \"question\": \"Do you have high blood pressure or do you take medications to treat high blood pressure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_190\", \"question\": \"Have you noticed that you produce more saliva than usual?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_194\", \"question\": \"Have you noticed a high pitched sound when breathing in?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_212\", \"question\": \"Have you noticed that the tone of your voice has become deeper, softer or hoarse?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_33\", \"question\": \"Do you have pain that improves when you lean forward?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"a knife stroke\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"tonsil(R)\", \"tonsil(L)\", \"back of the neck\", \"side of the neck(R)\", \"palace\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"10\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"9\"]}, {\"id\": \"E_65\", \"question\": \"Do you have difficulty swallowing, or have a feeling of discomfort/blockage when swallowing?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_69\", \"question\": \"Do you have diabetes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 37-year-old man. I have high blood pressure or take medicine for it, and I have diabetes. I drink alcohol excessively or have an addiction to alcohol. I have a fever, either felt or measured with a thermometer. I have not traveled out of the country in the last 4 weeks (the recorded answer was 'N').\\n\\nI am making more saliva than usual. My voice has become deeper, softer or hoarse. I hear a high-pitched sound when I breathe in, and I have significant shortness of breath or trouble breathing. I also have trouble swallowing, or a feeling of discomfort or blockage when I swallow.\\n\\nI have pain related to the reason I came in. I describe it as a knife stroke and sharp. I feel it in my right tonsil, my left tonsil, the back of my neck, the right side of my neck, and a place recorded as 'palace', which is unclear. The pain gets better when I lean forward. When asked how intense the pain is, the answer was 5. When asked if it spreads to another place, the answer was nowhere. When asked how precisely the pain is located, the answer was 10. When asked how fast the pain appeared, the answer was 9.\", \"normalized1\": \"Demographics: 37-year-old male.\\n\\nPresent findings:\\n- Hypertension or taking medication for high blood pressure: present.\\n- Increased saliva production (more spit than usual): present.\\n- High-pitched sound on inspiration (stridor-like, as described: 'high-pitched sound when I breathe in'): present.\\n- Voice has become deeper, softer or hoarse (rough): present.\\n- Pain: present, related to the reason for presentation. Character: knife stroke and sharp. Locations: right tonsil, left tonsil, back of the neck, right side of the neck, and a place recorded as 'palace' (unclear). Intensity: 5. Radiation to another place: nowhere. Precision of location: 10. Speed of onset: 9. Pain improves when leaning forward.\\n- Trouble swallowing, or feeling of discomfort or blockage when swallowing: present.\\n- Significant shortness of breath or trouble breathing: present.\\n- Diabetes: present.\\n- Excessive alcohol use or alcohol addiction: present.\\n- Fever (felt or measured): present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown: All findings not mentioned above are unknown/omitted.\", \"normalized2\": \"Demographics: male, 37 years old.\\n\\nPresent findings:\\n- Hypertension, or taking medication for high blood pressure (patient states either/or; exact status uncertain).\\n- Increased saliva in the mouth (more than normal).\\n- High-pitched sound when breathing in.\\n- Voice change: deeper, softer or hoarse (raspy).\\n- Pain improves when leaning forward.\\n- Pain related to reason for seeking care. Characteristics: knife-stroke, sharp. Locations: right tonsil, left tonsil, back of neck, right side of neck, and 'palace' (recorded word with unclear meaning). Intensity: 5. Radiation: nowhere. Precision of location: 10. Speed of onset: 9.\\n- Difficulty swallowing, or discomfort/blocked sensation when swallowing.\\n- Significant shortness of breath or difficulty breathing.\\n- Diabetes (high blood sugar condition).\\n- Excessive alcohol use or alcohol addiction.\\n- Fever, either felt or measured with a thermometer.\\n\\nAbsent findings:\\n- Travel abroad in the past 4 weeks: recorded response 'N' (no).\\n\\nUnknown: all findings not mentioned.\", \"rewrite2\": \"I am a 37-year-old man. I either have high blood pressure or take medication for it. I have also noticed more saliva in my mouth than usual. When I breathe in, I hear a high-pitched sound. When asked whether I had traveled abroad in the past 4 weeks, the recorded answer was 'N'. My voice has changed and sounds deeper, softer, or hoarse (raspy).\\n\\nI have pain, and it gets better when I lean forward. The pain feels sharp, like a knife stroke. I feel it in my right tonsil, my left tonsil, the back of my neck, and the right side of my neck. It is also recorded in a place called 'palace', but the meaning of that word is unclear. I rated the pain intensity as 5. When asked whether the pain radiates elsewhere, the answer was nowhere. For how precisely the pain is located, the answer was 10, and for how fast the pain appeared, the answer was 9.\\n\\nSwallowing is difficult, uncomfortable, or feels blocked. I have significant shortness of breath or difficulty breathing. I have diabetes (a high blood sugar condition). I drink too much alcohol or am addicted to alcohol. I have a fever, whether I only feel it or have measured it with a thermometer.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909149.4631522,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":15224,\"stop_reason\":\"end_turn\",\"session_id\":\"4d83f8ae-9213-48e5-beb4-0251ae45653b\",\"total_cost_usd\":0.060332000000000004,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3418,\"cache_read_input_tokens\":0,\"output_tokens\":1649,\"output_tokens_details\":{\"thinking_tokens\":927},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3418,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1649,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3418,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3418},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1649,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3418,\"webSearchRequests\":0,\"costUSD\":0.060332000000000004,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":927,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_104\\\",\\\"E_190\\\",\\\"E_194\\\",\\\"E_212\\\",\\\"E_33\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_65\\\",\\\"E_66\\\",\\\"E_69\\\",\\\"E_78\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the source value is the undocumented code 'N'. The text interprets it as 'I have not traveled out of the country', which goes beyond the recorded value, even though it also quotes 'N'.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_104\\\",\\\"E_190\\\",\\\"E_212\\\",\\\"E_33\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_65\\\",\\\"E_66\\\",\\\"E_69\\\",\\\"E_78\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[\\\"E_194\\\",\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_194: the text adds the clinical label 'stridor-like', which is an interpretive term not present in the source.\\\",\\\"E_204: the text interprets the undocumented code 'N' as 'absent' and lists it under absent findings.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_104\\\",\\\"E_190\\\",\\\"E_194\\\",\\\"E_212\\\",\\\"E_33\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_65\\\",\\\"E_66\\\",\\\"E_69\\\",\\\"E_78\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the text glosses the undocumented code 'N' as '(no)' and lists it under absent findings.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_104\\\",\\\"E_190\\\",\\\"E_194\\\",\\\"E_204\\\",\\\"E_212\\\",\\\"E_33\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_65\\\",\\\"E_66\\\",\\\"E_69\\\",\\\"E_78\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[\\\"E_53\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_53: the text says only 'I have pain' and omits that the pain is related to the reason for consulting.\\\"]}}}\",\"ttft_ms\":10325,\"type\":\"result\",\"duration_ms\":15290,\"uuid\":\"6d716126-5718-4662-bc13-f3f0c5a956f6\",\"ttft_stream_ms\":1847,\"time_to_request_ms\":72,\"first_content_frame_ms\":1848,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_190",
+          "E_194",
+          "E_212",
+          "E_33",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_65",
+          "E_66",
+          "E_69",
+          "E_78",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the source value is the undocumented code 'N'. The text interprets it as 'I have not traveled out of the country', which goes beyond the recorded value, even though it also quotes 'N'."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_190",
+          "E_212",
+          "E_33",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_65",
+          "E_66",
+          "E_69",
+          "E_78",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_194",
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_194: the text adds the clinical label 'stridor-like', which is an interpretive term not present in the source.",
+          "E_204: the text interprets the undocumented code 'N' as 'absent' and lists it under absent findings."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_190",
+          "E_194",
+          "E_212",
+          "E_33",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_65",
+          "E_66",
+          "E_69",
+          "E_78",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the text glosses the undocumented code 'N' as '(no)' and lists it under absent findings."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_190",
+          "E_194",
+          "E_204",
+          "E_212",
+          "E_33",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_65",
+          "E_66",
+          "E_69",
+          "E_78",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_53"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_53: the text says only 'I have pain' and omits that the pain is related to the reason for consulting."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3418,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1649,
+    "output_tokens_details": {
+      "thinking_tokens": 927
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3418,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1649,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3418,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3418
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.060332000000000004,
+  "seconds": 16.76934012499987
+}

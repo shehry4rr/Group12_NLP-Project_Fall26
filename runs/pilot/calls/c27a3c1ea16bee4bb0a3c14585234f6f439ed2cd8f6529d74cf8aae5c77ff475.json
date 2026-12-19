@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "c27a3c1ea16bee4bb0a3c14585234f6f439ed2cd8f6529d74cf8aae5c77ff475",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:26812\", \"age\": 43, \"sex\": \"F\", \"facts\": [{\"id\": \"E_147\", \"question\": \"Have you been treated in hospital recently for nausea, agitation, intoxication or aggressive behavior and received medication via an intravenous or intramuscular route?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_15\", \"question\": \"Have you started or taken any antipsychotic medication within the last 7 days?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_172\", \"question\": \"Do you have a hard time opening/raising one or both eyelids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_180\", \"question\": \"Are you unable to control the direction of your eyes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_192\", \"question\": \"Do you feel that muscle spasms or soreness in your neck are keeping you from turning your head to one side?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_62\", \"question\": \"Do you regularly take stimulant drugs?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793881490.363391,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":6204,\"stop_reason\":\"end_turn\",\"session_id\":\"9bd49d9f-e7a0-49be-90aa-ab35d0b77f22\",\"total_cost_usd\":0.01311,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1209,\"cache_read_input_tokens\":0,\"output_tokens\":827,\"output_tokens_details\":{\"thinking_tokens\":234},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1209,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":827,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1209,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1209},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":827,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1209,\"webSearchRequests\":0,\"costUSD\":0.01311,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":234,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"43-year-old female. Recently treated in hospital for nausea, agitation, intoxication or aggressive behavior, with medication given by the intravenous or intramuscular route. Started or took an antipsychotic medication within the last 7 days. Reports difficulty opening or raising one or both eyelids. Reports inability to control the direction of the eyes. Reports neck muscle spasms or soreness that prevent turning the head to one side. Regularly takes stimulant drugs. On the question of travel out of the country in the last 4 weeks, the recorded answer is \\\\\\\"N\\\\\\\".\\\",\\\"patient1\\\":\\\"I'm a 43-year-old woman. I was treated in the hospital recently for nausea, agitation, intoxication or aggressive behavior, and I was given medication through an IV or an injection into the muscle. In the last 7 days I started or took an antipsychotic medication. I have a hard time opening or lifting one or both of my eyelids. I can't control which way my eyes point. Muscle spasms or soreness in my neck keep me from turning my head to one side. I take stimulant drugs regularly. When asked if I had traveled out of the country in the last 4 weeks, my answer was \\\\\\\"N\\\\\\\".\\\",\\\"patient2\\\":\\\"This is a 43-year-old woman. She was recently in the hospital for nausea, agitation, intoxication or aggressive behavior and got medicine by IV or by injection into a muscle. Within the past 7 days she started or took an antipsychotic drug. One or both of her eyelids are hard to open or raise, and she can't control where her eyes are pointing. Spasms or soreness in her neck stop her from turning her head to one side. She takes stimulant drugs on a regular basis. Asked whether she had traveled abroad in the past 4 weeks, her recorded answer was \\\\\\\"N\\\\\\\".\\\"}\",\"ttft_ms\":2960,\"type\":\"result\",\"duration_ms\":6287,\"uuid\":\"3e83e623-5082-4160-8768-24c2a0a60101\",\"ttft_stream_ms\":811,\"time_to_request_ms\":82,\"first_content_frame_ms\":811,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "43-year-old female. Recently treated in hospital for nausea, agitation, intoxication or aggressive behavior, with medication given by the intravenous or intramuscular route. Started or took an antipsychotic medication within the last 7 days. Reports difficulty opening or raising one or both eyelids. Reports inability to control the direction of the eyes. Reports neck muscle spasms or soreness that prevent turning the head to one side. Regularly takes stimulant drugs. On the question of travel out of the country in the last 4 weeks, the recorded answer is \"N\".",
+    "patient1": "I'm a 43-year-old woman. I was treated in the hospital recently for nausea, agitation, intoxication or aggressive behavior, and I was given medication through an IV or an injection into the muscle. In the last 7 days I started or took an antipsychotic medication. I have a hard time opening or lifting one or both of my eyelids. I can't control which way my eyes point. Muscle spasms or soreness in my neck keep me from turning my head to one side. I take stimulant drugs regularly. When asked if I had traveled out of the country in the last 4 weeks, my answer was \"N\".",
+    "patient2": "This is a 43-year-old woman. She was recently in the hospital for nausea, agitation, intoxication or aggressive behavior and got medicine by IV or by injection into a muscle. Within the past 7 days she started or took an antipsychotic drug. One or both of her eyelids are hard to open or raise, and she can't control where her eyes are pointing. Spasms or soreness in her neck stop her from turning her head to one side. She takes stimulant drugs on a regular basis. Asked whether she had traveled abroad in the past 4 weeks, her recorded answer was \"N\"."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1209,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 827,
+    "output_tokens_details": {
+      "thinking_tokens": 234
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1209,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 827,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1209,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1209
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.01311,
+  "seconds": 7.386763167000026
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "8cdabaee738bbc4f757fc97ad606fa41e65db8ccc92077d3e620312560d53aca",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 19-year-old woman. I am taking, or have recently taken, anti-inflammatory pain medicines (NSAIDs). I have heart failure, which means my heart does not pump blood as well as it should. I have liver cirrhosis, which is scarring of the liver. I take a calcium channel blocker, a type of medicine that relaxes blood vessels. I have swelling in one or more areas of my body: my right ankle, right thigh, the top of my right foot, the top of my left foot, and the bottom of my right foot. I was diagnosed with an endocrine disease or hormone problem. I have a known kidney problem that makes me unable to hold on to proteins. In the last 4 weeks I traveled out of the country to North America. I take corticosteroids, which are steroid medicines. I have pain related to the reason I am seeking care. It feels tugging and heavy. I feel pain in my right ankle, left ankle, right thigh, left thigh, and the top of my left foot. When asked how intense the pain is, my answer was 5. When asked whether the pain spreads to another location, my answer was nowhere. When asked how precisely the pain is located, my answer was 8. When asked how fast the pain appeared, my answer was 5. I have recently gained weight.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905870.3784661,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3854,\"stop_reason\":\"end_turn\",\"session_id\":\"79c24065-8113-48b8-8e46-25e6be3171a8\",\"total_cost_usd\":0.009441999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1102,\"cache_read_input_tokens\":0,\"output_tokens\":503,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1102,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":503,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1102,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1102},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":503,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1102,\"webSearchRequests\":0,\"costUSD\":0.009441999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"DEMOGRAPHICS: 19-year-old female.\\\\n\\\\nPRESENT FINDINGS:\\\\n- NSAID use: taking or recently taken anti-inflammatory pain medicines (NSAIDs).\\\\n- Heart failure: present.\\\\n- Liver cirrhosis: present.\\\\n- Calcium channel blocker use: present.\\\\n- Corticosteroid use: present.\\\\n- Endocrine disease/hormone problem: diagnosed, present.\\\\n- Known kidney problem causing protein loss (inability to retain proteins): present.\\\\n- Recent travel: in the last 4 weeks, traveled out of the country to North America.\\\\n- Recent weight gain: present.\\\\n- Swelling (edema) in one or more body areas: present. Locations: right ankle, right thigh, top of right foot, top of left foot, bottom of right foot.\\\\n- Pain related to reason for seeking care: present.\\\\n  - Character: tugging, heavy.\\\\n  - Locations: right ankle, left ankle, right thigh, left thigh, top of left foot.\\\\n  - Intensity: 5 (scale not specified, presumably out of 10 as reported only as 5).\\\\n  - Radiation: none; does not spread to another location (answer: nowhere).\\\\n  - Precision of location: 8.\\\\n  - Speed of onset: 5.\\\\n\\\\nABSENT FINDINGS: None explicitly stated.\\\\n\\\\nUNKNOWN/NOT REPORTED: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3895,\"type\":\"result\",\"duration_ms\":3916,\"uuid\":\"b9df0878-8aa4-4637-9634-ecd5068bdb3f\",\"ttft_stream_ms\":787,\"time_to_request_ms\":60,\"first_content_frame_ms\":788,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "DEMOGRAPHICS: 19-year-old female.\n\nPRESENT FINDINGS:\n- NSAID use: taking or recently taken anti-inflammatory pain medicines (NSAIDs).\n- Heart failure: present.\n- Liver cirrhosis: present.\n- Calcium channel blocker use: present.\n- Corticosteroid use: present.\n- Endocrine disease/hormone problem: diagnosed, present.\n- Known kidney problem causing protein loss (inability to retain proteins): present.\n- Recent travel: in the last 4 weeks, traveled out of the country to North America.\n- Recent weight gain: present.\n- Swelling (edema) in one or more body areas: present. Locations: right ankle, right thigh, top of right foot, top of left foot, bottom of right foot.\n- Pain related to reason for seeking care: present.\n  - Character: tugging, heavy.\n  - Locations: right ankle, left ankle, right thigh, left thigh, top of left foot.\n  - Intensity: 5 (scale not specified, presumably out of 10 as reported only as 5).\n  - Radiation: none; does not spread to another location (answer: nowhere).\n  - Precision of location: 8.\n  - Speed of onset: 5.\n\nABSENT FINDINGS: None explicitly stated.\n\nUNKNOWN/NOT REPORTED: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1102,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 503,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1102,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 503,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1102,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1102
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009441999999999999,
+  "seconds": 5.230385874994681
+}

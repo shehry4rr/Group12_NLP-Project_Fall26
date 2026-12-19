@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "09ac379321590ff7a2e7eec19129a22074804832f0a2ae765d0d820de93bf952",
+  "prompt": "Render the supplied synthetic fact record in three English descriptions. Return JSON with exactly string fields clinical, patient1, patient2. Clinical uses medical wording; patient1 and patient2 use different everyday first-person descriptions. Every recorded fact and demographic must appear in each description. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:118023\", \"age\": 12, \"sex\": \"F\", \"facts\": [{\"id\": \"E_128\", \"question\": \"Have you ever felt like you were suffocating for a very short time associated with inability to breathe or speak?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_147\", \"question\": \"Have you been treated in hospital recently for nausea, agitation, intoxication or aggressive behavior and received medication via an intravenous or intramuscular route?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_172\", \"question\": \"Do you have a hard time opening/raising one or both eyelids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_205\", \"question\": \"Do you suddenly have difficulty or an inability to open your mouth or have jaw pain when opening it?\", \"type\": \"B\", \"value\": \"present\"}]}\nCorrect these failed descriptions while preserving the complete source record. {\"clinical\": \"This is a 12-year-old female patient. Recorded findings, all present: a history of ever feeling like she was suffocating for a very short time, associated with inability to breathe or speak; recent hospital treatment for nausea, agitation, intoxication or aggressive behavior with medication received via an intravenous or intramuscular route; difficulty opening or raising one or both eyelids; and sudden difficulty or inability to open the mouth or jaw pain when opening it. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded value was the literal code 'N'. No other findings are recorded.\", \"patient1\": \"I am a 12-year-old girl. I have at some point felt like I was suffocating for a very short time, and during it I could not breathe or speak. I was recently treated in a hospital for nausea (feeling sick to my stomach), agitation (being very restless or worked up), intoxication (being under the effect of a substance such as alcohol or drugs) or aggressive behavior, and I was given medicine through a vein (intravenous) or through a shot into a muscle (intramuscular). I have a hard time opening or raising one or both of my eyelids. Suddenly I have trouble opening my mouth or cannot open it, or my jaw hurts when I open it. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'.\", \"patient2\": \"I'm a girl, 12 years old. Yes, there was a time I felt like I was choking or suffocating for a very short moment, and I couldn't breathe or talk. Not long ago I was treated in a hospital for feeling sick to my stomach (nausea), being agitated (very restless and upset), intoxication (being under the influence of something like alcohol or drugs), or aggressive behavior, and I got medication either by IV (into a vein) or by injection into a muscle. It is hard for me to open or lift one or both of my eyelids. All of a sudden, I find it hard or impossible to open my mouth, or my jaw hurts when I try to open it. About the question of whether I had gone abroad in the past 4 weeks, my recorded answer was 'N'.\"}\nAudit feedback: {\"clinical\": {\"equivalent\": true, \"lay_style\": false, \"issues\": [], \"style_issues\": []}, \"patient1\": {\"equivalent\": true, \"lay_style\": true, \"issues\": [], \"style_issues\": []}, \"patient2\": {\"equivalent\": false, \"lay_style\": true, \"issues\": [\"E_128: 'felt like I was choking or suffocating' adds 'choking' as a new alternative. The source only says 'felt like you were suffocating'.\"], \"style_issues\": []}}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905110.088306,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4459,\"stop_reason\":\"end_turn\",\"session_id\":\"50272a16-d23b-400f-a266-162dc80e6e52\",\"total_cost_usd\":0.017854,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2650,\"cache_read_input_tokens\":0,\"output_tokens\":725,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2650,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":725,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2650,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2650},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":725,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2650,\"webSearchRequests\":0,\"costUSD\":0.017854,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\": \\\"This is a 12-year-old female patient. Recorded findings, all present: a history of ever feeling like she was suffocating for a very short time, associated with inability to breathe or speak; recent hospital treatment for nausea, agitation, intoxication or aggressive behavior with medication received via an intravenous or intramuscular route; difficulty opening or raising one or both eyelids; and sudden difficulty or inability to open the mouth or jaw pain when opening it. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded value was the literal code 'N'. No other findings are recorded.\\\", \\\"patient1\\\": \\\"I am a 12-year-old girl. I have at some point felt like I was suffocating for a very short time, and during it I could not breathe or speak. I was recently treated in a hospital for nausea (feeling sick to my stomach), agitation (being very restless or worked up), intoxication (being under the effect of a substance such as alcohol or drugs) or aggressive behavior, and I was given medicine through a vein (intravenous) or through a shot into a muscle (intramuscular). I have a hard time opening or raising one or both of my eyelids. Suddenly I have trouble opening my mouth or cannot open it, or my jaw hurts when I open it. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'.\\\", \\\"patient2\\\": \\\"I'm a girl, 12 years old. There was a time I felt like I was suffocating (not able to get air) for a very short moment, and I couldn't breathe or talk. Not long ago I was treated in a hospital for feeling sick to my stomach (nausea), being agitated (very restless and upset), intoxication (being under the influence of something like alcohol or drugs), or aggressive behavior, and I got medication either by IV (into a vein) or by injection into a muscle. It is hard for me to open or lift one or both of my eyelids. All of a sudden, I find it hard or impossible to open my mouth, or my jaw hurts when I try to open it. When I was asked whether I had traveled out of the country in the last 4 weeks, my recorded answer was 'N'.\\\"}\",\"ttft_ms\":4486,\"type\":\"result\",\"duration_ms\":4498,\"uuid\":\"b141ff38-0124-4938-88ba-e7d8aa47a849\",\"ttft_stream_ms\":1157,\"time_to_request_ms\":39,\"first_content_frame_ms\":1158,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "This is a 12-year-old female patient. Recorded findings, all present: a history of ever feeling like she was suffocating for a very short time, associated with inability to breathe or speak; recent hospital treatment for nausea, agitation, intoxication or aggressive behavior with medication received via an intravenous or intramuscular route; difficulty opening or raising one or both eyelids; and sudden difficulty or inability to open the mouth or jaw pain when opening it. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded value was the literal code 'N'. No other findings are recorded.",
+    "patient1": "I am a 12-year-old girl. I have at some point felt like I was suffocating for a very short time, and during it I could not breathe or speak. I was recently treated in a hospital for nausea (feeling sick to my stomach), agitation (being very restless or worked up), intoxication (being under the effect of a substance such as alcohol or drugs) or aggressive behavior, and I was given medicine through a vein (intravenous) or through a shot into a muscle (intramuscular). I have a hard time opening or raising one or both of my eyelids. Suddenly I have trouble opening my mouth or cannot open it, or my jaw hurts when I open it. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'.",
+    "patient2": "I'm a girl, 12 years old. There was a time I felt like I was suffocating (not able to get air) for a very short moment, and I couldn't breathe or talk. Not long ago I was treated in a hospital for feeling sick to my stomach (nausea), being agitated (very restless and upset), intoxication (being under the influence of something like alcohol or drugs), or aggressive behavior, and I got medication either by IV (into a vein) or by injection into a muscle. It is hard for me to open or lift one or both of my eyelids. All of a sudden, I find it hard or impossible to open my mouth, or my jaw hurts when I try to open it. When I was asked whether I had traveled out of the country in the last 4 weeks, my recorded answer was 'N'."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2650,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 725,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2650,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 725,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2650,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2650
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.017854,
+  "seconds": 5.756339458006551
+}

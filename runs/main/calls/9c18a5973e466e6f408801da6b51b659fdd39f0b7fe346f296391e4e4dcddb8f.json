@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "9c18a5973e466e6f408801da6b51b659fdd39f0b7fe346f296391e4e4dcddb8f",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a woman, 45 years old. I have nausea, meaning I feel queasy or like I might vomit, and I have vomited several times or tried to vomit several times. Asked whether I had traveled out of the country in the last 4 weeks, the response on record is just 'N'. I do have pain connected to why I am seeking help. The pain is haunting, stabbing like a knife stroke, and sickening. It is in the upper part of my chest and in the upper middle part of my belly (the epigastric area, just below the breastbone). It goes through to the bone at the back of my right shoulder (right shoulder blade) and the same on the left side (left shoulder blade). For 'How intense is the pain?' the recorded answer is 10. For 'How precisely is the pain located?' the recorded answer is 4. For 'How fast did the pain appear?' the recorded answer is 8. Either I drink too much alcohol or I have an addiction to alcohol.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906257.564335,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3271,\"stop_reason\":\"end_turn\",\"session_id\":\"a12f7145-b3d0-478d-891e-b54987c9fdc5\",\"total_cost_usd\":0.007826,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":998,\"cache_read_input_tokens\":0,\"output_tokens\":383,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":998,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":383,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":998,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":998},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":383,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":998,\"webSearchRequests\":0,\"costUSD\":0.007826,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, 45 years old.\\\\n\\\\nFindings:\\\\n- Nausea (feeling queasy or like might vomit): present.\\\\n- Vomiting or attempted vomiting several times: present.\\\\n- Travel out of the country in the last 4 weeks: recorded response is 'N' (no recorded detail beyond this; interpreted as not traveled per the record's 'N').\\\\n- Pain (reason for seeking help): present.\\\\n  - Character: haunting, stabbing like a knife stroke, sickening.\\\\n  - Location: upper part of chest; upper middle part of belly (epigastric area, just below the breastbone).\\\\n  - Radiation: through to the bone at the back of the right shoulder (right shoulder blade) and the left shoulder blade.\\\\n  - Intensity ('How intense is the pain?'): 10.\\\\n  - Precision of location ('How precisely is the pain located?'): 4.\\\\n  - Speed of onset ('How fast did the pain appear?'): 8.\\\\n- Alcohol: drinks too much alcohol or has an addiction to alcohol (present).\\\\n\\\\nAll other findings not mentioned: unknown.\\\"}\",\"ttft_ms\":3279,\"type\":\"result\",\"duration_ms\":3298,\"uuid\":\"e58566aa-5f9b-4506-937a-5e75c5c314ff\",\"ttft_stream_ms\":995,\"time_to_request_ms\":28,\"first_content_frame_ms\":996,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, 45 years old.\n\nFindings:\n- Nausea (feeling queasy or like might vomit): present.\n- Vomiting or attempted vomiting several times: present.\n- Travel out of the country in the last 4 weeks: recorded response is 'N' (no recorded detail beyond this; interpreted as not traveled per the record's 'N').\n- Pain (reason for seeking help): present.\n  - Character: haunting, stabbing like a knife stroke, sickening.\n  - Location: upper part of chest; upper middle part of belly (epigastric area, just below the breastbone).\n  - Radiation: through to the bone at the back of the right shoulder (right shoulder blade) and the left shoulder blade.\n  - Intensity ('How intense is the pain?'): 10.\n  - Precision of location ('How precisely is the pain located?'): 4.\n  - Speed of onset ('How fast did the pain appear?'): 8.\n- Alcohol: drinks too much alcohol or has an addiction to alcohol (present).\n\nAll other findings not mentioned: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 998,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 383,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 998,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 383,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 998,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 998
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007826,
+  "seconds": 4.848031083995011
+}

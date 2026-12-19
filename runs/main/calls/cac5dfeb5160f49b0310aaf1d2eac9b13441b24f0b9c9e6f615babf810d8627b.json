@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "cac5dfeb5160f49b0310aaf1d2eac9b13441b24f0b9c9e6f615babf810d8627b",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 7-year-old boy. I have whooping cough (an infection that causes bad coughing fits). Either I or someone in my family has had croup (an illness with a barking cough and noisy breathing) at some point; the record does not say which. I am having shortness of breath or difficulty breathing in a significant way. I have a fever, whether I felt it or measured it with a thermometer. When asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was 'N', and I am not assuming what that code means.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906157.042131,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3766,\"stop_reason\":\"end_turn\",\"session_id\":\"bdb26c58-9088-4da9-bc2f-e80826d817d1\",\"total_cost_usd\":0.007976,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":863,\"cache_read_input_tokens\":0,\"output_tokens\":452,\"output_tokens_details\":{\"thinking_tokens\":191},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":863,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":452,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":863,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":863},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":452,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":863,\"webSearchRequests\":0,\"costUSD\":0.007976,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":191,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 7-year-old male.\\\\n\\\\nFindings:\\\\n1. Whooping cough (infection causing severe coughing fits): present.\\\\n2. Croup (illness with barking cough and noisy breathing): present at some point, but the record does not say whether it was the patient or a family member. Experiencer is unspecified.\\\\n3. Shortness of breath or difficulty breathing: present. Severity is significant.\\\\n4. Fever: present. It may have been felt or measured with a thermometer, and the record does not distinguish between them.\\\\n5. Travel out of the country in the last 4 weeks: the question was asked and the recorded answer was 'N'. The meaning of this code is not interpreted, so the status is unknown.\\\\n\\\\nAll other findings are not mentioned and remain unknown.\\\"}\",\"ttft_ms\":2117,\"type\":\"result\",\"duration_ms\":3824,\"uuid\":\"c93f3ffb-f90b-415b-97ae-ad48b202bc29\",\"ttft_stream_ms\":774,\"time_to_request_ms\":59,\"first_content_frame_ms\":775,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 7-year-old male.\n\nFindings:\n1. Whooping cough (infection causing severe coughing fits): present.\n2. Croup (illness with barking cough and noisy breathing): present at some point, but the record does not say whether it was the patient or a family member. Experiencer is unspecified.\n3. Shortness of breath or difficulty breathing: present. Severity is significant.\n4. Fever: present. It may have been felt or measured with a thermometer, and the record does not distinguish between them.\n5. Travel out of the country in the last 4 weeks: the question was asked and the recorded answer was 'N'. The meaning of this code is not interpreted, so the status is unknown.\n\nAll other findings are not mentioned and remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 863,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 452,
+    "output_tokens_details": {
+      "thinking_tokens": 191
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 863,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 452,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 863,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 863
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007976,
+  "seconds": 5.2017391660047
+}

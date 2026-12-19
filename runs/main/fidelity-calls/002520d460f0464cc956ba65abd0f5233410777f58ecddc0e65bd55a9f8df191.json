@@ -1,0 +1,158 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "002520d460f0464cc956ba65abd0f5233410777f58ecddc0e65bd55a9f8df191",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:5688\", \"age\": 1, \"sex\": \"M\", \"facts\": [{\"id\": \"E_142\", \"question\": \"Does your mother suffer from asthma?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_209\", \"question\": \"Are your vaccinations up to date?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_214\", \"question\": \"Have you noticed a wheezing sound when you exhale?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_48\", \"question\": \"Do you live with 4 or more people?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 1-year-old boy. My mother has asthma, which is a long-term condition that affects the airways in the lungs. I have a stuffy nose or a clear runny nose. I make a wheezing sound when I breathe out. I also have significant shortness of breath or difficulty breathing. I have a fever, either felt by touch or measured with a thermometer. My vaccinations are up to date, and I live with 4 or more people. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was the code 'N'.\", \"normalized1\": \"Demographics: 1-year-old male (boy).\\n\\nFindings present:\\n- Family history: mother has asthma (long-term condition affecting the airways in the lungs).\\n- Nasal symptoms: stuffy nose or clear runny nose.\\n- Wheezing sound when breathing out (expiratory wheeze).\\n- Shortness of breath or difficulty breathing, described as significant.\\n- Fever, either felt by touch or measured with a thermometer.\\n\\nSupporting/context attributes:\\n- Vaccinations: up to date.\\n- Household: lives with 4 or more people.\\n\\nFindings absent:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer code 'N').\\n\\nUnknown/not reported: all other findings not mentioned remain unknown.\", \"rewrite2\": \"This is a 1-year-old boy whose mother has asthma, a condition that affects the airways in the lungs. He has a blocked nose or a clear runny nose, and he makes a whistling sound when he breathes out. He is also short of breath or having significant trouble breathing. He has a fever, which was either felt by touch or measured with a thermometer. His vaccinations are up to date. He lives in a home with 4 or more people. When asked whether he had traveled out of the country in the last 4 weeks, the recorded answer was the single letter \\\"N\\\".\", \"normalized2\": \"Demographics: Male, age 1 year.\\n\\nFindings:\\n- Maternal history of asthma: present (family history; mother).\\n- Nasal congestion or clear rhinorrhea (blocked nose or clear runny nose): present.\\n- Expiratory wheezing (whistling sound when breathing out): present.\\n- Shortness of breath / difficulty breathing, significant: present.\\n- Fever (subjective or measured by thermometer): present.\\n- Vaccinations up to date: present.\\n- Household of 4 or more people: present.\\n- Travel out of the country in the last 4 weeks: the recorded answer to the question was the literal letter 'N' (recorded as given; not interpreted further).\\n\\nAll other findings not mentioned: unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909465.975376,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":14667,\"stop_reason\":\"end_turn\",\"session_id\":\"f7b167c6-30f8-4f50-a5f0-159d57d8a3e0\",\"total_cost_usd\":0.047744,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2112,\"cache_read_input_tokens\":0,\"output_tokens\":1542,\"output_tokens_details\":{\"thinking_tokens\":791},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2112,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1542,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2112,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2112},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1542,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2112,\"webSearchRequests\":0,\"costUSD\":0.047744,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":791,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_142\\\",\\\"E_181\\\",\\\"E_204\\\",\\\"E_209\\\",\\\"E_214\\\",\\\"E_48\\\",\\\"E_66\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"Adds an explanation of asthma ('long-term condition that affects the airways in the lungs') that is not in the source. It is a definition, not a new patient finding.\\\",\\\"Fever 'felt by touch' narrows the source's 'felt', which could mean subjectively felt. This is a minor specification; the fact is still treated as preserved.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_142\\\",\\\"E_181\\\",\\\"E_209\\\",\\\"E_214\\\",\\\"E_48\\\",\\\"E_66\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is interpreted as 'absent' and listed under 'Findings absent'. The meaning of the code is not documented in the source.\\\",\\\"Adds an explanation of asthma that is not in the source. It is a definition, not a new patient finding.\\\",\\\"Fever 'felt by touch' narrows the source's 'felt'. This is minor; the fact is still treated as preserved.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_142\\\",\\\"E_181\\\",\\\"E_204\\\",\\\"E_209\\\",\\\"E_214\\\",\\\"E_48\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[\\\"E_66\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_66: 'short of breath or having significant trouble breathing' applies 'significant' only to trouble breathing. In the source, 'in a significant way' applies to the whole shortness-of-breath-or-difficulty-breathing finding, so the scope has changed.\\\",\\\"Adds an explanation of asthma that is not in the source. It is a definition, not a new patient finding.\\\",\\\"Fever 'felt by touch' narrows the source's 'felt'. This is minor; the fact is still treated as preserved.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_142\\\",\\\"E_181\\\",\\\"E_204\\\",\\\"E_209\\\",\\\"E_214\\\",\\\"E_48\\\",\\\"E_66\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]}}}\",\"ttft_ms\":9318,\"type\":\"result\",\"duration_ms\":14714,\"uuid\":\"3db023e6-664c-4b72-b211-f28326189dea\",\"ttft_stream_ms\":1846,\"time_to_request_ms\":46,\"first_content_frame_ms\":1847,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_142",
+          "E_181",
+          "E_204",
+          "E_209",
+          "E_214",
+          "E_48",
+          "E_66",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "Adds an explanation of asthma ('long-term condition that affects the airways in the lungs') that is not in the source. It is a definition, not a new patient finding.",
+          "Fever 'felt by touch' narrows the source's 'felt', which could mean subjectively felt. This is a minor specification; the fact is still treated as preserved."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_142",
+          "E_181",
+          "E_209",
+          "E_214",
+          "E_48",
+          "E_66",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as 'absent' and listed under 'Findings absent'. The meaning of the code is not documented in the source.",
+          "Adds an explanation of asthma that is not in the source. It is a definition, not a new patient finding.",
+          "Fever 'felt by touch' narrows the source's 'felt'. This is minor; the fact is still treated as preserved."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_142",
+          "E_181",
+          "E_204",
+          "E_209",
+          "E_214",
+          "E_48",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_66"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_66: 'short of breath or having significant trouble breathing' applies 'significant' only to trouble breathing. In the source, 'in a significant way' applies to the whole shortness-of-breath-or-difficulty-breathing finding, so the scope has changed.",
+          "Adds an explanation of asthma that is not in the source. It is a definition, not a new patient finding.",
+          "Fever 'felt by touch' narrows the source's 'felt'. This is minor; the fact is still treated as preserved."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_142",
+          "E_181",
+          "E_204",
+          "E_209",
+          "E_214",
+          "E_48",
+          "E_66",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2112,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1542,
+    "output_tokens_details": {
+      "thinking_tokens": 791
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2112,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1542,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2112,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2112
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.047744,
+  "seconds": 15.851403334003408
+}

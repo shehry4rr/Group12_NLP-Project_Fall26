@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "c1d94348509cc04c710bd13ebbff7697ff1e3a656975ad3b9739d1ff4504ed12",
+  "prompt": "Render the supplied synthetic fact record in three English descriptions. Return JSON with exactly string fields clinical, patient1, patient2. Clinical uses medical wording; patient1 and patient2 use different everyday first-person descriptions. Every recorded fact and demographic must appear in each description. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:127295\", \"age\": 42, \"sex\": \"M\", \"facts\": [{\"id\": \"E_172\", \"question\": \"Do you have a hard time opening/raising one or both eyelids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_52\", \"question\": \"Do you have the perception of seeing two images of a single object seen overlapping or adjacent to each other (double vision)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_63\", \"question\": \"Do you have difficulty articulating words/speaking?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_65\", \"question\": \"Do you have difficulty swallowing, or have a feeling of discomfort/blockage when swallowing?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_84\", \"question\": \"Do you feel weakness in both arms and/or both legs?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_90\", \"question\": \"Do your symptoms of muscle weakness increase with fatigue and/or stress?\", \"type\": \"B\", \"value\": \"present\"}]}\nCorrect these failed descriptions while preserving the complete source record. {\"clinical\": \"42-year-old male. Reported present: difficulty opening/raising one or both eyelids; perception of seeing two images of a single object, overlapping or adjacent to each other (double vision); difficulty articulating words/speaking; difficulty swallowing, or a feeling of discomfort/blockage when swallowing; shortness of breath or difficulty breathing in a significant way; weakness in both arms and/or both legs; muscle weakness symptoms that increase with fatigue and/or stress. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded response was the literal value 'N'.\", \"patient1\": \"I am a 42-year-old man. I have a hard time opening or lifting one or both of my eyelids. I see two images of a single object, either overlapping or side by side (double vision). I have trouble forming words and speaking clearly. I have trouble swallowing, or I feel discomfort or a blockage when I swallow. I am having shortness of breath or trouble breathing in a significant way. I feel weakness in both arms and/or both legs. My muscle weakness symptoms get worse with tiredness and/or stress. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'.\", \"patient2\": \"I'm a man, 42 years old. One or both of my eyelids are hard to open or raise. I perceive two images of a single object, overlapping or next to each other, which is called double vision. Speaking and pronouncing words is difficult for me. Swallowing is hard, or it feels uncomfortable or blocked. I have significant shortness of breath or difficulty breathing. Both of my arms and/or both of my legs feel weak. My muscle weakness symptoms increase when I am fatigued and/or stressed. The question about whether I traveled outside the country in the past 4 weeks was recorded with the answer 'N', and the meaning of that letter is not specified.\"}\nAudit feedback: {\"clinical\": {\"equivalent\": true, \"lay_style\": true, \"issues\": [], \"style_issues\": []}, \"patient1\": {\"equivalent\": false, \"lay_style\": true, \"issues\": [\"E_63: the source 'difficulty articulating words/speaking' uses a slash for alternatives. 'trouble forming words and speaking clearly' turns this into a conjunction (OR becomes AND). It also adds 'clearly'.\"], \"style_issues\": []}, \"patient2\": {\"equivalent\": false, \"lay_style\": true, \"issues\": [\"E_63: the source 'difficulty articulating words/speaking' uses a slash for alternatives. 'Speaking and pronouncing words is difficult for me' turns this into a conjunction (OR becomes AND).\"], \"style_issues\": []}}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905511.180049,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4195,\"stop_reason\":\"end_turn\",\"session_id\":\"5f3c74ca-d256-4332-b1cf-7ab8ddeffb39\",\"total_cost_usd\":0.017674,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2800,\"cache_read_input_tokens\":0,\"output_tokens\":647,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2800,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":647,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2800,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2800},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":647,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2800,\"webSearchRequests\":0,\"costUSD\":0.017674,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\": \\\"42-year-old male. Reported present: difficulty opening/raising one or both eyelids; perception of seeing two images of a single object, overlapping or adjacent to each other (double vision); difficulty articulating words/speaking; difficulty swallowing, or a feeling of discomfort/blockage when swallowing; shortness of breath or difficulty breathing in a significant way; weakness in both arms and/or both legs; muscle weakness symptoms that increase with fatigue and/or stress. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded response was the literal value 'N'.\\\", \\\"patient1\\\": \\\"I am a 42-year-old man. I have a hard time opening or lifting one or both of my eyelids. I see two images of a single object, either overlapping or side by side (double vision). I have difficulty with pronouncing words or speaking (either one). I have trouble swallowing, or I feel discomfort or a blockage when I swallow. I am having shortness of breath or trouble breathing in a significant way. I feel weakness in both arms and/or both legs. My muscle weakness symptoms get worse with tiredness and/or stress. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'.\\\", \\\"patient2\\\": \\\"I'm a man, 42 years old. One or both of my eyelids are hard to open or raise. I perceive two images of a single object, overlapping or next to each other, which is called double vision. I have difficulty articulating words or speaking. Swallowing is hard, or it feels uncomfortable or blocked. I have significant shortness of breath or difficulty breathing. Both of my arms and/or both of my legs feel weak. My muscle weakness symptoms increase when I am fatigued and/or stressed. The question about whether I traveled outside the country in the past 4 weeks was recorded with the answer 'N', and the meaning of that letter is not specified.\\\"}\",\"ttft_ms\":4184,\"type\":\"result\",\"duration_ms\":4217,\"uuid\":\"ab1d52a3-1dd9-4ebf-83bd-661d01104cc7\",\"ttft_stream_ms\":1225,\"time_to_request_ms\":24,\"first_content_frame_ms\":1225,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "42-year-old male. Reported present: difficulty opening/raising one or both eyelids; perception of seeing two images of a single object, overlapping or adjacent to each other (double vision); difficulty articulating words/speaking; difficulty swallowing, or a feeling of discomfort/blockage when swallowing; shortness of breath or difficulty breathing in a significant way; weakness in both arms and/or both legs; muscle weakness symptoms that increase with fatigue and/or stress. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded response was the literal value 'N'.",
+    "patient1": "I am a 42-year-old man. I have a hard time opening or lifting one or both of my eyelids. I see two images of a single object, either overlapping or side by side (double vision). I have difficulty with pronouncing words or speaking (either one). I have trouble swallowing, or I feel discomfort or a blockage when I swallow. I am having shortness of breath or trouble breathing in a significant way. I feel weakness in both arms and/or both legs. My muscle weakness symptoms get worse with tiredness and/or stress. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'.",
+    "patient2": "I'm a man, 42 years old. One or both of my eyelids are hard to open or raise. I perceive two images of a single object, overlapping or next to each other, which is called double vision. I have difficulty articulating words or speaking. Swallowing is hard, or it feels uncomfortable or blocked. I have significant shortness of breath or difficulty breathing. Both of my arms and/or both of my legs feel weak. My muscle weakness symptoms increase when I am fatigued and/or stressed. The question about whether I traveled outside the country in the past 4 weeks was recorded with the answer 'N', and the meaning of that letter is not specified."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2800,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 647,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2800,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 647,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2800,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2800
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.017674,
+  "seconds": 5.692341417001444
+}

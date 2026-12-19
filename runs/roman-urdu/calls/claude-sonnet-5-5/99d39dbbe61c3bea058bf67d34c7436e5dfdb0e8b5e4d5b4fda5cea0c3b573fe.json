@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "99d39dbbe61c3bea058bf67d34c7436e5dfdb0e8b5e4d5b4fda5cea0c3b573fe",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:23902\", \"age\": 48, \"sex\": \"M\", \"facts\": [{\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_210\", \"question\": \"Have you recently thrown up blood or something resembling coffee beans?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"haunting\", \"a knife stroke\", \"sickening\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"lower chest\", \"hypochondrium(R)\", \"hypochondrium(L)\", \"belly\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"scapula(R)\", \"scapula(L)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797717622.402751,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":9790,\"stop_reason\":\"end_turn\",\"session_id\":\"7c5b6bdd-ca95-4802-9431-ea7c192fcdd8\",\"total_cost_usd\":0.017764000000000002,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2300,\"cache_read_input_tokens\":0,\"output_tokens\":856,\"output_tokens_details\":{\"thinking_tokens\":266},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2300,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":856,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2300,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2300},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":856,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2300,\"webSearchRequests\":0,\"costUSD\":0.017764000000000002,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":266,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 48 saal hai aur main mard hoon. Mujhe matli ho rahi hai, ya aisa lagta hai ke ulti aa jayegi. Haal hi mein mujhe khoon ki ulti hui hai, ya aisi ulti jo coffee ke daanon jaisi lagti hai. Mere ilaaj ki wajah se jo dard hai, wo mujhe hai. Dard ko main \\\\\\\"haunting\\\\\\\" (jo peecha na chhore aur pareshan kare), \\\\\\\"a knife stroke\\\\\\\" (jaise chhuri ka war) aur \\\\\\\"sickening\\\\\\\" (jis se jee ghabraye) kehta hoon. Ye dard seene ke neechle hisse mein, pet ke upar daayin taraf pasliyon ke neeche, pet ke upar baayin taraf pasliyon ke neeche, pet mein aur pet ke upar beech wale hisse mein hai. Dard peeth mein daayin shoulder blade (kandhe ki haddi) aur baayin shoulder blade tak jata hai. Sawal \\\\\\\"Dard kitna shadeed hai?\\\\\\\" ka darj jawab 8 hai. Sawal \\\\\\\"Dard ki jagah kitni sahi tarah maloom hoti hai?\\\\\\\" ka darj jawab 6 hai. Sawal \\\\\\\"Dard kitni tezi se shuru hua?\\\\\\\" ka darj jawab 8 hai. Sawal \\\\\\\"Kya aap pichle 4 hafton mein mulk se bahar gaye hain?\\\\\\\" ka darj jawab literal taur par \\\\\\\"N\\\\\\\" hai, uska matlab wazeh nahi hai. Main zyada sharab peeta hoon, ya mujhe sharab ki lat hai.\\\"}\",\"ttft_ms\":2757,\"type\":\"result\",\"duration_ms\":12469,\"uuid\":\"bc2b5777-5019-48a1-812e-7632d6fa0963\",\"ttft_stream_ms\":1138,\"time_to_request_ms\":219,\"time_to_request_phases_ms\":{\"other\":6,\"system_prompt\":1,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":198,\"tool_schema_build\":1,\"message_normalization\":1,\"client_creation\":2,\"request_build\":2},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":5,\"time_to_request_cpu_ms\":144,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":4,\"major_faults\":0},\"first_content_frame_ms\":1139,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 48 saal hai aur main mard hoon. Mujhe matli ho rahi hai, ya aisa lagta hai ke ulti aa jayegi. Haal hi mein mujhe khoon ki ulti hui hai, ya aisi ulti jo coffee ke daanon jaisi lagti hai. Mere ilaaj ki wajah se jo dard hai, wo mujhe hai. Dard ko main \"haunting\" (jo peecha na chhore aur pareshan kare), \"a knife stroke\" (jaise chhuri ka war) aur \"sickening\" (jis se jee ghabraye) kehta hoon. Ye dard seene ke neechle hisse mein, pet ke upar daayin taraf pasliyon ke neeche, pet ke upar baayin taraf pasliyon ke neeche, pet mein aur pet ke upar beech wale hisse mein hai. Dard peeth mein daayin shoulder blade (kandhe ki haddi) aur baayin shoulder blade tak jata hai. Sawal \"Dard kitna shadeed hai?\" ka darj jawab 8 hai. Sawal \"Dard ki jagah kitni sahi tarah maloom hoti hai?\" ka darj jawab 6 hai. Sawal \"Dard kitni tezi se shuru hua?\" ka darj jawab 8 hai. Sawal \"Kya aap pichle 4 hafton mein mulk se bahar gaye hain?\" ka darj jawab literal taur par \"N\" hai, uska matlab wazeh nahi hai. Main zyada sharab peeta hoon, ya mujhe sharab ki lat hai."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2300,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 856,
+    "output_tokens_details": {
+      "thinking_tokens": 266
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2300,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 856,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2300,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2300
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.017764000000000002,
+  "seconds": 13.290599332998681
+}

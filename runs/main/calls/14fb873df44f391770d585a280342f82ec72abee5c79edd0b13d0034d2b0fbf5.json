@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "14fb873df44f391770d585a280342f82ec72abee5c79edd0b13d0034d2b0fbf5",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 74-year-old man. I have high blood pressure, or I take medicine for high blood pressure. I have had a heart attack at some point, or I have angina, which means chest pain. Over the last 2 weeks my symptoms have gotten worse, and it takes less and less effort to bring them on. I have chest pain even when I am resting. I feel sick to my stomach or feel like I am going to throw up. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was N. My symptoms get stronger when I exert myself physically and ease when I rest. Close family members of mine had heart or blood vessel disease before they turned 50. I have pain related to the reason I came in. The pain feels heavy and exhausting. I feel it in the lower chest, the right side of the chest, the left side of the chest, the upper chest, and the upper middle belly. When asked how intense the pain is, the answer was 6. The pain spreads to the front of my right upper arm, the front of my left upper arm, the front of my neck at the Adam's apple area (thyroid cartilage), the spine in my upper and middle back, and my right shoulder. When asked how precisely the pain is located, the answer was 5. When asked how fast the pain appeared, the answer was 9. I have significant shortness of breath, or I have significant difficulty breathing. I have diabetes. I am significantly overweight compared to other people my height. I drink alcohol excessively, or I have an addiction to alcohol. I constantly feel tired, or my sleep does not leave me rested.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906270.292542,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3641,\"stop_reason\":\"end_turn\",\"session_id\":\"6f2a16ac-b8fa-40da-a025-fdef3000a76e\",\"total_cost_usd\":0.009942,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1197,\"cache_read_input_tokens\":0,\"output_tokens\":515,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1197,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":515,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1197,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1197},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":515,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1197,\"webSearchRequests\":0,\"costUSD\":0.009942,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 74-year-old male.\\\\n\\\\nPresent findings:\\\\n- Hypertension, or taking medication for high blood pressure.\\\\n- History of heart attack, or angina (chest pain).\\\\n- Symptoms worsened over the last 2 weeks; less and less effort now brings them on.\\\\n- Chest pain at rest.\\\\n- Nausea, or feeling like vomiting.\\\\n- Symptoms get stronger with physical exertion and ease with rest.\\\\n- Close family members had heart or blood vessel disease before age 50.\\\\n- Pain related to the reason for the visit.\\\\n  - Character: heavy and exhausting.\\\\n  - Location: lower chest, right side of chest, left side of chest, upper chest, upper middle belly.\\\\n  - Intensity: 6.\\\\n  - Radiation: front of right upper arm, front of left upper arm, front of neck at the Adam's apple area (thyroid cartilage), spine in the upper and middle back, right shoulder.\\\\n  - Precision of location: 5.\\\\n  - Speed of onset: 9.\\\\n- Significant shortness of breath, or significant difficulty breathing.\\\\n- Diabetes.\\\\n- Significantly overweight compared to others of the same height.\\\\n- Excessive alcohol use, or alcohol addiction.\\\\n- Constant tiredness, or sleep that does not leave him rested.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks (recorded answer: N).\\\\n\\\\nUnknown: All findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":3637,\"type\":\"result\",\"duration_ms\":3672,\"uuid\":\"72a45ba1-98b1-4a92-b4ad-53ca24745947\",\"ttft_stream_ms\":746,\"time_to_request_ms\":23,\"first_content_frame_ms\":746,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 74-year-old male.\n\nPresent findings:\n- Hypertension, or taking medication for high blood pressure.\n- History of heart attack, or angina (chest pain).\n- Symptoms worsened over the last 2 weeks; less and less effort now brings them on.\n- Chest pain at rest.\n- Nausea, or feeling like vomiting.\n- Symptoms get stronger with physical exertion and ease with rest.\n- Close family members had heart or blood vessel disease before age 50.\n- Pain related to the reason for the visit.\n  - Character: heavy and exhausting.\n  - Location: lower chest, right side of chest, left side of chest, upper chest, upper middle belly.\n  - Intensity: 6.\n  - Radiation: front of right upper arm, front of left upper arm, front of neck at the Adam's apple area (thyroid cartilage), spine in the upper and middle back, right shoulder.\n  - Precision of location: 5.\n  - Speed of onset: 9.\n- Significant shortness of breath, or significant difficulty breathing.\n- Diabetes.\n- Significantly overweight compared to others of the same height.\n- Excessive alcohol use, or alcohol addiction.\n- Constant tiredness, or sleep that does not leave him rested.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks (recorded answer: N).\n\nUnknown: All findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1197,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 515,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1197,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 515,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1197,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1197
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009942,
+  "seconds": 4.997799125005258
+}

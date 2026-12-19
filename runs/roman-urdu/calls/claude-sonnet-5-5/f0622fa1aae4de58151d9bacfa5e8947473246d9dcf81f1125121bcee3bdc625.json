@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "f0622fa1aae4de58151d9bacfa5e8947473246d9dcf81f1125121bcee3bdc625",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nA previous version had these problems; fix them: [\"E_66: The source asks about 'shortness of breath OR difficulty breathing in a significant way.' The description says 'Mujhe saans phoolti hai, saans lene mein kaafi dikkat hoti hai,' which asserts both. This turns the OR into an AND. It should keep the alternative, e.g. 'saans phoolti hai ya saans lene mein kaafi dikkat hoti hai.'\"]\nRecord: {\"case_id\": \"test:16069\", \"age\": 16, \"sex\": \"M\", \"facts\": [{\"id\": \"E_162\", \"question\": \"Have you had an involuntary weight loss over the last 3 months?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_208\", \"question\": \"Is your BMI less than 18.5, or are you underweight?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_44\", \"question\": \"Do you take corticosteroids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_45\", \"question\": \"Have you been coughing up blood?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_61\", \"question\": \"Are you currently using intravenous drugs?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797718793.0269902,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5907,\"stop_reason\":\"end_turn\",\"session_id\":\"8419ad0b-aa0b-4810-96ca-7e1b5627c6e6\",\"total_cost_usd\":0.013526,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2363,\"cache_read_input_tokens\":0,\"output_tokens\":407,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2363,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":407,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2363,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2363},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":407,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2363,\"webSearchRequests\":0,\"costUSD\":0.013526,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 16 saal hai aur main larka hoon. Pichle 3 mahine se meri marzi ke baghair mera wazan kam hota ja raha hai. Mujhe khansi hai aur main khansi mein khoon bhi thookta hoon. Mujhe saans phoolti hai ya saans lene mein kaafi dikkat hoti hai. Mujhe bukhar hai (mehsoos hota hai ya thermometer se naapa gaya hai, dono mein se koi bhi surat). Mera BMI (jism ke wazan aur qad ka hisaab) 18.5 se kam hai, ya main underweight hoon, yaani meri sehat ke hisaab se mera wazan kam hai. Main corticosteroids (steroid wali dawai) leta hoon. Main is waqt nason mein lagne wale nashe (intravenous drugs) istemal karta hoon. Main bohat zyada sharab peeta hoon ya mujhe sharab ki lat hai. Jab mujhse poocha gaya ke kya main pichle 4 hafton mein mulk se bahar gaya tha, to recorded jawab 'N' tha.\\\"}\",\"ttft_ms\":6114,\"type\":\"result\",\"duration_ms\":9003,\"uuid\":\"e7f4cfd7-7340-4a14-9aae-b1386dfa5e9b\",\"ttft_stream_ms\":1316,\"time_to_request_ms\":227,\"time_to_request_phases_ms\":{\"other\":7,\"system_prompt\":1,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":0,\"init_message\":1,\"engine_pickup\":0,\"message_prep\":1,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":204,\"tool_schema_build\":1,\"message_normalization\":1,\"client_creation\":3,\"request_build\":2},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":1,\"time_to_request_cpu_ms\":149,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":3,\"major_faults\":0},\"first_content_frame_ms\":1317,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 16 saal hai aur main larka hoon. Pichle 3 mahine se meri marzi ke baghair mera wazan kam hota ja raha hai. Mujhe khansi hai aur main khansi mein khoon bhi thookta hoon. Mujhe saans phoolti hai ya saans lene mein kaafi dikkat hoti hai. Mujhe bukhar hai (mehsoos hota hai ya thermometer se naapa gaya hai, dono mein se koi bhi surat). Mera BMI (jism ke wazan aur qad ka hisaab) 18.5 se kam hai, ya main underweight hoon, yaani meri sehat ke hisaab se mera wazan kam hai. Main corticosteroids (steroid wali dawai) leta hoon. Main is waqt nason mein lagne wale nashe (intravenous drugs) istemal karta hoon. Main bohat zyada sharab peeta hoon ya mujhe sharab ki lat hai. Jab mujhse poocha gaya ke kya main pichle 4 hafton mein mulk se bahar gaya tha, to recorded jawab 'N' tha."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2363,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 407,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2363,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 407,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2363,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2363
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.013526,
+  "seconds": 9.798989291000908
+}

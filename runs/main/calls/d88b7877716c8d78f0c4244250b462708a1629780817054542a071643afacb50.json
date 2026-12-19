@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "d88b7877716c8d78f0c4244250b462708a1629780817054542a071643afacb50",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: Male, 19 years old, and farming or agricultural work is my job. On the form about a rash, the color question 'What color is the rash?' got 'NA'; 'Do your lesions peel off?' got 'N'; 'Is the rash swollen?' got '0'; 'Where is the affected region located?' got 'nowhere'; 'How intense is the pain caused by the rash?' got '0'; 'Is the lesion (or are the lesions) larger than 1cm?' got 'N'; and 'How severe is the itching?' got '0'. For 'Have you traveled out of the country in the last 4 weeks?' the response was 'N'. I have had a loss of consciousness with violent and sustained muscle contractions (strong, long-lasting muscle tightening), or an absence episode (a short blank-out spell where I am not responsive), either one. I have pain connected to why I came in. It feels burning. The pain is in these fingers: right ring finger, left ring finger, left little finger (pinky), right index finger (the one next to the thumb), and left middle finger. For 'How intense is the pain?' I answered 6. For 'Does the pain radiate to another location?' the answer was 'nowhere'. For 'How precisely is the pain located?' I answered 8. For 'How fast did the pain appear?' I answered 3. I have lymph nodes (small immune glands under the skin) that are swollen or painful, either one.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906177.147894,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3762,\"stop_reason\":\"end_turn\",\"session_id\":\"0dd2f5af-d4a9-47ba-b6aa-e8536c39fdae\",\"total_cost_usd\":0.009696,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1153,\"cache_read_input_tokens\":0,\"output_tokens\":508,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1153,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":508,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1153,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1153},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":508,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1153,\"webSearchRequests\":0,\"costUSD\":0.009696,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 19 years old. Occupation: farming/agricultural work.\\\\n\\\\nRash form responses: Rash color: 'NA' (not applicable/unknown). Lesions peel off: No ('N'). Rash swollen: '0' (no swelling). Affected region location: 'nowhere'. Rash pain intensity: 0. Lesion(s) larger than 1 cm: No ('N'). Itching severity: 0.\\\\n\\\\nTravel: No travel out of the country in the last 4 weeks ('N').\\\\n\\\\nPositive findings:\\\\n- Loss of consciousness with violent, sustained muscle contractions (strong, long-lasting muscle tightening), or an absence episode (short blank-out spell with unresponsiveness): present (either one; not specified which).\\\\n- Pain related to the reason for visit: present. Character: burning. Location: right ring finger, left ring finger, left little finger (pinky), right index finger, left middle finger. Intensity: 6. Radiation: none ('nowhere'). Precision of location: 8. Speed of onset: 3.\\\\n- Swollen or painful lymph nodes (small immune glands under the skin): present (either swollen or painful; not specified which).\\\\n\\\\nNegative/absent findings: Rash with no reported color, no peeling, no swelling, no affected region, no rash pain (0), no itching (0), lesions not larger than 1 cm; no recent international travel; pain does not radiate.\\\\n\\\\nUnknown: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3762,\"type\":\"result\",\"duration_ms\":3782,\"uuid\":\"e573d7ff-0143-4059-bf31-46591a9032f0\",\"ttft_stream_ms\":674,\"time_to_request_ms\":21,\"first_content_frame_ms\":675,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 19 years old. Occupation: farming/agricultural work.\n\nRash form responses: Rash color: 'NA' (not applicable/unknown). Lesions peel off: No ('N'). Rash swollen: '0' (no swelling). Affected region location: 'nowhere'. Rash pain intensity: 0. Lesion(s) larger than 1 cm: No ('N'). Itching severity: 0.\n\nTravel: No travel out of the country in the last 4 weeks ('N').\n\nPositive findings:\n- Loss of consciousness with violent, sustained muscle contractions (strong, long-lasting muscle tightening), or an absence episode (short blank-out spell with unresponsiveness): present (either one; not specified which).\n- Pain related to the reason for visit: present. Character: burning. Location: right ring finger, left ring finger, left little finger (pinky), right index finger, left middle finger. Intensity: 6. Radiation: none ('nowhere'). Precision of location: 8. Speed of onset: 3.\n- Swollen or painful lymph nodes (small immune glands under the skin): present (either swollen or painful; not specified which).\n\nNegative/absent findings: Rash with no reported color, no peeling, no swelling, no affected region, no rash pain (0), no itching (0), lesions not larger than 1 cm; no recent international travel; pain does not radiate.\n\nUnknown: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1153,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 508,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1153,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 508,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1153,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1153
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009696,
+  "seconds": 5.304599583003437
+}

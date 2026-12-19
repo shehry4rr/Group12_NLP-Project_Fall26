@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "efa7d88a432716bc09a74d8dafc5a5fbe99f8bd6c7924906f588cb3e98df1f73",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 53-year-old woman. I feel like I am dying, or I was afraid that I was about to die. I have fibromyalgia, a condition with long-lasting widespread pain in the body. My heart feels like it is beating fast (racing), irregularly (skipping a beat), or I feel palpitations (a pounding or fluttering heartbeat). Recently I have had numbness, loss of feeling or tingling in both arms and both legs and around my mouth. I feel anxious. Now or at some time in the past, I have had numbness, loss of feeling or tingling somewhere on my body. I have had an injury to my head in the past. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was 'N'. I have been sweating a lot more than usual. I have pain related to the reason I am seeking care, and it is sharp. I feel it in the right side of my chest, my right side between the ribs and hip (flank), the lower right front of my belly near the hip bone, the lower left front of my belly near the hip bone, and the area just above the genitals (the pubic area). When asked how intense the pain is, my answer was 7. When asked if the pain spreads to another location, my answer was nowhere. When asked how precisely the pain is located, my answer was 6. When asked how fast the pain appeared, my answer was 5. I have shortness of breath or difficulty breathing, in a significant way, whichever of the two it is. I feel like I am choking or suffocating, or I felt that way in the past. I have been diagnosed with depression, a condition of persistent low mood. I have long-term (chronic) anxiety.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906496.026583,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3558,\"stop_reason\":\"end_turn\",\"session_id\":\"d2582912-1684-490e-922c-451c61d234bf\",\"total_cost_usd\":0.009847999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1216,\"cache_read_input_tokens\":0,\"output_tokens\":498,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1216,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":498,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1216,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1216},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":498,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1216,\"webSearchRequests\":0,\"costUSD\":0.009847999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 53-year-old woman.\\\\n\\\\nPresent findings:\\\\n- Feeling of dying / fear of imminent death: present.\\\\n- Fibromyalgia (long-lasting widespread body pain): present.\\\\n- Palpitations: present; heart feels like racing (fast), irregular (skipping a beat), or pounding/fluttering.\\\\n- Numbness, loss of feeling, or tingling: present, recent, in both arms, both legs, and around the mouth; also present now or at some time in the past somewhere on the body.\\\\n- Anxiety (feeling anxious): present; chronic anxiety present.\\\\n- Head injury in the past: present.\\\\n- Excessive sweating: present; more than usual.\\\\n- Pain related to reason for seeking care: present. Character: sharp. Locations: right side of chest, right flank (between ribs and hip), lower right front abdomen near hip bone, lower left front abdomen near hip bone, and pubic area (just above genitals). Intensity: 7. Radiation: nowhere. Precision of location: 6. Speed of onset: 5.\\\\n- Shortness of breath or difficulty breathing: present, significant.\\\\n- Feeling of choking or suffocating, now or in the past: present.\\\\n- Depression (persistent low mood): diagnosed, present.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nUnknown: All findings not mentioned are unknown.\\\"}\",\"ttft_ms\":3633,\"type\":\"result\",\"duration_ms\":3648,\"uuid\":\"2c9256d3-ab40-4bb1-ae20-bf5cdd7a0df2\",\"ttft_stream_ms\":757,\"time_to_request_ms\":90,\"first_content_frame_ms\":757,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 53-year-old woman.\n\nPresent findings:\n- Feeling of dying / fear of imminent death: present.\n- Fibromyalgia (long-lasting widespread body pain): present.\n- Palpitations: present; heart feels like racing (fast), irregular (skipping a beat), or pounding/fluttering.\n- Numbness, loss of feeling, or tingling: present, recent, in both arms, both legs, and around the mouth; also present now or at some time in the past somewhere on the body.\n- Anxiety (feeling anxious): present; chronic anxiety present.\n- Head injury in the past: present.\n- Excessive sweating: present; more than usual.\n- Pain related to reason for seeking care: present. Character: sharp. Locations: right side of chest, right flank (between ribs and hip), lower right front abdomen near hip bone, lower left front abdomen near hip bone, and pubic area (just above genitals). Intensity: 7. Radiation: nowhere. Precision of location: 6. Speed of onset: 5.\n- Shortness of breath or difficulty breathing: present, significant.\n- Feeling of choking or suffocating, now or in the past: present.\n- Depression (persistent low mood): diagnosed, present.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\n\nUnknown: All findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1216,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 498,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1216,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 498,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1216,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1216
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009847999999999999,
+  "seconds": 4.939145707990974
+}

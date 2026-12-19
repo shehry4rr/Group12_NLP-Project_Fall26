@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "70ee3be19c7e611febffa95351b1422d1795bb703c577d2b5a10e8100141d2a9",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 52-year-old man. I have high blood pressure or I take medicine for high blood pressure (one or the other, or both). Over the last 2 weeks my symptoms have gotten worse, and it takes less and less effort to bring them on. When I was asked if I traveled out of the country in the last 4 weeks, the recorded answer was \"N\" (I don't have a decoded meaning for that). My symptoms get worse when I exert myself physically and ease when I rest. Close family members of mine had a heart or blood vessel disease problem before they were 50. I have pain related to why I am seeing the doctor. I'd describe the pain as tedious, heavy, and exhausting. I feel it in the lower chest, the right side of the chest, the left side of the chest, the upper chest, and the left breast. When asked how intense the pain is, the answer was 7. The pain spreads to the front of my left upper arm (biceps), the voice box area at the front of the neck (thyroid cartilage), the spine in the upper/middle back, my right shoulder, and my left shoulder. When asked how precisely the pain is located, the answer was 4. When asked how fast the pain appeared, the answer was 5. I have diabetes (a condition of high blood sugar). I am significantly overweight compared to other people my height. I smoke cigarettes. I constantly feel tired, or my sleep is not refreshing (one or the other, or both).",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906452.615565,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3418,\"stop_reason\":\"end_turn\",\"session_id\":\"341f4b0b-1aa2-42e8-9ec4-7bbc1953ade7\",\"total_cost_usd\":0.009475999999999998,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1148,\"cache_read_input_tokens\":0,\"output_tokens\":488,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1148,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":488,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1148,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1148},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":488,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1148,\"webSearchRequests\":0,\"costUSD\":0.009475999999999998,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 52-year-old male.\\\\n\\\\nPresent findings:\\\\n- Hypertension or on antihypertensive medication (one or the other, or both): present.\\\\n- Symptoms worsening over the last 2 weeks, with less and less effort needed to bring them on: present.\\\\n- Symptoms worsen with physical exertion and ease with rest: present.\\\\n- Family history: close family members had heart or blood vessel disease before age 50: present.\\\\n- Pain related to the reason for the visit: present.\\\\n  - Character: tedious, heavy, and exhausting.\\\\n  - Location: lower chest, right side of chest, left side of chest, upper chest, left breast.\\\\n  - Intensity: 7.\\\\n  - Radiation: front of left upper arm (biceps), voice box area at the front of the neck (thyroid cartilage), upper/middle back spine, right shoulder, left shoulder.\\\\n  - Precision of location: 4.\\\\n  - Speed of onset: 5.\\\\n- Diabetes (high blood sugar): present.\\\\n- Significantly overweight compared with others of the same height: present.\\\\n- Cigarette smoking: present.\\\\n- Constant tiredness or non-refreshing sleep (one or the other, or both): present.\\\\n\\\\nUnknown status:\\\\n- Travel out of the country in the last 4 weeks: recorded answer was \\\\\\\"N\\\\\\\"; the meaning is not decoded, so status is unknown.\\\\n\\\\nAll other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3427,\"type\":\"result\",\"duration_ms\":3444,\"uuid\":\"e5d5b6c0-f359-49e7-a3b6-6eb08a63238a\",\"ttft_stream_ms\":903,\"time_to_request_ms\":26,\"first_content_frame_ms\":903,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 52-year-old male.\n\nPresent findings:\n- Hypertension or on antihypertensive medication (one or the other, or both): present.\n- Symptoms worsening over the last 2 weeks, with less and less effort needed to bring them on: present.\n- Symptoms worsen with physical exertion and ease with rest: present.\n- Family history: close family members had heart or blood vessel disease before age 50: present.\n- Pain related to the reason for the visit: present.\n  - Character: tedious, heavy, and exhausting.\n  - Location: lower chest, right side of chest, left side of chest, upper chest, left breast.\n  - Intensity: 7.\n  - Radiation: front of left upper arm (biceps), voice box area at the front of the neck (thyroid cartilage), upper/middle back spine, right shoulder, left shoulder.\n  - Precision of location: 4.\n  - Speed of onset: 5.\n- Diabetes (high blood sugar): present.\n- Significantly overweight compared with others of the same height: present.\n- Cigarette smoking: present.\n- Constant tiredness or non-refreshing sleep (one or the other, or both): present.\n\nUnknown status:\n- Travel out of the country in the last 4 weeks: recorded answer was \"N\"; the meaning is not decoded, so status is unknown.\n\nAll other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1148,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 488,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1148,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 488,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1148,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1148
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009475999999999998,
+  "seconds": 4.739823958996567
+}

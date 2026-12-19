@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "f51cb4d6f0cc1fdeca227eac0a4dc302d1a222c3897992cdc9ced839c81d4daa",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a 51-year-old female. I smoke cigarettes. I have diabetes, and I am much heavier than other people of my height. I have high cholesterol or I am on medication for high cholesterol, and I have high blood pressure or I am on medication for high blood pressure. I have had a heart attack at some point or I have angina, which is chest pain. I have poor circulation. Lately I feel sick to my stomach or like I might throw up, I have lost my appetite or I fill up faster than I used to, I have been sweating much more than usual, and I have significant trouble breathing or shortness of breath. I have pain connected to why I am seeking care. It feels heavy, sharp, sickening and scary. It is in the right side of my chest, the left side of my chest, my right breast, my right shoulder and my left shoulder. On the question of how intense the pain is, my answer was 6. It spreads to the front of my right upper arm and left upper arm (biceps), the Adam's apple area (thyroid cartilage), under my jaw and my windpipe (trachea). On how precisely the pain is located, my answer was 5, and on how fast the pain appeared, my answer was 9. Asked whether I traveled out of the country in the last 4 weeks, the recorded answer was the code 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905828.094317,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5837,\"stop_reason\":\"end_turn\",\"session_id\":\"2d688628-a304-40fa-8d1b-2b2aac6dbc06\",\"total_cost_usd\":0.009594,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1105,\"cache_read_input_tokens\":0,\"output_tokens\":517,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1105,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":517,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1105,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1105},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":517,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1105,\"webSearchRequests\":0,\"costUSD\":0.009594,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 51-year-old female.\\\\n\\\\nPresent (supported attributes):\\\\n- Cigarette smoking: present.\\\\n- Diabetes: present.\\\\n- Obesity (much heavier than others of same height): present.\\\\n- High cholesterol or on medication for high cholesterol: present.\\\\n- High blood pressure or on medication for high blood pressure: present.\\\\n- Prior heart attack or angina (chest pain): present.\\\\n- Poor circulation: present.\\\\n- Nausea (feeling sick to stomach or like might throw up), recent: present.\\\\n- Loss of appetite or early satiety (fills up faster than before): present.\\\\n- Increased sweating (much more than usual): present.\\\\n- Significant trouble breathing/shortness of breath: present.\\\\n- Pain related to reason for seeking care: present.\\\\n  - Character: heavy, sharp, sickening, scary.\\\\n  - Location: right side of chest, left side of chest, right breast, right shoulder, left shoulder.\\\\n  - Intensity: 6 (patient-reported score).\\\\n  - Radiation: front of right upper arm and left upper arm (biceps), Adam's apple area (thyroid cartilage), under the jaw, windpipe (trachea).\\\\n  - Precision of location: 5 (patient-reported score).\\\\n  - Speed of onset: 9 (patient-reported score).\\\\n\\\\nAbsent:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer code 'N').\\\\n\\\\nUnknown: All findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":5909,\"type\":\"result\",\"duration_ms\":5928,\"uuid\":\"3ffc3636-b955-4122-aa96-285229b8c476\",\"ttft_stream_ms\":2857,\"time_to_request_ms\":91,\"first_content_frame_ms\":2857,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 51-year-old female.\n\nPresent (supported attributes):\n- Cigarette smoking: present.\n- Diabetes: present.\n- Obesity (much heavier than others of same height): present.\n- High cholesterol or on medication for high cholesterol: present.\n- High blood pressure or on medication for high blood pressure: present.\n- Prior heart attack or angina (chest pain): present.\n- Poor circulation: present.\n- Nausea (feeling sick to stomach or like might throw up), recent: present.\n- Loss of appetite or early satiety (fills up faster than before): present.\n- Increased sweating (much more than usual): present.\n- Significant trouble breathing/shortness of breath: present.\n- Pain related to reason for seeking care: present.\n  - Character: heavy, sharp, sickening, scary.\n  - Location: right side of chest, left side of chest, right breast, right shoulder, left shoulder.\n  - Intensity: 6 (patient-reported score).\n  - Radiation: front of right upper arm and left upper arm (biceps), Adam's apple area (thyroid cartilage), under the jaw, windpipe (trachea).\n  - Precision of location: 5 (patient-reported score).\n  - Speed of onset: 9 (patient-reported score).\n\nAbsent:\n- Travel out of the country in the last 4 weeks: absent (recorded answer code 'N').\n\nUnknown: All findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1105,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 517,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1105,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 517,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1105,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1105
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009594,
+  "seconds": 7.008030625001993
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "c1e72697ed110caa58c2c0c22902467be74c1ca9232486788b0bef878f169d3f",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nA previous version had these problems; fix them: [\"E_128: In the source, breathing and speaking are alternatives ('inability to breathe or speak'). The description joins them as both: 'saans nahi aa rahi thi aur bol bhi nahi pa rahi thi'. This turns OR into AND.\", \"E_128: The source asks 'Have you ever felt', which only establishes at least one occurrence. 'kabhi kabhi' ('sometimes') adds recurring episodes that the source does not state.\", \"E_205: The source says 'difficulty or an inability to open your mouth'. The description gives only 'munh kholne mein mushkil' and drops the 'inability' alternative.\", \"E_62: The source says only 'stimulant drugs'. Rendering it as 'nasha aur chusti laane wali (stimulant) dawaiyan' adds that the drugs cause intoxication ('nasha'), which the source does not say.\", \"'agressive' is a misspelled English word, though it is glossed as '(ladai jaisa)'.\", \"'lyti' is a typo for 'leti'.\", \"Some English words are used, such as 'hospital', 'injection', 'muscles', 'antipsychotic' and 'spasm'. They are mostly everyday words or are glossed, so this is acceptable.\"]\nRecord: {\"case_id\": \"test:111883\", \"age\": 13, \"sex\": \"F\", \"facts\": [{\"id\": \"E_128\", \"question\": \"Have you ever felt like you were suffocating for a very short time associated with inability to breathe or speak?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_147\", \"question\": \"Have you been treated in hospital recently for nausea, agitation, intoxication or aggressive behavior and received medication via an intravenous or intramuscular route?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_15\", \"question\": \"Have you started or taken any antipsychotic medication within the last 7 days?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_168\", \"question\": \"Do you have trouble keeping your tongue in your mouth?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_172\", \"question\": \"Do you have a hard time opening/raising one or both eyelids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_193\", \"question\": \"Do you have annoying muscle spasms in your face, neck or any other part of your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_205\", \"question\": \"Do you suddenly have difficulty or an inability to open your mouth or have jaw pain when opening it?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_62\", \"question\": \"Do you regularly take stimulant drugs?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797718491.96851,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":10838,\"stop_reason\":\"end_turn\",\"session_id\":\"4f10544e-e63d-4d78-8935-9b044d7b4f20\",\"total_cost_usd\":0.017702,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2722,\"cache_read_input_tokens\":0,\"output_tokens\":681,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2722,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":681,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2722,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2722},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":681,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2722,\"webSearchRequests\":0,\"costUSD\":0.017702,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 13 saal hai aur main ek larki hoon. Kya aap ne kabhi aisa mehsoos kiya hai ke bohat thori der ke liye dam ghutt raha ho, saath mein saans lene ya bolne mein se kisi ek ka na ho pana? Mere saath aisa kam az kam ek dafa ho chuka hai. Haal hi mein mera hospital mein ilaaj hua jahan matli (ji machlana), bechaini ya josh (agitation), nashe ki halat (intoxication) ya ladai jaisay tez ya jarehana (aggressive) rawaiye ki wajah se mujhe dawai drip ya nas mein lagne wale injection ya patthe (muscle) mein lagne wale injection ke zariye di gayi. Pichle 7 dinon mein maine koi antipsychotic dawai (dimaghi ya zehni bimari mein istemal hone wali dawai) shuru ki hai ya li hai. Mujhe apni zubaan ko munh ke andar rakhne mein museebat hoti hai. Mujhe ek ya dono palkein kholne ya uthane mein bohat mushkil hoti hai. Mere chehre, gardan ya jism ke kisi aur hisse mein tang karne wali patthon ki akrahat ya khinchav (muscle spasm) hoti hai. Pichle 4 hafton mein mulk se bahar safar ke sawal par jo jawab likha gaya hai woh 'N' hai. Mujhe achanak munh kholne mein mushkil hoti hai ya munh bilkul khol nahi pati, ya munh kholte waqt jabray mein dard hota hai. Main baqayda stimulant dawaiyan (jo jism ya dimagh ko tez karne wali dawaiyan kehlati hain) leti hoon. Mujhe kaafi zyada saans phoolne ya saans lene mein dushwari ho rahi hai.\\\"}\",\"ttft_ms\":11148,\"type\":\"result\",\"duration_ms\":13378,\"uuid\":\"a0874b38-1fb7-4ef6-a4b7-1d094069d1dc\",\"ttft_stream_ms\":1335,\"time_to_request_ms\":327,\"time_to_request_phases_ms\":{\"other\":5,\"system_prompt\":2,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":2,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":1,\"engine_pickup\":0,\"message_prep\":1,\"model_config_wait\":0,\"autocompact\":0,\"query_setup\":1,\"model_gates\":304,\"tool_schema_build\":1,\"message_normalization\":2,\"client_creation\":2,\"request_build\":3},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":12,\"time_to_request_cpu_ms\":214,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":3,\"major_faults\":0},\"first_content_frame_ms\":1336,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 13 saal hai aur main ek larki hoon. Kya aap ne kabhi aisa mehsoos kiya hai ke bohat thori der ke liye dam ghutt raha ho, saath mein saans lene ya bolne mein se kisi ek ka na ho pana? Mere saath aisa kam az kam ek dafa ho chuka hai. Haal hi mein mera hospital mein ilaaj hua jahan matli (ji machlana), bechaini ya josh (agitation), nashe ki halat (intoxication) ya ladai jaisay tez ya jarehana (aggressive) rawaiye ki wajah se mujhe dawai drip ya nas mein lagne wale injection ya patthe (muscle) mein lagne wale injection ke zariye di gayi. Pichle 7 dinon mein maine koi antipsychotic dawai (dimaghi ya zehni bimari mein istemal hone wali dawai) shuru ki hai ya li hai. Mujhe apni zubaan ko munh ke andar rakhne mein museebat hoti hai. Mujhe ek ya dono palkein kholne ya uthane mein bohat mushkil hoti hai. Mere chehre, gardan ya jism ke kisi aur hisse mein tang karne wali patthon ki akrahat ya khinchav (muscle spasm) hoti hai. Pichle 4 hafton mein mulk se bahar safar ke sawal par jo jawab likha gaya hai woh 'N' hai. Mujhe achanak munh kholne mein mushkil hoti hai ya munh bilkul khol nahi pati, ya munh kholte waqt jabray mein dard hota hai. Main baqayda stimulant dawaiyan (jo jism ya dimagh ko tez karne wali dawaiyan kehlati hain) leti hoon. Mujhe kaafi zyada saans phoolne ya saans lene mein dushwari ho rahi hai."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2722,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 681,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2722,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 681,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2722,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2722
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.017702,
+  "seconds": 15.807219082998927
+}

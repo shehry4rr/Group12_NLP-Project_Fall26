@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "c2ab905815453d0f8e591a85b6c81201488ae97c23fc31359c3d6fffad33fda8",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nA previous version had these problems; fix them: [\"E_148: The source asks 'nauseous OR feel like vomiting'. The description says 'Mujhe matli ho rahi hai aur ulti jaisa mehsoos ho raha hai', which asserts both alternatives together. OR has become AND.\", \"E_51: The source asks 'diarrhea OR an increase in stool frequency'. The description says 'patley dast aa rahe hain, yani pakhane ki baar baar hajat ho rahi hai', which asserts both together and treats them as the same thing. OR has become AND. 'baar baar hajat' (frequent urge) also does not exactly match 'increase in stool frequency'.\", \"E_66: The source asks 'shortness of breath or difficulty breathing in a significant way'. The description says 'saans lene mein kaafi mushkil ho rahi hai, saans phoolti hai', which asserts both alternatives together. OR has become AND.\"]\nRecord: {\"case_id\": \"test:370\", \"age\": 2, \"sex\": \"M\", \"facts\": [{\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"West Africa\"]}, {\"id\": \"E_51\", \"question\": \"Have you had diarrhea or an increase in stool frequency?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_73\", \"question\": \"In the last month, have you been in contact with anyone infected with the Ebola virus?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_97\", \"question\": \"Do you have a sore throat?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797718607.925705,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5751,\"stop_reason\":\"end_turn\",\"session_id\":\"abb4b26e-9d5e-421b-bc2b-66e209422339\",\"total_cost_usd\":0.0134,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2389,\"cache_read_input_tokens\":0,\"output_tokens\":384,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2389,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":384,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2389,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2389},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":384,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2389,\"webSearchRequests\":0,\"costUSD\":0.0134,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 2 saal hai aur main ladka hoon. Mujhe khansi hai aur gala kharab hai, yani gale mein dard hai. Mujhe in dono mein se kam az kam ek cheez ho rahi hai: ya to mera ji mitla raha hai (matli), ya mera ulti karne ka dil kar raha hai. Mujhe in dono mein se kam az kam ek cheez bhi hai: ya to patle dast (diarrhea) aa rahe hain, ya mere pakhane jaane ki tadaad pehle se barh gayi hai. Mujhe in dono mein se kam az kam ek cheez bhi hai: ya to saans phoolne ki shikayat hai, ya saans lene mein kaafi nummaya (bohat zyada) mushkil hai. Pichle 4 hafton mein main mulk se bahar West Africa gaya tha. Pichle ek mahine mein main kisi aise shakhs ke qareeb raha hoon jise Ebola virus (Ebola naam ki wabai bimari ka virus) laga hua tha.\\\"}\",\"ttft_ms\":6136,\"type\":\"result\",\"duration_ms\":8569,\"uuid\":\"fe0717d9-92eb-4199-950a-11083d091e60\",\"ttft_stream_ms\":1312,\"time_to_request_ms\":407,\"time_to_request_phases_ms\":{\"other\":7,\"system_prompt\":2,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":2,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":1,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":370,\"tool_schema_build\":1,\"message_normalization\":4,\"client_creation\":9,\"request_build\":4},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":5,\"time_to_request_cpu_ms\":235,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"environment\",\"slowest_producer_ms\":2,\"cpu_ms\":4,\"major_faults\":0},\"first_content_frame_ms\":1312,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 2 saal hai aur main ladka hoon. Mujhe khansi hai aur gala kharab hai, yani gale mein dard hai. Mujhe in dono mein se kam az kam ek cheez ho rahi hai: ya to mera ji mitla raha hai (matli), ya mera ulti karne ka dil kar raha hai. Mujhe in dono mein se kam az kam ek cheez bhi hai: ya to patle dast (diarrhea) aa rahe hain, ya mere pakhane jaane ki tadaad pehle se barh gayi hai. Mujhe in dono mein se kam az kam ek cheez bhi hai: ya to saans phoolne ki shikayat hai, ya saans lene mein kaafi nummaya (bohat zyada) mushkil hai. Pichle 4 hafton mein main mulk se bahar West Africa gaya tha. Pichle ek mahine mein main kisi aise shakhs ke qareeb raha hoon jise Ebola virus (Ebola naam ki wabai bimari ka virus) laga hua tha."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2389,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 384,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2389,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 384,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2389,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2389
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.0134,
+  "seconds": 9.388308499997947
+}

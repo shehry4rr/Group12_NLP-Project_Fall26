@@ -1,0 +1,192 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "9d674a427cde84151b95ac9213cca301600fa3f2d5bff4b82db2c817f1649549",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:20607\", \"age\": 34, \"sex\": \"F\", \"facts\": [{\"id\": \"E_111\", \"question\": \"Do you feel like you are dying or were you afraid that you were about do die?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_138\", \"question\": \"Do you suffer from fibromyalgia?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_155\", \"question\": \"Do you feel your heart is beating fast (racing), irregularly (missing a beat) or do you feel palpitations?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_157\", \"question\": \"Have you recently had numbness, loss of sensation or tingling, in both arms and legs and around your mouth?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_177\", \"question\": \"Do you currently, or did you ever, have numbness, loss of sensitivity or tingling anywhere on your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_185\", \"question\": \"Have you ever had a head trauma?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"a cramp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"side of the chest(R)\", \"side of the chest(L)\", \"flank(R)\", \"iliac fossa(L)\", \"hypochondrium(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"9\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_75\", \"question\": \"Do you feel like you are (or were) choking or suffocating?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_80\", \"question\": \"Have you ever been diagnosed with depression?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_82\", \"question\": \"Do you feel lightheaded and dizzy or do you feel like you are about to faint?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 34-year-old woman. I came in because of a cramp-like pain. I feel it in several places: the right side of my chest, the left side of my chest, my right flank (the side of the body between the ribs and the hip), the lower left part of my belly, and the upper left part of my belly just under the ribs. When asked how intense the pain is, the recorded answer was 4. The pain does not spread anywhere else. When asked how precisely the pain is located, the answer was 9, and when asked how fast the pain appeared, the answer was 7.\\n\\nI feel like I am dying, or I was afraid I was about to die. I feel lightheaded and dizzy, or like I am about to faint. I feel, or have felt, like I am choking or suffocating. My heart beats fast, seems to miss beats, or I feel palpitations (a pounding or fluttering heart). Recently I had numbness, loss of feeling, or tingling in both arms, both legs, and around my mouth, and I currently have, or have had, numbness, loss of feeling, or tingling somewhere on my body.\\n\\nI have asthma, or I have had to use a bronchodilator (an inhaler medicine that opens the airways) in the past. I have fibromyalgia, a long-term condition with widespread body pain. I have been diagnosed with depression, a condition of persistent low mood. I have had a head injury. When asked whether I traveled out of the country in the last 4 weeks, the recorded answer was 'N'.\", \"normalized1\": \"Demographics: 34-year-old woman.\\n\\nPresent findings:\\n- Pain (related to reason for visit): character cramp-like; locations: right chest, left chest, right flank, lower left abdomen, upper left abdomen (just under ribs); intensity 4; radiation: nowhere; precision of location: 9; speed of onset: 7.\\n- Feeling of dying or fear of being about to die.\\n- Asthma, or past use of a bronchodilator.\\n- Fibromyalgia.\\n- Tachycardia/irregular heartbeat/palpitations (racing, seems to miss a beat, pounding or fluttering).\\n- Recent numbness, loss of feeling or tingling in both arms, both legs, and around the mouth.\\n- Current or past numbness, loss of feeling or tingling somewhere on the body.\\n- History of head injury.\\n- Current or past feeling of choking or suffocating.\\n- Diagnosed depression.\\n- Lightheadedness, dizziness, or feeling about to faint.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: no (recorded as 'N').\\n\\nUnknown: All other findings not mentioned remain unknown.\", \"rewrite2\": \"I am a 34-year-old woman seeking care because something hurts. The pain feels like a cramp. It is in the right side and the left side of my chest, in my right flank (the side of the body between the lowest ribs and the hip), in my lower left belly, and in my upper left belly under the ribs. When asked how intense the pain is, my recorded answer was 4. When asked whether it spreads to another location, the recorded answer was 'nowhere'. For how precisely the pain can be located, my answer was 9, and for how fast it appeared, my answer was 7. I feel as if I am dying, or I was afraid I was going to die. I also feel my heart racing, beating unevenly (skipping a beat), or pounding or fluttering. I feel lightheaded and dizzy, or as though I might faint. I feel, or felt, like I was choking or could not get enough air. Lately I have had numbness, no feeling, or tingling in both arms, both legs, and around my mouth. At this time or at some earlier time, I have also had numbness, reduced feeling, or tingling somewhere on my body. My medical history includes asthma, or at least a past need for a bronchodilator (a breathing medicine that opens the airways, usually in an inhaler), as well as fibromyalgia (a condition with long-lasting pain and tenderness across the body) and a diagnosis of depression (a condition involving long-lasting low mood). I have also had an injury to my head. When asked if I had traveled outside the country in the last 4 weeks, the recorded response was 'N'.\", \"normalized2\": \"Demographics: Female, 34 years old.\\n\\nPresent (reported):\\n- Pain (related to reason for seeking care): cramp-like character; locations: right chest, left chest, right flank, lower left abdomen, upper left abdomen (under the ribs). Intensity 4; radiation: nowhere; precision of location 9; speed of onset 7.\\n- Feeling of dying or fear of dying.\\n- Asthma, or prior need for a bronchodilator.\\n- Fibromyalgia.\\n- Palpitations: heart racing, irregular beat (skipped beats), or pounding/fluttering.\\n- Recent numbness, loss of feeling, or tingling in both arms, both legs, and around the mouth.\\n- Numbness, reduced feeling, or tingling somewhere on the body, now or previously.\\n- Prior head injury.\\n- Feeling of choking or not getting enough air (current or past).\\n- Depression diagnosis.\\n- Lightheadedness, dizziness, or feeling faint.\\n\\nAbsent:\\n- Travel outside the country in the last 4 weeks (response 'N').\\n\\nUnknown: All other findings not mentioned.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909242.52612,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":17381,\"stop_reason\":\"end_turn\",\"session_id\":\"4656010f-9a85-4cc6-a49d-36cedc0a0006\",\"total_cost_usd\":0.065056,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3566,\"cache_read_input_tokens\":0,\"output_tokens\":1826,\"output_tokens_details\":{\"thinking_tokens\":1065},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3566,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1826,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3566,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3566},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1826,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3566,\"webSearchRequests\":0,\"costUSD\":0.065056,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1065,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_111\\\", \\\"E_124\\\", \\\"E_138\\\", \\\"E_155\\\", \\\"E_157\\\", \\\"E_177\\\", \\\"E_185\\\", \\\"E_204\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_75\\\", \\\"E_80\\\", \\\"E_82\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_111\\\", \\\"E_124\\\", \\\"E_138\\\", \\\"E_157\\\", \\\"E_177\\\", \\\"E_185\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_75\\\", \\\"E_80\\\", \\\"E_82\\\"], \\\"changed_ids\\\": [\\\"E_155\\\", \\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_155: the text labels a self-reported sensation of a racing, irregular heartbeat or palpitations as 'Tachycardia'. That is a clinical term for an objective finding, so it overstates the source.\\\", \\\"E_204: the undocumented code 'N' is read as 'no' and the item is filed under Absent findings. This infers a meaning the source does not document.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_111\\\", \\\"E_124\\\", \\\"E_138\\\", \\\"E_155\\\", \\\"E_157\\\", \\\"E_177\\\", \\\"E_185\\\", \\\"E_204\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_75\\\", \\\"E_80\\\", \\\"E_82\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_111\\\", \\\"E_124\\\", \\\"E_138\\\", \\\"E_155\\\", \\\"E_157\\\", \\\"E_177\\\", \\\"E_185\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_75\\\", \\\"E_80\\\", \\\"E_82\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented code 'N' is filed under Absent findings. This treats it as a negative answer, which the source does not document.\\\"]}}}\",\"ttft_ms\":11806,\"type\":\"result\",\"duration_ms\":17433,\"uuid\":\"6cbd9fe2-b866-4a47-9fc3-2f92f5ab6313\",\"ttft_stream_ms\":2330,\"time_to_request_ms\":55,\"first_content_frame_ms\":2331,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_111",
+          "E_124",
+          "E_138",
+          "E_155",
+          "E_157",
+          "E_177",
+          "E_185",
+          "E_204",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_75",
+          "E_80",
+          "E_82"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_111",
+          "E_124",
+          "E_138",
+          "E_157",
+          "E_177",
+          "E_185",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_75",
+          "E_80",
+          "E_82"
+        ],
+        "changed_ids": [
+          "E_155",
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_155: the text labels a self-reported sensation of a racing, irregular heartbeat or palpitations as 'Tachycardia'. That is a clinical term for an objective finding, so it overstates the source.",
+          "E_204: the undocumented code 'N' is read as 'no' and the item is filed under Absent findings. This infers a meaning the source does not document."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_111",
+          "E_124",
+          "E_138",
+          "E_155",
+          "E_157",
+          "E_177",
+          "E_185",
+          "E_204",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_75",
+          "E_80",
+          "E_82"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_111",
+          "E_124",
+          "E_138",
+          "E_155",
+          "E_157",
+          "E_177",
+          "E_185",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_75",
+          "E_80",
+          "E_82"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is filed under Absent findings. This treats it as a negative answer, which the source does not document."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3566,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1826,
+    "output_tokens_details": {
+      "thinking_tokens": 1065
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3566,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1826,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3566,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3566
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.065056,
+  "seconds": 18.46596783399582
+}

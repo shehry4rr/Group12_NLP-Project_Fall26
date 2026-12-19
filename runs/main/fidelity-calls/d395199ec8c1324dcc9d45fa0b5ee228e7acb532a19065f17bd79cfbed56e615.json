@@ -1,0 +1,153 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "d395199ec8c1324dcc9d45fa0b5ee228e7acb532a19065f17bd79cfbed56e615",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:98217\", \"age\": 54, \"sex\": \"M\", \"facts\": [{\"id\": \"E_104\", \"question\": \"Do you have high blood pressure or do you take medications to treat high blood pressure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_139\", \"question\": \"Do you have a known heart defect?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_164\", \"question\": \"Do you feel your heart is beating very irregularly or in a disorganized pattern?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_19\", \"question\": \"Have you been diagnosed with hyperthyroidism?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_218\", \"question\": \"Do you have symptoms that are increased with physical exertion but alleviated with rest?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_76\", \"question\": \"Do you feel slightly dizzy or lightheaded?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 54-year-old man. I have high blood pressure, or I take medication to treat it. I have a known heart defect, and I feel that my heart is beating very irregularly or in a disorganized way. I have been diagnosed with hyperthyroidism, an overactive thyroid gland (the gland in the front of the neck). I have symptoms that get worse with physical exertion and get better with rest. I am having significant shortness of breath or difficulty breathing. I am significantly overweight compared with other people of my height. I feel slightly dizzy or lightheaded. When asked whether I had traveled out of the country in the last 4 weeks, the recorded response was the code 'N', but its meaning is not given, so it is unclear what the answer was.\", \"normalized1\": \"Demographics: 54-year-old male.\\n\\nFindings:\\n- Hypertension or taking antihypertensive medication: present.\\n- Known heart defect: present.\\n- Heart beating very irregularly or in a disorganized pattern (patient-reported feeling): present.\\n- Hyperthyroidism (overactive thyroid gland), diagnosed: present.\\n- Symptoms that worsen with physical exertion and improve with rest: present.\\n- Shortness of breath or difficulty breathing, significant: present.\\n- Significantly overweight compared with people of the same height: present.\\n- Slight dizziness or lightheadedness: present.\\n- Travel out of the country in the last 4 weeks: unknown. The recorded response was the literal code 'N', and its meaning is not given.\\n\\nAll other findings not mentioned: unknown.\", \"rewrite2\": \"I am a 54-year-old man. I have high blood pressure or take medication to treat it. I know that I have a heart defect, and I feel that my heart is beating very irregularly or in a disorganized pattern. I have been diagnosed with hyperthyroidism, which means an overactive thyroid gland (the gland in the front of the neck). My symptoms get worse when I am physically active and ease when I rest. I am having significant shortness of breath or difficulty breathing. Compared with other people my height, I am significantly overweight. I also feel slightly dizzy or lightheaded. When I was asked whether I had traveled outside the country in the last 4 weeks, the recorded answer was the code 'N', but it is not stated what that code means.\", \"normalized2\": \"Demographics: 54-year-old male.\\n\\nFindings present:\\n- Hypertension (high blood pressure) or taking medication to treat high blood pressure.\\n- Heart defect (known).\\n- Irregular or disorganized heartbeat (patient feels the heart is beating very irregularly, in a disorganized pattern).\\n- Hyperthyroidism (overactive thyroid gland), diagnosed.\\n- Symptoms that increase with physical activity and ease with rest (exertional symptoms; specific symptoms not stated).\\n- Shortness of breath or difficulty breathing, significant.\\n- Overweight compared with others of the same height, significant.\\n- Dizziness or lightheadedness, slight.\\n\\nFindings with unknown status:\\n- Travel outside the country in the last 4 weeks: recorded response was the literal code 'N'; the meaning of this code is not stated, so status is unknown.\\n\\nAll other findings not mentioned are unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909303.563787,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":8794,\"stop_reason\":\"end_turn\",\"session_id\":\"71cbb92a-7352-4f7c-9e16-52cc49825d7f\",\"total_cost_usd\":0.036648,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2395,\"cache_read_input_tokens\":0,\"output_tokens\":874,\"output_tokens_details\":{\"thinking_tokens\":367},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2395,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":874,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2395,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2395},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":874,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2395,\"webSearchRequests\":0,\"costUSD\":0.036648,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":367,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_104\\\", \\\"E_139\\\", \\\"E_164\\\", \\\"E_19\\\", \\\"E_204\\\", \\\"E_218\\\", \\\"E_66\\\", \\\"E_70\\\", \\\"E_76\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"Minor: the parenthetical explanation of the thyroid gland (front of the neck) is general anatomical context, not a new finding.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_104\\\", \\\"E_139\\\", \\\"E_164\\\", \\\"E_19\\\", \\\"E_204\\\", \\\"E_218\\\", \\\"E_66\\\", \\\"E_70\\\", \\\"E_76\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_104\\\", \\\"E_139\\\", \\\"E_164\\\", \\\"E_19\\\", \\\"E_204\\\", \\\"E_218\\\", \\\"E_66\\\", \\\"E_70\\\", \\\"E_76\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"Minor: the parenthetical explanation of the thyroid gland (front of the neck) is general anatomical context, not a new finding.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_104\\\", \\\"E_139\\\", \\\"E_164\\\", \\\"E_19\\\", \\\"E_204\\\", \\\"E_218\\\", \\\"E_66\\\", \\\"E_70\\\", \\\"E_76\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}}}\",\"ttft_ms\":5527,\"type\":\"result\",\"duration_ms\":8848,\"uuid\":\"07153fab-4a7b-4e40-9c7c-88fd9253cbd2\",\"ttft_stream_ms\":1881,\"time_to_request_ms\":55,\"first_content_frame_ms\":1881,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_139",
+          "E_164",
+          "E_19",
+          "E_204",
+          "E_218",
+          "E_66",
+          "E_70",
+          "E_76"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "Minor: the parenthetical explanation of the thyroid gland (front of the neck) is general anatomical context, not a new finding."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_139",
+          "E_164",
+          "E_19",
+          "E_204",
+          "E_218",
+          "E_66",
+          "E_70",
+          "E_76"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_139",
+          "E_164",
+          "E_19",
+          "E_204",
+          "E_218",
+          "E_66",
+          "E_70",
+          "E_76"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "Minor: the parenthetical explanation of the thyroid gland (front of the neck) is general anatomical context, not a new finding."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_139",
+          "E_164",
+          "E_19",
+          "E_204",
+          "E_218",
+          "E_66",
+          "E_70",
+          "E_76"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2395,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 874,
+    "output_tokens_details": {
+      "thinking_tokens": 367
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2395,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 874,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2395,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2395
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.036648,
+  "seconds": 9.886749040990253
+}

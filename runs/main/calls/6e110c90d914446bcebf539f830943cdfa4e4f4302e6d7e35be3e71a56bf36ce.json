@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "6e110c90d914446bcebf539f830943cdfa4e4f4302e6d7e35be3e71a56bf36ce",
+  "prompt": "Rewrite for clarity in ordinary prose, without a structured medical schema. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am an 18-year-old male. I have high blood pressure OR I take medication to treat high blood pressure. I have more saliva in my mouth than usual. My voice has changed in tone: it has become deeper, softer or hoarse (rough-sounding). I have pain related to the reason I am seeking care, and it is sharp. I feel it in my right tonsil, my left tonsil (the lumps at the back of the throat on each side), the back of my neck, the right side of my neck, and a place recorded as 'palace', which I can't explain and whose meaning is unclear. When asked 'How intense is the pain?', the answer recorded was 9. When asked 'Does the pain radiate to another location?', the answer was nowhere. When asked 'How precisely is the pain located?', the answer was 6. When asked 'How fast did the pain appear?', the answer was 7. I have difficulty swallowing, or a feeling of discomfort or blockage when I swallow. I have a fever, either felt or measured with a thermometer. When asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906207.663501,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2727,\"stop_reason\":\"end_turn\",\"session_id\":\"b8687aca-4b46-4ed7-96ab-18eedf6f0671\",\"total_cost_usd\":0.007828,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1036,\"cache_read_input_tokens\":0,\"output_tokens\":368,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1036,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":368,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1036,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1036},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":368,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1036,\"webSearchRequests\":0,\"costUSD\":0.007828,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"I am an 18-year-old male. I have high blood pressure, or I take medication to treat it. I have more saliva in my mouth than usual, and my voice has changed: it has become deeper, softer, or hoarse and rough-sounding. I have a fever, either felt or measured with a thermometer. I also have difficulty swallowing, or a feeling of discomfort or blockage when I swallow.\\\\n\\\\nI have sharp pain related to the reason I am seeking care. I feel it in my right tonsil, my left tonsil (the lumps at the back of the throat on each side), the back of my neck, and the right side of my neck. It is also recorded in a place called 'palace', which I can't explain and whose meaning is unclear. When asked how intense the pain is, the answer recorded was 9. When asked whether the pain radiates to another location, the answer was nowhere. When asked how precisely the pain is located, the answer was 6, and when asked how fast the pain appeared, the answer was 7.\\\\n\\\\nWhen asked whether I have traveled out of the country in the last 4 weeks, the recorded answer was 'N'.\\\"}\",\"ttft_ms\":2777,\"type\":\"result\",\"duration_ms\":2787,\"uuid\":\"93f003a2-0b84-46db-9371-d5a14b151f4c\",\"ttft_stream_ms\":750,\"time_to_request_ms\":59,\"first_content_frame_ms\":750,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "I am an 18-year-old male. I have high blood pressure, or I take medication to treat it. I have more saliva in my mouth than usual, and my voice has changed: it has become deeper, softer, or hoarse and rough-sounding. I have a fever, either felt or measured with a thermometer. I also have difficulty swallowing, or a feeling of discomfort or blockage when I swallow.\n\nI have sharp pain related to the reason I am seeking care. I feel it in my right tonsil, my left tonsil (the lumps at the back of the throat on each side), the back of my neck, and the right side of my neck. It is also recorded in a place called 'palace', which I can't explain and whose meaning is unclear. When asked how intense the pain is, the answer recorded was 9. When asked whether the pain radiates to another location, the answer was nowhere. When asked how precisely the pain is located, the answer was 6, and when asked how fast the pain appeared, the answer was 7.\n\nWhen asked whether I have traveled out of the country in the last 4 weeks, the recorded answer was 'N'."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1036,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 368,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1036,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 368,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1036,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1036
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007828,
+  "seconds": 4.144737915994483
+}

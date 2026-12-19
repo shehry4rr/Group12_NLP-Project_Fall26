@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "fa77abe2e184524691feaec7c6c5fbd2f8f449b7c6a18eed3223d57825ffad30",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a female, 17 years old, and I'm of Asian descent. I have a long-term lung disease called COPD (chronic obstructive pulmonary disease) and I have cystic fibrosis, a genetic condition that affects the lungs and digestion. I either have asthma or I've needed a bronchodilator (a medicine that opens up the airways) before. I also have either Crohn's disease or ulcerative colitis (UC), both of which are conditions where the bowel is inflamed. I have a cough, I've been coughing up blood, and what I cough up is either a different color or more plentiful than usual. I'm also short of breath, or finding it hard to breathe, in a significant way. For the question about whether I'd traveled out of the country in the past 4 weeks, the response on record is the letter 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905860.003402,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2791,\"stop_reason\":\"end_turn\",\"session_id\":\"4d9c9b4c-f362-48bd-bc08-6c971c09d76e\",\"total_cost_usd\":0.006978,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":951,\"cache_read_input_tokens\":0,\"output_tokens\":317,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":951,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":317,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":951,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":951},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":317,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":951,\"webSearchRequests\":0,\"costUSD\":0.006978,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, 17 years old, Asian descent.\\\\n\\\\nFindings:\\\\n- COPD (chronic obstructive pulmonary disease): present.\\\\n- Cystic fibrosis: present.\\\\n- Asthma or prior need for a bronchodilator: present (stated as either asthma or previous bronchodilator use; which one is not specified).\\\\n- Inflammatory bowel disease (Crohn's disease or ulcerative colitis): present (stated as either; which one is not specified).\\\\n- Cough: present.\\\\n- Hemoptysis (coughing up blood): present.\\\\n- Sputum change: present (sputum is either a different color or more plentiful than usual; which is not specified).\\\\n- Dyspnea (shortness of breath/difficulty breathing): present, significant.\\\\n- Travel outside the country in the past 4 weeks: absent (recorded response 'N').\\\\n\\\\nUnknown: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":2797,\"type\":\"result\",\"duration_ms\":2821,\"uuid\":\"ce6d7154-a610-4d6f-ba82-a483c1e24733\",\"ttft_stream_ms\":779,\"time_to_request_ms\":31,\"first_content_frame_ms\":780,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, 17 years old, Asian descent.\n\nFindings:\n- COPD (chronic obstructive pulmonary disease): present.\n- Cystic fibrosis: present.\n- Asthma or prior need for a bronchodilator: present (stated as either asthma or previous bronchodilator use; which one is not specified).\n- Inflammatory bowel disease (Crohn's disease or ulcerative colitis): present (stated as either; which one is not specified).\n- Cough: present.\n- Hemoptysis (coughing up blood): present.\n- Sputum change: present (sputum is either a different color or more plentiful than usual; which is not specified).\n- Dyspnea (shortness of breath/difficulty breathing): present, significant.\n- Travel outside the country in the past 4 weeks: absent (recorded response 'N').\n\nUnknown: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 951,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 317,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 951,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 317,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 951,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 951
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006978,
+  "seconds": 4.273691333000897
+}

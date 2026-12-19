@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "ec4781abfed628671f1d6e0d7806d3468a76b99874d7a10a1afb5d6744dd7a73",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 23-year-old woman. I have COPD, which stands for chronic obstructive pulmonary disease, a long-term lung condition. I have chest pain even when I am resting. A member of my family has had a pneumothorax, which is a collapsed lung from air leaking into the space around the lung. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was 'N'. I have had a spontaneous pneumothorax, a collapsed lung that happened on its own. My symptoms get worse when I am physically active and get better when I rest. My pain gets worse when I breathe in deeply. I have pain related to the reason I am seeking care. I describe the pain as heartbreaking, like a knife stroke, and violent. I feel it in my lower chest, the left side of my chest, my right breast, and my left breast. When asked how intense the pain is, the answer was 9. When asked whether the pain spreads to another location, the answer was nowhere. When asked how precisely the pain is located, the answer was 3. When asked how fast the pain appeared, the answer was 7. I have significant shortness of breath or difficulty breathing. I smoke cigarettes.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906455.900739,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3065,\"stop_reason\":\"end_turn\",\"session_id\":\"d54677b4-26f2-4f89-b55b-5e4a8b655c32\",\"total_cost_usd\":0.008396,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1078,\"cache_read_input_tokens\":0,\"output_tokens\":408,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1078,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":408,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1078,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1078},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":408,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1078,\"webSearchRequests\":0,\"costUSD\":0.008396,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 23-year-old woman.\\\\n\\\\nPresent findings:\\\\n- COPD (chronic obstructive pulmonary disease): present.\\\\n- Chest pain: present, including at rest.\\\\n  - Character: heartbreaking, like a knife stroke, violent.\\\\n  - Location: lower chest, left side of chest, right breast, left breast.\\\\n  - Intensity: 9.\\\\n  - Radiation: does not spread to another location (nowhere).\\\\n  - Precision of location: 3.\\\\n  - Speed of onset: 7.\\\\n  - Aggravating factors: physical activity, deep inspiration.\\\\n  - Relieving factors: rest.\\\\n  - Pain is related to the reason for seeking care.\\\\n- Spontaneous pneumothorax (collapsed lung occurring on its own): present, personal history.\\\\n- Family history of pneumothorax: present (a family member has had a pneumothorax).\\\\n- Significant shortness of breath or difficulty breathing: present.\\\\n- Cigarette smoking: present.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nUnknown: All other findings not mentioned are unknown.\\\"}\",\"ttft_ms\":3146,\"type\":\"result\",\"duration_ms\":3169,\"uuid\":\"9825bd7a-599e-40d6-8f18-0c6d7603c6be\",\"ttft_stream_ms\":855,\"time_to_request_ms\":101,\"first_content_frame_ms\":855,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 23-year-old woman.\n\nPresent findings:\n- COPD (chronic obstructive pulmonary disease): present.\n- Chest pain: present, including at rest.\n  - Character: heartbreaking, like a knife stroke, violent.\n  - Location: lower chest, left side of chest, right breast, left breast.\n  - Intensity: 9.\n  - Radiation: does not spread to another location (nowhere).\n  - Precision of location: 3.\n  - Speed of onset: 7.\n  - Aggravating factors: physical activity, deep inspiration.\n  - Relieving factors: rest.\n  - Pain is related to the reason for seeking care.\n- Spontaneous pneumothorax (collapsed lung occurring on its own): present, personal history.\n- Family history of pneumothorax: present (a family member has had a pneumothorax).\n- Significant shortness of breath or difficulty breathing: present.\n- Cigarette smoking: present.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\n\nUnknown: All other findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1078,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 408,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1078,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 408,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1078,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1078
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008396,
+  "seconds": 4.443168833007803
+}

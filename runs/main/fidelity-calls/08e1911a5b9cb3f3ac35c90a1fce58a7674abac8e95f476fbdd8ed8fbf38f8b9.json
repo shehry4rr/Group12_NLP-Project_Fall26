@@ -1,0 +1,172 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "08e1911a5b9cb3f3ac35c90a1fce58a7674abac8e95f476fbdd8ed8fbf38f8b9",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:44637\", \"age\": 68, \"sex\": \"M\", \"facts\": [{\"id\": \"E_109\", \"question\": \"Have you ever had deep vein thrombosis (DVT)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_151\", \"question\": \"Do you have swelling in one or more areas of your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"calf(R)\", \"calf(L)\"]}, {\"id\": \"E_196\", \"question\": \"Have you had surgery within the last month?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"North America\"]}, {\"id\": \"E_220\", \"question\": \"Do you have pain that is increased when you breathe in deeply?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_34\", \"question\": \"Do you have an active cancer?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"a knife stroke\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"side of the chest(R)\", \"side of the chest(L)\", \"scapula(R)\", \"scapula(L)\", \"posterior chest wall(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"side of the chest(R)\", \"side of the chest(L)\", \"scapula(R)\", \"scapula(L)\", \"posterior chest wall(R)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"4\"]}]}\nTexts: {\"rewrite1\": \"I am a 68-year-old man. At some point in my life I had a deep vein thrombosis (DVT), which is a blood clot in a deep vein. I have swelling in both calves, the right and the left (the backs of the lower legs). I had surgery within the last month. When asked whether I had traveled out of the country in the last 4 weeks, I answered North America. I have an active cancer.\\n\\nI am seeking care because of pain. It gets worse when I breathe in deeply. I describe it as a sharp, knife-stroke pain. I feel it in the right and left sides of my chest, in both my right and left shoulder blades, and in the right side of the back of my chest wall. The pain spreads to these same areas: the right and left sides of my chest, both shoulder blades, and the right side of the back of my chest wall. When asked how intense the pain is, I answered 6. When asked how precisely the pain is located, I answered 5. When asked how fast the pain appeared, I answered 4.\", \"normalized1\": \"Demographics: 68-year-old male.\\n\\nPresent findings:\\n- History of deep vein thrombosis (DVT): present (at some point in life).\\n- Swelling: present; locations: right calf (back of lower leg) and left calf.\\n- Surgery within the last month: present.\\n- Travel out of the country in the last 4 weeks: answer given was North America.\\n- Pain that worsens with deep inspiration: present.\\n- Active cancer: present.\\n- Pain related to the reason for seeking care: present.\\n  - Character: knife stroke, sharp.\\n  - Location: right side of chest, left side of chest, right shoulder blade, left shoulder blade, right side of the back of the chest wall.\\n  - Intensity: 6 (as answered).\\n  - Radiation: right side of chest, left side of chest, right shoulder blade, left shoulder blade, right side of the back of the chest wall.\\n  - Precision of location: 5 (as answered).\\n  - Speed of onset: 4 (as answered).\\n\\nAbsent findings: none stated.\\n\\nUnknown: all findings not mentioned remain unknown.\", \"rewrite2\": \"I am a 68-year-old man. I have had a deep vein blood clot (deep vein thrombosis, or DVT) before. Both of my calves, the muscles at the back of the lower legs, are swollen. I had an operation within the past month. When asked whether I had traveled out of the country in the last 4 weeks, I answered North America. I currently have active cancer.\\n\\nI came in because of pain. It feels sharp, like a knife stroke, and it gets worse when I breathe in deeply. The pain is in the right side of my chest, the left side of my chest, my right shoulder blade, my left shoulder blade, and the right back part of my chest wall. It also radiates to those same places: the right and left sides of my chest, both shoulder blades, and the right back part of my chest wall. I rated the pain's intensity as 6. When asked how precisely the pain is located, I answered 5, and when asked how fast it appeared, I answered 4.\", \"normalized2\": \"Demographics: Male, 68 years old.\\n\\nPresent findings:\\n- History of deep vein thrombosis (DVT): present (prior).\\n- Swelling: present in right calf and left calf (back of lower leg muscle).\\n- Surgery within the past month: present.\\n- Travel outside the country in the last 4 weeks: present; destination North America.\\n- Active cancer: present (currently active).\\n- Pain (related to reason for visit): present.\\n  - Character: knife-stroke-like, sharp.\\n  - Location: right side of chest, left side of chest, right shoulder blade, left shoulder blade, right posterior chest wall.\\n  - Radiation: to right side of chest, left side of chest, right shoulder blade, left shoulder blade, right posterior chest wall.\\n  - Intensity: 6.\\n  - Precision of localization: 5.\\n  - Speed of onset: 4.\\n  - Aggravating factor: worse with deep breathing (inspiration).\\n\\nAbsent findings: None reported.\\n\\nUnknown: All findings not mentioned remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909625.61846,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":12709,\"stop_reason\":\"end_turn\",\"session_id\":\"10dbd255-e996-4481-84fe-f6fcbd2db4b6\",\"total_cost_usd\":0.049288,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2935,\"cache_read_input_tokens\":0,\"output_tokens\":1290,\"output_tokens_details\":{\"thinking_tokens\":707},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2935,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1290,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2935,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2935},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1290,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2935,\"webSearchRequests\":0,\"costUSD\":0.049288,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":707,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_109\\\", \\\"E_151\\\", \\\"E_152\\\", \\\"E_196\\\", \\\"E_204\\\", \\\"E_220\\\", \\\"E_34\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_109\\\", \\\"E_151\\\", \\\"E_152\\\", \\\"E_196\\\", \\\"E_204\\\", \\\"E_220\\\", \\\"E_34\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_109\\\", \\\"E_151\\\", \\\"E_152\\\", \\\"E_196\\\", \\\"E_204\\\", \\\"E_220\\\", \\\"E_34\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_109\\\", \\\"E_151\\\", \\\"E_152\\\", \\\"E_196\\\", \\\"E_220\\\", \\\"E_34\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the source records only the answer 'North America' to the travel question. The text infers 'present' and reframes the answer as a 'destination'. This is an interpretation beyond the recorded answer.\\\"]}}}\",\"ttft_ms\":8886,\"type\":\"result\",\"duration_ms\":12734,\"uuid\":\"e0aba45f-4217-453b-adcf-e8bf6ac2d8af\",\"ttft_stream_ms\":1824,\"time_to_request_ms\":26,\"first_content_frame_ms\":1825,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_109",
+          "E_151",
+          "E_152",
+          "E_196",
+          "E_204",
+          "E_220",
+          "E_34",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_109",
+          "E_151",
+          "E_152",
+          "E_196",
+          "E_204",
+          "E_220",
+          "E_34",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_109",
+          "E_151",
+          "E_152",
+          "E_196",
+          "E_204",
+          "E_220",
+          "E_34",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_109",
+          "E_151",
+          "E_152",
+          "E_196",
+          "E_220",
+          "E_34",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the source records only the answer 'North America' to the travel question. The text infers 'present' and reframes the answer as a 'destination'. This is an interpretation beyond the recorded answer."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2935,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1290,
+    "output_tokens_details": {
+      "thinking_tokens": 707
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2935,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1290,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2935,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2935
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.049288,
+  "seconds": 13.808824499996263
+}

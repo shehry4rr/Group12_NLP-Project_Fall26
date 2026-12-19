@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "99bb9980390daee1e5481e87644caf89a4e530c83690249180cca1396be8330f",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 23 years old. I have a fever, whether I just feel it or have measured it with a thermometer. I have pain that gets better when I lean forward. I also have pain related to why I'm seeking care. When asked to characterize the pain, the answers were a knife stroke and sharp. When asked where I feel pain, the answers were my right tonsil, my left tonsil (the tonsils are the two lumps at the back of the throat), the right side of my neck, something written as 'palace' (unclear what that means), and the pharynx (the throat behind the mouth). On the question about how intense the pain is, my answer was 6; on whether it spreads to another location, my answer was nowhere; on how precisely it is located, my answer was 5; on how fast it appeared, my answer was 3. I make more saliva than normal, I hear a high-pitched sound when I breathe in, and swallowing is difficult or feels uncomfortable or blocked. I have high blood pressure or I take medication for it. I have diabetes. I regularly use stimulant drugs, and I drink too much alcohol or am addicted to it. My vaccinations are up to date. Asked if I traveled out of the country in the last 4 weeks, the answer recorded was 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905992.393195,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3426,\"stop_reason\":\"end_turn\",\"session_id\":\"8472e84f-e026-43ea-af27-e32c16cb226a\",\"total_cost_usd\":0.00893,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1094,\"cache_read_input_tokens\":0,\"output_tokens\":455,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1094,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":455,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1094,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1094},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":455,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1094,\"webSearchRequests\":0,\"costUSD\":0.00893,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 23 years old.\\\\n\\\\nPresent findings:\\\\n- Fever (subjectively felt or measured by thermometer): present.\\\\n- Pain: present (the pain related to the reason for seeking care). Pain improves when leaning forward: present.\\\\n  - Character: knife stroke; sharp.\\\\n  - Location: right tonsil; left tonsil; right side of the neck; 'palace' (unclear meaning as recorded); pharynx (throat behind the mouth).\\\\n  - Intensity: 6.\\\\n  - Radiation to another location: nowhere.\\\\n  - Precision of location: 5.\\\\n  - Speed of onset: 3.\\\\n- Increased saliva production (more than normal): present.\\\\n- High-pitched sound on inspiration: present.\\\\n- Dysphagia (swallowing difficult, uncomfortable, or blocked): present.\\\\n\\\\nPast medical history and risk factors:\\\\n- Hypertension or taking medication for it: present.\\\\n- Diabetes: present.\\\\n- Regular use of stimulant drugs: present.\\\\n- Excessive alcohol use or alcohol dependence: present.\\\\n- Vaccinations up to date: present.\\\\n\\\\nTravel:\\\\n- Travel outside the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nUnknown: All findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":3464,\"type\":\"result\",\"duration_ms\":3504,\"uuid\":\"43063c46-09c4-4f57-b6c3-b382ba359027\",\"ttft_stream_ms\":816,\"time_to_request_ms\":64,\"first_content_frame_ms\":817,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 23 years old.\n\nPresent findings:\n- Fever (subjectively felt or measured by thermometer): present.\n- Pain: present (the pain related to the reason for seeking care). Pain improves when leaning forward: present.\n  - Character: knife stroke; sharp.\n  - Location: right tonsil; left tonsil; right side of the neck; 'palace' (unclear meaning as recorded); pharynx (throat behind the mouth).\n  - Intensity: 6.\n  - Radiation to another location: nowhere.\n  - Precision of location: 5.\n  - Speed of onset: 3.\n- Increased saliva production (more than normal): present.\n- High-pitched sound on inspiration: present.\n- Dysphagia (swallowing difficult, uncomfortable, or blocked): present.\n\nPast medical history and risk factors:\n- Hypertension or taking medication for it: present.\n- Diabetes: present.\n- Regular use of stimulant drugs: present.\n- Excessive alcohol use or alcohol dependence: present.\n- Vaccinations up to date: present.\n\nTravel:\n- Travel outside the country in the last 4 weeks: absent (recorded answer 'N').\n\nUnknown: All findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1094,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 455,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1094,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 455,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1094,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1094
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00893,
+  "seconds": 5.18494937500509
+}

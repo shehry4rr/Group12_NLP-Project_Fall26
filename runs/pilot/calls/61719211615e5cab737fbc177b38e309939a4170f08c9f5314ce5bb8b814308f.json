@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "61719211615e5cab737fbc177b38e309939a4170f08c9f5314ce5bb8b814308f",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:61731\", \"age\": 1, \"sex\": \"F\", \"facts\": [{\"id\": \"E_116\", \"question\": \"Have you had a cold in the last 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_212\", \"question\": \"Have you noticed that the tone of your voice has become deeper, softer or hoarse?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_48\", \"question\": \"Do you live with 4 or more people?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\", \"burning\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"tonsil(R)\", \"tonsil(L)\", \"thyroid cartilage\", \"palace\", \"pharynx\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793881490.363296,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4764,\"stop_reason\":\"end_turn\",\"session_id\":\"fd247848-a183-40d0-b8bd-108ed329e261\",\"total_cost_usd\":0.01262,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1444,\"cache_read_input_tokens\":0,\"output_tokens\":684,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1444,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":684,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1444,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1444},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":684,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1444,\"webSearchRequests\":0,\"costUSD\":0.01262,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"1-year-old female patient. Reports a cold within the last 2 weeks. No travel outside the country in the last 4 weeks (answer: N). Voice tone has become deeper, softer or hoarse. Lives with 4 or more people. Pain is present related to the reason for consultation, characterized as sensitive and burning. Pain locations: right tonsil, left tonsil, thyroid cartilage, palace, and pharynx. Pain intensity answer: 4. Pain radiation: nowhere. Precision of pain location answer: 8. Speed of pain onset answer: 3. Smokes cigarettes. Fever (felt or measured) is present.\\\",\\\"patient1\\\":\\\"This is a 1-year-old girl. She had a cold in the last 2 weeks. She has not traveled out of the country in the last 4 weeks (the answer given was N). Her voice has become deeper, softer or hoarse. She lives with 4 or more people. She has pain related to the reason for the visit, and it feels sensitive and burning. The pain is in the right tonsil, left tonsil, thyroid cartilage, palace and pharynx. When asked how intense the pain is, the answer was 4. It does not radiate anywhere. When asked how precisely the pain is located, the answer was 8. When asked how fast the pain appeared, the answer was 3. She smokes cigarettes. She has a fever, either felt or measured with a thermometer.\\\",\\\"patient2\\\":\\\"Female, age 1. She has had a cold in the past 2 weeks. Out-of-country travel in the last 4 weeks: N. The tone of her voice has changed to deeper, softer or hoarse. Her household has 4 or more people. She has pain connected to why she is being seen, described as sensitive and burning, located in the right tonsil, left tonsil, thyroid cartilage, palace and pharynx. Pain intensity: 4. The pain radiates nowhere. Precision of pain location: 8. How fast the pain appeared: 3. She smokes cigarettes. She has a fever, felt or measured with a thermometer.\\\"}\",\"ttft_ms\":5165,\"type\":\"result\",\"duration_ms\":5189,\"uuid\":\"eeb30319-f85d-4819-ad61-516a722d895c\",\"ttft_stream_ms\":1110,\"time_to_request_ms\":419,\"first_content_frame_ms\":1110,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "1-year-old female patient. Reports a cold within the last 2 weeks. No travel outside the country in the last 4 weeks (answer: N). Voice tone has become deeper, softer or hoarse. Lives with 4 or more people. Pain is present related to the reason for consultation, characterized as sensitive and burning. Pain locations: right tonsil, left tonsil, thyroid cartilage, palace, and pharynx. Pain intensity answer: 4. Pain radiation: nowhere. Precision of pain location answer: 8. Speed of pain onset answer: 3. Smokes cigarettes. Fever (felt or measured) is present.",
+    "patient1": "This is a 1-year-old girl. She had a cold in the last 2 weeks. She has not traveled out of the country in the last 4 weeks (the answer given was N). Her voice has become deeper, softer or hoarse. She lives with 4 or more people. She has pain related to the reason for the visit, and it feels sensitive and burning. The pain is in the right tonsil, left tonsil, thyroid cartilage, palace and pharynx. When asked how intense the pain is, the answer was 4. It does not radiate anywhere. When asked how precisely the pain is located, the answer was 8. When asked how fast the pain appeared, the answer was 3. She smokes cigarettes. She has a fever, either felt or measured with a thermometer.",
+    "patient2": "Female, age 1. She has had a cold in the past 2 weeks. Out-of-country travel in the last 4 weeks: N. The tone of her voice has changed to deeper, softer or hoarse. Her household has 4 or more people. She has pain connected to why she is being seen, described as sensitive and burning, located in the right tonsil, left tonsil, thyroid cartilage, palace and pharynx. Pain intensity: 4. The pain radiates nowhere. Precision of pain location: 8. How fast the pain appeared: 3. She smokes cigarettes. She has a fever, felt or measured with a thermometer."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1444,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 684,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1444,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 684,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1444,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1444
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.01262,
+  "seconds": 6.340695667000546
+}

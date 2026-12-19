@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "6d3f5d07c7d25839cda94b1d5c51fa5bef394525af91b4947e528d26beb9ab31",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Meri umar 61 saal hai aur main mard hoon. Mujhe apni is bimari ki wajah se jild par kuch zakhm ya daane, laali ya koi masla hai, jo mere khayal mein isi bimari se juda hai. Rash ka rang pink hai. Sawal \"Kya aapke zakhm ya daane utarte (peel hote) hain?\" ka jawab N likha hai. Sawal \"Kya rash par soojan hai?\" ka jawab 2 likha hai. Yeh rash gardan ke pichhle hisse aur mathe par hai. Rash ki wajah se hone wale dard ki shiddat ke sawal ka jawab 2 hai. Sawal \"Kya zakhm ya daana 1 cm se bara hai (ya zakhm 1 cm se bare hain)?\" ka jawab Y likha hai. Khujli kitni shadeed hai, is sawal ka jawab 0 hai. Mujhe naak band hone ya saaf paani jaisi behti naak mein se koi ek ya dono masla hai. Mujhe khansi hai. Pichhle 4 hafton mein kya main mulk se bahar gaya, is sawal ka jawab N likha hai. Meri qowwat-e-mudafiat (immune system) kamzor hai, yaani main immunosuppressed hoon. Mujhe apni is takleef se juda dard bhi hai. Dard aisa hai jaise chhune par bohat nazuk ya dukhta hua (sensitive), bhaari bhaari, aur thaka dene wala. Yeh dard gardan ke dayen (right) side, mathe, halq (pharynx, yaani gala) aur dayen (right) kanpati (temple) mein hai. Dard ki shiddat ke sawal ka jawab 2 hai. Sawal \"Kya dard kisi aur jagah tak phailta hai?\" ka jawab \"nowhere\" yaani kahin nahi hai. Dard ki jagah kitni sahi tarah maloom hoti hai, is sawal ka jawab 6 hai. Dard kitni tezi se shuru hua, is sawal ka jawab 4 hai. Main cigarette peeta hoon. Mujhe itni thakan hai ke ya to main apne roz ke kaam nahi kar sakta ya poora din bistar mein pada rehta hoon, in dono mein se koi ek ya dono baatein sach hain. Mujhe thand lagna (chills) ya kapkapi (shivers) ho chuki hai, in dono mein se koi ek ya dono.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797719288.58798,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3245,\"stop_reason\":\"end_turn\",\"session_id\":\"faa85a3d-8755-40e6-bf5a-f8232ad9b995\",\"total_cost_usd\":0.012700000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2279,\"cache_read_input_tokens\":0,\"output_tokens\":358,\"output_tokens_details\":{\"thinking_tokens\":315},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2279,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":358,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2279,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2279},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":358,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2279,\"webSearchRequests\":0,\"costUSD\":0.012700000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":315,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"HIV (initial infection)\\\", \\\"Acute rhinosinusitis\\\", \\\"Influenza\\\"]}\",\"ttft_ms\":3332,\"type\":\"result\",\"duration_ms\":5681,\"uuid\":\"33b84018-b651-45e7-b329-135470863542\",\"ttft_stream_ms\":1153,\"time_to_request_ms\":301,\"time_to_request_phases_ms\":{\"other\":6,\"system_prompt\":1,\"resume_other\":0,\"process_user_input\":2,\"input_attachments\":2,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":1,\"engine_pickup\":0,\"message_prep\":0,\"model_config_wait\":1,\"autocompact\":0,\"query_setup\":0,\"model_gates\":276,\"tool_schema_build\":1,\"message_normalization\":2,\"client_creation\":3,\"request_build\":4},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":2,\"time_to_request_cpu_ms\":143,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":4,\"major_faults\":0},\"first_content_frame_ms\":1153,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "HIV (initial infection)",
+      "Acute rhinosinusitis",
+      "Influenza"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2279,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 358,
+    "output_tokens_details": {
+      "thinking_tokens": 315
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2279,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 358,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2279,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2279
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.012700000000000001,
+  "seconds": 6.475738708999415
+}

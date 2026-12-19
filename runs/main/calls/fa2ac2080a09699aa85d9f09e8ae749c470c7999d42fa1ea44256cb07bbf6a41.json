@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "fa2ac2080a09699aa85d9f09e8ae749c470c7999d42fa1ea44256cb07bbf6a41",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 54 years old. I'm getting treated for osteoporosis (weak, brittle bones). I have a cough with intense coughing fits. If you ask me 'Have you traveled out of the country in the last 4 weeks?', the answer on record is the letter 'N'. I have pain connected to why I'm seeing a doctor. It is worse when I move around and worse when I take a deep breath in. The pain is described as heartbreaking, haunting, a knife stroke, violent, and sharp. I feel it on the right side of my chest, the left side of my chest, my left breast area, and the back of my chest wall on both the right and left. For 'How intense is the pain?', the recorded answer is 6. The pain radiates to the back of the chest wall on the right. For 'How precisely is the pain located?', the answer is 7. For 'How fast did the pain appear?', the answer is 9. I drink too much alcohol or I have an addiction to alcohol.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906486.304611,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3429,\"stop_reason\":\"end_turn\",\"session_id\":\"86b29a89-dbaa-4b6c-85c4-b151736e1402\",\"total_cost_usd\":0.00842,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1004,\"cache_read_input_tokens\":0,\"output_tokens\":440,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1004,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":440,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1004,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1004},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":440,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1004,\"webSearchRequests\":0,\"costUSD\":0.00842,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 54 years old.\\\\n\\\\nPresent findings:\\\\n- Osteoporosis (weak, brittle bones): present; currently being treated.\\\\n- Cough: present; characterized by intense coughing fits.\\\\n- Alcohol: drinks too much alcohol or has an alcohol addiction (present).\\\\n- Pain (related to reason for visit): present.\\\\n  - Aggravating factors: worse with movement; worse with deep inspiration (deep breath in).\\\\n  - Quality: heartbreaking, haunting, knife stroke, violent, sharp.\\\\n  - Location: right side of chest, left side of chest, left breast area, back of chest wall on both right and left.\\\\n  - Intensity ('How intense is the pain?'): 6.\\\\n  - Radiation: radiates to the back of the chest wall on the right.\\\\n  - Precision of location ('How precisely is the pain located?'): 7.\\\\n  - Speed of onset ('How fast did the pain appear?'): 9.\\\\n\\\\nTravel: Answer on record to 'Have you traveled out of the country in the last 4 weeks?' is 'N' (recorded as the letter N; no travel outside the country in the last 4 weeks is implied by this record).\\\\n\\\\nUnknown/not mentioned: All other findings and attributes not listed above remain unknown.\\\"}\",\"ttft_ms\":3438,\"type\":\"result\",\"duration_ms\":3460,\"uuid\":\"0fa8198e-ecd4-47c1-8a7f-a6b9fa915bd2\",\"ttft_stream_ms\":758,\"time_to_request_ms\":29,\"first_content_frame_ms\":758,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 54 years old.\n\nPresent findings:\n- Osteoporosis (weak, brittle bones): present; currently being treated.\n- Cough: present; characterized by intense coughing fits.\n- Alcohol: drinks too much alcohol or has an alcohol addiction (present).\n- Pain (related to reason for visit): present.\n  - Aggravating factors: worse with movement; worse with deep inspiration (deep breath in).\n  - Quality: heartbreaking, haunting, knife stroke, violent, sharp.\n  - Location: right side of chest, left side of chest, left breast area, back of chest wall on both right and left.\n  - Intensity ('How intense is the pain?'): 6.\n  - Radiation: radiates to the back of the chest wall on the right.\n  - Precision of location ('How precisely is the pain located?'): 7.\n  - Speed of onset ('How fast did the pain appear?'): 9.\n\nTravel: Answer on record to 'Have you traveled out of the country in the last 4 weeks?' is 'N' (recorded as the letter N; no travel outside the country in the last 4 weeks is implied by this record).\n\nUnknown/not mentioned: All other findings and attributes not listed above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1004,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 440,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1004,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 440,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1004,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1004
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00842,
+  "seconds": 4.7572989580075955
+}

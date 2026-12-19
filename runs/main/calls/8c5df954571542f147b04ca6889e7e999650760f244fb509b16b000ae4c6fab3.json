@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "8c5df954571542f147b04ca6889e7e999650760f244fb509b16b000ae4c6fab3",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a 62-year-old woman. I have nausea or the feeling that I might throw up. I am losing weight without meaning to, or I have lost my appetite. I have noticed new fatigue, a vague overall uncomfortable feeling, aches in muscles all over, or a change in how I generally feel, connected to today's visit. I have had diarrhea or have been passing stool more often. I have notable trouble breathing or shortness of breath. I have lymph nodes (glands) that are swollen or painful. I have pain linked to the reason I came in; I would describe it as sensitive, crampy, and exhausting. The pain is in my neck bones (the spine in the neck), the very top of my head, my forehead, the back of my head, and the upper middle part of my belly. For 'How intense is the pain?' the recorded answer is 4. For 'Does the pain radiate to another location?' the answer is nowhere. For 'How precisely is the pain located?' the answer is 3. For 'How fast did the pain appear?' the answer is 2. For 'Where is the swelling located?' the answer is nowhere, which is only a recorded reply and does not prove I have swelling. For 'Have you traveled out of the country in the last 4 weeks?' the recorded reply is the letter N, with no explained meaning.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906492.567988,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3587,\"stop_reason\":\"end_turn\",\"session_id\":\"6eddd0f7-90bd-4e85-860b-109cfc75eae8\",\"total_cost_usd\":0.009146,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1113,\"cache_read_input_tokens\":0,\"output_tokens\":469,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1113,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":469,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1113,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1113},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":469,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1113,\"webSearchRequests\":0,\"costUSD\":0.009146,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 62-year-old woman.\\\\n\\\\nPresent findings:\\\\n- Nausea or feeling of possibly vomiting: present.\\\\n- Unintentional weight loss or loss of appetite: present.\\\\n- New fatigue, vague overall uncomfortable feeling, generalized muscle aches, or change in general feeling connected to today's visit: present.\\\\n- Diarrhea or increased stool frequency: present.\\\\n- Notable trouble breathing or shortness of breath: present.\\\\n- Swollen or painful lymph nodes (glands): present.\\\\n- Pain linked to the reason for visit: present. Character: sensitive, crampy, exhausting. Locations: cervical spine (neck bones), very top of head, forehead, back of head, upper middle abdomen (epigastric region). Intensity: 4 (recorded answer). Radiation to another location: nowhere. Precision of pain localization: 3 (recorded answer). Speed of pain onset: 2 (recorded answer).\\\\n\\\\nRecorded answers with unclear meaning:\\\\n- Swelling location: recorded as 'nowhere'; this is only a recorded reply and does not establish the presence of swelling. Swelling status is unknown.\\\\n- Travel out of the country in the last 4 weeks: recorded reply is 'N' with no explained meaning; travel status is unknown.\\\\n\\\\nUnknown: all findings not mentioned above.\\\"}\",\"ttft_ms\":3643,\"type\":\"result\",\"duration_ms\":3662,\"uuid\":\"f5e1127e-7b88-45a7-8a8f-e14cadc56221\",\"ttft_stream_ms\":871,\"time_to_request_ms\":74,\"first_content_frame_ms\":871,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 62-year-old woman.\n\nPresent findings:\n- Nausea or feeling of possibly vomiting: present.\n- Unintentional weight loss or loss of appetite: present.\n- New fatigue, vague overall uncomfortable feeling, generalized muscle aches, or change in general feeling connected to today's visit: present.\n- Diarrhea or increased stool frequency: present.\n- Notable trouble breathing or shortness of breath: present.\n- Swollen or painful lymph nodes (glands): present.\n- Pain linked to the reason for visit: present. Character: sensitive, crampy, exhausting. Locations: cervical spine (neck bones), very top of head, forehead, back of head, upper middle abdomen (epigastric region). Intensity: 4 (recorded answer). Radiation to another location: nowhere. Precision of pain localization: 3 (recorded answer). Speed of pain onset: 2 (recorded answer).\n\nRecorded answers with unclear meaning:\n- Swelling location: recorded as 'nowhere'; this is only a recorded reply and does not establish the presence of swelling. Swelling status is unknown.\n- Travel out of the country in the last 4 weeks: recorded reply is 'N' with no explained meaning; travel status is unknown.\n\nUnknown: all findings not mentioned above."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1113,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 469,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1113,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 469,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1113,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1113
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009146,
+  "seconds": 4.932847874995787
+}

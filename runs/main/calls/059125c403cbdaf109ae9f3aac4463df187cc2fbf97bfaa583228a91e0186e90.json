@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "059125c403cbdaf109ae9f3aac4463df187cc2fbf97bfaa583228a91e0186e90",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Demographics: Male, 24 years old.\n\nPresent findings:\n- Skin complaint (sores, redness or other skin problem) related to reason for visit. Rash is yellow; located in the upper middle part of the belly (epigastric region); lesion(s) larger than 1 cm (answer Y); swelling of rash rated 0; pain from rash intensity 1; itching severity 1.\n- Nausea or feeling like vomiting: present.\n- Unintentional weight loss over the last 3 months: present.\n- Pale stools: present.\n- Dark urine: present.\n- Cough: present.\n- Pain related to reason for seeking care: present. Character: tender (sensitive) and crampy. Location: left flank, left hypochondrium, and abdomen. Intensity 1; precision of location 3; speed of onset 0. Pain does not radiate elsewhere.\n- Chronic pancreatitis (long-term inflammation of the pancreas): present.\n- Weight significantly higher than others of the same height (overweight/obesity): present.\n- Cigarette smoking: present.\n- Family history: family members diagnosed with pancreatic cancer: present.\n\nAbsent findings:\n- Lesions peeling off: absent (answer N).\n- Travel out of the country in the last 4 weeks: absent (answer N).\n\nUnknown: All other findings not mentioned are unknown.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793907967.606648,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2272,\"stop_reason\":\"end_turn\",\"session_id\":\"4ac23d10-a867-4737-9e06-61b3b31f710f\",\"total_cost_usd\":0.0069900000000000006,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1634,\"cache_read_input_tokens\":0,\"output_tokens\":45,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1634,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":45,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1634,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1634},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":45,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1634,\"webSearchRequests\":0,\"costUSD\":0.0069900000000000006,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Pancreatic neoplasm\\\", \\\"Chronic rhinosinusitis\\\", \\\"GERD\\\"]}\",\"ttft_ms\":2340,\"type\":\"result\",\"duration_ms\":2358,\"uuid\":\"b6703cf0-06db-4cb7-8d53-36f4d49c6f62\",\"ttft_stream_ms\":2110,\"time_to_request_ms\":88,\"first_content_frame_ms\":2111,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Pancreatic neoplasm",
+      "Chronic rhinosinusitis",
+      "GERD"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1634,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 45,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1634,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 45,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1634,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1634
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.0069900000000000006,
+  "seconds": 3.7062420840084087
+}

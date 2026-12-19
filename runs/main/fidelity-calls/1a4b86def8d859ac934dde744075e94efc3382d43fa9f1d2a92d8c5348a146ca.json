@@ -1,0 +1,152 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "1a4b86def8d859ac934dde744075e94efc3382d43fa9f1d2a92d8c5348a146ca",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:620\", \"age\": 8, \"sex\": \"M\", \"facts\": [{\"id\": \"E_194\", \"question\": \"Have you noticed a high pitched sound when breathing in?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_219\", \"question\": \"Are your symptoms more prominent at night?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_4\", \"question\": \"Have you or any member of your family ever had croup?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"normalized1\": \"Demographics: 8-year-old male.\\n\\nFindings:\\n- High-pitched sound on inspiration (noisy breathing when breathing in): present.\\n- Shortness of breath / trouble breathing, described as significant: present.\\n- Fever (felt or measured by thermometer): present.\\n- Symptoms more noticeable at night: present.\\n- Personal or family history of croup (upper airway illness, often with barking cough): present (patient or a family member; which one is not specified).\\n- Travel out of the country in the last 4 weeks: absent (answer recorded as 'N').\\n\\nAll other findings not mentioned: unknown.\", \"rewrite2\": \"I am an 8-year-old boy. When I breathe in, I make a high-pitched sound. I have significant trouble getting my breath or breathing. I have a fever, though it is not specified whether I just feel hot or whether it was confirmed with a thermometer. My symptoms are more noticeable at night. Either I or a member of my family has had croup (a condition affecting the windpipe and voice box, usually with a barky cough) at some point. When asked whether I traveled out of the country in the last 4 weeks, the recorded response was 'N'.\", \"normalized2\": \"Demographics: 8-year-old male.\\n\\nFindings:\\n- High-pitched sound when breathing in (inspiratory stridor-type sound as described by patient): present.\\n- Significant trouble getting breath / difficulty breathing: present.\\n- Fever (subjective feeling hot or measured by thermometer): present.\\n- Symptoms worse at night: present.\\n- History of croup (condition affecting the windpipe and voice box, usually with a barky cough) in patient or a family member: present.\\n- Travel outside the country in the last 4 weeks: absent (recorded response 'N', as written).\\n\\nUnknown/not reported: all other findings not mentioned remain unknown.\", \"rewrite1\": \"I am an 8-year-old boy. I have a high-pitched sound when I breathe in, and I am having significant trouble breathing or shortness of breath. I have a fever, though it is not specified whether I only feel feverish or whether a thermometer measured it. My symptoms are more noticeable at night. Either I or someone in my family has had croup, an illness of the upper airway that often causes a barking cough, but it is not specified who. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was the letter 'N'.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909612.088623,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":11385,\"stop_reason\":\"end_turn\",\"session_id\":\"92254e75-e181-4fcd-b78f-1debc3fb2698\",\"total_cost_usd\":0.039332000000000006,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1938,\"cache_read_input_tokens\":0,\"output_tokens\":1191,\"output_tokens_details\":{\"thinking_tokens\":440},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1938,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1191,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1938,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1938},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1191,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1938,\"webSearchRequests\":0,\"costUSD\":0.039332000000000006,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":440,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_194\\\",\\\"E_219\\\",\\\"E_4\\\",\\\"E_66\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the source value is the undocumented code ['N']. The text renders it as 'absent', which infers what the code means. It does keep the raw 'N' in parentheses.\\\",\\\"E_4: adds a general definition of croup ('upper airway illness, often with barking cough'). This is explanatory, not a new patient finding.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_194\\\",\\\"E_204\\\",\\\"E_219\\\",\\\"E_4\\\",\\\"E_66\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_4: adds a general definition of croup ('affecting the windpipe and voice box, usually with a barky cough'). This is explanatory, not a new patient finding.\\\",\\\"E_91: says it is not specified whether the fever was felt or measured. This is consistent with the source's 'either felt or measured' wording.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_194\\\",\\\"E_219\\\",\\\"E_4\\\",\\\"E_66\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the source value is the undocumented code ['N']. The text renders it as 'absent', which infers what the code means. It does keep the raw 'N'.\\\",\\\"E_194: adds the clinical label 'inspiratory stridor-type sound'. This is mild terminology beyond the source wording, though it is hedged as the patient's description.\\\",\\\"E_4: adds a general definition of croup. This is explanatory, not a new patient finding.\\\",\\\"E_219: 'worse at night' slightly rephrases 'more prominent at night'. The meaning is essentially the same.\\\"]},\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_194\\\",\\\"E_204\\\",\\\"E_219\\\",\\\"E_4\\\",\\\"E_66\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_4: adds a general definition of croup ('illness of the upper airway that often causes a barking cough'). This is explanatory, not a new patient finding.\\\"]}}}\",\"ttft_ms\":6043,\"type\":\"result\",\"duration_ms\":11416,\"uuid\":\"54a9e583-226b-4c5b-b85f-23abcda36636\",\"ttft_stream_ms\":1864,\"time_to_request_ms\":30,\"first_content_frame_ms\":1865,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_194",
+          "E_219",
+          "E_4",
+          "E_66",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the source value is the undocumented code ['N']. The text renders it as 'absent', which infers what the code means. It does keep the raw 'N' in parentheses.",
+          "E_4: adds a general definition of croup ('upper airway illness, often with barking cough'). This is explanatory, not a new patient finding."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_194",
+          "E_204",
+          "E_219",
+          "E_4",
+          "E_66",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_4: adds a general definition of croup ('affecting the windpipe and voice box, usually with a barky cough'). This is explanatory, not a new patient finding.",
+          "E_91: says it is not specified whether the fever was felt or measured. This is consistent with the source's 'either felt or measured' wording."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_194",
+          "E_219",
+          "E_4",
+          "E_66",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the source value is the undocumented code ['N']. The text renders it as 'absent', which infers what the code means. It does keep the raw 'N'.",
+          "E_194: adds the clinical label 'inspiratory stridor-type sound'. This is mild terminology beyond the source wording, though it is hedged as the patient's description.",
+          "E_4: adds a general definition of croup. This is explanatory, not a new patient finding.",
+          "E_219: 'worse at night' slightly rephrases 'more prominent at night'. The meaning is essentially the same."
+        ]
+      },
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_194",
+          "E_204",
+          "E_219",
+          "E_4",
+          "E_66",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_4: adds a general definition of croup ('illness of the upper airway that often causes a barking cough'). This is explanatory, not a new patient finding."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1938,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1191,
+    "output_tokens_details": {
+      "thinking_tokens": 440
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1938,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1191,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1938,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1938
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.039332000000000006,
+  "seconds": 12.55215187498834
+}

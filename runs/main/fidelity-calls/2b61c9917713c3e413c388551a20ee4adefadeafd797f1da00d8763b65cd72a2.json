@@ -1,0 +1,197 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "2b61c9917713c3e413c388551a20ee4adefadeafd797f1da00d8763b65cd72a2",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:133847\", \"age\": 53, \"sex\": \"M\", \"facts\": [{\"id\": \"E_161\", \"question\": \"Have you recently had a loss of appetite or do you get full more quickly then usually?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_162\", \"question\": \"Have you had an involuntary weight loss over the last 3 months?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_191\", \"question\": \"Are you a former smoker?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_222\", \"question\": \"Are you exposed to secondhand cigarette smoke on a daily basis?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_224\", \"question\": \"Do you have family members who have had lung cancer?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_45\", \"question\": \"Have you been coughing up blood?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\", \"a knife stroke\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"posterior chest wall(R)\", \"posterior chest wall(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 53-year-old man. Lately I have lost my appetite, or I feel full more quickly than usual. Over the last 3 months I have lost weight without trying. I am a former smoker, although I also answered that I smoke cigarettes, so my current smoking status is unclear. I have a cough and have been coughing up blood. I am around other people's cigarette smoke every day, and members of my family have had lung cancer. I have pain related to the reason I am seeking care. It is sharp, like a knife stroke, and it is in the back of my chest on both the right and left sides. When asked how intense the pain is, I answered 4. When asked whether it spreads anywhere else, I answered nowhere. When asked how precisely the pain can be located, I answered 5. When asked how fast the pain appeared, I answered 0. I also have significant shortness of breath or difficulty breathing. When asked whether I had traveled out of the country in the last 4 weeks, my answer was recorded as \\\"N\\\", and I do not know what that code means.\", \"rewrite2\": \"I am a 53-year-old man. I often don't feel like eating, or I get full faster than usual. Over the past 3 months I have lost weight without trying. I am a former smoker, though I also answered yes to smoking cigarettes. I have a cough and have coughed up blood. I breathe in other people's cigarette smoke every day, and people in my family have had lung cancer. I have pain in the back of my chest wall, on both the right and left sides. It is sensitive and feels like a stab from a knife. I rated its intensity as 4. It does not spread to any other location. I rated how precisely it can be located as 5. For how fast the pain appeared, my answer was 0. I also have significant shortness of breath or difficulty breathing. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was the code N, which has no explained meaning.\", \"normalized1\": \"Demographics: 53-year-old male.\\n\\nFindings (present):\\n- Decreased appetite / early satiety (feels full more quickly than usual): present.\\n- Unintentional weight loss over the last 3 months: present.\\n- Smoking: patient reports being a former smoker and also answered that he smokes cigarettes (conflicting responses; current smoking status uncertain).\\n- Cough: present.\\n- Hemoptysis (coughing up blood): present.\\n- Secondhand cigarette smoke exposure: present, every day.\\n- Family history of lung cancer: present (members of family).\\n- Pain: present. Character: sensitive, knife-stroke-like. Location: back of the chest (posterior thorax), both right and left sides. Intensity: 4. Radiation: none (does not spread anywhere). Precision of location: 5. Speed of onset: 0.\\n- Dyspnea (shortness of breath / difficulty breathing): present, significant.\\n\\nFindings (absent):\\n- Travel outside the country in the last 4 weeks: recorded as 'N'; patient does not know what the code means, so this is uncertain (likely no, but not confirmed by the patient).\\n\\nUnknown / not reported: all other findings not mentioned.\", \"normalized2\": \"Demographics: Male, 53 years old.\\n\\nFindings present:\\n- Decreased appetite / early satiety (does not feel like eating or gets full faster than normal).\\n- Unintentional weight loss over the past 3 months.\\n- Smoking: former smoker; also answered yes to smoking cigarettes (status as recorded, both reported).\\n- Cough: present.\\n- Hemoptysis (coughing up blood): present.\\n- Secondhand smoke exposure: present, daily exposure to other people's cigarette smoke.\\n- Family history: family members have had lung cancer.\\n- Dyspnea: significant shortness of breath or difficulty breathing, present.\\n- Pain (related to reason for seeking care): present.\\n  - Character: sensitive, like a knife stab.\\n  - Location: back of the chest wall, both right and left sides.\\n  - Intensity ('How intense is the pain?'): 4.\\n  - Radiation ('Does the pain radiate to another location?'): nowhere.\\n  - Precision of location ('How precisely is the pain located?'): 5.\\n  - Speed of onset ('How fast did the pain appear?'): 0.\\n\\nFindings unknown:\\n- Travel out of the country in the last 4 weeks: recorded answer was the code 'N', which has no explained meaning, so status is unknown.\\n\\nAll other findings not mentioned are unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909343.3465312,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":16042,\"stop_reason\":\"end_turn\",\"session_id\":\"8f68bb7c-c553-4f63-98d6-3cbbf6c2effb\",\"total_cost_usd\":0.059067999999999996,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3135,\"cache_read_input_tokens\":0,\"output_tokens\":1699,\"output_tokens_details\":{\"thinking_tokens\":850},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3135,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1699,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3135,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3135},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1699,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3135,\"webSearchRequests\":0,\"costUSD\":0.059067999999999996,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":850,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_161\\\", \\\"E_162\\\", \\\"E_191\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_222\\\", \\\"E_224\\\", \\\"E_45\\\", \\\"E_53\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_66\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_54\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_54: the pain descriptor 'sensitive' was rendered as 'sharp'. This is not the source term.\\\", \\\"E_191/E_79: 'my current smoking status is unclear' is an interpretive comment. Both source answers are still stated.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_162\\\", \\\"E_191\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_222\\\", \\\"E_224\\\", \\\"E_45\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_66\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_161\\\", \\\"E_53\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_161: the source's 'recently' became 'often'. This drops the recent timing and adds a frequency the source does not give.\\\", \\\"E_53: the pain is stated, but its link to the reason for consulting is omitted.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_162\\\", \\\"E_191\\\", \\\"E_201\\\", \\\"E_222\\\", \\\"E_224\\\", \\\"E_45\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_66\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_161\\\", \\\"E_204\\\", \\\"E_53\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_161: the recent timing ('recently') is not preserved.\\\", \\\"E_204: the undocumented code 'N' is listed under absent findings and glossed as 'likely no'. This infers the meaning of an undocumented code.\\\", \\\"E_53: the pain's link to the reason for consulting is omitted.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_162\\\", \\\"E_191\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_222\\\", \\\"E_224\\\", \\\"E_45\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_66\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_161\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_161: the recent timing ('recently') is not preserved.\\\"]}}}\",\"ttft_ms\":9996,\"type\":\"result\",\"duration_ms\":16096,\"uuid\":\"20d0cc36-b39d-4389-9ba4-e68dae43e063\",\"ttft_stream_ms\":1675,\"time_to_request_ms\":50,\"first_content_frame_ms\":1675,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_161",
+          "E_162",
+          "E_191",
+          "E_201",
+          "E_204",
+          "E_222",
+          "E_224",
+          "E_45",
+          "E_53",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_54"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_54: the pain descriptor 'sensitive' was rendered as 'sharp'. This is not the source term.",
+          "E_191/E_79: 'my current smoking status is unclear' is an interpretive comment. Both source answers are still stated."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_162",
+          "E_191",
+          "E_201",
+          "E_204",
+          "E_222",
+          "E_224",
+          "E_45",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_161",
+          "E_53"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_161: the source's 'recently' became 'often'. This drops the recent timing and adds a frequency the source does not give.",
+          "E_53: the pain is stated, but its link to the reason for consulting is omitted."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_162",
+          "E_191",
+          "E_201",
+          "E_222",
+          "E_224",
+          "E_45",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_161",
+          "E_204",
+          "E_53"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_161: the recent timing ('recently') is not preserved.",
+          "E_204: the undocumented code 'N' is listed under absent findings and glossed as 'likely no'. This infers the meaning of an undocumented code.",
+          "E_53: the pain's link to the reason for consulting is omitted."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_162",
+          "E_191",
+          "E_201",
+          "E_204",
+          "E_222",
+          "E_224",
+          "E_45",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_161"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_161: the recent timing ('recently') is not preserved."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3135,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1699,
+    "output_tokens_details": {
+      "thinking_tokens": 850
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3135,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1699,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3135,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3135
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.059067999999999996,
+  "seconds": 17.097780416996102
+}

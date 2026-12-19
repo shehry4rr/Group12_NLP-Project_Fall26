@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "74e8a6e7d7571d2ed42f5aa6715b06da1043f38de31a188d4ba995c88b3d84b3",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Meri umar 51 saal hai aur main aurat hoon. Mere jild par kuch nishan, surkhi ya masla hai jo mere khayal mein is takleef se juda hai jiske liye main dikhana chahti hoon. Is rash ka rang pale (halka, phika) hai. Jab mujhse poocha gaya ke kya mere nishan ya zakhm ki jild utarti hai, to recorded jawab \"N\" hai. Jab poocha gaya ke kya rash sooja hua hai, to recorded jawab \"1\" hai. Jab poocha gaya ke mutasir hissa kahan hai, to jawab daayen taraf pet ke neeche ka hissa hai, yani daayen kooolhe ki haddi ke samne wala gaddha (right iliac fossa). Rash ki wajah se hone wale dard ki shiddat poochi gayi to recorded jawab \"4\" hai. Jab poocha gaya ke kya nishan ya nishanat 1 centimeter se bade hain, to recorded jawab \"Y\" hai. Khujli kitni shadeed hai, is sawal ka recorded jawab \"0\" hai. Jab se meri alamaat barhi hain, mera pakhana ya hawa (gas) ya in mein se kam az kam ek guzarna mumkin raha hai. Mujhe bataya gaya hai ke main waqt se pehle paida hui thi ya paidaish ke waqt mujhe koi pechida masla pesh aya tha, in dono mein se kam az kam ek baat sahi hai. Pichle 4 hafton mein mulk se bahar safar ke sawal ka recorded jawab \"N\" hai. Mujhe pet phoola hua ya tana hua (andar ke dabao se sooja hua) mehsoos hota hai, in dono mein se kam az kam ek ehsas hai. Mujhe is takleef se judi koi jagah dard hai, aur dard bhaari (heavy) qism ka hai. Dard daayen neeche ke pet mein (right iliac fossa), baayen neeche ke pet mein (left iliac fossa), daayen kooolhe mein, baayen kooolhe mein aur daayen testicle (kaayeda, khusyah) mein hai. Dard ki shiddat ka recorded jawab \"6\" hai. Kya dard kisi aur jagah tak phailta hai, to jawab hai kahin nahi. Dard ki jagah kitni sahi tarah maloom hoti hai, is sawal ka recorded jawab \"1\" hai. Dard kitni jaldi shuru hua, is sawal ka recorded jawab \"1\" hai.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797719751.871092,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":1765,\"stop_reason\":\"end_turn\",\"session_id\":\"cab8b478-b8db-4399-ab98-bae73d41f066\",\"total_cost_usd\":0.01922,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2294,\"cache_read_input_tokens\":0,\"output_tokens\":43,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2294,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":43,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2294,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2294},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":43,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2294,\"webSearchRequests\":0,\"costUSD\":0.01922,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Inguinal hernia\\\", \\\"Localized edema\\\", \\\"Pancreatic neoplasm\\\"]}\",\"ttft_ms\":2153,\"type\":\"result\",\"duration_ms\":4208,\"uuid\":\"df7223b7-c0cb-44cf-a15f-4b6082cdda69\",\"ttft_stream_ms\":1811,\"time_to_request_ms\":413,\"time_to_request_phases_ms\":{\"other\":6,\"system_prompt\":2,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":2,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":1,\"engine_pickup\":0,\"message_prep\":1,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":378,\"tool_schema_build\":1,\"message_normalization\":2,\"client_creation\":13,\"request_build\":3},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":5,\"time_to_request_cpu_ms\":203,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":3,\"major_faults\":0},\"first_content_frame_ms\":1811,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Inguinal hernia",
+      "Localized edema",
+      "Pancreatic neoplasm"
+    ]
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2294,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 43,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2294,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 43,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2294,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2294
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.01922,
+  "seconds": 5.321546458999364
+}

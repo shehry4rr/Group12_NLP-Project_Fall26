@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "87df62cc19eb27fbe454f6271cb013718478a8f08b8eca698bbad45e2f682e46",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Meri umar 78 saal hai aur main mard hoon. Meri jild par kuch daane ya lal nishan ya masla hai jo mere khayal mein is bimari se juda hai jis ke liye main dikhane aaya hoon. Daane ya rash ka rang gulabi hai. Mujh se poocha gaya ke kya aap ke daane utarte (peel hote) hain, to jawab \"N\" likha hai. Poocha gaya ke kya rash par soojan hai, to jawab \"3\" likha hai. Ye rash meri gardan ke pichle hisse mein hai. Rash ki wajah se jo dard hai, uski shiddat ke sawal par jawab \"3\" hai. Poocha gaya ke kya daane ya daana 1 centimetre se bara hai, to jawab \"Y\" likha hai. Khaarish kitni shadeed hai, is sawal par jawab \"0\" hai. Mujhe poore jism ke pathon (muscles) mein phailaa hua dard hai. Mujhe haal hi mein bhook kam lag rahi hai ya thora sa khane se pet jaldi bhar jata hai. Mujhe khansi hai. Pichle 4 hafton mein kya aap mulk se bahar gaye, is sawal ka jawab \"N\" likha hai. Mujhe pasina bahut zyada aa raha hai. Mujhe apni bimari ki wajah se kisi jagah dard hai, aur ye dard thaka dene wala hai. Dard meri gardan ke pichle hisse mein, gardan ke daayen (right) taraf, sar ke upar wale hisse mein, pharynx (gala/halq) mein aur daayen (right) kanpati mein hai. Dard ki shiddat 8 hai. Poocha gaya ke kya dard kisi aur jagah tak jata hai, to jawab \"nowhere\" (kahin nahi) hai. Dard ki jagah kitni sahi tarah maloom hoti hai, is sawal ka jawab \"3\" hai. Dard kitni jaldi shuru hua, is sawal ka jawab \"3\" hai. Main cigarette peeta hoon. Mujhe bukhar hai (mehsoos hota hai ya thermometer se naapa gaya hai). Mujhe thand lagti hai ya kanpkanpi hoti hai.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797719091.405681,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2809,\"stop_reason\":\"end_turn\",\"session_id\":\"939b8068-6a72-4ce6-a8aa-099525beef56\",\"total_cost_usd\":0.011976,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2193,\"cache_read_input_tokens\":0,\"output_tokens\":320,\"output_tokens_details\":{\"thinking_tokens\":282},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2193,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":320,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2193,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2193},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":320,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2193,\"webSearchRequests\":0,\"costUSD\":0.011976,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":282,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"HIV (initial infection)\\\", \\\"Influenza\\\", \\\"Pneumonia\\\"]}\",\"ttft_ms\":2866,\"type\":\"result\",\"duration_ms\":5676,\"uuid\":\"51f557d4-7649-4402-97cf-98e6e98fb9ce\",\"ttft_stream_ms\":1083,\"time_to_request_ms\":239,\"time_to_request_phases_ms\":{\"other\":6,\"system_prompt\":1,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":0,\"message_prep\":1,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":219,\"tool_schema_build\":0,\"message_normalization\":1,\"client_creation\":2,\"request_build\":2},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":3,\"time_to_request_cpu_ms\":128,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":4,\"major_faults\":0},\"first_content_frame_ms\":1083,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "HIV (initial infection)",
+      "Influenza",
+      "Pneumonia"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2193,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 320,
+    "output_tokens_details": {
+      "thinking_tokens": 282
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2193,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 320,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2193,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2193
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.011976,
+  "seconds": 6.50434020800094
+}

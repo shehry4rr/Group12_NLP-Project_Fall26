@@ -1,0 +1,155 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "7523042246555b10e865f6a4981d6666f99a4f64cf5e43014433548fb04d4103",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:92347\", \"age\": 45, \"sex\": \"F\", \"facts\": [{\"id\": \"E_116\", \"question\": \"Have you had a cold in the last 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_125\", \"question\": \"Have you ever been diagnosed with gastroesophageal reflux?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_194\", \"question\": \"Have you noticed a high pitched sound when breathing in?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_222\", \"question\": \"Are you exposed to secondhand cigarette smoke on a daily basis?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 45-year-old woman. I have had a cold for the last 2 weeks. I either have asthma or have at some point in the past needed to use a bronchodilator, which is a rescue inhaler that opens up the airways. I have been diagnosed with gastroesophageal reflux, meaning stomach contents or acid come back up into the food pipe. I have noticed a high-pitched sound when I breathe in. I smoke cigarettes myself, and I am also around other people's cigarette smoke every day. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'.\", \"normalized1\": \"Demographics: 45-year-old female.\\n\\nFindings:\\n- Cold in the last 2 weeks: present.\\n- Asthma, or past use of a bronchodilator (rescue inhaler): present.\\n- Gastroesophageal reflux (diagnosed): present.\\n- High-pitched sound on breathing in (inspiratory): present.\\n- Exposure to other people's cigarette smoke (secondhand smoke): present, every day.\\n- Current cigarette smoking: present.\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nAll other findings: unknown.\", \"rewrite2\": \"I am a 45-year-old woman. I had a cold within the past 2 weeks. Either I have asthma (a long-term lung condition that affects breathing) or I have needed a bronchodilator (a medicine, often an inhaler, that opens the airways) at some point in the past. Doctors have diagnosed me with gastroesophageal reflux, which is when stomach acid flows back up toward the throat. I have noticed a high-pitched sound when I breathe in. I smoke cigarettes, and I am also exposed to other people's cigarette smoke every day. When asked whether I had traveled outside the country in the last 4 weeks, the recorded answer was 'N'.\", \"normalized2\": \"Demographics: Female, 45 years old.\\n\\nFindings:\\n- Cold within the past 2 weeks: present.\\n- Asthma or prior need for a bronchodilator at some time before: present (either asthma or previous bronchodilator use; the patient did not specify which).\\n- Gastroesophageal reflux (acid from the stomach flowing back up toward the throat): present, diagnosed by doctors.\\n- High pitched sound on breathing in (inspiratory high pitched sound): present.\\n- Exposure to secondhand cigarette smoke: present, every day.\\n- Current cigarette smoking: present.\\n- Travel outside the country in the last 4 weeks: absent (response recorded as 'N').\\n\\nUnknown: All other findings were not mentioned and remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909313.4516768,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":14103,\"stop_reason\":\"end_turn\",\"session_id\":\"f17e64c5-5b56-4b90-aa2b-173a9a37a8a8\",\"total_cost_usd\":0.047116000000000005,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2101,\"cache_read_input_tokens\":0,\"output_tokens\":1515,\"output_tokens_details\":{\"thinking_tokens\":810},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2101,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1515,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2101,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2101},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1515,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2101,\"webSearchRequests\":0,\"costUSD\":0.047116000000000005,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":810,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_124\\\", \\\"E_125\\\", \\\"E_194\\\", \\\"E_204\\\", \\\"E_222\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_116\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_116: 'had a cold for the last 2 weeks' turns 'a cold at some point in the last 2 weeks' into a cold lasting the whole 2 weeks, which changes the timing.\\\", \\\"E_124: glossing a bronchodilator as 'a rescue inhaler' narrows the general term to one type. The core fact and its OR scope are kept, so it is marked preserved.\\\", \\\"E_204: the undocumented code 'N' is correctly reported without interpretation.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_116\\\", \\\"E_124\\\", \\\"E_125\\\", \\\"E_194\\\", \\\"E_222\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented code 'N' is read as 'absent'. This assumes a meaning for the code that the source does not document.\\\", \\\"E_124: the '(rescue inhaler)' gloss narrows the general term bronchodilator. The core fact and its OR scope are kept, so it is marked preserved.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_116\\\", \\\"E_124\\\", \\\"E_125\\\", \\\"E_194\\\", \\\"E_204\\\", \\\"E_222\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented code 'N' is correctly reported without interpretation.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_116\\\", \\\"E_124\\\", \\\"E_125\\\", \\\"E_194\\\", \\\"E_222\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented code 'N' is read as 'absent'. This assumes a meaning for the code that the source does not document.\\\"]}}}\",\"ttft_ms\":9074,\"type\":\"result\",\"duration_ms\":14125,\"uuid\":\"a2e7820b-7bc3-498c-8928-5d60a5c72717\",\"ttft_stream_ms\":2002,\"time_to_request_ms\":22,\"first_content_frame_ms\":2002,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_124",
+          "E_125",
+          "E_194",
+          "E_204",
+          "E_222",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_116"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_116: 'had a cold for the last 2 weeks' turns 'a cold at some point in the last 2 weeks' into a cold lasting the whole 2 weeks, which changes the timing.",
+          "E_124: glossing a bronchodilator as 'a rescue inhaler' narrows the general term to one type. The core fact and its OR scope are kept, so it is marked preserved.",
+          "E_204: the undocumented code 'N' is correctly reported without interpretation."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_116",
+          "E_124",
+          "E_125",
+          "E_194",
+          "E_222",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is read as 'absent'. This assumes a meaning for the code that the source does not document.",
+          "E_124: the '(rescue inhaler)' gloss narrows the general term bronchodilator. The core fact and its OR scope are kept, so it is marked preserved."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_116",
+          "E_124",
+          "E_125",
+          "E_194",
+          "E_204",
+          "E_222",
+          "E_79"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is correctly reported without interpretation."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_116",
+          "E_124",
+          "E_125",
+          "E_194",
+          "E_222",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is read as 'absent'. This assumes a meaning for the code that the source does not document."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2101,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1515,
+    "output_tokens_details": {
+      "thinking_tokens": 810
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2101,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1515,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2101,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2101
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.047116000000000005,
+  "seconds": 15.58390258300642
+}

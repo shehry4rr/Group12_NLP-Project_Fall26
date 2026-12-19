@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "7633029d8a52db29c269ac8974682ca369b91f7c900974250f06080247ea7485",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nA previous version had these problems; fix them: [\"E_175: The source asks about alternatives joined by OR: 'new fatigue, generalized and vague discomfort, diffuse muscle aches or a change in your general well-being'. A 'present' answer only establishes that at least one applies. The description joins them with AND: 'mujhe nayi thakan hai, jism mein aam sa be-chaini wala ehsaas hai aur poore jism ke patthon (muscles) mein phailay hue dard hain, yaani meri aam sehat pehle jaisi nahi lag rahi'. This asserts all four symptoms together.\", \"E_53: The source says only 'pain somewhere, related to your reason for consulting'. The description says 'jo isi masle ki wajah se hai' ('which is because of this problem'), which turns 'related to' into a new causal link.\", \"E_155: The source asks 'beating fast (racing), irregularly (missing a beat) or do you feel palpitations', so 'present' establishes at least one of these. The description states fast beating as a definite fact ('dil tez dhadakta hua,'), separated by a comma from the 'ya' alternatives. It then adds an unsupported frequency qualifier, 'kabhi' ('sometimes'). It ends by asserting palpitations outright ('yaani dil ki dhadkan (palpitations) mehsoos hoti hai'). These choices weaken the exact OR structure.\"]\nRecord: {\"case_id\": \"test:88\", \"age\": 39, \"sex\": \"F\", \"facts\": [{\"id\": \"E_155\", \"question\": \"Do you feel your heart is beating fast (racing), irregularly (missing a beat) or do you feel palpitations?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_175\", \"question\": \"Have you noticed any new fatigue, generalized and vague discomfort, diffuse (widespread) muscle aches or a change in your general well-being related to your consultation today?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_217\", \"question\": \"Are your symptoms worse when lying down and alleviated while sitting up?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"a knife stroke\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"lower chest\", \"upper chest\", \"breast(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797718515.896699,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":17762,\"stop_reason\":\"end_turn\",\"session_id\":\"a003453c-7561-43e9-98cb-e84a674b702c\",\"total_cost_usd\":0.029418,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2836,\"cache_read_input_tokens\":0,\"output_tokens\":1807,\"output_tokens_details\":{\"thinking_tokens\":1136},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2836,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1807,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2836,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2836},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1807,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2836,\"webSearchRequests\":0,\"costUSD\":0.029418,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1136,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 39 saal hai aur main aurat hoon. Mujhe jism mein kahin dard hai jo mere doctor ko dikhane ki wajah se talluq rakhta hai. Dard seene ke neeche wale hisse mein, seene ke upar wale hisse mein aur baayen (left) pistan (breast) mein hai. Dard ko 'a knife stroke' yani chhuri ke war ke tor par bayan kiya gaya hai. Dard kitna tez hai, is sawal ka jawab 4 hai. Dard kisi aur jagah phailta hai ya nahi, is sawal ka jawab 'kahin nahi' hai. Dard ki jagah kitni sahih tarah se batai ja sakti hai, is sawal ka jawab 5 hai. Dard kitni tezi se shuru hua, is sawal ka jawab 4 hai. Mujhe dil ke baare mein in mein se kam az kam ek baat mehsoos hoti hai: ya to dil tez dhadakta hai (racing), ya be-tarteeb dhadakta hai (dhadkan chhoot jati hai), ya mujhe dhadkan ka ehsaas (palpitations) hota hai. Mujhe aaj doctor ko dikhane se talluq rakhne wali in mein se kam az kam ek cheez bhi mehsoos hui hai: nayi thakan, ya jism mein aam sa be-chaini wala ehsaas, ya poore jism ke patthon (muscles) mein phailay hue dard, ya meri aam sehat mein tabdeeli. Mujhe saans phoolne ya saans lene mein dushwari ka kaafi ehsaas hai. Meri alamaten letne par barh jati hain aur baith jane se kam ho jati hain. Pichle 4 hafton mein mulk se bahar safar karne wale sawal ka darj shuda jawab 'N' hai.\\\"}\",\"ttft_ms\":13449,\"type\":\"result\",\"duration_ms\":20969,\"uuid\":\"cae8ed20-55d7-498e-b1b3-2a1dfd15aaf0\",\"ttft_stream_ms\":1945,\"time_to_request_ms\":1040,\"time_to_request_phases_ms\":{\"other\":7,\"system_prompt\":1,\"resume_other\":0,\"process_user_input\":2,\"input_attachments\":2,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":1,\"engine_pickup\":0,\"message_prep\":1,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":1016,\"tool_schema_build\":1,\"message_normalization\":2,\"client_creation\":2,\"request_build\":2},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":11,\"time_to_request_cpu_ms\":268,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":3,\"major_faults\":0},\"first_content_frame_ms\":1945,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 39 saal hai aur main aurat hoon. Mujhe jism mein kahin dard hai jo mere doctor ko dikhane ki wajah se talluq rakhta hai. Dard seene ke neeche wale hisse mein, seene ke upar wale hisse mein aur baayen (left) pistan (breast) mein hai. Dard ko 'a knife stroke' yani chhuri ke war ke tor par bayan kiya gaya hai. Dard kitna tez hai, is sawal ka jawab 4 hai. Dard kisi aur jagah phailta hai ya nahi, is sawal ka jawab 'kahin nahi' hai. Dard ki jagah kitni sahih tarah se batai ja sakti hai, is sawal ka jawab 5 hai. Dard kitni tezi se shuru hua, is sawal ka jawab 4 hai. Mujhe dil ke baare mein in mein se kam az kam ek baat mehsoos hoti hai: ya to dil tez dhadakta hai (racing), ya be-tarteeb dhadakta hai (dhadkan chhoot jati hai), ya mujhe dhadkan ka ehsaas (palpitations) hota hai. Mujhe aaj doctor ko dikhane se talluq rakhne wali in mein se kam az kam ek cheez bhi mehsoos hui hai: nayi thakan, ya jism mein aam sa be-chaini wala ehsaas, ya poore jism ke patthon (muscles) mein phailay hue dard, ya meri aam sehat mein tabdeeli. Mujhe saans phoolne ya saans lene mein dushwari ka kaafi ehsaas hai. Meri alamaten letne par barh jati hain aur baith jane se kam ho jati hain. Pichle 4 hafton mein mulk se bahar safar karne wale sawal ka darj shuda jawab 'N' hai."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2836,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1807,
+    "output_tokens_details": {
+      "thinking_tokens": 1136
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2836,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1807,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2836,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2836
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.029418,
+  "seconds": 21.768724166999164
+}

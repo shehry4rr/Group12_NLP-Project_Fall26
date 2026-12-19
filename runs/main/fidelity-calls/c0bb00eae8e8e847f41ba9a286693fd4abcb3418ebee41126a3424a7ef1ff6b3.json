@@ -1,0 +1,165 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "c0bb00eae8e8e847f41ba9a286693fd4abcb3418ebee41126a3424a7ef1ff6b3",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:81\", \"age\": 64, \"sex\": \"F\", \"facts\": [{\"id\": \"E_123\", \"question\": \"Do you have a chronic obstructive pulmonary disease (COPD)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_125\", \"question\": \"Have you ever been diagnosed with gastroesophageal reflux?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_198\", \"question\": \"Do you work in agriculture?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_200\", \"question\": \"Do you work in the mining sector?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_214\", \"question\": \"Have you noticed a wheezing sound when you exhale?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_72\", \"question\": \"Have you had one or several flare ups of chronic obstructive pulmonary disease (COPD) in the past year?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_77\", \"question\": \"Do you have a cough that produces colored or more abundant sputum than usual?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 64-year-old woman with chronic obstructive pulmonary disease (COPD), a long-term lung condition that makes breathing difficult. I have also been diagnosed with gastroesophageal reflux, in which stomach contents come back up into the food pipe. I work in agriculture and also in the mining sector. I hear a wheezing sound when I breathe out, and I have significant shortness of breath or difficulty breathing. In the past year, I have had one or several flare-ups of my COPD. I have a cough that brings up colored sputum (phlegm) or more sputum than usual. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'.\", \"normalized1\": \"Demographics: 64-year-old woman.\\n\\nPresent findings:\\n- Chronic obstructive pulmonary disease (COPD): present; described as a long-term lung condition that makes breathing hard.\\n- Gastroesophageal reflux: present (diagnosed); stomach contents come back up into the food pipe.\\n- Occupational exposure: works in agriculture (present); works in the mining sector (present).\\n- Wheezing on exhalation: present.\\n- Shortness of breath/difficulty breathing: present, significant.\\n- COPD exacerbations in the past year: present; one or several flare-ups.\\n- Cough with sputum: present; sputum is colored or increased in amount compared with usual.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown: All other findings not mentioned remain unknown.\", \"rewrite2\": \"I am a 64-year-old woman with COPD (chronic obstructive pulmonary disease), a lasting lung disease. At some point I was also diagnosed with gastroesophageal reflux, which means acid and stomach contents flow back up toward the throat. I work in agriculture and also in the mining sector. I hear a wheeze when I breathe out, and I have significant shortness of breath or trouble breathing. Over the past year I have had one or several COPD flare-ups, which are times when my symptoms got worse. My cough produces phlegm that is colored or more plentiful than usual. When asked whether I had traveled outside the country in the last 4 weeks, my answer was recorded as 'N' (no).\", \"normalized2\": \"Demographics: Female, age 64. Occupation: works in agriculture and in the mining sector.\\n\\nFindings present: COPD (chronic obstructive pulmonary disease); gastroesophageal reflux (diagnosed at an unspecified past time); wheezing on exhalation; significant shortness of breath/difficulty breathing; one or several COPD exacerbations (flare-ups) in the past year; cough with sputum that is colored or more plentiful than usual.\\n\\nFindings absent: recent international travel (travel outside the country in the last 4 weeks recorded as 'N').\\n\\nUnknown: all other findings not mentioned.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909262.9770958,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":12827,\"stop_reason\":\"end_turn\",\"session_id\":\"8e615b37-873f-4ea0-9b39-6528b07ee2df\",\"total_cost_usd\":0.043856,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2286,\"cache_read_input_tokens\":0,\"output_tokens\":1278,\"output_tokens_details\":{\"thinking_tokens\":508},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2286,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1278,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2286,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2286},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1278,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2286,\"webSearchRequests\":0,\"costUSD\":0.043856,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":508,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_123\\\",\\\"E_125\\\",\\\"E_198\\\",\\\"E_200\\\",\\\"E_204\\\",\\\"E_214\\\",\\\"E_66\\\",\\\"E_72\\\",\\\"E_77\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"Adds general lay explanations of COPD and gastroesophageal reflux that are not in the source. These are definitional, not new patient findings.\\\",\\\"E_204 keeps the undocumented code 'N' as given and does not interpret it, which is correct.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_123\\\",\\\"E_125\\\",\\\"E_198\\\",\\\"E_200\\\",\\\"E_214\\\",\\\"E_66\\\",\\\"E_72\\\",\\\"E_77\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204 reads the undocumented type-C code 'N' as 'absent' and lists travel under Absent findings. The meaning of 'N' is not documented in the source, so this is an inference.\\\",\\\"Adds general definitional explanations of COPD and reflux that are not in the source. These are not new patient findings.\\\",\\\"The 'Occupational exposure' label is a reframing of the source questions about working in agriculture and mining.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_123\\\",\\\"E_125\\\",\\\"E_198\\\",\\\"E_200\\\",\\\"E_214\\\",\\\"E_66\\\",\\\"E_72\\\",\\\"E_77\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204 glosses the undocumented code 'N' as '(no)'. This infers a meaning the source does not document.\\\",\\\"Adds definitional explanations not in the source: acid flowing back toward the throat for reflux, and flare-ups as times when symptoms got worse. These are not new patient findings.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_123\\\",\\\"E_125\\\",\\\"E_198\\\",\\\"E_200\\\",\\\"E_214\\\",\\\"E_66\\\",\\\"E_72\\\",\\\"E_77\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204 places travel under 'Findings absent', which reads the undocumented code 'N' as negative. This is an inference.\\\",\\\"Relabels the travel question as 'recent international travel', a paraphrase of 'traveled out of the country in the last 4 weeks'. The source timing is still stated.\\\"]}}}\",\"ttft_ms\":6902,\"type\":\"result\",\"duration_ms\":12857,\"uuid\":\"c2da6d62-d8cd-440b-a2c5-9cc8e4afa812\",\"ttft_stream_ms\":2616,\"time_to_request_ms\":29,\"first_content_frame_ms\":2616,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_123",
+          "E_125",
+          "E_198",
+          "E_200",
+          "E_204",
+          "E_214",
+          "E_66",
+          "E_72",
+          "E_77"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "Adds general lay explanations of COPD and gastroesophageal reflux that are not in the source. These are definitional, not new patient findings.",
+          "E_204 keeps the undocumented code 'N' as given and does not interpret it, which is correct."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_123",
+          "E_125",
+          "E_198",
+          "E_200",
+          "E_214",
+          "E_66",
+          "E_72",
+          "E_77"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204 reads the undocumented type-C code 'N' as 'absent' and lists travel under Absent findings. The meaning of 'N' is not documented in the source, so this is an inference.",
+          "Adds general definitional explanations of COPD and reflux that are not in the source. These are not new patient findings.",
+          "The 'Occupational exposure' label is a reframing of the source questions about working in agriculture and mining."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_123",
+          "E_125",
+          "E_198",
+          "E_200",
+          "E_214",
+          "E_66",
+          "E_72",
+          "E_77"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204 glosses the undocumented code 'N' as '(no)'. This infers a meaning the source does not document.",
+          "Adds definitional explanations not in the source: acid flowing back toward the throat for reflux, and flare-ups as times when symptoms got worse. These are not new patient findings."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_123",
+          "E_125",
+          "E_198",
+          "E_200",
+          "E_214",
+          "E_66",
+          "E_72",
+          "E_77"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204 places travel under 'Findings absent', which reads the undocumented code 'N' as negative. This is an inference.",
+          "Relabels the travel question as 'recent international travel', a paraphrase of 'traveled out of the country in the last 4 weeks'. The source timing is still stated."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2286,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1278,
+    "output_tokens_details": {
+      "thinking_tokens": 508
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2286,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1278,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2286,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2286
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.043856,
+  "seconds": 13.953074874996673
+}

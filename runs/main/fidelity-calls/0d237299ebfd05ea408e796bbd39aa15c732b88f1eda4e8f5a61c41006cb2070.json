@@ -1,0 +1,139 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "0d237299ebfd05ea408e796bbd39aa15c732b88f1eda4e8f5a61c41006cb2070",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:110336\", \"age\": 42, \"sex\": \"M\", \"facts\": [{\"id\": \"E_169\", \"question\": \"Is your nose or the back of your throat itchy?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_207\", \"question\": \"Do you live in in a big city?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_226\", \"question\": \"Are you more likely to develop common allergies than the general population?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 42-year-old man. My nose or the back of my throat is itchy. I have either a stuffed-up nose or a clear runny nose, and I also have a cough. I live in a big city, and I am more likely than most people to get common allergies. When I was asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was the letter \\\"N\\\". Nothing explains what that letter means, so it is unclear whether it stands for \\\"no\\\" or something else. Anything not mentioned here is unknown.\", \"normalized1\": \"Demographics: 42-year-old male. Lives in a big city (present).\\n\\nFindings:\\n- Itchy nose or back of throat: present (reported as nose or back of throat; exact site not specified).\\n- Stuffed-up nose or clear runny nose: present (reported as either; which one is not specified).\\n- Cough: present.\\n- More likely than most people to get common allergies: present (patient-reported susceptibility).\\n- Travel out of the country in the last 4 weeks: the recorded answer was the letter 'N', with no explanation of what it means; status is unknown/unclear and is not interpreted as absent or present.\\n\\nAll other findings not mentioned: unknown.\", \"rewrite2\": \"I am a 42-year-old man living in a big city. I have an itch in my nose or in the back of my throat. My nose is either blocked or running with clear fluid, and I am not sure which. I also have a cough. Compared with the general population, I am more prone to developing common allergies. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N', but I do not know what that code means. Nothing else is known beyond this.\", \"normalized2\": \"Demographics: Male, 42 years old. Lives in a big city.\\n\\nFindings:\\n- Itching in the nose or in the back of the throat: present.\\n- Nasal congestion (blocked nose) or runny nose with clear fluid: present (either could apply; the specific one is not determined).\\n- Cough: present.\\n- Increased predisposition to common allergies compared with the general population: present.\\n- Travel out of the country in the last 4 weeks: the recorded response was 'N'; the meaning of this code is not stated, so status is unknown.\\n\\nAll other findings: unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909221.2613802,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":8971,\"stop_reason\":\"end_turn\",\"session_id\":\"550644ef-1c5e-460c-a027-14179e3d32c4\",\"total_cost_usd\":0.031336,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1856,\"cache_read_input_tokens\":0,\"output_tokens\":824,\"output_tokens_details\":{\"thinking_tokens\":409},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1856,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":824,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1856,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1856},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":824,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1856,\"webSearchRequests\":0,\"costUSD\":0.031336,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":409,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_169\\\",\\\"E_181\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_207\\\",\\\"E_226\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_169\\\",\\\"E_181\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_207\\\",\\\"E_226\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_169\\\",\\\"E_181\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_207\\\",\\\"E_226\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_181: 'either blocked or running... and I am not sure which' reads the OR as exclusive. It also adds patient uncertainty that the source does not state. The source answer 'present' does not rule out having both. This is a minor scope nuance and the finding is still conveyed.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_169\\\",\\\"E_181\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_207\\\",\\\"E_226\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]}}}\",\"ttft_ms\":5906,\"type\":\"result\",\"duration_ms\":9019,\"uuid\":\"20261f9d-c7d4-4462-8522-ba47b01678b9\",\"ttft_stream_ms\":1776,\"time_to_request_ms\":46,\"first_content_frame_ms\":1777,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_169",
+          "E_181",
+          "E_201",
+          "E_204",
+          "E_207",
+          "E_226"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_169",
+          "E_181",
+          "E_201",
+          "E_204",
+          "E_207",
+          "E_226"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_169",
+          "E_181",
+          "E_201",
+          "E_204",
+          "E_207",
+          "E_226"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_181: 'either blocked or running... and I am not sure which' reads the OR as exclusive. It also adds patient uncertainty that the source does not state. The source answer 'present' does not rule out having both. This is a minor scope nuance and the finding is still conveyed."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_169",
+          "E_181",
+          "E_201",
+          "E_204",
+          "E_207",
+          "E_226"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1856,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 824,
+    "output_tokens_details": {
+      "thinking_tokens": 409
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1856,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 824,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1856,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1856
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.031336,
+  "seconds": 10.267723749988363
+}

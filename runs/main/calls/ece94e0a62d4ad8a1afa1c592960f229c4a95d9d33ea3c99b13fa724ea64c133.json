@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "ece94e0a62d4ad8a1afa1c592960f229c4a95d9d33ea3c99b13fa724ea64c133",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 34-year-old woman. I have pain related to the reason I came in, and it feels like a cramp. I feel it on the right side of my chest, the left side of my chest, my right flank (the right side of my body between the ribs and the hip), the lower left part of my belly, and the upper left part of my belly just under the ribs. When asked how intense the pain is, the answer recorded was 4. When asked whether the pain spreads to another place, the answer was 'nowhere'. When asked how precisely the pain is located, the answer was 9. When asked how fast the pain appeared, the answer was 7. I feel like I am dying, or I was afraid I was about to die. I have asthma, or I have had to use a bronchodilator (an inhaler medicine that opens the airways) in the past. I have fibromyalgia, a long-term condition with widespread body pain. My heart beats fast (racing), irregularly (it seems to miss a beat), or I feel palpitations (a pounding or fluttering heart). Recently I had numbness, loss of feeling or tingling in both arms and both legs and around my mouth. I currently have, or have had, numbness, loss of feeling or tingling somewhere on my body. I have had a head injury. I feel, or have felt, like I am choking or suffocating. I have been diagnosed with depression, a condition of persistent low mood. I feel lightheaded and dizzy, or like I am about to faint. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was the letter 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905876.769247,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3361,\"stop_reason\":\"end_turn\",\"session_id\":\"df4c1057-4a0c-42d4-babc-e1ed048d3aa4\",\"total_cost_usd\":0.008903999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1190,\"cache_read_input_tokens\":0,\"output_tokens\":414,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1190,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":414,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1190,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1190},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":414,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1190,\"webSearchRequests\":0,\"costUSD\":0.008903999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 34-year-old woman.\\\\n\\\\nPresent findings:\\\\n- Pain (related to reason for visit): character cramp-like; locations: right chest, left chest, right flank, lower left abdomen, upper left abdomen (just under ribs); intensity 4; radiation: nowhere; precision of location: 9; speed of onset: 7.\\\\n- Feeling of dying or fear of being about to die.\\\\n- Asthma, or past use of a bronchodilator.\\\\n- Fibromyalgia.\\\\n- Tachycardia/irregular heartbeat/palpitations (racing, seems to miss a beat, pounding or fluttering).\\\\n- Recent numbness, loss of feeling or tingling in both arms, both legs, and around the mouth.\\\\n- Current or past numbness, loss of feeling or tingling somewhere on the body.\\\\n- History of head injury.\\\\n- Current or past feeling of choking or suffocating.\\\\n- Diagnosed depression.\\\\n- Lightheadedness, dizziness, or feeling about to faint.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: no (recorded as 'N').\\\\n\\\\nUnknown: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3365,\"type\":\"result\",\"duration_ms\":3385,\"uuid\":\"9d5af08a-74f5-42c8-b41b-6f9d80af32d7\",\"ttft_stream_ms\":750,\"time_to_request_ms\":25,\"first_content_frame_ms\":751,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 34-year-old woman.\n\nPresent findings:\n- Pain (related to reason for visit): character cramp-like; locations: right chest, left chest, right flank, lower left abdomen, upper left abdomen (just under ribs); intensity 4; radiation: nowhere; precision of location: 9; speed of onset: 7.\n- Feeling of dying or fear of being about to die.\n- Asthma, or past use of a bronchodilator.\n- Fibromyalgia.\n- Tachycardia/irregular heartbeat/palpitations (racing, seems to miss a beat, pounding or fluttering).\n- Recent numbness, loss of feeling or tingling in both arms, both legs, and around the mouth.\n- Current or past numbness, loss of feeling or tingling somewhere on the body.\n- History of head injury.\n- Current or past feeling of choking or suffocating.\n- Diagnosed depression.\n- Lightheadedness, dizziness, or feeling about to faint.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: no (recorded as 'N').\n\nUnknown: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1190,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 414,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1190,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 414,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1190,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1190
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008903999999999999,
+  "seconds": 4.692046790994937
+}

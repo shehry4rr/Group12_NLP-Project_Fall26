@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "434feb1734d2ce55ea7d507735e6df22b186a660fea9b001cf233310a2b61a6c",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nA previous version had these problems; fix them: [\"E_148: The source asks 'Are you feeling nauseous OR do you feel like vomiting?' with value present, which establishes only that at least one is true. The description asserts both: 'Mujhe matli ho rahi hai AUR ji ghabra raha hai jaise ulti aa jayegi'. This turns OR into AND. It should say something like 'matli ho rahi hai ya aisa lagta hai ke ulti aa jayegi'.\", \"Unexplained English words are mixed into the Roman Urdu: 'consultation' and 'related' in E_53 ('meri is consultation ki wajah se related hai'), 'intense' in E_56 ('dard kitna intense hai') and 'precisely' in E_58 ('kitni precisely batayi ja sakti hai'). Everyday equivalents would be clearer, e.g. 'mulaqat/aane ki wajah se juda hua', 'kitna shadeed', 'kitni theek theek'.\"]\nRecord: {\"case_id\": \"test:65830\", \"age\": 62, \"sex\": \"F\", \"facts\": [{\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_210\", \"question\": \"Have you recently thrown up blood or something resembling coffee beans?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_211\", \"question\": \"Have you vomited several times or have you made several efforts to vomit?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"heartbreaking\", \"haunting\", \"violent\", \"sickening\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"flank(R)\", \"flank(L)\", \"upper chest\", \"belly\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"thoracic spine\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797718744.287837,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":8394,\"stop_reason\":\"end_turn\",\"session_id\":\"0d7a2548-5342-4639-b1d7-906bf6a44d95\",\"total_cost_usd\":0.017054,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2670,\"cache_read_input_tokens\":0,\"output_tokens\":637,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2670,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":637,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2670,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2670},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":637,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2670,\"webSearchRequests\":0,\"costUSD\":0.017054,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 62 saal hai aur main aurat hoon. Mujhe matli ho rahi hai ya aisa lagta hai ke ulti aa jayegi. Maine haal hi mein khoon ki ulti ki hai ya aisi cheez ulti mein aayi hai jo coffee ke daanon jaisi lagti hai. Mujhe kai baar ulti hui hai ya maine kai baar ulti karne ki koshish ki hai. Mujhe kisi jagah dard hai, aur ye dard meri doctor ke paas aane ki wajah se juda hua hai. Is dard ko main in lafzon mein bayan karti hoon: dil tor dene wala, peecha karne wala (har waqt saath rehne wala), shadeed/zabardast, aur ji ghabrane wala. Dard dono taraf pasliyon ke neeche pehlu mein (dayen pehlu aur bayen pehlu mein), seene ke upar wale hisse mein, pet mein, aur pet ke upar wale beech ke hisse mein hai. Ye dard meri reedh ki haddi mein, peeth ke upar/beech wale hisse mein bhi phailta hai. Jab poocha gaya ke dard kitna shadeed hai, to jawab 8 tha. Jab poocha gaya ke dard ki jagah kitni theek theek batayi ja sakti hai, to jawab 7 tha. Jab poocha gaya ke dard kitni tezi se shuru hua, to jawab 6 tha. Jab poocha gaya ke kya main pichle 4 hafton mein mulk se bahar gayi hoon, to recorded jawab N tha (is N ka matlab yahan wazeh nahi). Main zaroorat se zyada sharab peeti hoon ya mujhe sharab ki lat hai.\\\"}\",\"ttft_ms\":8822,\"type\":\"result\",\"duration_ms\":11508,\"uuid\":\"4ad6cb94-fd32-4c91-8db4-3937987dd913\",\"ttft_stream_ms\":1354,\"time_to_request_ms\":445,\"time_to_request_phases_ms\":{\"other\":7,\"system_prompt\":1,\"resume_other\":0,\"process_user_input\":2,\"input_attachments\":2,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":411,\"tool_schema_build\":1,\"message_normalization\":4,\"client_creation\":2,\"request_build\":11},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":1,\"time_to_request_cpu_ms\":191,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":4,\"major_faults\":0},\"first_content_frame_ms\":1354,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 62 saal hai aur main aurat hoon. Mujhe matli ho rahi hai ya aisa lagta hai ke ulti aa jayegi. Maine haal hi mein khoon ki ulti ki hai ya aisi cheez ulti mein aayi hai jo coffee ke daanon jaisi lagti hai. Mujhe kai baar ulti hui hai ya maine kai baar ulti karne ki koshish ki hai. Mujhe kisi jagah dard hai, aur ye dard meri doctor ke paas aane ki wajah se juda hua hai. Is dard ko main in lafzon mein bayan karti hoon: dil tor dene wala, peecha karne wala (har waqt saath rehne wala), shadeed/zabardast, aur ji ghabrane wala. Dard dono taraf pasliyon ke neeche pehlu mein (dayen pehlu aur bayen pehlu mein), seene ke upar wale hisse mein, pet mein, aur pet ke upar wale beech ke hisse mein hai. Ye dard meri reedh ki haddi mein, peeth ke upar/beech wale hisse mein bhi phailta hai. Jab poocha gaya ke dard kitna shadeed hai, to jawab 8 tha. Jab poocha gaya ke dard ki jagah kitni theek theek batayi ja sakti hai, to jawab 7 tha. Jab poocha gaya ke dard kitni tezi se shuru hua, to jawab 6 tha. Jab poocha gaya ke kya main pichle 4 hafton mein mulk se bahar gayi hoon, to recorded jawab N tha (is N ka matlab yahan wazeh nahi). Main zaroorat se zyada sharab peeti hoon ya mujhe sharab ki lat hai."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2670,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 637,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2670,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 637,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2670,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2670
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.017054,
+  "seconds": 12.323830125002132
+}

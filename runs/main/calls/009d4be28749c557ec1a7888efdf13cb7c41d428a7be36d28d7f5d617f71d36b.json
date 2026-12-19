@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "009d4be28749c557ec1a7888efdf13cb7c41d428a7be36d28d7f5d617f71d36b",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: Male, age 34. My sense of smell is gone. I have had a cold within the past 2 weeks. At some point I have had pneumonia, which is an infection in the lungs. I either have asthma (a condition causing wheezing and trouble breathing) or have used a bronchodilator (a medicine that opens up the breathing tubes) in the past. The fluid from my nose is greenish or yellowish. I am coughing. For the question 'Have you traveled out of the country in the last 4 weeks?', my answer was recorded as 'N'. I tend to get common allergies more easily than the general population. I have pain connected to why I came in. It feels burning and sharp, and it is in my mouth, forehead, right cheek, left cheek, and nose. For 'How intense is the pain?', my answer was 5. The pain also travels to the back of my head and to the areas on the sides of my head beside each eye, right and left (temples). For 'How precisely is the pain located?', my answer was 3. For 'How fast did the pain appear?', my answer was 0. I am a cigarette smoker.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906265.611809,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3330,\"stop_reason\":\"end_turn\",\"session_id\":\"579da975-8f5a-48d7-9cc1-a1c797177c84\",\"total_cost_usd\":0.00847,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1039,\"cache_read_input_tokens\":0,\"output_tokens\":431,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1039,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":431,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1039,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1039},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":431,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1039,\"webSearchRequests\":0,\"costUSD\":0.00847,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, age 34.\\\\n\\\\nPresent findings:\\\\n- Loss of sense of smell: present.\\\\n- Cold within the past 2 weeks: present.\\\\n- Prior pneumonia (at some point): present.\\\\n- Asthma or past bronchodilator use: present (either asthma or having used a bronchodilator in the past; exact one not specified).\\\\n- Nasal discharge: present; greenish or yellowish.\\\\n- Cough: present.\\\\n- Increased tendency to get common allergies compared with the general population: present.\\\\n- Cigarette smoker: present.\\\\n- Pain related to reason for visit: present.\\\\n  - Character: burning and sharp.\\\\n  - Locations: mouth, forehead, right cheek, left cheek, nose.\\\\n  - Intensity ('How intense is the pain?'): 5.\\\\n  - Radiation: to the back of the head and to the sides of the head beside each eye (right and left temples).\\\\n  - Precision of location ('How precisely is the pain located?'): 3.\\\\n  - Speed of onset ('How fast did the pain appear?'): 0.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: absent (answer recorded as 'N').\\\\n\\\\nUnknown: All findings not mentioned above are unknown.\\\"}\",\"ttft_ms\":3396,\"type\":\"result\",\"duration_ms\":3413,\"uuid\":\"fde1d954-6d6e-49ed-9d45-a1ba7a7c303d\",\"ttft_stream_ms\":789,\"time_to_request_ms\":81,\"first_content_frame_ms\":789,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, age 34.\n\nPresent findings:\n- Loss of sense of smell: present.\n- Cold within the past 2 weeks: present.\n- Prior pneumonia (at some point): present.\n- Asthma or past bronchodilator use: present (either asthma or having used a bronchodilator in the past; exact one not specified).\n- Nasal discharge: present; greenish or yellowish.\n- Cough: present.\n- Increased tendency to get common allergies compared with the general population: present.\n- Cigarette smoker: present.\n- Pain related to reason for visit: present.\n  - Character: burning and sharp.\n  - Locations: mouth, forehead, right cheek, left cheek, nose.\n  - Intensity ('How intense is the pain?'): 5.\n  - Radiation: to the back of the head and to the sides of the head beside each eye (right and left temples).\n  - Precision of location ('How precisely is the pain located?'): 3.\n  - Speed of onset ('How fast did the pain appear?'): 0.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (answer recorded as 'N').\n\nUnknown: All findings not mentioned above are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1039,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 431,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1039,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 431,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1039,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1039
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00847,
+  "seconds": 4.680065499996999
+}

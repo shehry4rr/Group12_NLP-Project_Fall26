@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "bf480ffd6332672f661897048f4cc10e99ca18be7a6f7e70e9308f411c24534c",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a man, 43 years old. Recently a hospital treated me for nausea, agitation, intoxication (being drunk or high), or aggressive behavior, and the medicine was given either through an IV (into a vein) or as an injection into a muscle. Within the past 7 days I have started or taken an antipsychotic drug (a medicine for serious mental health problems). My tongue is hard to keep inside my mouth. It is hard for me to open or raise one or both eyelids. Spasms or soreness in my neck stop me from turning my head to one side. I take stimulant drugs (drugs that make the body and mind more active) on a regular basis. For the question 'Have you traveled out of the country in the last 4 weeks?', the recorded response was 'N', which is a code whose meaning isn't explained.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905987.651701,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2426,\"stop_reason\":\"end_turn\",\"session_id\":\"678207a0-4ad5-4af5-97f2-9d74dd07b5e4\",\"total_cost_usd\":0.006673999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":950,\"cache_read_input_tokens\":0,\"output_tokens\":287,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":950,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":287,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":950,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":950},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":287,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":950,\"webSearchRequests\":0,\"costUSD\":0.006673999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 43 years old.\\\\n\\\\nFindings:\\\\n- Recent hospital treatment for nausea, agitation, intoxication (drunk or high), or aggressive behavior with medication given intravenously (IV) or by intramuscular injection: present.\\\\n- Antipsychotic drug started or taken within the past 7 days: present.\\\\n- Difficulty keeping tongue inside mouth: present.\\\\n- Difficulty opening or raising one or both eyelids: present.\\\\n- Neck spasms or soreness preventing turning head to one side: present.\\\\n- Regular use of stimulant drugs (drugs that make the body and mind more active): present.\\\\n- Travel out of the country in the last 4 weeks: the recorded response was 'N', a code whose meaning is not explained; status unknown.\\\\n\\\\nAll other findings not mentioned: unknown.\\\"}\",\"ttft_ms\":2505,\"type\":\"result\",\"duration_ms\":2530,\"uuid\":\"4385044c-7fa9-4ba7-b9ae-389bc4e478bc\",\"ttft_stream_ms\":944,\"time_to_request_ms\":103,\"first_content_frame_ms\":944,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 43 years old.\n\nFindings:\n- Recent hospital treatment for nausea, agitation, intoxication (drunk or high), or aggressive behavior with medication given intravenously (IV) or by intramuscular injection: present.\n- Antipsychotic drug started or taken within the past 7 days: present.\n- Difficulty keeping tongue inside mouth: present.\n- Difficulty opening or raising one or both eyelids: present.\n- Neck spasms or soreness preventing turning head to one side: present.\n- Regular use of stimulant drugs (drugs that make the body and mind more active): present.\n- Travel out of the country in the last 4 weeks: the recorded response was 'N', a code whose meaning is not explained; status unknown.\n\nAll other findings not mentioned: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 950,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 287,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 950,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 287,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 950,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 950
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006673999999999999,
+  "seconds": 4.114884624999831
+}

@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "f3f5a77a5d8fa998ebb55c4e3253236f786a14e81449e887da1cbd3b3a724a14",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Meri umar 19 saal hai aur main aurat hoon. Mere jism mein ek ya ziada jagahon par sujan hai: dayen takhne (right ankle) par, dayin ran (right thigh, kuhlay se upar ka hissa) par, dayen paon ke upar wali taraf (paon ki pusht) par, bayen paon ke upar wali taraf par aur dayen paon ke talwe par. Mujhe kahin dard bhi hai, jo meri doctor ko dikhane ki wajah se mutalliq hai. Dard khichne wala (tugging) aur bhaari lagta hai. Ye dard dayen aur bayen dono takhnon, dayin aur bayin dono ranon aur bayen paon ke upar wali taraf mehsoos hota hai. Jab poocha gaya ke dard kitna tez hai (How intense is the pain?) to jawab 5 tha. Jab poocha gaya ke dard dusri jagah tak phailta hai ya nahi (Does the pain radiate to another location?) to jawab 'nowhere' (kahin nahi) tha. Jab poocha gaya ke dard ki jagah kitni sahi tarah maloom hoti hai (How precisely is the pain located?) to jawab 8 tha. Jab poocha gaya ke dard kitni jaldi shuru hua (How fast did the pain appear?) to jawab 5 tha. Mera wazan haal hi mein barha hai. Mujhe dil ki kamzori hai jis mein dil khoon ko theek se pump nahi kar pata (heart failure). Mujhe jigar ka cirrhosis hai, yani jigar par zakhm ban kar wo sakht ho jata hai. Mujhe gurde ki ek maloom (known) takleef hai jis ke natije mein jism protein ko rok nahi pata. Mujhe endocrine bimari ya hormone ki kharabi tashkhees hui thi, yani wo gilTiyan jo jism mein hormone banati hain un ka masla. Main calcium channel blocker naam ki dawai leti hoon, jo dil aur khoon ki naliyon ke muscles mein calcium ka raasta rok kar kaam karti hai. Main corticosteroid leti hoon, yani steroid wali dawai. Main sozish aur dard kam karne wali dawaiyan (anti-inflammatory painkillers) in dinon le rahi hoon ya haal hi mein li hain. Pichle 4 hafton mein main mulk se bahar safar kar chuki hoon, North America gayi thi.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797719188.5108218,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":1160,\"stop_reason\":\"end_turn\",\"session_id\":\"d4d4b055-e2be-4431-8ad4-1bce28206111\",\"total_cost_usd\":0.009504,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2280,\"cache_read_input_tokens\":0,\"output_tokens\":38,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2280,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":38,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2280,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2280},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":38,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2280,\"webSearchRequests\":0,\"costUSD\":0.009504,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Localized edema\\\", \\\"Acute pulmonary edema\\\", \\\"Anemia\\\"]}\",\"ttft_ms\":1352,\"type\":\"result\",\"duration_ms\":6624,\"uuid\":\"9d7e67a5-cdcc-4a51-aa92-d9f43f8bab6a\",\"ttft_stream_ms\":1200,\"time_to_request_ms\":215,\"time_to_request_phases_ms\":{\"other\":6,\"system_prompt\":1,\"resume_other\":0,\"process_user_input\":2,\"input_attachments\":2,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":1,\"autocompact\":0,\"query_setup\":0,\"model_gates\":193,\"tool_schema_build\":1,\"message_normalization\":1,\"client_creation\":2,\"request_build\":3},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":12,\"time_to_request_cpu_ms\":143,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":3,\"major_faults\":0},\"first_content_frame_ms\":1200,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Localized edema",
+      "Acute pulmonary edema",
+      "Anemia"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2280,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 38,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2280,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 38,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2280,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2280
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009504,
+  "seconds": 7.4061582920003275
+}

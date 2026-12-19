@@ -1,0 +1,187 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "0f2342f98319a452ca3da6fd495730f61b0fa4527eb2bbb0a8e28b6ec9e6fba9",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:14370\", \"age\": 33, \"sex\": \"F\", \"facts\": [{\"id\": \"E_144\", \"question\": \"Do you have diffuse (widespread) muscle pain?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_41\", \"question\": \"Have you been in contact with a person with similar symptoms in the past 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_49\", \"question\": \"Do you attend or work in a daycare?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"heavy\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"top of the head\", \"forehead\", \"cheek(L)\", \"temple(R)\", \"temple(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_97\", \"question\": \"Do you have a sore throat?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 33-year-old woman. I have muscle pain all over my body, a stuffy or clear runny nose, a cough, a sore throat, and a fever, which I either felt or measured with a thermometer. In the past 2 weeks I have been in contact with someone who has similar symptoms, and I attend or work in a daycare. I have not traveled out of the country in the last 4 weeks. I also have pain, which is the reason I am seeking care. I describe it as heavy, and I feel it at the top of my head, my forehead, my left cheek, my right temple, and my left temple. Its intensity is 5. It does not spread anywhere else. The precision of its location is rated 6, and the speed at which it appeared is rated 2.\", \"rewrite2\": \"I am a 33-year-old woman. My muscles ache widely, not just in one spot. My nose is blocked or has a clear runny discharge, and I have a cough, a sore throat, and a fever, either one I feel or one measured with a thermometer. Within the last 2 weeks I was around someone with similar symptoms, and I go to or work at a daycare. I also have pain, which is the reason I am seeking help. It feels heavy and is located in the top of my head, my forehead, my left cheek, and both temples (the areas beside the eyes at the sides of the head). I rated the pain's intensity as 5. When asked whether the pain spreads elsewhere, my answer was nowhere. I rated how precisely the pain is located as 6, and how fast it appeared as 2. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was the code 'N'.\", \"normalized1\": \"Demographics: 33-year-old woman.\\n\\nPresent findings:\\n- Diffuse muscle pain (all over the body): present.\\n- Nasal symptoms (stuffy nose or clear runny nose): present.\\n- Cough: present.\\n- Fever (felt or measured with a thermometer): present.\\n- Sore throat: present.\\n- Contact with a person with similar symptoms in the past 2 weeks: present.\\n- Attends or works in a daycare: present.\\n- Pain related to the reason for seeking care: present.\\n  - Character: heavy.\\n  - Locations: top of the head, forehead, left cheek, right temple (side of forehead near the eye), left temple.\\n  - Intensity: 5.\\n  - Radiation to another location: none (nowhere).\\n  - Precision of location: 6.\\n  - Speed of onset: 2.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer code 'N').\\n\\nUnknown: All findings not mentioned are unknown.\", \"normalized2\": \"Demographics: Female, 33 years old.\\n\\nPresent findings:\\n- Diffuse myalgia (muscle aches widely, not localized to one spot).\\n- Nasal congestion or clear rhinorrhea.\\n- Cough.\\n- Sore throat.\\n- Fever (subjective or measured by thermometer).\\n- Sick contact: exposure within the last 2 weeks to someone with similar symptoms.\\n- Daycare: attends or works at a daycare.\\n- Pain: present, related to the reason for seeking care.\\n\\nPain attributes:\\n- Character: heavy.\\n- Locations: top of head, forehead, left cheek, right temple, left temple (areas beside the eyes at the sides of the head).\\n- Intensity: 5.\\n- Radiation: nowhere (does not spread elsewhere).\\n- Precision of location: 6.\\n- Speed of onset: 2.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: no (recorded code 'N').\\n\\nUnknown: All other findings not mentioned are unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909572.193992,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":15284,\"stop_reason\":\"end_turn\",\"session_id\":\"6c95ef49-5140-4f4e-9814-04e7256004cd\",\"total_cost_usd\":0.054512000000000005,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2798,\"cache_read_input_tokens\":0,\"output_tokens\":1606,\"output_tokens_details\":{\"thinking_tokens\":824},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2798,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1606,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2798,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2798},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1606,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2798,\"webSearchRequests\":0,\"costUSD\":0.054512000000000005,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":824,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_144\\\",\\\"E_181\\\",\\\"E_201\\\",\\\"E_41\\\",\\\"E_49\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_91\\\",\\\"E_97\\\"],\\\"changed_ids\\\":[\\\"E_204\\\",\\\"E_53\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is interpreted as 'I have not traveled out of the country'. That meaning is inferred, not documented.\\\",\\\"E_53: the source asks about pain 'related to' the reason for consulting. The text says the pain 'is the reason' for seeking care, which is a stronger claim.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_144\\\",\\\"E_181\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_41\\\",\\\"E_49\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_91\\\",\\\"E_97\\\"],\\\"changed_ids\\\":[\\\"E_53\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_53: the source asks about pain 'related to' the reason for consulting. The text says the pain 'is the reason' for seeking help, which is a stronger claim.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_144\\\",\\\"E_181\\\",\\\"E_201\\\",\\\"E_41\\\",\\\"E_49\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_91\\\",\\\"E_97\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is interpreted as 'absent' and listed under absent findings. That meaning is inferred, even though the code itself is quoted.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_144\\\",\\\"E_181\\\",\\\"E_201\\\",\\\"E_41\\\",\\\"E_49\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_91\\\",\\\"E_97\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is interpreted as 'no' and listed under absent findings. That meaning is inferred, even though the code itself is quoted.\\\",\\\"E_55: the temple gloss is placed after 'left temple' only, so it is unclear whether it covers both temples. This is minor and the facts are not changed.\\\"]}}}\",\"ttft_ms\":9633,\"type\":\"result\",\"duration_ms\":15374,\"uuid\":\"37daef93-5fbb-4853-a8d5-605e63a8f445\",\"ttft_stream_ms\":2501,\"time_to_request_ms\":88,\"first_content_frame_ms\":2501,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_144",
+          "E_181",
+          "E_201",
+          "E_41",
+          "E_49",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_91",
+          "E_97"
+        ],
+        "changed_ids": [
+          "E_204",
+          "E_53"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as 'I have not traveled out of the country'. That meaning is inferred, not documented.",
+          "E_53: the source asks about pain 'related to' the reason for consulting. The text says the pain 'is the reason' for seeking care, which is a stronger claim."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_144",
+          "E_181",
+          "E_201",
+          "E_204",
+          "E_41",
+          "E_49",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_91",
+          "E_97"
+        ],
+        "changed_ids": [
+          "E_53"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_53: the source asks about pain 'related to' the reason for consulting. The text says the pain 'is the reason' for seeking help, which is a stronger claim."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_144",
+          "E_181",
+          "E_201",
+          "E_41",
+          "E_49",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_91",
+          "E_97"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as 'absent' and listed under absent findings. That meaning is inferred, even though the code itself is quoted."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_144",
+          "E_181",
+          "E_201",
+          "E_41",
+          "E_49",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_91",
+          "E_97"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as 'no' and listed under absent findings. That meaning is inferred, even though the code itself is quoted.",
+          "E_55: the temple gloss is placed after 'left temple' only, so it is unclear whether it covers both temples. This is minor and the facts are not changed."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2798,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1606,
+    "output_tokens_details": {
+      "thinking_tokens": 824
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2798,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1606,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2798,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2798
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.054512000000000005,
+  "seconds": 16.403180082998006
+}

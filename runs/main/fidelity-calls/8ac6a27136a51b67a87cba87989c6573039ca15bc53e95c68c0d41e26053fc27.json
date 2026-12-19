@@ -1,0 +1,205 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "8ac6a27136a51b67a87cba87989c6573039ca15bc53e95c68c0d41e26053fc27",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:85889\", \"age\": 10, \"sex\": \"F\", \"facts\": [{\"id\": \"E_146\", \"question\": \"Are you taking any new oral anticoagulants ((NOACs)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_154\", \"question\": \"Is your skin much paler than usual?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_167\", \"question\": \"Do you think you are pregnant or are you currently pregnant?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_179\", \"question\": \"Have you noticed light red blood or blood clots in your stool?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"North Africa\"]}, {\"id\": \"E_208\", \"question\": \"Is your BMI less than 18.5, or are you underweight?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_24\", \"question\": \"Have you ever had a diagnosis of anemia?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_26\", \"question\": \"Do you have any family members who have been diagnosed with anemia?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tugging\", \"a cramp\", \"exhausting\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"back of head\", \"top of the head\", \"forehead\", \"temple(R)\", \"temple(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_7\", \"question\": \"Do you have a poor diet?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_82\", \"question\": \"Do you feel lightheaded and dizzy or do you feel like you are about to faint?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_89\", \"question\": \"Do you constantly feel fatigued or do you have non-restful sleep?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 10-year-old girl. I am taking newer blood-thinning medicines that are taken by mouth, called novel oral anticoagulants (NOACs). My skin is much paler than usual. I think I might be pregnant, or I may currently be pregnant. I have seen light red blood or blood clots in my stool. My body mass index (BMI), a measure of weight for height, is less than 18.5, which means I am underweight. I was diagnosed with anemia (low red blood cells or low iron in the blood) at some point in the past, and members of my family have also been diagnosed with anemia.\\n\\nI have pain related to why I am seeking care. I describe it as tugging, like a cramp, and exhausting. I feel it at the back of my head, the top of my head, my forehead, and both my right and left temples (the sides of the head near the eyes). I rated its intensity as 4. The pain does not spread anywhere else. I rated how precisely I can locate it as 4, and how quickly it came on as 1.\\n\\nI also have significant shortness of breath or difficulty breathing. My diet is poor. I feel lightheaded and dizzy, as if I might faint. I constantly feel tired, or my sleep does not leave me rested. In the last 4 weeks, I traveled out of the country to North Africa.\", \"rewrite2\": \"I am a 10-year-old girl. In the past 4 weeks I traveled abroad to North Africa. My skin looks much paler than usual. I take newer blood-thinner pills (new oral anticoagulants, or NOACs). I believe I may be pregnant, or that I am pregnant now. When I pass stool, I have seen light red blood or blood clots. I am underweight, or my BMI (body mass index, a height-and-weight measure) is under 18.5. At some point I was diagnosed with anemia (not enough healthy red blood cells), and relatives in my family have also been diagnosed with anemia.\\n\\nI have pain related to the reason I am here. It feels like tugging or a cramp, and it wears me out. It is in the back of my head, the top of my head, my forehead, and both temples (the sides of the head near the eyes), on the right and left. The pain intensity was recorded as 4. When asked whether the pain spreads to another location, the answer is nowhere. The precision of the pain's location was recorded as 4. The speed at which the pain appeared was recorded as 1.\\n\\nI also have notable shortness of breath or trouble breathing. My diet is poor. I feel lightheaded and dizzy, or as if I might faint. I am always tired, or my sleep does not leave me rested.\", \"normalized1\": \"Demographics: 10-year-old female.\\n\\nFindings (present):\\n- Medication: taking new oral anticoagulants (NOACs).\\n- Skin: much paler than usual (pallor).\\n- Pregnancy: patient thinks she is pregnant or is currently pregnant (stated as uncertain/possible).\\n- Stool: light red blood or blood clots in stool.\\n- BMI: less than 18.5 / underweight.\\n- Anemia: diagnosed with anemia at some point (past history); family members also diagnosed with anemia.\\n- Pain: present, related to reason for seeking care. Character: tugging, like a cramp, and exhausting. Locations: back of head, top of head, forehead, right temple, left temple. Intensity: 4. Radiation: none (spreads nowhere else). Precision of location: 4. Speed of onset: 1.\\n- Respiratory: significant shortness of breath or difficulty breathing.\\n- Diet: poor diet.\\n- Lightheadedness/dizziness or feeling about to faint.\\n- Fatigue: constantly tired, or sleep not restful.\\n- Travel: in the last 4 weeks, traveled out of the country to North Africa.\\n\\nAbsent: none stated.\\n\\nUnknown: all other findings not mentioned.\", \"normalized2\": \"Demographics: Female, 10 years old.\\n\\nPresent findings:\\n- Travel: Recent travel abroad to North Africa within the past 4 weeks.\\n- Skin: Looks much paler than normal.\\n- Medication: Taking new oral anticoagulants (NOACs).\\n- Pregnancy: Patient believes she is or may be pregnant (patient-reported belief).\\n- Stool: Light red blood or blood clots seen when passing stool.\\n- Weight: Underweight, or BMI under 18.5.\\n- Past history: Previously diagnosed with anemia at some time.\\n- Family history: Relatives diagnosed with anemia.\\n- Pain (reason for visit): Described as tugging, cramp-like, and exhausting. Locations: back of head, top of head, forehead, and both temples (right and left). Intensity: 4. Radiation: none (does not radiate anywhere). Precision of location: 4. Speed of onset: 1.\\n- Respiratory: Notable shortness of breath or trouble breathing.\\n- Diet: Poor.\\n- Neurologic/general: Feels lightheaded and dizzy, or like she might faint.\\n- Fatigue: Always tired, or sleep is not restful.\\n\\nAbsent findings: None explicitly stated.\\n\\nUnknown: All findings not mentioned remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909301.0580559,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":23512,\"stop_reason\":\"end_turn\",\"session_id\":\"0e8dc55d-d48c-4a72-8915-999173b8cff5\",\"total_cost_usd\":0.08140800000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3515,\"cache_read_input_tokens\":0,\"output_tokens\":2664,\"output_tokens_details\":{\"thinking_tokens\":1652},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3515,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2664,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3515,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3515},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":2664,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3515,\"webSearchRequests\":0,\"costUSD\":0.08140800000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1652,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_146\\\",\\\"E_154\\\",\\\"E_179\\\",\\\"E_204\\\",\\\"E_24\\\",\\\"E_26\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_7\\\",\\\"E_89\\\"],\\\"changed_ids\\\":[\\\"E_167\\\",\\\"E_208\\\",\\\"E_82\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_167: the source's definite 'currently pregnant' option is softened to 'I may currently be pregnant', and 'think I am pregnant' becomes 'think I might be pregnant'. This changes the uncertainty.\\\",\\\"E_208: the source says BMI under 18.5 OR underweight. The text says 'less than 18.5, which means I am underweight', which states both and changes the OR scope.\\\",\\\"E_82: the source says lightheaded and dizzy OR feeling about to faint. The text says 'lightheaded and dizzy, as if I might faint', which merges the two options and changes the OR scope.\\\",\\\"The anemia gloss adds 'or low iron in the blood', which is an imprecise definition but not a new finding.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_146\\\",\\\"E_154\\\",\\\"E_167\\\",\\\"E_179\\\",\\\"E_204\\\",\\\"E_208\\\",\\\"E_24\\\",\\\"E_26\\\",\\\"E_53\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_7\\\",\\\"E_82\\\",\\\"E_89\\\"],\\\"changed_ids\\\":[\\\"E_54\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_54: the source lists three qualities together (tugging, a cramp, exhausting). The text says 'tugging or a cramp', which turns AND into OR.\\\",\\\"E_167: 'believe I may be pregnant' adds slight hedging, but the definite 'pregnant now' option is kept. Minor.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_146\\\",\\\"E_154\\\",\\\"E_167\\\",\\\"E_179\\\",\\\"E_204\\\",\\\"E_208\\\",\\\"E_24\\\",\\\"E_26\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_7\\\",\\\"E_82\\\",\\\"E_89\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_167: the parenthetical '(stated as uncertain/possible)' could be read as applying to the 'currently pregnant' option too. Minor.\\\",\\\"E_82: the source's 'lightheaded and dizzy' is written as 'Lightheadedness/dizziness'. Minor wording change.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_146\\\",\\\"E_154\\\",\\\"E_179\\\",\\\"E_204\\\",\\\"E_208\\\",\\\"E_24\\\",\\\"E_26\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_7\\\",\\\"E_82\\\",\\\"E_89\\\"],\\\"changed_ids\\\":[\\\"E_167\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_167: 'believes she is or may be pregnant (patient-reported belief)' puts the whole statement under belief. The definite 'currently pregnant' option is lost.\\\"]}}}\",\"ttft_ms\":16235,\"type\":\"result\",\"duration_ms\":23600,\"uuid\":\"29750564-b7b6-4062-b578-879dcb3373b0\",\"ttft_stream_ms\":1954,\"time_to_request_ms\":80,\"first_content_frame_ms\":1954,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_146",
+          "E_154",
+          "E_179",
+          "E_204",
+          "E_24",
+          "E_26",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_7",
+          "E_89"
+        ],
+        "changed_ids": [
+          "E_167",
+          "E_208",
+          "E_82"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_167: the source's definite 'currently pregnant' option is softened to 'I may currently be pregnant', and 'think I am pregnant' becomes 'think I might be pregnant'. This changes the uncertainty.",
+          "E_208: the source says BMI under 18.5 OR underweight. The text says 'less than 18.5, which means I am underweight', which states both and changes the OR scope.",
+          "E_82: the source says lightheaded and dizzy OR feeling about to faint. The text says 'lightheaded and dizzy, as if I might faint', which merges the two options and changes the OR scope.",
+          "The anemia gloss adds 'or low iron in the blood', which is an imprecise definition but not a new finding."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_146",
+          "E_154",
+          "E_167",
+          "E_179",
+          "E_204",
+          "E_208",
+          "E_24",
+          "E_26",
+          "E_53",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_7",
+          "E_82",
+          "E_89"
+        ],
+        "changed_ids": [
+          "E_54"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_54: the source lists three qualities together (tugging, a cramp, exhausting). The text says 'tugging or a cramp', which turns AND into OR.",
+          "E_167: 'believe I may be pregnant' adds slight hedging, but the definite 'pregnant now' option is kept. Minor."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_146",
+          "E_154",
+          "E_167",
+          "E_179",
+          "E_204",
+          "E_208",
+          "E_24",
+          "E_26",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_7",
+          "E_82",
+          "E_89"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_167: the parenthetical '(stated as uncertain/possible)' could be read as applying to the 'currently pregnant' option too. Minor.",
+          "E_82: the source's 'lightheaded and dizzy' is written as 'Lightheadedness/dizziness'. Minor wording change."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_146",
+          "E_154",
+          "E_179",
+          "E_204",
+          "E_208",
+          "E_24",
+          "E_26",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_7",
+          "E_82",
+          "E_89"
+        ],
+        "changed_ids": [
+          "E_167"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_167: 'believes she is or may be pregnant (patient-reported belief)' puts the whole statement under belief. The definite 'currently pregnant' option is lost."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3515,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2664,
+    "output_tokens_details": {
+      "thinking_tokens": 1652
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3515,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2664,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3515,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3515
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.08140800000000001,
+  "seconds": 24.49390874999517
+}

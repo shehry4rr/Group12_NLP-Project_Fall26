@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "6cbcb52c94020587e4edbbddfd66cfac17b6cac3d34a521a6671cb1fd27d9c8d",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nA previous version had these problems; fix them: [\"E_155: The source has three alternatives: heart beating fast (racing), OR irregularly (missing a beat), OR palpitations. The description turns this into AND: 'Mera dil tez dhadakta hai, kabhi be-tarteeb lagta hai ya dhadkan miss hoti hai, aur mujhe dil ki dhadkan mehsoos hoti hai (palpitations)'. This claims fast heartbeat and palpitations both exist, not just at least one of the alternatives.\", \"E_124: The source alternative is 'have you ever had to use a bronchodilator'. The description adds a new alternative, 'saans kholne wali dawa ya inhaler (bronchodilator)'. An inhaler is not the same as a bronchodilator, so this widens the logical OR beyond the source.\", \"Typo 'kooolhay' in the E_55 iliac fossa description; it should read 'koolhay'.\", \"E_204: the English word 'recorded' in 'recorded jawab N tha' is unexplained; Roman Urdu such as 'darj shuda jawab' would be more everyday.\"]\nRecord: {\"case_id\": \"test:20607\", \"age\": 34, \"sex\": \"F\", \"facts\": [{\"id\": \"E_111\", \"question\": \"Do you feel like you are dying or were you afraid that you were about do die?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_138\", \"question\": \"Do you suffer from fibromyalgia?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_155\", \"question\": \"Do you feel your heart is beating fast (racing), irregularly (missing a beat) or do you feel palpitations?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_157\", \"question\": \"Have you recently had numbness, loss of sensation or tingling, in both arms and legs and around your mouth?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_177\", \"question\": \"Do you currently, or did you ever, have numbness, loss of sensitivity or tingling anywhere on your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_185\", \"question\": \"Have you ever had a head trauma?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"a cramp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"side of the chest(R)\", \"side of the chest(L)\", \"flank(R)\", \"iliac fossa(L)\", \"hypochondrium(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"9\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_75\", \"question\": \"Do you feel like you are (or were) choking or suffocating?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_80\", \"question\": \"Have you ever been diagnosed with depression?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_82\", \"question\": \"Do you feel lightheaded and dizzy or do you feel like you are about to faint?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797719864.832823,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":12323,\"stop_reason\":\"end_turn\",\"session_id\":\"b6c556bd-7288-47d3-9365-7366a3053bf6\",\"total_cost_usd\":0.02157,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3044,\"cache_read_input_tokens\":0,\"output_tokens\":939,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3044,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":939,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3044,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3044},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":939,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3044,\"webSearchRequests\":0,\"costUSD\":0.02157,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 34 saal hai aur main aurat hoon. Mujhe aisa mehsoos hota hai ke main mar rahi hoon, ya mujhe darr laga tha ke main marne wali hoon. Mujhe dama hai ya maine pehle kabhi saans ki nali kholne wali dawa (bronchodilator) istemal ki hai. Mujhe fibromyalgia hai, yaani aisi bimari jis mein poore jism mein dard rehta hai. Mujhe dil ke baare mein aisa lagta hai ke ya to dil tez dhadak raha hai (race kar raha hai), ya be-tarteeb dhadakta hai (ek dhadkan chhoot jati hai), ya mujhe dhadkan mehsoos hoti hai (palpitations). Haal hi mein mere dono bazuon aur dono taangon mein aur munh ke ird gird sunn-pan, ehsaas khatam hona ya jhunjhunahat hui hai. Mujhe jism mein kahin bhi abhi sunn-pan, ehsaas ka kam hona ya jhunjhunahat hai, ya pehle kabhi hui hai. Mere sar par kabhi chot lagi hai. Pichle 4 hafton mein mulk se bahar safar ke sawal par mera darj shuda jawab N tha. Mujhe apni ankhon ke saamne wajah-e-mashwara se juda dard hai. Dard marorh wala (ainthan jaisa, cramp) hai. Dard seene ki dayin taraf ke pehlu mein, seene ki bayin taraf ke pehlu mein, dayin taraf pasli aur kool'he ke darmiyan (flank) mein, pait ke neeche bayin taraf koolhay ki haddi ke andar wali jagah (iliac fossa) mein, aur bayin taraf pasliyon ke neeche pait ke upar wale hisse (hypochondrium) mein hota hai. Dard kitna tez hai, is sawal ka jawab 4 hai. Dard kisi aur jagah nahi phailta (nowhere). Dard ki jagah kitni sahi tarah maloom hoti hai, is sawal ka jawab 9 hai. Dard kitni tezi se shuru hua, is sawal ka jawab 7 hai. Mujhe aisa lagta hai ke mera dam ghut raha hai ya ghut raha tha, saans band hone jaisa. Mujhe depression (udaasi ki bimari) ki tashkhees kabhi hui hai. Mujhe chakkar aate hain aur sar halka lagta hai, ya aisa lagta hai ke main behosh hone wali hoon.\\\"}\",\"ttft_ms\":12422,\"type\":\"result\",\"duration_ms\":14365,\"uuid\":\"9cc92469-2d87-4f91-b507-10aca7135e40\",\"ttft_stream_ms\":1100,\"time_to_request_ms\":118,\"time_to_request_phases_ms\":{\"other\":12,\"system_prompt\":2,\"resume_other\":0,\"process_user_input\":2,\"input_attachments\":3,\"input_hooks\":3,\"tool_pool_refresh\":1,\"init_message\":2,\"engine_pickup\":0,\"message_prep\":1,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":82,\"tool_schema_build\":0,\"message_normalization\":3,\"client_creation\":3,\"request_build\":3},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":68,\"time_to_request_cpu_ms\":144,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":2,\"cpu_ms\":6,\"major_faults\":0},\"first_content_frame_ms\":1100,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 34 saal hai aur main aurat hoon. Mujhe aisa mehsoos hota hai ke main mar rahi hoon, ya mujhe darr laga tha ke main marne wali hoon. Mujhe dama hai ya maine pehle kabhi saans ki nali kholne wali dawa (bronchodilator) istemal ki hai. Mujhe fibromyalgia hai, yaani aisi bimari jis mein poore jism mein dard rehta hai. Mujhe dil ke baare mein aisa lagta hai ke ya to dil tez dhadak raha hai (race kar raha hai), ya be-tarteeb dhadakta hai (ek dhadkan chhoot jati hai), ya mujhe dhadkan mehsoos hoti hai (palpitations). Haal hi mein mere dono bazuon aur dono taangon mein aur munh ke ird gird sunn-pan, ehsaas khatam hona ya jhunjhunahat hui hai. Mujhe jism mein kahin bhi abhi sunn-pan, ehsaas ka kam hona ya jhunjhunahat hai, ya pehle kabhi hui hai. Mere sar par kabhi chot lagi hai. Pichle 4 hafton mein mulk se bahar safar ke sawal par mera darj shuda jawab N tha. Mujhe apni ankhon ke saamne wajah-e-mashwara se juda dard hai. Dard marorh wala (ainthan jaisa, cramp) hai. Dard seene ki dayin taraf ke pehlu mein, seene ki bayin taraf ke pehlu mein, dayin taraf pasli aur kool'he ke darmiyan (flank) mein, pait ke neeche bayin taraf koolhay ki haddi ke andar wali jagah (iliac fossa) mein, aur bayin taraf pasliyon ke neeche pait ke upar wale hisse (hypochondrium) mein hota hai. Dard kitna tez hai, is sawal ka jawab 4 hai. Dard kisi aur jagah nahi phailta (nowhere). Dard ki jagah kitni sahi tarah maloom hoti hai, is sawal ka jawab 9 hai. Dard kitni tezi se shuru hua, is sawal ka jawab 7 hai. Mujhe aisa lagta hai ke mera dam ghut raha hai ya ghut raha tha, saans band hone jaisa. Mujhe depression (udaasi ki bimari) ki tashkhees kabhi hui hai. Mujhe chakkar aate hain aur sar halka lagta hai, ya aisa lagta hai ke main behosh hone wali hoon."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3044,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 939,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3044,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 939,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3044,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3044
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.02157,
+  "seconds": 15.320410709002317
+}

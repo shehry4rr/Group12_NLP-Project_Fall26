@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "a6512a2a911ea00b01dc8672a7afa12f0febabc5ed0bb7c4907d22983e6495b4",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a 43-year-old man. I was treated in a hospital recently for nausea, agitation, intoxication (being under the influence), or aggressive behavior, and I was given medicine through a vein (intravenous) or by a shot into a muscle (intramuscular). In the last 7 days I started or took an antipsychotic medicine (a drug used for serious mental health conditions). I have trouble keeping my tongue inside my mouth. I have a hard time opening or lifting one or both of my eyelids. Muscle spasms or soreness in my neck keep me from turning my head to one side. I regularly take stimulant drugs (drugs that speed up the body and brain). When asked 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was the letter 'N', and I don't have a decoded meaning for that.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905985.708245,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":32883,\"stop_reason\":\"end_turn\",\"session_id\":\"c0365ff9-70d9-4f99-a332-5a466b9d6bec\",\"total_cost_usd\":0.0072180000000000005,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":961,\"cache_read_input_tokens\":0,\"output_tokens\":337,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":961,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":337,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":961,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":961},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":337,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":961,\"webSearchRequests\":0,\"costUSD\":0.0072180000000000005,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 43-year-old man.\\\\n\\\\nFindings:\\\\n- Recent hospital treatment for nausea, agitation, intoxication (being under the influence), or aggressive behavior: present. Supported attribute: medicine given intravenously (through a vein) or intramuscularly (by shot into a muscle).\\\\n- Antipsychotic medicine (drug used for serious mental health conditions) started or taken in the last 7 days: present.\\\\n- Trouble keeping tongue inside the mouth: present.\\\\n- Difficulty opening or lifting one or both eyelids: present.\\\\n- Neck muscle spasms or soreness preventing turning the head to one side: present.\\\\n- Regular use of stimulant drugs (drugs that speed up the body and brain): present.\\\\n- Travel out of the country in the last 4 weeks: unknown. The recorded answer was the letter 'N', with no decoded meaning provided, so its meaning is not interpreted.\\\\n\\\\nAll other findings not mentioned: unknown.\\\"}\",\"ttft_ms\":32889,\"type\":\"result\",\"duration_ms\":32918,\"uuid\":\"664e304c-34b7-4d16-b14d-45d7bae91f36\",\"ttft_stream_ms\":30829,\"time_to_request_ms\":30,\"first_content_frame_ms\":30830,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 43-year-old man.\n\nFindings:\n- Recent hospital treatment for nausea, agitation, intoxication (being under the influence), or aggressive behavior: present. Supported attribute: medicine given intravenously (through a vein) or intramuscularly (by shot into a muscle).\n- Antipsychotic medicine (drug used for serious mental health conditions) started or taken in the last 7 days: present.\n- Trouble keeping tongue inside the mouth: present.\n- Difficulty opening or lifting one or both eyelids: present.\n- Neck muscle spasms or soreness preventing turning the head to one side: present.\n- Regular use of stimulant drugs (drugs that speed up the body and brain): present.\n- Travel out of the country in the last 4 weeks: unknown. The recorded answer was the letter 'N', with no decoded meaning provided, so its meaning is not interpreted.\n\nAll other findings not mentioned: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 961,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 337,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 961,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 337,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 961,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 961
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.0072180000000000005,
+  "seconds": 33.88313266700425
+}

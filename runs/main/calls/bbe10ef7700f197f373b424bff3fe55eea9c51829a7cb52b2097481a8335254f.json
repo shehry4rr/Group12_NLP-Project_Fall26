@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "bbe10ef7700f197f373b424bff3fe55eea9c51829a7cb52b2097481a8335254f",
+  "prompt": "Render the supplied synthetic fact record in three English descriptions. Return JSON with exactly string fields clinical, patient1, patient2. Clinical uses medical wording; patient1 and patient2 use different everyday first-person descriptions. Every recorded fact and demographic must appear in each description. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:88053\", \"age\": 43, \"sex\": \"M\", \"facts\": [{\"id\": \"E_123\", \"question\": \"Do you have a chronic obstructive pulmonary disease (COPD)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_219\", \"question\": \"Are your symptoms more prominent at night?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"burning\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"lower chest\", \"breast(L)\", \"posterior chest wall(R)\", \"posterior chest wall(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_77\", \"question\": \"Do you have a cough that produces colored or more abundant sputum than usual?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793904149.248087,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":7088,\"stop_reason\":\"end_turn\",\"session_id\":\"359e3860-5c0d-4392-a449-6e6b9a15bdf9\",\"total_cost_usd\":0.017828,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2086,\"cache_read_input_tokens\":0,\"output_tokens\":948,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2086,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":948,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2086,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2086},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":948,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2086,\"webSearchRequests\":0,\"costUSD\":0.017828,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"Case test:88053: a 43-year-old male. Recorded as present: chronic obstructive pulmonary disease (COPD); cough; symptoms more prominent at night; pain related to the reason for consulting; cough that produces colored or more abundant sputum than usual; cigarette smoking; fever (either felt or measured with a thermometer). Response to 'Have you traveled out of the country in the last 4 weeks?': 'N' (recorded literally, meaning not decoded). Pain character: burning. Pain locations: lower chest, breast (left), posterior chest wall (right), posterior chest wall (left). Response to 'How intense is the pain?': 4. Response to 'Does the pain radiate to another location?': nowhere. Response to 'How precisely is the pain located?': 1. Response to 'How fast did the pain appear?': 4. No units or scales were provided for these numeric answers.\\\",\\\"patient1\\\":\\\"I am a 43-year-old man. I have COPD, which is a long-term lung disease that makes breathing difficult. I have a cough, and it brings up sputum (phlegm) that is colored or more plentiful than usual. My symptoms are worse at night. I smoke cigarettes. I have a fever, either one I feel or one measured with a thermometer. I have pain related to the reason I am seeking care. It is burning. I feel it in my lower chest, in my left breast, and in my back at the right and left sides of my rib cage. When asked how intense the pain is, my answer was 4. When asked if the pain spreads to another place, my answer was nowhere. When asked how precisely the pain is located, my answer was 1. When asked how fast the pain appeared, my answer was 4. No units or scales were given for these numbers. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was 'N', and I don't know what that code means.\\\",\\\"patient2\\\":\\\"I'm a man, 43 years old. I have chronic obstructive pulmonary disease (COPD), a long-term lung condition. I smoke cigarettes. I have a cough, and the cough produces sputum (mucus) that is colored or more abundant than usual. I have a fever, whether I felt it or measured it with a thermometer. My symptoms stand out more at night. I have pain that relates to why I'm seeing someone, and I'd describe it as burning. The pain is in the lower part of my chest, my left breast, and the back of my chest wall on both the right and left sides. Asked how intense the pain is, I answered 4. Asked whether the pain radiates elsewhere, I answered nowhere. Asked how precisely the pain is located, I answered 1. Asked how fast the pain appeared, I answered 4. Those numbers have no units or scale recorded. Asked whether I traveled out of the country in the last 4 weeks, the recorded response was 'N', with no explanation of what that code means.\\\"}\",\"ttft_ms\":7109,\"type\":\"result\",\"duration_ms\":7132,\"uuid\":\"1d43fbfd-49b0-4c27-9738-a2bdedfc86f4\",\"ttft_stream_ms\":1042,\"time_to_request_ms\":47,\"first_content_frame_ms\":1042,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "Case test:88053: a 43-year-old male. Recorded as present: chronic obstructive pulmonary disease (COPD); cough; symptoms more prominent at night; pain related to the reason for consulting; cough that produces colored or more abundant sputum than usual; cigarette smoking; fever (either felt or measured with a thermometer). Response to 'Have you traveled out of the country in the last 4 weeks?': 'N' (recorded literally, meaning not decoded). Pain character: burning. Pain locations: lower chest, breast (left), posterior chest wall (right), posterior chest wall (left). Response to 'How intense is the pain?': 4. Response to 'Does the pain radiate to another location?': nowhere. Response to 'How precisely is the pain located?': 1. Response to 'How fast did the pain appear?': 4. No units or scales were provided for these numeric answers.",
+    "patient1": "I am a 43-year-old man. I have COPD, which is a long-term lung disease that makes breathing difficult. I have a cough, and it brings up sputum (phlegm) that is colored or more plentiful than usual. My symptoms are worse at night. I smoke cigarettes. I have a fever, either one I feel or one measured with a thermometer. I have pain related to the reason I am seeking care. It is burning. I feel it in my lower chest, in my left breast, and in my back at the right and left sides of my rib cage. When asked how intense the pain is, my answer was 4. When asked if the pain spreads to another place, my answer was nowhere. When asked how precisely the pain is located, my answer was 1. When asked how fast the pain appeared, my answer was 4. No units or scales were given for these numbers. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was 'N', and I don't know what that code means.",
+    "patient2": "I'm a man, 43 years old. I have chronic obstructive pulmonary disease (COPD), a long-term lung condition. I smoke cigarettes. I have a cough, and the cough produces sputum (mucus) that is colored or more abundant than usual. I have a fever, whether I felt it or measured it with a thermometer. My symptoms stand out more at night. I have pain that relates to why I'm seeing someone, and I'd describe it as burning. The pain is in the lower part of my chest, my left breast, and the back of my chest wall on both the right and left sides. Asked how intense the pain is, I answered 4. Asked whether the pain radiates elsewhere, I answered nowhere. Asked how precisely the pain is located, I answered 1. Asked how fast the pain appeared, I answered 4. Those numbers have no units or scale recorded. Asked whether I traveled out of the country in the last 4 weeks, the recorded response was 'N', with no explanation of what that code means."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2086,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 948,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2086,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 948,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2086,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2086
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.017828,
+  "seconds": 8.234535166993737
+}

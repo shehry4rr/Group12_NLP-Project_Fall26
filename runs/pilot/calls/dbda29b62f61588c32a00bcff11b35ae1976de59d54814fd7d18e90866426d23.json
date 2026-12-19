@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "dbda29b62f61588c32a00bcff11b35ae1976de59d54814fd7d18e90866426d23",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 52-year-old man. I am taking, or recently took, anti-inflammatory drugs (NSAIDs). I have heart failure and a known problem with one of my heart valves. I once had surgery to remove lymph nodes. I have been diagnosed with an endocrine or hormone problem, and I have a known kidney problem that keeps me from retaining proteins. I take corticosteroids and I have gained weight recently. I have swelling in my left ankle, the outer side of my right foot, my left thigh, and the soles of both my right and left feet. I have pain related to why I am seeking care, in my right ankle, left ankle, left thigh, the top of my right foot and the sole of my right foot. It feels tugging, heavy and sharp. When asked how intense the pain is, my answer is 4. It does not radiate anywhere. When asked how precisely it is located, my answer is 5, and when asked how fast it appeared, my answer is 5. I have not traveled out of the country in the last 4 weeks.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793881582.20601,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2883,\"stop_reason\":\"end_turn\",\"session_id\":\"cbe4298c-7c4d-42ad-abcb-bc1baa0383f7\",\"total_cost_usd\":0.008064,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1020,\"cache_read_input_tokens\":0,\"output_tokens\":398,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1020,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":398,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1020,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1020},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":398,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1020,\"webSearchRequests\":0,\"costUSD\":0.008064,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 52-year-old male.\\\\n\\\\nPresent findings:\\\\n- Current or recent NSAID use: present.\\\\n- Heart failure: present.\\\\n- Known heart valve problem: present.\\\\n- Prior lymph node removal surgery: present.\\\\n- Endocrine/hormone disorder diagnosis: present.\\\\n- Known kidney problem causing protein loss (protein-losing kidney disorder): present.\\\\n- Corticosteroid use: present.\\\\n- Recent weight gain: present.\\\\n- Swelling: present at left ankle, outer side of right foot, left thigh, sole of right foot, and sole of left foot.\\\\n- Pain related to reason for seeking care: present at right ankle, left ankle, left thigh, top of right foot, and sole of right foot.\\\\n  - Character: tugging, heavy, and sharp.\\\\n  - Intensity: 4.\\\\n  - Radiation: does not radiate anywhere.\\\\n  - Precision of location: 5.\\\\n  - Speed of onset: 5.\\\\n\\\\nAbsent findings:\\\\n- Travel outside the country in the last 4 weeks: absent.\\\\n\\\\nUnknown/not mentioned: all other findings remain unknown.\\\"}\",\"ttft_ms\":2890,\"type\":\"result\",\"duration_ms\":2915,\"uuid\":\"39645b3b-a1a4-4594-bbc0-d5d8b918038e\",\"ttft_stream_ms\":742,\"time_to_request_ms\":29,\"first_content_frame_ms\":742,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 52-year-old male.\n\nPresent findings:\n- Current or recent NSAID use: present.\n- Heart failure: present.\n- Known heart valve problem: present.\n- Prior lymph node removal surgery: present.\n- Endocrine/hormone disorder diagnosis: present.\n- Known kidney problem causing protein loss (protein-losing kidney disorder): present.\n- Corticosteroid use: present.\n- Recent weight gain: present.\n- Swelling: present at left ankle, outer side of right foot, left thigh, sole of right foot, and sole of left foot.\n- Pain related to reason for seeking care: present at right ankle, left ankle, left thigh, top of right foot, and sole of right foot.\n  - Character: tugging, heavy, and sharp.\n  - Intensity: 4.\n  - Radiation: does not radiate anywhere.\n  - Precision of location: 5.\n  - Speed of onset: 5.\n\nAbsent findings:\n- Travel outside the country in the last 4 weeks: absent.\n\nUnknown/not mentioned: all other findings remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1020,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 398,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1020,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 398,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1020,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1020
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008064,
+  "seconds": 4.216078749996086
+}

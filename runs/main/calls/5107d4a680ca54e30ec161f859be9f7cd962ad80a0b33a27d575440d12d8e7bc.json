@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "5107d4a680ca54e30ec161f859be9f7cd962ad80a0b33a27d575440d12d8e7bc",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 61-year-old woman. I have sores, redness or other skin problems that I believe are connected to the reason I am seeking care. When asked what color the rash is, I said pale. When asked if my lesions peel off, the answer recorded was the letter N. When asked if the rash is swollen, the answer was 3. The affected areas are my upper gum, the right outer fold of my genital area (right labia majora), the left outer fold of my genital area (left labia majora), the inside of my left cheek, and a place recorded as 'palace', which is unclear in meaning. When asked how intense the pain from the rash is, the answer was 8. When asked if the lesion or lesions are larger than 1 cm, the answer recorded was the letter Y. When asked how severe the itching is, the answer was 0. In the past 12 months I had sex with a partner who is HIV-positive. When asked if I traveled out of the country in the last 4 weeks, the answer recorded was the letter N. I have been sweating a lot more than usual. I have had diarrhea or more frequent bowel movements. I have pain related to why I am seeking care. The pain is described as tedious and as a pulse. I feel it at the top of my head, my forehead, my right temple (side of the forehead) and my left temple. When asked how intense the pain is, the answer was 6. When asked if the pain spreads to another place, the answer was nowhere. When asked how precisely the pain is located, the answer was 6. When asked how fast the pain appeared, the answer was 3. I am so tired that I cannot do my usual activities or I am stuck in bed all day. I have swollen or painful lymph nodes (small glands in the body that can swell). I have a fever, either felt or measured with a thermometer. I have a sore throat.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906233.3340778,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4534,\"stop_reason\":\"end_turn\",\"session_id\":\"78eb43ed-76b1-498f-a058-3bcfccd2c4d8\",\"total_cost_usd\":0.011282,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1262,\"cache_read_input_tokens\":0,\"output_tokens\":623,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1262,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":623,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1262,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1262},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":623,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1262,\"webSearchRequests\":0,\"costUSD\":0.011282,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 61-year-old woman.\\\\n\\\\nSkin findings (present; patient believes related to reason for seeking care): sores, redness or other skin problems.\\\\n- Rash color: pale.\\\\n- Lesions peel off: recorded as 'N' (interpreted as no, as recorded).\\\\n- Swelling of rash: answer recorded as 3 (scale not specified).\\\\n- Locations: upper gum, right labia majora (right outer genital fold), left labia majora (left outer genital fold), inside of left cheek, and a location recorded as 'palace' (meaning unclear).\\\\n- Rash pain intensity: 8 (scale not specified).\\\\n- Lesion(s) larger than 1 cm: recorded as 'Y' (yes, as recorded).\\\\n- Itching severity: 0 (scale not specified).\\\\n\\\\nExposure/history:\\\\n- Present: sex with an HIV-positive partner in the past 12 months.\\\\n- Absent: travel out of the country in the last 4 weeks (recorded as 'N').\\\\n\\\\nOther symptoms:\\\\n- Present: sweating much more than usual.\\\\n- Present: diarrhea or more frequent bowel movements.\\\\n- Present: fatigue so severe that usual activities cannot be done or patient is stuck in bed all day.\\\\n- Present: swollen or painful lymph nodes.\\\\n- Present: fever (felt or measured).\\\\n- Present: sore throat.\\\\n\\\\nPain (present; related to reason for seeking care):\\\\n- Character: tedious and pulsing.\\\\n- Locations: top of head, forehead, right temple, left temple.\\\\n- Intensity: 6 (scale not specified).\\\\n- Radiation: nowhere (does not spread).\\\\n- Precision of location: 6 (scale not specified).\\\\n- Speed of onset: 3 (scale not specified).\\\\n\\\\nAll findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":4597,\"type\":\"result\",\"duration_ms\":4616,\"uuid\":\"dd5e8d0a-897e-4dfc-bbae-352c9bc55386\",\"ttft_stream_ms\":1151,\"time_to_request_ms\":82,\"first_content_frame_ms\":1151,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 61-year-old woman.\n\nSkin findings (present; patient believes related to reason for seeking care): sores, redness or other skin problems.\n- Rash color: pale.\n- Lesions peel off: recorded as 'N' (interpreted as no, as recorded).\n- Swelling of rash: answer recorded as 3 (scale not specified).\n- Locations: upper gum, right labia majora (right outer genital fold), left labia majora (left outer genital fold), inside of left cheek, and a location recorded as 'palace' (meaning unclear).\n- Rash pain intensity: 8 (scale not specified).\n- Lesion(s) larger than 1 cm: recorded as 'Y' (yes, as recorded).\n- Itching severity: 0 (scale not specified).\n\nExposure/history:\n- Present: sex with an HIV-positive partner in the past 12 months.\n- Absent: travel out of the country in the last 4 weeks (recorded as 'N').\n\nOther symptoms:\n- Present: sweating much more than usual.\n- Present: diarrhea or more frequent bowel movements.\n- Present: fatigue so severe that usual activities cannot be done or patient is stuck in bed all day.\n- Present: swollen or painful lymph nodes.\n- Present: fever (felt or measured).\n- Present: sore throat.\n\nPain (present; related to reason for seeking care):\n- Character: tedious and pulsing.\n- Locations: top of head, forehead, right temple, left temple.\n- Intensity: 6 (scale not specified).\n- Radiation: nowhere (does not spread).\n- Precision of location: 6 (scale not specified).\n- Speed of onset: 3 (scale not specified).\n\nAll findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1262,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 623,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1262,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 623,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1262,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1262
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.011282,
+  "seconds": 5.904181457997765
+}

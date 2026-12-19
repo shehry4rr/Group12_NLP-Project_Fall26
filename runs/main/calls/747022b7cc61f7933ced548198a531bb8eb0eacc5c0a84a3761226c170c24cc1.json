@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "747022b7cc61f7933ced548198a531bb8eb0eacc5c0a84a3761226c170c24cc1",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 26 years old. I have COPD (chronic obstructive pulmonary disease, a lasting lung disease). A relative of mine has had a pneumothorax (a collapsed lung from air in the space around the lung). The answer recorded for 'Have you traveled out of the country in the last 4 weeks?' is 'N'. I have pain connected to why I'm seeking care, and it increases when I take a deep breath in. The pain is heartbreaking, a knife stroke, and violent. It is in the upper part of my chest, my right breast area, and my left breast area. For 'How intense is the pain?' the answer is 8. For 'Does the pain radiate to another location?' the answer is nowhere. For 'How precisely is the pain located?' the answer is 3. For 'How fast did the pain appear?' the answer is 6. I am short of breath or having difficulty breathing in a significant way. I am a cigarette smoker.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906096.712749,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":33029,\"stop_reason\":\"end_turn\",\"session_id\":\"9bb101c7-f86a-4de7-a961-9fc907d961b8\",\"total_cost_usd\":0.007872,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":997,\"cache_read_input_tokens\":0,\"output_tokens\":388,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":997,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":388,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":997,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":997},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":388,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":997,\"webSearchRequests\":0,\"costUSD\":0.007872,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 26 years old.\\\\n\\\\nPast medical history / risk factors:\\\\n- COPD (chronic obstructive pulmonary disease): present.\\\\n- Cigarette smoker: present.\\\\n- Family history of pneumothorax (a relative has had a collapsed lung): present.\\\\n- Travel out of the country in the last 4 weeks: absent (answer recorded 'N').\\\\n\\\\nSymptoms and findings:\\\\n- Pain related to reason for seeking care: present.\\\\n  - Character: heartbreaking, knife stroke, violent.\\\\n  - Location: upper part of chest, right breast area, left breast area.\\\\n  - Intensity ('How intense is the pain?'): 8.\\\\n  - Radiation ('Does the pain radiate to another location?'): nowhere (no radiation).\\\\n  - Precision of location ('How precisely is the pain located?'): 3.\\\\n  - Speed of onset ('How fast did the pain appear?'): 6.\\\\n  - Aggravating factor: increases with a deep breath in.\\\\n- Shortness of breath or significant difficulty breathing: present.\\\\n\\\\nAll other findings not mentioned: unknown.\\\"}\",\"ttft_ms\":33038,\"type\":\"result\",\"duration_ms\":33062,\"uuid\":\"9b662594-0a1c-4b25-b42b-6040f873dd81\",\"ttft_stream_ms\":30784,\"time_to_request_ms\":29,\"first_content_frame_ms\":30784,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 26 years old.\n\nPast medical history / risk factors:\n- COPD (chronic obstructive pulmonary disease): present.\n- Cigarette smoker: present.\n- Family history of pneumothorax (a relative has had a collapsed lung): present.\n- Travel out of the country in the last 4 weeks: absent (answer recorded 'N').\n\nSymptoms and findings:\n- Pain related to reason for seeking care: present.\n  - Character: heartbreaking, knife stroke, violent.\n  - Location: upper part of chest, right breast area, left breast area.\n  - Intensity ('How intense is the pain?'): 8.\n  - Radiation ('Does the pain radiate to another location?'): nowhere (no radiation).\n  - Precision of location ('How precisely is the pain located?'): 3.\n  - Speed of onset ('How fast did the pain appear?'): 6.\n  - Aggravating factor: increases with a deep breath in.\n- Shortness of breath or significant difficulty breathing: present.\n\nAll other findings not mentioned: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 997,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 388,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 997,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 388,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 997,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 997
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007872,
+  "seconds": 34.09098762500798
+}

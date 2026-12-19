@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "00c25c1cf98dde8c997407690473f7847d5cef6be3517f92db00148acff2830d",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a woman, 58 years old. I have high blood pressure or I'm on medication for high blood pressure. I've had a heart attack at some point, or I have angina, which is chest pain from the heart. Over the past 2 weeks my symptoms have been getting worse, and it takes less and less effort to cause them. I have chest pain even when I am at rest. I work out regularly, at least 4 times a week. I feel sick to my stomach or like I could throw up. My symptoms are increased by physical effort and are relieved by rest. I've been sweating a great deal more than normal. I have pain connected to why I'm seeking care. I have significant shortness of breath or trouble breathing. I have diabetes. I weigh a lot more than other people my height. I have high cholesterol or take medicine for high cholesterol. I smoke cigarettes. I always feel worn out or my sleep isn't restful. Asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'. The pain feels tedious, heavy and exhausting. It is in my lower chest, the front of my right upper arm (right biceps), my right breast, my left breast, and the upper middle part of my belly. Asked how intense the pain is, the recorded answer was 5. It spreads to the front of both upper arms (right and left biceps), the voice box area of my neck (thyroid cartilage), the spine in my upper/middle back, and my right shoulder. Asked how precisely the pain can be located, the recorded answer was 2. Asked how fast the pain appeared, the recorded answer was 6.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906113.2721632,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3907,\"stop_reason\":\"end_turn\",\"session_id\":\"c60aec94-5203-48e0-a5cb-6eed5a62034d\",\"total_cost_usd\":0.010492000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1212,\"cache_read_input_tokens\":0,\"output_tokens\":564,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1212,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":564,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1212,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1212},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":564,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1212,\"webSearchRequests\":0,\"costUSD\":0.010492000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, 58 years old.\\\\n\\\\nPresent findings:\\\\n- Hypertension or on antihypertensive medication.\\\\n- History of heart attack or angina (heart-related chest pain).\\\\n- Symptoms worsening over the past 2 weeks, with less and less effort needed to cause them.\\\\n- Chest pain at rest.\\\\n- Regular exercise, at least 4 times per week.\\\\n- Nausea or feeling like vomiting.\\\\n- Symptoms increased by physical effort and relieved by rest.\\\\n- Sweating much more than normal (diaphoresis).\\\\n- Pain related to the reason for seeking care.\\\\n- Significant shortness of breath or trouble breathing.\\\\n- Diabetes.\\\\n- Weighs a lot more than others of the same height (overweight).\\\\n- High cholesterol or on cholesterol medication.\\\\n- Current cigarette smoker.\\\\n- Constant fatigue or non-restful sleep.\\\\n\\\\nPain attributes:\\\\n- Character: tedious, heavy, and exhausting.\\\\n- Location: lower chest, front of right upper arm (right biceps), right breast, left breast, and upper middle abdomen.\\\\n- Intensity: recorded answer 5.\\\\n- Radiation: front of both upper arms (right and left biceps), voice box area of neck (thyroid cartilage), upper/middle back spine, and right shoulder.\\\\n- Precision of localization: recorded answer 2.\\\\n- Speed of onset: recorded answer 6.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: recorded answer 'N' (no).\\\\n\\\\nUnknown: All findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":3971,\"type\":\"result\",\"duration_ms\":3992,\"uuid\":\"d9aded9b-e531-46ad-aa84-0f6a100b34ff\",\"ttft_stream_ms\":792,\"time_to_request_ms\":82,\"first_content_frame_ms\":793,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, 58 years old.\n\nPresent findings:\n- Hypertension or on antihypertensive medication.\n- History of heart attack or angina (heart-related chest pain).\n- Symptoms worsening over the past 2 weeks, with less and less effort needed to cause them.\n- Chest pain at rest.\n- Regular exercise, at least 4 times per week.\n- Nausea or feeling like vomiting.\n- Symptoms increased by physical effort and relieved by rest.\n- Sweating much more than normal (diaphoresis).\n- Pain related to the reason for seeking care.\n- Significant shortness of breath or trouble breathing.\n- Diabetes.\n- Weighs a lot more than others of the same height (overweight).\n- High cholesterol or on cholesterol medication.\n- Current cigarette smoker.\n- Constant fatigue or non-restful sleep.\n\nPain attributes:\n- Character: tedious, heavy, and exhausting.\n- Location: lower chest, front of right upper arm (right biceps), right breast, left breast, and upper middle abdomen.\n- Intensity: recorded answer 5.\n- Radiation: front of both upper arms (right and left biceps), voice box area of neck (thyroid cartilage), upper/middle back spine, and right shoulder.\n- Precision of localization: recorded answer 2.\n- Speed of onset: recorded answer 6.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: recorded answer 'N' (no).\n\nUnknown: All findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1212,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 564,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1212,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 564,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1212,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1212
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.010492000000000001,
+  "seconds": 5.4579062499979045
+}

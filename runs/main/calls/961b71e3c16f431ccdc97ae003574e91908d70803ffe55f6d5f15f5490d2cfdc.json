@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "961b71e3c16f431ccdc97ae003574e91908d70803ffe55f6d5f15f5490d2cfdc",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 59-year-old woman. I was in the hospital for an asthma attack within the past year, and I have had 2 or more asthma attacks in the past year. I had a cold in the last 2 weeks. I have been diagnosed with long-lasting sinus inflammation (chronic sinusitis). I either have asthma or have used a bronchodilator (a breathing medicine that opens the airways) at some point in the past. I have a cough, and I hear a wheezing sound when I breathe out. I am short of breath or have trouble breathing in a significant way. I live in a big city. I am more likely than most people to develop common allergies. I have a family member with asthma. When asked whether I traveled out of the country in the last 4 weeks, the recorded answer was 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906308.403326,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":123243,\"stop_reason\":\"end_turn\",\"session_id\":\"1250aaeb-185c-4482-b05f-1bc5541662ed\",\"total_cost_usd\":0.0070220000000000005,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":937,\"cache_read_input_tokens\":0,\"output_tokens\":327,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":937,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":327,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":937,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":937},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":327,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":937,\"webSearchRequests\":0,\"costUSD\":0.0070220000000000005,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 59-year-old woman.\\\\n\\\\nFindings present:\\\\n- Hospitalization for asthma attack within the past year: present.\\\\n- Asthma attacks in the past year: 2 or more, present.\\\\n- Cold in the last 2 weeks: present.\\\\n- Chronic sinusitis (long-lasting sinus inflammation): diagnosed, present.\\\\n- Asthma or past bronchodilator use (at some point in the past): present.\\\\n- Cough: present.\\\\n- Wheezing on expiration (heard when breathing out): present.\\\\n- Shortness of breath or difficulty breathing, significant: present.\\\\n- Lives in a big city: present.\\\\n- Increased likelihood of developing common allergies (more likely than most people): present.\\\\n- Family member with asthma: present.\\\\n\\\\nFindings absent:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nUnknown: All findings not mentioned are unknown.\\\"}\",\"ttft_ms\":123285,\"type\":\"result\",\"duration_ms\":123327,\"uuid\":\"909ad4ca-f866-49f2-b1c4-55c747650a2e\",\"ttft_stream_ms\":1689,\"time_to_request_ms\":72,\"first_content_frame_ms\":1689,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 59-year-old woman.\n\nFindings present:\n- Hospitalization for asthma attack within the past year: present.\n- Asthma attacks in the past year: 2 or more, present.\n- Cold in the last 2 weeks: present.\n- Chronic sinusitis (long-lasting sinus inflammation): diagnosed, present.\n- Asthma or past bronchodilator use (at some point in the past): present.\n- Cough: present.\n- Wheezing on expiration (heard when breathing out): present.\n- Shortness of breath or difficulty breathing, significant: present.\n- Lives in a big city: present.\n- Increased likelihood of developing common allergies (more likely than most people): present.\n- Family member with asthma: present.\n\nFindings absent:\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\n\nUnknown: All findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 937,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 327,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 937,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 327,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 937,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 937
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.0070220000000000005,
+  "seconds": 124.36419887500233
+}

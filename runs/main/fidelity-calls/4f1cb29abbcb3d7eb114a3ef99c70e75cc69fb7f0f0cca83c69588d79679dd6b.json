@@ -1,0 +1,169 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "4f1cb29abbcb3d7eb114a3ef99c70e75cc69fb7f0f0cca83c69588d79679dd6b",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:228\", \"age\": 48, \"sex\": \"F\", \"facts\": [{\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tedious\", \"sensitive\", \"tugging\", \"a cramp\", \"a pulse\", \"exhausting\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"back of head\", \"occiput\", \"temple(R)\", \"temple(L)\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_9\", \"question\": \"Do you have swollen or painful lymph nodes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 48-year-old woman. I do not have any swelling; the answer \\\"nowhere\\\" to the question about where the swelling is located was just what appeared on the form. I have not traveled out of the country in the last 4 weeks (the recorded answer was \\\"N\\\"). I am seeking care for pain, which I describe as tedious, sensitive, tugging, like a cramp, like a pulse, and exhausting. I feel it in the back of my head, at the base of my skull (the occiput), in my right temple, in my left temple, and in the upper middle part of my belly (the epigastric area). When asked how intense the pain is, I answered 5. The pain does not spread to another location (the recorded answer was \\\"nowhere\\\"). When asked how precisely the pain is located, I answered 4, and when asked how fast the pain appeared, I answered 6. I also have significant shortness of breath or difficulty breathing, swollen or painful lymph nodes (small glands that can swell, such as in the neck), and a fever, either felt or measured with a thermometer.\", \"normalized1\": \"Demographics: 48-year-old woman.\\n\\nPresent findings:\\n- Pain related to the reason for seeking care: present. Character: tedious, sensitive, tugging, cramp-like, pulsing, exhausting. Locations: back of head, occiput (back of head at base of skull), right temple, left temple, epigastric area (upper middle belly). Intensity: 5. Radiation to another location: none ('nowhere'). Precision of location: 4. Speed of onset: 6.\\n- Significant shortness of breath or difficulty breathing: present.\\n- Swollen or painful lymph nodes (e.g., in the neck): present.\\n- Fever (felt or measured): present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown/not stated:\\n- Swelling: the recorded answer to 'Where is the swelling located?' was 'nowhere'; this is only a form answer and does not indicate swelling is present. Swelling status is otherwise unknown.\\n- All other findings not mentioned are unknown.\", \"rewrite2\": \"I am a 48-year-old woman. When the form asked where the swelling is located, my answer was recorded as \\\"nowhere\\\"; that is only the form's answer and does not mean I have any swelling. When asked whether I had traveled out of the country in the last 4 weeks, the answer written down was \\\"N.\\\" I am in pain, and it is connected to why I am seeking help. The pain feels tedious, sensitive, tugging, crampy, pulsing, and exhausting. It is in the back of my head, the occiput (the bump at the lower back of the head), my right temple, my left temple, and the upper middle of my belly (the epigastric area). I rated the pain's intensity as 5. When asked whether the pain radiates to another location, the answer was \\\"nowhere.\\\" I rated how precisely the pain is located as 4, and how fast the pain appeared as 6. I am having significant trouble with shortness of breath or difficulty breathing. I have swollen or painful lymph nodes (glands in the body that can swell or hurt). I also have a fever, whether I felt it or measured it with a thermometer.\", \"normalized2\": \"Demographics: Female, 48 years old.\\n\\nFindings:\\n- Swelling: Status unknown. The form answer to 'Where is the swelling located?' was 'nowhere', which is only the form's answer and does not establish that swelling is present.\\n- Recent international travel: Absent. Answer to 'Have you traveled out of the country in the last 4 weeks?' was recorded as 'N'.\\n- Pain (related to reason for seeking help): Present.\\n  - Character: tedious, sensitive, tugging, crampy, pulsing, exhausting.\\n  - Locations: back of head, occiput (bump at lower back of head), right temple, left temple, epigastric region (upper middle of belly).\\n  - Intensity: 5.\\n  - Radiation to another location: answer 'nowhere' (no radiation recorded).\\n  - Precision of location: 4.\\n  - Speed of onset: 6.\\n- Shortness of breath or difficulty breathing: Present, with significant trouble reported.\\n- Swollen or painful lymph nodes: Present.\\n- Fever (felt or measured by thermometer): Present.\\n\\nAll other findings not mentioned: unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909233.929739,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":14705,\"stop_reason\":\"end_turn\",\"session_id\":\"f4097f15-6148-4ad4-8111-4e5092f4c0e4\",\"total_cost_usd\":0.054264,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2912,\"cache_read_input_tokens\":0,\"output_tokens\":1548,\"output_tokens_details\":{\"thinking_tokens\":823},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2912,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1548,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2912,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2912},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1548,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2912,\"webSearchRequests\":0,\"costUSD\":0.054264,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":823,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_152\\\", \\\"E_204\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_66\\\", \\\"E_9\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_152: the text states 'I do not have any swelling' as a definite absence, then calls the 'nowhere' answer 'just what appeared on the form'. The two framings sit awkwardly together. The recorded value 'nowhere' is still conveyed faithfully.\\\", \\\"E_9: the gloss 'such as in the neck' is a generic example, not a stated location.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_152\\\", \\\"E_204\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_66\\\", \\\"E_9\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_152: the text keeps the 'nowhere' answer but labels swelling status as unknown. This is a hedged reading of the form answer.\\\", \\\"E_9: the gloss 'e.g., in the neck' is a generic example, not a stated location.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_152\\\", \\\"E_204\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_66\\\", \\\"E_9\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_152\\\", \\\"E_204\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_66\\\", \\\"E_9\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_152: the text keeps the 'nowhere' answer but labels swelling status as unknown. This is a hedged reading of the form answer.\\\"]}}}\",\"ttft_ms\":9399,\"type\":\"result\",\"duration_ms\":14739,\"uuid\":\"b1e412ec-18f7-4713-9c2e-48ed67d8a70c\",\"ttft_stream_ms\":1683,\"time_to_request_ms\":31,\"first_content_frame_ms\":1683,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_152",
+          "E_204",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_9",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_152: the text states 'I do not have any swelling' as a definite absence, then calls the 'nowhere' answer 'just what appeared on the form'. The two framings sit awkwardly together. The recorded value 'nowhere' is still conveyed faithfully.",
+          "E_9: the gloss 'such as in the neck' is a generic example, not a stated location."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_152",
+          "E_204",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_9",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_152: the text keeps the 'nowhere' answer but labels swelling status as unknown. This is a hedged reading of the form answer.",
+          "E_9: the gloss 'e.g., in the neck' is a generic example, not a stated location."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_152",
+          "E_204",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_9",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_152",
+          "E_204",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_9",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_152: the text keeps the 'nowhere' answer but labels swelling status as unknown. This is a hedged reading of the form answer."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2912,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1548,
+    "output_tokens_details": {
+      "thinking_tokens": 823
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2912,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1548,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2912,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2912
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.054264,
+  "seconds": 15.8182741250057
+}

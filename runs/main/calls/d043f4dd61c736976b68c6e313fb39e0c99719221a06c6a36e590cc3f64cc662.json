@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "d043f4dd61c736976b68c6e313fb39e0c99719221a06c6a36e590cc3f64cc662",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a 41-year-old female. My blood pressure is high or I'm on medication for high blood pressure (one combined question). I've had a heart attack or I have angina (chest pain caused by the heart), asked as one question. I have heart failure (a condition where the heart is weak at pumping blood). Parts of my body are swollen: both ankles, my left calf, and both shins (the front of the lower legs). I've noticed new fatigue, a vague general unwell feeling, aches in muscles all over, or a change in how I feel overall, connected to today's consultation. Asked whether I had traveled outside the country in the past 4 weeks, my recorded response was \"N\". I have symptoms that are increased by physical effort but relieved by rest. I've been sweating much more than usual. I have pain connected to my reason for consulting. It is described as tedious and tugging. It is in my right ankle, left side of my chest, upper chest, right calf, and the back of my right chest wall. For how intense the pain is, the answer was 3. The pain travels to my chin, jaw, right and left shoulder blades, and my left shoulder. For how precisely the pain is located, the answer was 4. For how fast the pain appeared, the answer was 5. I'm having significant shortness of breath or trouble breathing. I have bouts of choking or breathlessness that wake me up at night.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906182.839253,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3448,\"stop_reason\":\"end_turn\",\"session_id\":\"0aab92d1-396a-439c-8d61-2b0d0c8d0a45\",\"total_cost_usd\":0.00929,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1129,\"cache_read_input_tokens\":0,\"output_tokens\":477,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1129,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":477,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1129,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1129},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":477,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1129,\"webSearchRequests\":0,\"costUSD\":0.00929,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 41-year-old female.\\\\n\\\\nPresent findings:\\\\n- Hypertension or on medication for high blood pressure (single combined question): present.\\\\n- History of heart attack or angina (single combined question): present.\\\\n- Heart failure (weak heart pumping): present.\\\\n- Swelling: present in both ankles, left calf, and both shins (front of lower legs).\\\\n- New fatigue, vague general unwell feeling, generalized muscle aches, or change in overall feeling, related to today's consultation: present.\\\\n- Symptoms increased by physical effort and relieved by rest: present.\\\\n- Excessive sweating (much more than usual): present.\\\\n- Pain related to reason for consultation: present.\\\\n  - Character: tedious, tugging.\\\\n  - Locations: right ankle, left side of chest, upper chest, right calf, back of right chest wall.\\\\n  - Intensity: 3.\\\\n  - Radiation: chin, jaw, right and left shoulder blades, left shoulder.\\\\n  - Precision of location: 4.\\\\n  - Speed of onset: 5.\\\\n- Significant shortness of breath or trouble breathing: present.\\\\n- Nocturnal episodes of choking or breathlessness that wake from sleep: present.\\\\n\\\\nAbsent findings:\\\\n- Travel outside the country in the past 4 weeks: absent (recorded response \\\\\\\"N\\\\\\\").\\\\n\\\\nUnknown: All findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3457,\"type\":\"result\",\"duration_ms\":3476,\"uuid\":\"81bd9568-e785-468c-8208-0e3957151cf9\",\"ttft_stream_ms\":770,\"time_to_request_ms\":28,\"first_content_frame_ms\":770,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 41-year-old female.\n\nPresent findings:\n- Hypertension or on medication for high blood pressure (single combined question): present.\n- History of heart attack or angina (single combined question): present.\n- Heart failure (weak heart pumping): present.\n- Swelling: present in both ankles, left calf, and both shins (front of lower legs).\n- New fatigue, vague general unwell feeling, generalized muscle aches, or change in overall feeling, related to today's consultation: present.\n- Symptoms increased by physical effort and relieved by rest: present.\n- Excessive sweating (much more than usual): present.\n- Pain related to reason for consultation: present.\n  - Character: tedious, tugging.\n  - Locations: right ankle, left side of chest, upper chest, right calf, back of right chest wall.\n  - Intensity: 3.\n  - Radiation: chin, jaw, right and left shoulder blades, left shoulder.\n  - Precision of location: 4.\n  - Speed of onset: 5.\n- Significant shortness of breath or trouble breathing: present.\n- Nocturnal episodes of choking or breathlessness that wake from sleep: present.\n\nAbsent findings:\n- Travel outside the country in the past 4 weeks: absent (recorded response \"N\").\n\nUnknown: All findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1129,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 477,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1129,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 477,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1129,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1129
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00929,
+  "seconds": 4.78384304199426
+}

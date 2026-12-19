@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "c8d345d935a5a7990c9a1a19ef451e7426516af9358e39d83f4a4aff01a487ac",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Meri umar 8 saal hai aur main ek ladki hoon. Meri jild par daane ya laali jaisa masla hai jo mere khayal mein us wajah se juda hai jiske liye main dikha rahi hoon. In daano ka rang gulabi hai. Mujhse poocha gaya ke kya daane utarte hain (chhilte hain), to jawab \"N\" likha hai. Poocha gaya ke kya daane par soojan hai, to jawab \"5\" likha hai. Ye jagah meri gardan ka peeche wala hissa aur gardan ka baayan (L) taraf wala hissa hai. Daane ki wajah se hone wale dard ki shiddat ke sawal par jawab \"1\" hai. Poocha gaya ke kya daana ek centimetre se bada hai (ya daane bade hain), to jawab \"Y\" hai. Khujli kitni shadeed hai, is sawal ka jawab \"0\" hai. Mujhe poore jism mein phailta hua pathon (gosht) ka dard hai. Meri naak band hai ya saaf paani jaisi behti hai. Mujhe khansi hai. Pichle 4 hafton mein mulk se bahar safar kiya hai ya nahi, is sawal ka jawab \"N\" likha hai. Mujhe bahut zyada paseena aaya hai. Mujhe kahin dard hai jo meri dikhane ki wajah se juda hai. Dard ke bare mein jo alfaz chune gaye wo ye hain: \"sensitive\" (hassas), \"heavy\" (bhaari) aur \"exhausting\" (thaka dene wala). Ye dard sar ke peeche, gardan ke peeche, gardan ke seedhe (R) taraf, sar ke upar aur maathe mein hai. Dard ki shiddat ke sawal par jawab \"7\" hai. Dard kisi aur jagah phailta hai ya nahi, is sawal ka jawab \"nowhere\" (kahin nahi) hai. Dard ki jagah kitni sahi tarah maloom hai, is sawal ka jawab \"8\" hai. Dard kitni tezi se shuru hua, is sawal ka jawab \"4\" hai. Main cigarette peeti hoon. Mujhe thand lagna (chills) ya kaanpna (shivers) hua hai, in mein se koi ek ya dono.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797719453.4494941,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":1334,\"stop_reason\":\"end_turn\",\"session_id\":\"94e5a061-35f8-48ee-a9f4-155c6c75084f\",\"total_cost_usd\":0.00917,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2204,\"cache_read_input_tokens\":0,\"output_tokens\":35,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2204,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":35,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2204,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2204},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":35,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2204,\"webSearchRequests\":0,\"costUSD\":0.00917,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Influenza\\\", \\\"URTI\\\", \\\"Viral pharyngitis\\\"]}\",\"ttft_ms\":1777,\"type\":\"result\",\"duration_ms\":3761,\"uuid\":\"d986b8f2-7c12-45b2-b954-14987535517d\",\"ttft_stream_ms\":1470,\"time_to_request_ms\":451,\"time_to_request_phases_ms\":{\"other\":9,\"system_prompt\":2,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":0,\"init_message\":1,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":416,\"tool_schema_build\":0,\"message_normalization\":4,\"client_creation\":1,\"request_build\":11},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":1,\"time_to_request_cpu_ms\":200,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":4,\"major_faults\":0},\"first_content_frame_ms\":1470,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Influenza",
+      "URTI",
+      "Viral pharyngitis"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2204,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 35,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2204,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 35,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2204,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2204
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00917,
+  "seconds": 4.915218624999397
+}

@@ -1,0 +1,59 @@
+{
+  "split": "test",
+  "models": [
+    "gpt-6-luna",
+    "gpt-6.1-sol"
+  ],
+  "sha256": {
+    "runs/main/prepared.json": "7cc9559bca387b8dce7a706303b9de12dd12aa1702eabefeddbb58df3fa3db28",
+    "runs/main/diagnoses.json": "b2cc03ce7b4031d25ded7003286e4ae6ba0f573203f768c4c94bb6de03539ab0",
+    "runs/main/protocol.json": "bbf789acbf47c460ef41f7f76b16dcf8ecdf494fc0f1ad41a3e5f011cbd5321d",
+    "reports/frozen-protocol.json": "23ee444c810da9f0fdf65ae819297c301f210171371fd507ca7c96526636613f",
+    "data/private/manifest.json": "596586cdbdde8c2662d2fecbd32d9cd87b1df023644e786cf5b013576549ef60",
+    "experiment/openai_backend.py": "03cd4bcfc88e4f78c8b661697bf6ea736df48161c0b3cd40d984d37c4e0a3cf5",
+    "experiment/openai_extension.py": "834466ba6c8ca1c9f216e0b3913989ff9f935af367fa1adfa3882e5e60ab4e8a",
+    "experiment/codex_probe.py": "be824e41c21cd1a2cdba7440134bb836359c65ea435aa43653d7294f3d7061ba"
+  },
+  "frozen_at": "2026-11-05T22:00:46.786341+00:00",
+  "workers": 4,
+  "reasoning_effort": "medium",
+  "disabled_features": [
+    "shell_tool",
+    "apps",
+    "hooks",
+    "multi_agent",
+    "skill_search",
+    "in_app_browser",
+    "goals",
+    "image_generation",
+    "sleep_tool",
+    "view_image",
+    "plugins",
+    "memories",
+    "code_mode_host",
+    "computer_use",
+    "browser_use",
+    "browser_use_external",
+    "workspace_dependencies",
+    "tool_suggest",
+    "incremental_tools",
+    "default_mode_request_user_input"
+  ],
+  "settings": [
+    "web_search=\"disabled\"",
+    "project_doc_max_bytes=0",
+    "model_reasoning_effort=\"medium\"",
+    "agents.enabled=false",
+    "features.code_mode.enabled=false",
+    "orchestrator.mcp.enabled=false",
+    "cloud.skills.enabled=false",
+    "tools.update_plan.enabled=false",
+    "tools.experimental_request_user_input.enabled=false"
+  ],
+  "cohort": "199 original patients; 1393 identical prepared texts",
+  "ordering": "Original prepared text order; Luna then Sol per text",
+  "access": "ChatGPT subscription; standalone Codex CLI 0.166.0",
+  "isolation": "Leaf tools disabled; remaining exec wrapper fails closed, verified both models",
+  "analysis": "Same accuracy/F1 and patient bootstrap as original; no outcome-driven tuning",
+  "extension_timing": "Chosen after seeing original Claude test results"
+}

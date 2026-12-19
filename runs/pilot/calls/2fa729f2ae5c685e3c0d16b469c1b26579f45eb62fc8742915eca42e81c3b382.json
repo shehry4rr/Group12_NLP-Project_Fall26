@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "2fa729f2ae5c685e3c0d16b469c1b26579f45eb62fc8742915eca42e81c3b382",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:36589\", \"age\": 11, \"sex\": \"F\", \"facts\": [{\"id\": \"E_190\", \"question\": \"Have you noticed that you produce more saliva than usual?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_194\", \"question\": \"Have you noticed a high pitched sound when breathing in?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"a knife stroke\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"tonsil(R)\", \"tonsil(L)\", \"back of the neck\", \"palace\", \"pharynx\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"9\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_69\", \"question\": \"Do you have diabetes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793882047.7268631,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5638,\"stop_reason\":\"end_turn\",\"session_id\":\"f4dbaa77-6f71-4614-be01-a27f4fc92e01\",\"total_cost_usd\":0.013479999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1449,\"cache_read_input_tokens\":0,\"output_tokens\":768,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1449,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":768,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1449,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1449},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":768,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1449,\"webSearchRequests\":0,\"costUSD\":0.013479999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"An 11-year-old female patient presents with sialorrhea (increased saliva production) and reports a high-pitched sound on inspiration. She reports pain related to her reason for consulting, characterized as a knife-stroke and sharp, located at the right tonsil, left tonsil, back of the neck, palate (recorded as 'palace'), and pharynx. Pain intensity is 9 on the question 'How intense is the pain?'; pain localization precision is 5 on the question 'How precisely is the pain located?'; speed of pain onset is 4 on the question 'How fast did the pain appear?'. The pain does not radiate (radiation: nowhere). She has diabetes, reports excessive alcohol use or alcohol addiction, and has a fever (felt or measured). She has not traveled out of the country in the last 4 weeks.\\\",\\\"patient1\\\":\\\"This is an 11-year-old girl. She says she has been making more saliva than usual and has noticed a high-pitched sound when she breathes in. She has pain connected to why she is seeking care, and she describes it as like a knife stroke and sharp. It hurts in her right tonsil, left tonsil, the back of her neck, the palate (written as 'palace'), and the pharynx. She rated the pain's intensity as 9, how precisely it is located as 5, and how fast it appeared as 4. The pain does not spread anywhere else. She has diabetes, drinks alcohol excessively or has an addiction to alcohol, and has a fever, felt or measured with a thermometer. She has not traveled out of the country in the last 4 weeks.\\\",\\\"patient2\\\":\\\"The patient is a girl aged 11. She answered yes to producing more saliva than normal and to hearing a high-pitched noise when breathing in. She also has pain tied to her reason for the visit, which she calls sharp and like a knife stroke, in the right tonsil, left tonsil, back of the neck, palate (listed as 'palace'), and pharynx. For the pain questions, the answers were 9 for how intense it is, 5 for how precisely it is located, and 4 for how fast it appeared, and it radiates nowhere. She does have diabetes, she does drink alcohol excessively or has an alcohol addiction, and she has a fever, either felt or measured. No travel outside the country in the past 4 weeks was reported.\\\"}\",\"ttft_ms\":5646,\"type\":\"result\",\"duration_ms\":5675,\"uuid\":\"a7163b65-7af1-4194-af4f-6881a287a0d7\",\"ttft_stream_ms\":780,\"time_to_request_ms\":31,\"first_content_frame_ms\":780,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "An 11-year-old female patient presents with sialorrhea (increased saliva production) and reports a high-pitched sound on inspiration. She reports pain related to her reason for consulting, characterized as a knife-stroke and sharp, located at the right tonsil, left tonsil, back of the neck, palate (recorded as 'palace'), and pharynx. Pain intensity is 9 on the question 'How intense is the pain?'; pain localization precision is 5 on the question 'How precisely is the pain located?'; speed of pain onset is 4 on the question 'How fast did the pain appear?'. The pain does not radiate (radiation: nowhere). She has diabetes, reports excessive alcohol use or alcohol addiction, and has a fever (felt or measured). She has not traveled out of the country in the last 4 weeks.",
+    "patient1": "This is an 11-year-old girl. She says she has been making more saliva than usual and has noticed a high-pitched sound when she breathes in. She has pain connected to why she is seeking care, and she describes it as like a knife stroke and sharp. It hurts in her right tonsil, left tonsil, the back of her neck, the palate (written as 'palace'), and the pharynx. She rated the pain's intensity as 9, how precisely it is located as 5, and how fast it appeared as 4. The pain does not spread anywhere else. She has diabetes, drinks alcohol excessively or has an addiction to alcohol, and has a fever, felt or measured with a thermometer. She has not traveled out of the country in the last 4 weeks.",
+    "patient2": "The patient is a girl aged 11. She answered yes to producing more saliva than normal and to hearing a high-pitched noise when breathing in. She also has pain tied to her reason for the visit, which she calls sharp and like a knife stroke, in the right tonsil, left tonsil, back of the neck, palate (listed as 'palace'), and pharynx. For the pain questions, the answers were 9 for how intense it is, 5 for how precisely it is located, and 4 for how fast it appeared, and it radiates nowhere. She does have diabetes, she does drink alcohol excessively or has an alcohol addiction, and she has a fever, either felt or measured. No travel outside the country in the past 4 weeks was reported."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1449,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 768,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1449,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 768,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1449,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1449
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.013479999999999999,
+  "seconds": 6.774133291000908
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "7f958d671366138f1bd7073ad16a6ca31203dc3b4658044c610d489d97db408b",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 109 years old. My eyes produce too many tears. I take medication that opens up my blood vessels. About the question \"Have you traveled out of the country in the last 4 weeks?\", the response on record is \"N\". Someone in my family has been diagnosed with cluster headaches, which are a kind of headache condition. I have pain somewhere, and it relates to the reason I am seeking care. The pain was described as haunting, a knife stroke, and sharp. The places I feel pain are my forehead, my right cheek, my left cheek, my right eye, and my left temple (the area on the left side of the head by the eye). For \"How intense is the pain?\" the recorded answer is 7. For \"Does the pain radiate to another location?\" (does it spread elsewhere) the recorded answer is nowhere. For \"How precisely is the pain located?\" the recorded answer is 10. For \"How fast did the pain appear?\" the recorded answer is 7.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906070.263308,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2636,\"stop_reason\":\"end_turn\",\"session_id\":\"541dcb9b-e5b2-44c4-87ff-79c442067f02\",\"total_cost_usd\":0.00728,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":994,\"cache_read_input_tokens\":0,\"output_tokens\":330,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":994,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":330,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":994,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":994},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":330,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":994,\"webSearchRequests\":0,\"costUSD\":0.00728,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 109 years old.\\\\n\\\\nFindings present:\\\\n- Excessive tearing (eyes produce too many tears).\\\\n- Pain, related to the reason for seeking care.\\\\n  - Character: haunting, knife stroke, sharp.\\\\n  - Locations: forehead, right cheek, left cheek, right eye, left temple.\\\\n  - Intensity (How intense is the pain?): 7.\\\\n  - Radiation (Does the pain radiate to another location?): nowhere.\\\\n  - Precision of location (How precisely is the pain located?): 10.\\\\n  - Speed of onset (How fast did the pain appear?): 7.\\\\n- Taking medication that opens up blood vessels (vasodilator).\\\\n- Family history: a family member diagnosed with cluster headaches.\\\\n\\\\nFindings absent:\\\\n- Travel out of the country in the last 4 weeks (response recorded: N).\\\\n\\\\nUnknown/not reported: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":2659,\"type\":\"result\",\"duration_ms\":2675,\"uuid\":\"400101de-d46b-4f02-917f-02a9fde9205f\",\"ttft_stream_ms\":802,\"time_to_request_ms\":51,\"first_content_frame_ms\":803,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 109 years old.\n\nFindings present:\n- Excessive tearing (eyes produce too many tears).\n- Pain, related to the reason for seeking care.\n  - Character: haunting, knife stroke, sharp.\n  - Locations: forehead, right cheek, left cheek, right eye, left temple.\n  - Intensity (How intense is the pain?): 7.\n  - Radiation (Does the pain radiate to another location?): nowhere.\n  - Precision of location (How precisely is the pain located?): 10.\n  - Speed of onset (How fast did the pain appear?): 7.\n- Taking medication that opens up blood vessels (vasodilator).\n- Family history: a family member diagnosed with cluster headaches.\n\nFindings absent:\n- Travel out of the country in the last 4 weeks (response recorded: N).\n\nUnknown/not reported: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 994,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 330,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 994,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 330,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 994,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 994
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00728,
+  "seconds": 4.018783291001455
+}

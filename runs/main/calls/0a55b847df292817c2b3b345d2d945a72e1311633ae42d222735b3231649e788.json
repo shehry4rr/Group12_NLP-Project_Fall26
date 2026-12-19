@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "0a55b847df292817c2b3b345d2d945a72e1311633ae42d222735b3231649e788",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 51-year-old woman. I have skin lesions, redness or problems on my skin that I believe are related to the reason I am seeking care. The color of the rash is pale. When asked 'Do your lesions peel off?', the recorded answer was N. When asked 'Is the rash swollen?', the answer was 1. The affected area is the lower right side of my belly, in the hollow of the groin-side area next to the hip bone (right iliac fossa). When asked 'How intense is the pain caused by the rash?', the answer was 4. When asked 'Is the lesion (or are the lesions) larger than 1cm?', the answer was Y. When asked 'How severe is the itching?', the answer was 0. I have been able to pass stools or gas since my symptoms increased. I was born prematurely or had a complication at birth. When asked 'Have you traveled out of the country in the last 4 weeks?', the answer was N. My belly feels bloated or distended, meaning swollen from pressure inside. I have pain related to my reason for seeking care. The pain feels heavy. I feel pain in the lower right belly near the hip bone (right iliac fossa), the lower left belly near the hip bone (left iliac fossa), my right hip, my left hip, and my right testicle. When asked 'How intense is the pain?', the answer was 6. The pain does not spread anywhere else, as recorded under radiation (the answer was 'nowhere'). When asked 'How precisely is the pain located?', the answer was 1. When asked 'How fast did the pain appear?', the answer was 1.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906523.3667579,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4140,\"stop_reason\":\"end_turn\",\"session_id\":\"1c20a59b-2031-42cc-8776-5e94bc511af3\",\"total_cost_usd\":0.0103,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1204,\"cache_read_input_tokens\":0,\"output_tokens\":548,\"output_tokens_details\":{\"thinking_tokens\":64},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1204,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":548,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1204,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1204},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":548,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1204,\"webSearchRequests\":0,\"costUSD\":0.0103,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":64,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 51-year-old woman.\\\\n\\\\nSkin findings (present): Patient reports skin lesions/redness/skin problems that she believes are related to the reason for seeking care.\\\\n- Color: pale.\\\\n- Peeling: absent (answer N).\\\\n- Swelling: recorded answer 1 (scale not specified).\\\\n- Location: lower right abdomen, right iliac fossa (hollow next to the hip bone, groin side).\\\\n- Pain from rash: intensity 4.\\\\n- Lesion size: larger than 1 cm (answer Y).\\\\n- Itching severity: 0.\\\\n\\\\nPain (present): Pain related to the reason for seeking care.\\\\n- Character: heavy.\\\\n- Locations: right iliac fossa, left iliac fossa, right hip, left hip, right testicle (as recorded; the patient is described as a woman).\\\\n- Intensity: 6.\\\\n- Radiation: nowhere.\\\\n- Precision of location: recorded answer 1 (scale not specified).\\\\n- Speed of onset: recorded answer 1 (scale not specified).\\\\n\\\\nOther findings:\\\\n- Abdominal bloating/distension (swollen from internal pressure): present.\\\\n- Able to pass stools or gas since symptoms increased: present.\\\\n- Born prematurely or had a birth complication: present.\\\\n- Travel outside the country in the last 4 weeks: absent (answer N).\\\\n\\\\nAll other findings not mentioned: unknown.\\\"}\",\"ttft_ms\":1240,\"type\":\"result\",\"duration_ms\":4165,\"uuid\":\"670d36ec-b6c2-4a58-af40-673c5bdd5527\",\"ttft_stream_ms\":769,\"time_to_request_ms\":22,\"first_content_frame_ms\":769,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 51-year-old woman.\n\nSkin findings (present): Patient reports skin lesions/redness/skin problems that she believes are related to the reason for seeking care.\n- Color: pale.\n- Peeling: absent (answer N).\n- Swelling: recorded answer 1 (scale not specified).\n- Location: lower right abdomen, right iliac fossa (hollow next to the hip bone, groin side).\n- Pain from rash: intensity 4.\n- Lesion size: larger than 1 cm (answer Y).\n- Itching severity: 0.\n\nPain (present): Pain related to the reason for seeking care.\n- Character: heavy.\n- Locations: right iliac fossa, left iliac fossa, right hip, left hip, right testicle (as recorded; the patient is described as a woman).\n- Intensity: 6.\n- Radiation: nowhere.\n- Precision of location: recorded answer 1 (scale not specified).\n- Speed of onset: recorded answer 1 (scale not specified).\n\nOther findings:\n- Abdominal bloating/distension (swollen from internal pressure): present.\n- Able to pass stools or gas since symptoms increased: present.\n- Born prematurely or had a birth complication: present.\n- Travel outside the country in the last 4 weeks: absent (answer N).\n\nAll other findings not mentioned: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1204,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 548,
+    "output_tokens_details": {
+      "thinking_tokens": 64
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1204,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 548,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1204,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1204
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.0103,
+  "seconds": 5.595046624992392
+}

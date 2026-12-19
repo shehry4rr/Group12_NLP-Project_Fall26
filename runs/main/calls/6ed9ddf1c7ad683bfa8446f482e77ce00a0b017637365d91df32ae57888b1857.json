@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "6ed9ddf1c7ad683bfa8446f482e77ce00a0b017637365d91df32ae57888b1857",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 46-year-old woman. I have high blood pressure or I take medicine for high blood pressure. I have had a heart attack or I have angina (chest pain from the heart). I exercise regularly, 4 times a week or more. When asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was 'N'. I have symptoms that get worse when I exert myself physically but ease when I rest. I have pain related to why I am seeking care, and I describe it as 'exhausting'. I feel it in my lower chest, the right side of my chest, my right breast, my left breast, and the upper middle part of my belly. When asked 'How intense is the pain?', my answer was 5. The pain spreads to the Adam's apple area (thyroid cartilage), under my jaw, my windpipe, the back of my right upper arm, and my right shoulder. When asked 'How precisely is the pain located?', my answer was 4. When asked 'How fast did the pain appear?', my answer was 9. I have diabetes (a condition involving high blood sugar). I am significantly overweight compared to people my height. I have high cholesterol or I take medicine for high cholesterol. I drink alcohol excessively or I have an addiction to alcohol. I smoke cigarettes.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906549.20089,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3564,\"stop_reason\":\"end_turn\",\"session_id\":\"c630c2d1-cfe1-4993-9d90-ee712af9e26b\",\"total_cost_usd\":0.009344,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1110,\"cache_read_input_tokens\":0,\"output_tokens\":490,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1110,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":490,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1110,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1110},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":490,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1110,\"webSearchRequests\":0,\"costUSD\":0.009344,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 46-year-old woman.\\\\n\\\\nPresent findings:\\\\n- Hypertension or taking medication for high blood pressure: present.\\\\n- History of heart attack or angina (cardiac chest pain): present.\\\\n- Regular exercise, 4 or more times a week: present.\\\\n- Symptoms that worsen with physical exertion and ease with rest: present.\\\\n- Pain related to reason for seeking care: present. Character described as 'exhausting'. Locations: lower chest, right side of chest, right breast, left breast, upper middle abdomen (epigastrium). Intensity: 5 (answer to 'How intense is the pain?'). Radiation: Adam's apple area (thyroid cartilage), under the jaw, windpipe (trachea), back of the right upper arm, right shoulder. Precision of location: 4 (answer to 'How precisely is the pain located?'). Speed of onset: 9 (answer to 'How fast did the pain appear?').\\\\n- Diabetes (high blood sugar condition): present.\\\\n- Significantly overweight relative to height: present.\\\\n- High cholesterol or taking medication for high cholesterol: present.\\\\n- Excessive alcohol use or alcohol addiction: present.\\\\n- Current cigarette smoking: present.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nUnknown: All findings not mentioned above are unknown.\\\"}\",\"ttft_ms\":3587,\"type\":\"result\",\"duration_ms\":3616,\"uuid\":\"79c666bc-85e6-4357-af03-0c7335b16750\",\"ttft_stream_ms\":839,\"time_to_request_ms\":48,\"first_content_frame_ms\":839,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 46-year-old woman.\n\nPresent findings:\n- Hypertension or taking medication for high blood pressure: present.\n- History of heart attack or angina (cardiac chest pain): present.\n- Regular exercise, 4 or more times a week: present.\n- Symptoms that worsen with physical exertion and ease with rest: present.\n- Pain related to reason for seeking care: present. Character described as 'exhausting'. Locations: lower chest, right side of chest, right breast, left breast, upper middle abdomen (epigastrium). Intensity: 5 (answer to 'How intense is the pain?'). Radiation: Adam's apple area (thyroid cartilage), under the jaw, windpipe (trachea), back of the right upper arm, right shoulder. Precision of location: 4 (answer to 'How precisely is the pain located?'). Speed of onset: 9 (answer to 'How fast did the pain appear?').\n- Diabetes (high blood sugar condition): present.\n- Significantly overweight relative to height: present.\n- High cholesterol or taking medication for high cholesterol: present.\n- Excessive alcohol use or alcohol addiction: present.\n- Current cigarette smoking: present.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\n\nUnknown: All findings not mentioned above are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1110,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 490,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1110,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 490,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1110,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1110
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009344,
+  "seconds": 5.057354624994332
+}

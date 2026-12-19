@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "31ab20f14850e16525c98f26263456b9ec9b4ac1d2d8cc791664a34cada498a4",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: Female, age 63. The reason I came in is my high blood pressure. I have skin problems, such as sores or redness, that I think are linked to why I am here. The rash is red. The answer recorded for whether my lesions peel off was N. The answer recorded for whether the rash is swollen was 4. The affected skin is on both cheeks, the right one and the left one. The answer recorded for whether the lesion or lesions are bigger than 1 centimeter was Y. The answer recorded for how severe the itching is was 3. I got my first period when I was younger than 12. The answer recorded for whether I have been outside the country in the past 4 weeks was N. I have painful sores or ulcers in my mouth. At some point I have had pericarditis, a condition involving the lining around the heart. I have pain connected to why I am seeking care, and it feels sharp. The pain is in the back of my neck, my right ankle, the top of my right wrist, the palm side of my right wrist, and my right shoulder. The answer recorded for how intense the pain is was 4. Asked whether the pain moves to another location, the answer was nowhere. The answer recorded for how precisely the pain is located was 8. The answer recorded for how fast the pain appeared was 6. I have significant trouble with shortness of breath or difficulty breathing. I smoke cigarettes. I am always tired or my sleep is not restful.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905657.0668879,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4989,\"stop_reason\":\"end_turn\",\"session_id\":\"281e5531-c961-48bb-85af-9d23cdf82515\",\"total_cost_usd\":0.009996,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1138,\"cache_read_input_tokens\":0,\"output_tokens\":544,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1138,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":544,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1138,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1138},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":544,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1138,\"webSearchRequests\":0,\"costUSD\":0.009996,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, age 63.\\\\n\\\\nChief complaint / reason for visit: High blood pressure (present).\\\\n\\\\nSkin findings (present): Patient reports skin problems such as sores or redness that she thinks are linked to the reason for the visit.\\\\n- Rash color: red.\\\\n- Lesions peel off: N (no).\\\\n- Rash swelling: recorded answer 4.\\\\n- Location: both cheeks (right and left).\\\\n- Lesion(s) larger than 1 cm: Y (yes).\\\\n- Itching severity: recorded answer 3.\\\\n\\\\nMenstrual history: Menarche before age 12 (present).\\\\n\\\\nTravel: Outside the country in the past 4 weeks: N (no).\\\\n\\\\nOral findings: Painful sores or ulcers in the mouth (present).\\\\n\\\\nCardiac history: History of pericarditis (present, at some point in the past).\\\\n\\\\nPain (present): Associated with the reason for seeking care.\\\\n- Character: sharp.\\\\n- Locations: back of the neck, right ankle, top (dorsal) of right wrist, palm side (volar) of right wrist, right shoulder.\\\\n- Intensity: recorded answer 4.\\\\n- Radiation: none (does not move to another location).\\\\n- Precision of location: recorded answer 8.\\\\n- Speed of onset: recorded answer 6.\\\\n\\\\nRespiratory: Significant trouble with shortness of breath or difficulty breathing (present).\\\\n\\\\nSocial history: Smokes cigarettes (present).\\\\n\\\\nConstitutional: Always tired or sleep is not restful (present).\\\\n\\\\nAll other findings not mentioned: unknown.\\\"}\",\"ttft_ms\":5042,\"type\":\"result\",\"duration_ms\":5060,\"uuid\":\"ae2bba06-e3bc-4b6a-97b7-2d19535bb298\",\"ttft_stream_ms\":1991,\"time_to_request_ms\":71,\"first_content_frame_ms\":1991,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, age 63.\n\nChief complaint / reason for visit: High blood pressure (present).\n\nSkin findings (present): Patient reports skin problems such as sores or redness that she thinks are linked to the reason for the visit.\n- Rash color: red.\n- Lesions peel off: N (no).\n- Rash swelling: recorded answer 4.\n- Location: both cheeks (right and left).\n- Lesion(s) larger than 1 cm: Y (yes).\n- Itching severity: recorded answer 3.\n\nMenstrual history: Menarche before age 12 (present).\n\nTravel: Outside the country in the past 4 weeks: N (no).\n\nOral findings: Painful sores or ulcers in the mouth (present).\n\nCardiac history: History of pericarditis (present, at some point in the past).\n\nPain (present): Associated with the reason for seeking care.\n- Character: sharp.\n- Locations: back of the neck, right ankle, top (dorsal) of right wrist, palm side (volar) of right wrist, right shoulder.\n- Intensity: recorded answer 4.\n- Radiation: none (does not move to another location).\n- Precision of location: recorded answer 8.\n- Speed of onset: recorded answer 6.\n\nRespiratory: Significant trouble with shortness of breath or difficulty breathing (present).\n\nSocial history: Smokes cigarettes (present).\n\nConstitutional: Always tired or sleep is not restful (present).\n\nAll other findings not mentioned: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1138,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 544,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1138,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 544,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1138,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1138
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009996,
+  "seconds": 6.320302082996932
+}

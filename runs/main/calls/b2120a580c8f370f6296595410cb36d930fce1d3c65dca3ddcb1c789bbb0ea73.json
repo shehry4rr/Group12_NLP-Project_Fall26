@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "b2120a580c8f370f6296595410cb36d930fce1d3c65dca3ddcb1c789bbb0ea73",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 55-year-old man. My eyes make too many tears. My nose is stuffed up or has a clear runny discharge. I take medication that widens my blood vessels. When I was asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'. A member of my family has been diagnosed with cluster headaches (a type of headache disorder). I have pain related to the reason I am seeking care. I describe the pain as 'violent'. It is in my forehead, my right cheek, and my right temple (the side of the head beside the eye). When asked how intense the pain is, the answer was 9. When asked whether the pain spreads to another place, the answer was nowhere. When asked how precisely the pain is located, the answer was 6. When asked how fast the pain appeared, the answer was 7. I drink alcohol excessively or I have an addiction to alcohol.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905789.5572622,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3909,\"stop_reason\":\"end_turn\",\"session_id\":\"38edee5f-4256-4057-869b-1b019da7ba04\",\"total_cost_usd\":0.00707,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":979,\"cache_read_input_tokens\":0,\"output_tokens\":315,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":979,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":315,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":979,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":979},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":315,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":979,\"webSearchRequests\":0,\"costUSD\":0.00707,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 55-year-old male.\\\\n\\\\nPresent findings:\\\\n- Excessive tearing (lacrimation): present.\\\\n- Nasal congestion or clear rhinorrhea: present.\\\\n- Taking vasodilator medication: present.\\\\n- Family history of cluster headache: present (a family member has been diagnosed).\\\\n- Pain related to reason for seeking care: present.\\\\n  - Character: 'violent'.\\\\n  - Location: forehead, right cheek, right temple.\\\\n  - Intensity: 9.\\\\n  - Radiation: nowhere (does not spread to another place).\\\\n  - Precision of location: 6.\\\\n  - Speed of onset: 7.\\\\n- Excessive alcohol use or alcohol addiction: present.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nUnknown: All findings not mentioned are unknown.\\\"}\",\"ttft_ms\":4020,\"type\":\"result\",\"duration_ms\":4044,\"uuid\":\"7849490a-7611-4a73-a4ce-5fc9bc52ec6a\",\"ttft_stream_ms\":1979,\"time_to_request_ms\":130,\"first_content_frame_ms\":1979,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 55-year-old male.\n\nPresent findings:\n- Excessive tearing (lacrimation): present.\n- Nasal congestion or clear rhinorrhea: present.\n- Taking vasodilator medication: present.\n- Family history of cluster headache: present (a family member has been diagnosed).\n- Pain related to reason for seeking care: present.\n  - Character: 'violent'.\n  - Location: forehead, right cheek, right temple.\n  - Intensity: 9.\n  - Radiation: nowhere (does not spread to another place).\n  - Precision of location: 6.\n  - Speed of onset: 7.\n- Excessive alcohol use or alcohol addiction: present.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\n\nUnknown: All findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 979,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 315,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 979,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 315,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 979,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 979
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00707,
+  "seconds": 5.3329556659882655
+}

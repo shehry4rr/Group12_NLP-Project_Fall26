@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "3c9ed68e3efea5f35754d846e5eb8e1797bf598853df331092c6770aa5bcaa8c",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 20-year-old man. I have chronic obstructive pulmonary disease (COPD), a long-term lung condition. I have a cough. When asked if I traveled out of the country in the last 4 weeks, the answer recorded was 'N'. My vaccinations are up to date. I notice a wheezing sound when I breathe out. My symptoms are more noticeable at night. I have pain related to the reason I am seeking care, and it feels burning. I feel it in the right side of my chest, the upper chest, my left breast, and the left side of the back of my chest wall. When asked how intense the pain is, the answer recorded was 3. When asked whether the pain spreads to another location, the answer was nowhere. When asked how precisely the pain is located, the answer was 3. When asked how fast the pain appeared, the answer was 5. My cough brings up sputum (phlegm) that is colored or more plentiful than usual. I have a fever, either felt or measured with a thermometer. I have a sore throat.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905821.281343,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3372,\"stop_reason\":\"end_turn\",\"session_id\":\"58c9fa7c-9938-474a-8d4a-435a537d4a3a\",\"total_cost_usd\":0.007374,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1015,\"cache_read_input_tokens\":0,\"output_tokens\":331,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1015,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":331,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1015,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1015},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":331,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1015,\"webSearchRequests\":0,\"costUSD\":0.007374,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 20-year-old male.\\\\n\\\\nPresent findings:\\\\n- Chronic obstructive pulmonary disease (COPD), a long-term lung condition (history).\\\\n- Cough; produces sputum (phlegm) that is colored or more plentiful than usual.\\\\n- Wheezing sound on exhalation (breathing out); symptoms are more noticeable at night.\\\\n- Pain related to the reason for seeking care: character burning; locations: right side of chest, upper chest, left breast, left side of the back of the chest wall; intensity 3; radiation: none (does not spread to another location); precision of location 3; speed of onset 5.\\\\n- Fever (felt or measured by thermometer).\\\\n- Sore throat.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: recorded answer 'N' (no).\\\\n\\\\nOther:\\\\n- Vaccinations are up to date.\\\\n\\\\nUnknown: All other findings not mentioned are unknown.\\\"}\",\"ttft_ms\":3431,\"type\":\"result\",\"duration_ms\":3456,\"uuid\":\"34bf44e7-4c58-4dcb-b55a-01153b376af9\",\"ttft_stream_ms\":1137,\"time_to_request_ms\":83,\"first_content_frame_ms\":1137,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 20-year-old male.\n\nPresent findings:\n- Chronic obstructive pulmonary disease (COPD), a long-term lung condition (history).\n- Cough; produces sputum (phlegm) that is colored or more plentiful than usual.\n- Wheezing sound on exhalation (breathing out); symptoms are more noticeable at night.\n- Pain related to the reason for seeking care: character burning; locations: right side of chest, upper chest, left breast, left side of the back of the chest wall; intensity 3; radiation: none (does not spread to another location); precision of location 3; speed of onset 5.\n- Fever (felt or measured by thermometer).\n- Sore throat.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: recorded answer 'N' (no).\n\nOther:\n- Vaccinations are up to date.\n\nUnknown: All other findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1015,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 331,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1015,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 331,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1015,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1015
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007374,
+  "seconds": 4.805633791998844
+}

@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "3032acc134aad2786de05717bcb59bf86706fcb1e8d3ad3c17c95adc86bbc7a1",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:38254\", \"age\": 29, \"sex\": \"F\", \"facts\": [{\"id\": \"E_155\", \"question\": \"Do you feel your heart is beating fast (racing), irregularly (missing a beat) or do you feel palpitations?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_16\", \"question\": \"Do you feel anxious?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tugging\", \"a pulse\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"forehead\", \"temple(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_60\", \"question\": \"Do you consume energy drinks regularly?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_62\", \"question\": \"Do you regularly take stimulant drugs?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_76\", \"question\": \"Do you feel slightly dizzy or lightheaded?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793882049.252377,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4775,\"stop_reason\":\"end_turn\",\"session_id\":\"99860f46-fa37-4eef-bd5e-249f37b3fb99\",\"total_cost_usd\":0.012104,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1430,\"cache_read_input_tokens\":0,\"output_tokens\":638,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1430,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":638,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1430,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1430},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":638,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1430,\"webSearchRequests\":0,\"costUSD\":0.012104,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"29-year-old female patient presenting with palpitations (sensation of a racing or irregular heartbeat, including missed beats) and anxiety. She reports pain related to her reason for consultation, characterized as tugging, pulsatile, and sharp, located at the forehead and right temple. Pain intensity is 8 (scale unspecified), with radiation to nowhere. Pain localization precision is 6 and speed of pain onset is 8 (scales unspecified). She regularly consumes energy drinks and regularly takes stimulant drugs. She reports slight dizziness or lightheadedness. She has not traveled out of the country in the last 4 weeks.\\\",\\\"patient1\\\":\\\"I'm a 29-year-old woman. My heart feels like it's racing or skipping beats, and I feel anxious. I have pain related to why I'm seeking care, and it feels tugging, throbbing like a pulse, and sharp. It's in my forehead and my right temple. When asked how intense the pain is, the answer is 8. It doesn't spread anywhere else. How precisely it's located is 6, and how fast it appeared is 8. I drink energy drinks regularly and regularly take stimulant drugs. I also feel slightly dizzy or lightheaded. I haven't traveled out of the country in the last 4 weeks.\\\",\\\"patient2\\\":\\\"Female, age 29. I've been noticing palpitations, like my heart is beating fast or irregularly or missing a beat, and I feel anxious. I have pain connected to my visit: it's tugging, pulse-like and sharp, in the forehead and the right temple, and it doesn't radiate anywhere. My answers about the pain are 8 for intensity, 6 for how precisely it's located, and 8 for how fast it appeared. I regularly have energy drinks and regularly use stimulant drugs. I feel slightly lightheaded or dizzy. No travel outside the country in the past 4 weeks.\\\"}\",\"ttft_ms\":4827,\"type\":\"result\",\"duration_ms\":4844,\"uuid\":\"c802b690-f3da-4ef2-980b-c38f78cb096c\",\"ttft_stream_ms\":799,\"time_to_request_ms\":67,\"first_content_frame_ms\":800,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "29-year-old female patient presenting with palpitations (sensation of a racing or irregular heartbeat, including missed beats) and anxiety. She reports pain related to her reason for consultation, characterized as tugging, pulsatile, and sharp, located at the forehead and right temple. Pain intensity is 8 (scale unspecified), with radiation to nowhere. Pain localization precision is 6 and speed of pain onset is 8 (scales unspecified). She regularly consumes energy drinks and regularly takes stimulant drugs. She reports slight dizziness or lightheadedness. She has not traveled out of the country in the last 4 weeks.",
+    "patient1": "I'm a 29-year-old woman. My heart feels like it's racing or skipping beats, and I feel anxious. I have pain related to why I'm seeking care, and it feels tugging, throbbing like a pulse, and sharp. It's in my forehead and my right temple. When asked how intense the pain is, the answer is 8. It doesn't spread anywhere else. How precisely it's located is 6, and how fast it appeared is 8. I drink energy drinks regularly and regularly take stimulant drugs. I also feel slightly dizzy or lightheaded. I haven't traveled out of the country in the last 4 weeks.",
+    "patient2": "Female, age 29. I've been noticing palpitations, like my heart is beating fast or irregularly or missing a beat, and I feel anxious. I have pain connected to my visit: it's tugging, pulse-like and sharp, in the forehead and the right temple, and it doesn't radiate anywhere. My answers about the pain are 8 for intensity, 6 for how precisely it's located, and 8 for how fast it appeared. I regularly have energy drinks and regularly use stimulant drugs. I feel slightly lightheaded or dizzy. No travel outside the country in the past 4 weeks."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1430,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 638,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1430,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 638,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1430,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1430
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.012104,
+  "seconds": 6.177658333006548
+}

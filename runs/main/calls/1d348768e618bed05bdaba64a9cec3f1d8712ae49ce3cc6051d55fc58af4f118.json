@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "1d348768e618bed05bdaba64a9cec3f1d8712ae49ce3cc6051d55fc58af4f118",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 33-year-old woman. I have had pneumonia (a lung infection) at some point in my life. I have COPD (chronic obstructive pulmonary disease, a long-term lung condition that makes breathing difficult). I have asthma (a condition with airway narrowing and wheezing) OR I have had to use a bronchodilator (an inhaler or medicine that opens the airways) in the past. I have cystic fibrosis (an inherited condition that affects the lungs and digestion). I am immunosuppressed, meaning my immune system is weakened. I have been coughing up blood. I have a cough that brings up colored sputum (phlegm) OR more sputum than usual. When asked whether I have traveled out of the country in the last 4 weeks, the answer recorded was the letter \"N\", and I do not know what that code officially means.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906151.331288,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2992,\"stop_reason\":\"end_turn\",\"session_id\":\"afee309d-f3fc-4685-a19f-c9334f9f8759\",\"total_cost_usd\":0.007004,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":960,\"cache_read_input_tokens\":0,\"output_tokens\":316,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":960,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":316,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":960,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":960},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":316,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":960,\"webSearchRequests\":0,\"costUSD\":0.007004,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 33-year-old woman.\\\\n\\\\nFindings:\\\\n- Pneumonia: present (history, at some point in life).\\\\n- COPD (chronic obstructive pulmonary disease): present.\\\\n- Asthma OR past bronchodilator use: present (reported as either asthma or having had to use a bronchodilator in the past; which of the two applies is not specified).\\\\n- Cystic fibrosis: present.\\\\n- Immunosuppressed (weakened immune system): present.\\\\n- Hemoptysis (coughing up blood): present.\\\\n- Cough with colored sputum OR more sputum than usual: present (either colored sputum or increased sputum; which one is not specified).\\\\n- Travel out of the country in the last 4 weeks: recorded answer was the letter \\\\\\\"N\\\\\\\"; the meaning of this code is not known to the patient and is not defined in the supplied information, so the status is unknown.\\\\n\\\\nAll other findings not mentioned: unknown.\\\"}\",\"ttft_ms\":3039,\"type\":\"result\",\"duration_ms\":3061,\"uuid\":\"db29b665-3dd0-41a4-ba0d-a0d024fb68cf\",\"ttft_stream_ms\":1002,\"time_to_request_ms\":69,\"first_content_frame_ms\":1002,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 33-year-old woman.\n\nFindings:\n- Pneumonia: present (history, at some point in life).\n- COPD (chronic obstructive pulmonary disease): present.\n- Asthma OR past bronchodilator use: present (reported as either asthma or having had to use a bronchodilator in the past; which of the two applies is not specified).\n- Cystic fibrosis: present.\n- Immunosuppressed (weakened immune system): present.\n- Hemoptysis (coughing up blood): present.\n- Cough with colored sputum OR more sputum than usual: present (either colored sputum or increased sputum; which one is not specified).\n- Travel out of the country in the last 4 weeks: recorded answer was the letter \"N\"; the meaning of this code is not known to the patient and is not defined in the supplied information, so the status is unknown.\n\nAll other findings not mentioned: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 960,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 316,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 960,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 316,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 960,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 960
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007004,
+  "seconds": 4.4097800419986015
+}

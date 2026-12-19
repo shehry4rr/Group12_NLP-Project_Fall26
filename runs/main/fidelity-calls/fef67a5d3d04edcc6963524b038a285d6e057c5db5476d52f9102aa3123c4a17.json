@@ -1,0 +1,186 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "fef67a5d3d04edcc6963524b038a285d6e057c5db5476d52f9102aa3123c4a17",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:66016\", \"age\": 35, \"sex\": \"F\", \"facts\": [{\"id\": \"E_113\", \"question\": \"Do you have chronic kidney failure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_140\", \"question\": \"Have you recently had stools that were black (like coal)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_145\", \"question\": \"Do you have very abundant or very long menstruation periods?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_146\", \"question\": \"Are you taking any new oral anticoagulants ((NOACs)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_154\", \"question\": \"Is your skin much paler than usual?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_179\", \"question\": \"Have you noticed light red blood or blood clots in your stool?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"West Africa\"]}, {\"id\": \"E_208\", \"question\": \"Is your BMI less than 18.5, or are you underweight?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tugging\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"forehead\", \"temple(R)\", \"temple(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_82\", \"question\": \"Do you feel lightheaded and dizzy or do you feel like you are about to faint?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 35-year-old woman with long-term kidney failure, meaning my kidneys do not work properly. Lately my stools have been black, like coal, and I have also noticed light red blood or blood clots in my stool. My periods are very heavy or very long. I am taking a new type of blood thinner called a NOAC (new oral anticoagulant), which is a blood-thinning pill. My skin is much paler than usual, and I feel lightheaded and dizzy, or like I am about to faint. My body mass index (BMI, a weight-for-height measure) is less than 18.5, or I am underweight. I also have pain that feels like tugging, felt in my forehead, my right temple (the side of the head by the eye), and my left temple. When asked how intense the pain is, I answered 4. When asked whether it spreads anywhere, I said nowhere. When asked how precisely I can locate it, I answered 2. When asked how fast it appeared, I answered 4. In the last 4 weeks, I traveled out of the country to West Africa.\", \"rewrite2\": \"I am a 35-year-old woman. During the past 4 weeks I was out of the country, in West Africa. I have chronic kidney failure, meaning my kidneys have not worked well over the long term. Recently my bowel movements have been black like coal, and I have also seen light red blood or blood clots in my stool. My menstrual periods are very heavy or very long. I take a new oral anticoagulant (NOAC), which is a pill that thins the blood. My skin looks much paler than normal. My body mass index (BMI), a number based on weight and height, is under 18.5, which means I am underweight. I came in because of pain. It is a tugging pain in my forehead and in both temples (the sides of the head near the eyes), on the right and the left. I rated the pain's intensity as 4. When asked whether it spreads elsewhere, I answered that it does not spread anywhere. I rated how precisely it can be located as 2, and how fast it appeared as 4. I also feel lightheaded and dizzy, as though I might faint.\", \"normalized1\": \"Demographics: 35-year-old woman.\\n\\nPresent findings:\\n- Chronic kidney failure (kidneys do not work properly), long-term: present.\\n- Black, coal-like stools (recent): present.\\n- Light red blood or blood clots in stool: present.\\n- Very heavy or very long menstrual periods: present.\\n- Taking a NOAC (new oral anticoagulant, blood-thinning pill): present.\\n- Skin much paler than usual: present.\\n- BMI less than 18.5 / underweight: present.\\n- Lightheadedness, dizziness, or feeling about to faint: present.\\n- Travel out of the country to West Africa within the last 4 weeks: present.\\n- Pain related to the reason for seeking care: present.\\n  - Character: tugging.\\n  - Location: forehead, right temple, left temple.\\n  - Intensity: 4 (as answered).\\n  - Radiation: nowhere (does not spread to another place).\\n  - Precision of location: 2 (as answered).\\n  - Speed of onset: 4 (as answered).\\n\\nAbsent findings: none stated.\\n\\nUnknown: all other findings not mentioned remain unknown.\", \"normalized2\": \"Demographics: Female, 35 years old.\\n\\nPresent findings:\\n- Travel history: Out of the country in West Africa during the past 4 weeks.\\n- Chronic kidney failure (kidneys not working well over the long term).\\n- Black, coal-like stools (recent).\\n- Light red blood or blood clots in stool.\\n- Very abundant or very long menstrual periods.\\n- Taking a new oral anticoagulant (NOAC).\\n- Skin much paler than normal.\\n- BMI under 18.5 (underweight).\\n- Pain (reason for presentation): tugging character; located in the forehead and both temples (right and left). Intensity 4; radiation: nowhere (does not spread); precision of location 2; speed of onset 4.\\n- Lightheadedness, dizziness, or feeling as though she might faint.\\n\\nAbsent findings: None explicitly stated.\\n\\nUnknown: All findings not mentioned above remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909554.804974,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":17463,\"stop_reason\":\"end_turn\",\"session_id\":\"c0d622be-cd57-4c8d-8766-399b940bd5eb\",\"total_cost_usd\":0.060024,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2987,\"cache_read_input_tokens\":0,\"output_tokens\":1806,\"output_tokens_details\":{\"thinking_tokens\":1050},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2987,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1806,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2987,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2987},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1806,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2987,\"webSearchRequests\":0,\"costUSD\":0.060024,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1050,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_113\\\",\\\"E_140\\\",\\\"E_145\\\",\\\"E_146\\\",\\\"E_154\\\",\\\"E_179\\\",\\\"E_204\\\",\\\"E_208\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_82\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_53: the qualifier that the pain is related to the reason for consulting is omitted ('I also have pain'). Pain presence is preserved.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_113\\\",\\\"E_140\\\",\\\"E_145\\\",\\\"E_146\\\",\\\"E_154\\\",\\\"E_179\\\",\\\"E_204\\\",\\\"E_208\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\"],\\\"changed_ids\\\":[\\\"E_82\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_82: the source OR ('lightheaded and dizzy OR feel like about to faint') is rendered as a combined statement ('lightheaded and dizzy, as though I might faint'). This changes the OR scope.\\\",\\\"E_53: 'I came in because of pain' slightly overstates the source, which says the pain is related to the reason for consulting.\\\",\\\"E_208: the source 'less than 18.5, or underweight' is rephrased as 'under 18.5, which means I am underweight'. This is an OR-to-implication rewording, but the meaning is equivalent.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_113\\\",\\\"E_140\\\",\\\"E_145\\\",\\\"E_146\\\",\\\"E_154\\\",\\\"E_179\\\",\\\"E_204\\\",\\\"E_208\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_82\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_113\\\",\\\"E_140\\\",\\\"E_145\\\",\\\"E_146\\\",\\\"E_154\\\",\\\"E_179\\\",\\\"E_204\\\",\\\"E_208\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_82\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_53: 'Pain (reason for presentation)' slightly overstates the source, which says the pain is related to the reason for consulting.\\\"]}}}\",\"ttft_ms\":12258,\"type\":\"result\",\"duration_ms\":17548,\"uuid\":\"3e76eb9b-2a47-46fd-982e-b88ecfbdcc74\",\"ttft_stream_ms\":2930,\"time_to_request_ms\":82,\"first_content_frame_ms\":2930,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_113",
+          "E_140",
+          "E_145",
+          "E_146",
+          "E_154",
+          "E_179",
+          "E_204",
+          "E_208",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_82"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_53: the qualifier that the pain is related to the reason for consulting is omitted ('I also have pain'). Pain presence is preserved."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_113",
+          "E_140",
+          "E_145",
+          "E_146",
+          "E_154",
+          "E_179",
+          "E_204",
+          "E_208",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [
+          "E_82"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_82: the source OR ('lightheaded and dizzy OR feel like about to faint') is rendered as a combined statement ('lightheaded and dizzy, as though I might faint'). This changes the OR scope.",
+          "E_53: 'I came in because of pain' slightly overstates the source, which says the pain is related to the reason for consulting.",
+          "E_208: the source 'less than 18.5, or underweight' is rephrased as 'under 18.5, which means I am underweight'. This is an OR-to-implication rewording, but the meaning is equivalent."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_113",
+          "E_140",
+          "E_145",
+          "E_146",
+          "E_154",
+          "E_179",
+          "E_204",
+          "E_208",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_82"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_113",
+          "E_140",
+          "E_145",
+          "E_146",
+          "E_154",
+          "E_179",
+          "E_204",
+          "E_208",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_82"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_53: 'Pain (reason for presentation)' slightly overstates the source, which says the pain is related to the reason for consulting."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2987,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1806,
+    "output_tokens_details": {
+      "thinking_tokens": 1050
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2987,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1806,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2987,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2987
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.060024,
+  "seconds": 18.546748540989938
+}

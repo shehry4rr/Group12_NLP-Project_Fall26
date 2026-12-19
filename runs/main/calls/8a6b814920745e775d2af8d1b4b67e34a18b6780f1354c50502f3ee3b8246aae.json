@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "8a6b814920745e775d2af8d1b4b67e34a18b6780f1354c50502f3ee3b8246aae",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 41-year-old man. I have high blood pressure or I take medicine for high blood pressure. I feel my heart beating fast (racing), beating irregularly (skipping a beat), or I notice palpitations (awareness of my heartbeat). I have been diagnosed with hyperthyroidism (an overactive thyroid gland). I have symptoms that get worse when I exert myself physically but ease when I rest. I have a known problem with one of my heart valves. I have severe COPD (chronic obstructive pulmonary disease, a long-term lung disease that makes breathing hard). I have shortness of breath or difficulty breathing in a significant way. I have diabetes. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was \"N\".",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905780.569217,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4154,\"stop_reason\":\"end_turn\",\"session_id\":\"1e781316-b9f5-4e60-aec3-440bd29762fa\",\"total_cost_usd\":0.007546000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":943,\"cache_read_input_tokens\":0,\"output_tokens\":377,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":943,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":377,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":943,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":943},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":377,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":943,\"webSearchRequests\":0,\"costUSD\":0.007546000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 41-year-old male.\\\\n\\\\nFindings (present):\\\\n- Hypertension: high blood pressure or taking medicine for high blood pressure (present).\\\\n- Palpitations: feeling heart beating fast (racing), irregularly (skipping a beat), or awareness of heartbeat (present).\\\\n- Hyperthyroidism: diagnosed overactive thyroid gland (present).\\\\n- Exertional symptoms: symptoms that worsen with physical exertion and ease with rest (present). Specific symptom type not stated.\\\\n- Heart valve problem: known problem with one of the heart valves (present). Which valve and the nature of the problem not specified.\\\\n- COPD: severe chronic obstructive pulmonary disease (present; severity: severe).\\\\n- Dyspnea: shortness of breath or difficulty breathing in a significant way (present; significant).\\\\n- Diabetes: present. Type not specified.\\\\n\\\\nFindings (absent):\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer \\\\\\\"N\\\\\\\").\\\\n\\\\nUnknown: All findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":4207,\"type\":\"result\",\"duration_ms\":4227,\"uuid\":\"9775f1c0-4c6a-4a64-839b-4547bf682b6f\",\"ttft_stream_ms\":1854,\"time_to_request_ms\":72,\"first_content_frame_ms\":1854,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 41-year-old male.\n\nFindings (present):\n- Hypertension: high blood pressure or taking medicine for high blood pressure (present).\n- Palpitations: feeling heart beating fast (racing), irregularly (skipping a beat), or awareness of heartbeat (present).\n- Hyperthyroidism: diagnosed overactive thyroid gland (present).\n- Exertional symptoms: symptoms that worsen with physical exertion and ease with rest (present). Specific symptom type not stated.\n- Heart valve problem: known problem with one of the heart valves (present). Which valve and the nature of the problem not specified.\n- COPD: severe chronic obstructive pulmonary disease (present; severity: severe).\n- Dyspnea: shortness of breath or difficulty breathing in a significant way (present; significant).\n- Diabetes: present. Type not specified.\n\nFindings (absent):\n- Travel out of the country in the last 4 weeks: absent (recorded answer \"N\").\n\nUnknown: All findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 943,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 377,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 943,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 377,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 943,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 943
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007546000000000001,
+  "seconds": 5.509509000010439
+}

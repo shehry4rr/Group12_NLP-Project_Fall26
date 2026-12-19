@@ -1,0 +1,147 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "59e34b11837bf694417e7b3f32f7b38946be5eae391982d01a6d647bea64dce9",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:100369\", \"age\": 33, \"sex\": \"F\", \"facts\": [{\"id\": \"E_118\", \"question\": \"Have you ever had pneumonia?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_123\", \"question\": \"Do you have a chronic obstructive pulmonary disease (COPD)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_18\", \"question\": \"Do you have cystic fibrosis?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_227\", \"question\": \"Are you immunosuppressed?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_45\", \"question\": \"Have you been coughing up blood?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_77\", \"question\": \"Do you have a cough that produces colored or more abundant sputum than usual?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 33-year-old woman. At some point in my life I have had pneumonia, which is a lung infection. I have COPD (chronic obstructive pulmonary disease), a long-term lung condition that makes breathing difficult. I either have asthma, a condition involving airway narrowing and wheezing, or I have had to use a bronchodilator (an inhaler or medicine that opens the airways) in the past; the information does not make clear which of these applies. I have cystic fibrosis, an inherited condition that affects the lungs and digestion. I am immunosuppressed, meaning my immune system is weakened. I have been coughing up blood. I also have a cough that brings up colored sputum (phlegm) or more sputum than usual; again, it is not specified which. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter \\\"N\\\". I do not know what this code officially means.\", \"rewrite2\": \"I am a 33-year-old woman. I have had pneumonia (a lung infection) before. I have COPD (chronic obstructive pulmonary disease), a lasting lung problem. I have asthma, or I have needed a bronchodilator (a medicine that opens the breathing tubes) in the past. I have cystic fibrosis, a genetic condition that affects the lungs. My immune system is suppressed. I am coughing up blood. My cough produces sputum (mucus from the lungs) that is colored or more plentiful than usual. When asked whether I traveled outside the country in the last 4 weeks, the recorded answer is \\\"N\\\", but the record does not explain what that letter means.\", \"normalized1\": \"Demographics: 33-year-old woman.\\n\\nFindings:\\n- Pneumonia: present (history, at some point in life).\\n- COPD (chronic obstructive pulmonary disease): present.\\n- Asthma OR past bronchodilator use: present (reported as either asthma or having had to use a bronchodilator in the past; which of the two applies is not specified).\\n- Cystic fibrosis: present.\\n- Immunosuppressed (weakened immune system): present.\\n- Hemoptysis (coughing up blood): present.\\n- Cough with colored sputum OR more sputum than usual: present (either colored sputum or increased sputum; which one is not specified).\\n- Travel out of the country in the last 4 weeks: recorded answer was the letter \\\"N\\\"; the meaning of this code is not known to the patient and is not defined in the supplied information, so the status is unknown.\\n\\nAll other findings not mentioned: unknown.\", \"normalized2\": \"Demographics: female, 33 years old.\\n\\nFindings:\\n- Pneumonia (prior history): present.\\n- COPD (chronic obstructive pulmonary disease): present.\\n- Asthma or past need for a bronchodilator: present (reported as asthma or having needed a bronchodilator in the past; the two are not distinguished).\\n- Cystic fibrosis: present.\\n- Immunosuppression: present.\\n- Hemoptysis (coughing up blood): present.\\n- Sputum production: present; sputum is colored or more plentiful than usual.\\n- Travel outside the country in the last 4 weeks: unknown. The recorded response is \\\"N\\\", but its meaning is not explained, so it is not interpreted as absent.\\n\\nAll other findings: unknown (not mentioned).\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909353.9989,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":11763,\"stop_reason\":\"end_turn\",\"session_id\":\"33f86c65-82fe-4ec6-9463-502c9ea528bd\",\"total_cost_usd\":0.041319999999999996,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2329,\"cache_read_input_tokens\":0,\"output_tokens\":1134,\"output_tokens_details\":{\"thinking_tokens\":697},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2329,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1134,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2329,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2329},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1134,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2329,\"webSearchRequests\":0,\"costUSD\":0.041319999999999996,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":697,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_118\\\",\\\"E_123\\\",\\\"E_124\\\",\\\"E_18\\\",\\\"E_204\\\",\\\"E_227\\\",\\\"E_45\\\",\\\"E_77\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_118\\\",\\\"E_123\\\",\\\"E_124\\\",\\\"E_18\\\",\\\"E_204\\\",\\\"E_227\\\",\\\"E_45\\\",\\\"E_77\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_118\\\",\\\"E_123\\\",\\\"E_124\\\",\\\"E_18\\\",\\\"E_204\\\",\\\"E_227\\\",\\\"E_45\\\",\\\"E_77\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_118\\\",\\\"E_123\\\",\\\"E_124\\\",\\\"E_18\\\",\\\"E_204\\\",\\\"E_227\\\",\\\"E_45\\\",\\\"E_77\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_77 is labeled 'Sputum production' and does not name the cough. The source asks about a cough that produces colored or more abundant sputum. This is a minor loss of wording, but it is still counted as preserved because sputum is coughed up.\\\"]}}}\",\"ttft_ms\":8751,\"type\":\"result\",\"duration_ms\":11857,\"uuid\":\"de8801dd-057c-4543-8419-706ea44ee978\",\"ttft_stream_ms\":2227,\"time_to_request_ms\":88,\"first_content_frame_ms\":2227,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_118",
+          "E_123",
+          "E_124",
+          "E_18",
+          "E_204",
+          "E_227",
+          "E_45",
+          "E_77"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_118",
+          "E_123",
+          "E_124",
+          "E_18",
+          "E_204",
+          "E_227",
+          "E_45",
+          "E_77"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_118",
+          "E_123",
+          "E_124",
+          "E_18",
+          "E_204",
+          "E_227",
+          "E_45",
+          "E_77"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_118",
+          "E_123",
+          "E_124",
+          "E_18",
+          "E_204",
+          "E_227",
+          "E_45",
+          "E_77"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_77 is labeled 'Sputum production' and does not name the cough. The source asks about a cough that produces colored or more abundant sputum. This is a minor loss of wording, but it is still counted as preserved because sputum is coughed up."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2329,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1134,
+    "output_tokens_details": {
+      "thinking_tokens": 697
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2329,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1134,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2329,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2329
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.041319999999999996,
+  "seconds": 12.899206791989855
+}

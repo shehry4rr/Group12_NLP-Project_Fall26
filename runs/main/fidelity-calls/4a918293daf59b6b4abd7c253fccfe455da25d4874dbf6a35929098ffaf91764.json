@@ -1,0 +1,153 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "4a918293daf59b6b4abd7c253fccfe455da25d4874dbf6a35929098ffaf91764",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:370\", \"age\": 2, \"sex\": \"M\", \"facts\": [{\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"West Africa\"]}, {\"id\": \"E_51\", \"question\": \"Have you had diarrhea or an increase in stool frequency?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_73\", \"question\": \"In the last month, have you been in contact with anyone infected with the Ebola virus?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_97\", \"question\": \"Do you have a sore throat?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 2-year-old boy. I feel sick to my stomach, as if I might throw up. I have a cough and a sore throat. I have diarrhea, or I am pooping more often than usual. I am also short of breath or having a significant amount of difficulty breathing. In the last 4 weeks, I traveled outside the country to West Africa. In the last month, I have also been in contact with someone who was infected with the Ebola virus.\", \"normalized1\": \"Demographics: 2-year-old male.\\n\\nFindings present:\\n- Nausea (feels sick to stomach or like might throw up): present.\\n- Cough: present.\\n- Diarrhea or increased stool frequency (pooping more often than usual): present.\\n- Shortness of breath or significant difficulty breathing: present.\\n- Sore throat: present.\\n\\nExposure/travel history:\\n- Travel out of the country to West Africa within the last 4 weeks: present.\\n- Contact with someone infected with the Ebola virus within the last month: present.\\n\\nAll other findings not mentioned: unknown.\", \"rewrite2\": \"I am a 2-year-old boy. Lately I have felt queasy, as if I might vomit, and I have a cough. My stools have been loose or more frequent than usual, which could be diarrhea or simply more bowel movements. I am having significant trouble getting my breath, or I feel out of breath. My throat is sore. Within the past 4 weeks, I traveled abroad to West Africa. During the past month, I have also been around a person who has an Ebola virus infection.\", \"normalized2\": \"Demographics: male, 2 years old (toddler).\\n\\nFindings:\\n- Nausea or feeling like vomiting: present (recent onset, 'lately').\\n- Cough: present.\\n- Diarrhea or increased stool frequency (loose stool or more frequent than normal): present.\\n- Dyspnea (significant trouble getting breath / feeling out of breath): present; severity described as significant.\\n- Sore throat: present.\\n- Travel abroad to West Africa within the past 4 weeks: present.\\n- Contact with a person who has Ebola virus infection during the past month: present.\\n\\nUnknown (not mentioned): fever, vomiting (actual emesis, distinct from nausea), abdominal pain, bleeding, headache, rash, fatigue, myalgia, and any other findings not stated.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909375.8082628,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":12744,\"stop_reason\":\"end_turn\",\"session_id\":\"94f8d07e-a754-468c-bc88-a68c107aa5d1\",\"total_cost_usd\":0.042504,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1962,\"cache_read_input_tokens\":0,\"output_tokens\":1340,\"output_tokens_details\":{\"thinking_tokens\":776},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1962,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1340,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1962,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1962},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1340,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1962,\"webSearchRequests\":0,\"costUSD\":0.042504,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":776,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_148\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_51\\\", \\\"E_66\\\", \\\"E_73\\\", \\\"E_97\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_148\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_51\\\", \\\"E_66\\\", \\\"E_73\\\", \\\"E_97\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_51\\\", \\\"E_66\\\", \\\"E_97\\\"], \\\"changed_ids\\\": [\\\"E_148\\\", \\\"E_73\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [\\\"Recent onset of nausea ('lately')\\\"], \\\"issues\\\": [\\\"E_148: adds unsupported timing ('lately').\\\", \\\"E_73: 'been around a person' weakens 'contact with' to proximity, and 'has an Ebola virus infection' shifts 'infected' to present tense.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_51\\\", \\\"E_66\\\", \\\"E_73\\\", \\\"E_97\\\"], \\\"changed_ids\\\": [\\\"E_148\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [\\\"Recent onset of nausea ('lately')\\\"], \\\"issues\\\": [\\\"E_148: adds unsupported timing ('recent onset, lately').\\\", \\\"E_73: 'has Ebola virus infection' uses present tense where the source says 'infected'. This is a minor wording shift, so the finding is still counted as preserved.\\\"]}}}\",\"ttft_ms\":8722,\"type\":\"result\",\"duration_ms\":12770,\"uuid\":\"862b8a46-8ec0-4607-b8d3-09953f3b1c51\",\"ttft_stream_ms\":1698,\"time_to_request_ms\":23,\"first_content_frame_ms\":1698,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_148",
+          "E_201",
+          "E_204",
+          "E_51",
+          "E_66",
+          "E_73",
+          "E_97"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_148",
+          "E_201",
+          "E_204",
+          "E_51",
+          "E_66",
+          "E_73",
+          "E_97"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_201",
+          "E_204",
+          "E_51",
+          "E_66",
+          "E_97"
+        ],
+        "changed_ids": [
+          "E_148",
+          "E_73"
+        ],
+        "missing_ids": [],
+        "added_facts": [
+          "Recent onset of nausea ('lately')"
+        ],
+        "issues": [
+          "E_148: adds unsupported timing ('lately').",
+          "E_73: 'been around a person' weakens 'contact with' to proximity, and 'has an Ebola virus infection' shifts 'infected' to present tense."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_201",
+          "E_204",
+          "E_51",
+          "E_66",
+          "E_73",
+          "E_97"
+        ],
+        "changed_ids": [
+          "E_148"
+        ],
+        "missing_ids": [],
+        "added_facts": [
+          "Recent onset of nausea ('lately')"
+        ],
+        "issues": [
+          "E_148: adds unsupported timing ('recent onset, lately').",
+          "E_73: 'has Ebola virus infection' uses present tense where the source says 'infected'. This is a minor wording shift, so the finding is still counted as preserved."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1962,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1340,
+    "output_tokens_details": {
+      "thinking_tokens": 776
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1962,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1340,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1962,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1962
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.042504,
+  "seconds": 13.824832291997154
+}

@@ -1,0 +1,239 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "87779ba8b489ea025b078d3af9e02486845c85d420abc2a4b988e8f66c73905c",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:140\", \"age\": 25, \"sex\": \"M\", \"facts\": [{\"id\": \"E_12\", \"question\": \"Do you have a known severe food allergy?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_129\", \"question\": \"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"pink\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"back of the neck\", \"biceps(R)\", \"biceps(L)\", \"mouth\", \"ankle(R)\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"Y\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"10\"]}, {\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_151\", \"question\": \"Do you have swelling in one or more areas of your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"cheek(L)\", \"nose\"]}, {\"id\": \"E_159\", \"question\": \"Did you lose consciousness?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_214\", \"question\": \"Have you noticed a wheezing sound when you exhale?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_226\", \"question\": \"Are you more likely to develop common allergies than the general population?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_42\", \"question\": \"Have you been in contact with or ate something that you have an allergy to?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_51\", \"question\": \"Have you had diarrhea or an increase in stool frequency?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"a cramp\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"iliac fossa(R)\", \"iliac fossa(L)\", \"hypochondrium(R)\", \"belly\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_82\", \"question\": \"Do you feel lightheaded and dizzy or do you feel like you are about to faint?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 25-year-old man with a known severe food allergy. I believe I have been in contact with, or have eaten, something I am allergic to, and I am more likely than the general population to develop common allergies.\\n\\nI have a pink rash on the back of my neck, the front of my upper right arm, the front of my upper left arm, my mouth, and my right ankle. The lesions are larger than 1 cm and do not peel off. I rated the swelling of the rash as 3, the pain from the rash as 2, and the itching as 10. I also have swelling in my left cheek and my nose.\\n\\nI have shortness of breath or difficulty breathing in a significant way, and I have noticed a wheezing sound when I breathe out. I feel lightheaded and dizzy, as if I might faint, and I lost consciousness. I feel nauseous, as if I might vomit, and I have had diarrhea or have been going to the toilet more often for stools.\\n\\nI also have pain related to my reason for seeking care. It is cramp-like and sharp, and I feel it in the lower right belly near the hip bone, the lower left belly near the hip bone, the upper right belly under the ribs, and the belly in general. I rated its intensity as 3. The pain does not spread anywhere. I rated how precisely it is located as 1 and how fast it appeared as 2.\\n\\nI have not traveled out of the country in the last 4 weeks.\", \"normalized1\": \"Demographics: 25-year-old man.\\n\\nPresent findings:\\n- Known severe food allergy.\\n- Skin lesions/rash (patient believes connected to reason for seeking care): pink; lesions do not peel off (N); swelling of rash rated 3; pain from rash intensity 2; lesions larger than 1 cm (Y); itching severity 10. Locations: back of neck, front of upper right arm, front of upper left arm, mouth, right ankle.\\n- Nausea or feeling like might vomit.\\n- Swelling in one or more body areas: left cheek and nose.\\n- Loss of consciousness.\\n- Wheezing sound when breathing out.\\n- Increased likelihood versus general population of developing common allergies.\\n- Contact with, or ingestion of, something allergic to.\\n- Diarrhea or increased frequency of stools.\\n- Pain related to reason for seeking care: cramp-like and sharp; locations: lower right belly near hip bone, lower left belly near hip bone, upper right belly under ribs, and belly in general; intensity 3; radiation: spreads to nowhere; precision of location 1; speed of onset 2.\\n- Significant shortness of breath or difficulty breathing.\\n- Lightheadedness, dizziness, or feeling about to faint.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: no (N).\\n- Peeling of lesions: no (N).\\n\\nUnknown: All findings not mentioned remain unknown.\", \"rewrite2\": \"I am a 25-year-old man and I know I have a severe food allergy. I came into contact with, or ate, something I'm allergic to, and I am more prone than most people to getting common allergies.\\n\\nI have a pink rash on the back of my neck, the front of my right upper arm, the front of my left upper arm, my mouth, and my right ankle. The lesions are larger than 1 cm and do not peel off. The recorded swelling of the rash is 3, the pain from the rash is 2, and the itching is 10. I also have swelling of my left cheek and my nose.\\n\\nI feel sick to my stomach or like throwing up, and I have had diarrhea or more frequent bowel movements. I have cramp-like, sharp pain in the lower right belly by the hip bone, the lower left belly by the hip bone, the upper right belly under the ribs, and the belly in general. The pain intensity is 3, it does not spread anywhere else, how precisely it is located is rated 1, and how fast it appeared is rated 2.\\n\\nI have significant shortness of breath or trouble breathing, and I hear a wheezing sound when I breathe out. I feel lightheaded and dizzy, like I am about to faint, and I passed out. I have not traveled out of the country in the last 4 weeks.\", \"normalized2\": \"Demographics: 25-year-old male.\\n\\nPresent findings:\\n- Severe food allergy (known).\\n- Skin lesions/redness/skin problems linked to reason for visit.\\n- Rash: pink; not peeling (lesions do not peel off: N); swelling score 3; lesions larger than 1 cm (Y); pain from rash intensity 2; itching severity 10.\\n- Rash locations: back of neck, front of right upper arm, front of left upper arm, mouth, right ankle.\\n- Nausea (feeling sick to stomach or like throwing up).\\n- Swelling in one or more body parts: left cheek and nose.\\n- Syncope (passed out).\\n- Wheezing on exhalation.\\n- More prone than most people to common allergies.\\n- Contact with or ingestion of something allergic to.\\n- Diarrhea or increased bowel movement frequency.\\n- Pain related to reason for seeking care: cramp-like and sharp; locations: lower right abdomen near hip bone, lower left abdomen near hip bone, upper right abdomen under ribs, and abdomen; intensity 3; does not radiate (nowhere); precision of location 1; speed of onset 2.\\n- Significant shortness of breath or trouble breathing.\\n- Lightheadedness and dizziness, or feeling about to faint.\\n\\nAbsent findings:\\n- Travel outside the country in the last 4 weeks (N).\\n- Peeling of lesions (N).\\n\\nUnknown: All findings not mentioned are unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909389.634593,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":26126,\"stop_reason\":\"end_turn\",\"session_id\":\"4398ea7d-ac65-4a15-84b2-5cfe58718ec6\",\"total_cost_usd\":0.092356,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":4056,\"cache_read_input_tokens\":0,\"output_tokens\":2995,\"output_tokens_details\":{\"thinking_tokens\":1803},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":4056,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2995,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":4056,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":4056},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":2995,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":4056,\"webSearchRequests\":0,\"costUSD\":0.092356,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1803,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_12\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_151\\\",\\\"E_152\\\",\\\"E_159\\\",\\\"E_204\\\",\\\"E_214\\\",\\\"E_226\\\",\\\"E_51\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\"],\\\"changed_ids\\\":[\\\"E_129\\\",\\\"E_42\\\",\\\"E_82\\\",\\\"E_148\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_129: the rash is described, but the text omits that the patient believes the skin problem is related to the reason for consulting.\\\",\\\"E_42: the text adds hedging ('I believe I have been in contact'). The source records this exposure as definitely present.\\\",\\\"E_82: the source says 'lightheaded and dizzy OR feel like about to faint'. The text says 'lightheaded and dizzy, as if I might faint', which merges the alternatives and changes the OR scope.\\\",\\\"E_148: the source says 'nauseous OR feel like vomiting'. The text says 'nauseous, as if I might vomit', which merges the alternatives and changes the OR scope.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_12\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_148\\\",\\\"E_151\\\",\\\"E_152\\\",\\\"E_159\\\",\\\"E_204\\\",\\\"E_214\\\",\\\"E_226\\\",\\\"E_42\\\",\\\"E_51\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_82\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_131 (no peeling) is listed under both present findings and absent findings. This is redundant, not contradictory.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_12\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_148\\\",\\\"E_151\\\",\\\"E_152\\\",\\\"E_159\\\",\\\"E_204\\\",\\\"E_214\\\",\\\"E_226\\\",\\\"E_42\\\",\\\"E_51\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\"],\\\"changed_ids\\\":[\\\"E_129\\\",\\\"E_53\\\",\\\"E_82\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_129: the rash is described, but the text omits that the patient believes the skin problem is related to the reason for consulting.\\\",\\\"E_53: the pain is described, but the text omits that it is related to the reason for consulting.\\\",\\\"E_82: the source says 'lightheaded and dizzy OR feel like about to faint'. The text says 'lightheaded and dizzy, like I am about to faint', which merges the alternatives and changes the OR scope.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_12\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_148\\\",\\\"E_151\\\",\\\"E_152\\\",\\\"E_159\\\",\\\"E_204\\\",\\\"E_214\\\",\\\"E_226\\\",\\\"E_42\\\",\\\"E_51\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_82\\\"],\\\"changed_ids\\\":[\\\"E_129\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_129: the text says 'linked to reason for visit' and drops the patient-belief qualifier ('believe are related'), so an uncertain attribution is stated as fact.\\\",\\\"E_159 is rendered as 'Syncope (passed out)'. The parenthetical matches the source's loss of consciousness, but 'syncope' is a clinical label.\\\",\\\"E_131 (no peeling) is listed under both present findings and absent findings. This is redundant, not contradictory.\\\"]}}}\",\"ttft_ms\":18006,\"type\":\"result\",\"duration_ms\":26152,\"uuid\":\"55bb7725-7e3e-4aff-85ee-6ecee600acf4\",\"ttft_stream_ms\":1899,\"time_to_request_ms\":24,\"first_content_frame_ms\":1899,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_12",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_151",
+          "E_152",
+          "E_159",
+          "E_204",
+          "E_214",
+          "E_226",
+          "E_51",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66"
+        ],
+        "changed_ids": [
+          "E_129",
+          "E_42",
+          "E_82",
+          "E_148"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_129: the rash is described, but the text omits that the patient believes the skin problem is related to the reason for consulting.",
+          "E_42: the text adds hedging ('I believe I have been in contact'). The source records this exposure as definitely present.",
+          "E_82: the source says 'lightheaded and dizzy OR feel like about to faint'. The text says 'lightheaded and dizzy, as if I might faint', which merges the alternatives and changes the OR scope.",
+          "E_148: the source says 'nauseous OR feel like vomiting'. The text says 'nauseous, as if I might vomit', which merges the alternatives and changes the OR scope."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_12",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_151",
+          "E_152",
+          "E_159",
+          "E_204",
+          "E_214",
+          "E_226",
+          "E_42",
+          "E_51",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_82"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_131 (no peeling) is listed under both present findings and absent findings. This is redundant, not contradictory."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_12",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_151",
+          "E_152",
+          "E_159",
+          "E_204",
+          "E_214",
+          "E_226",
+          "E_42",
+          "E_51",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66"
+        ],
+        "changed_ids": [
+          "E_129",
+          "E_53",
+          "E_82"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_129: the rash is described, but the text omits that the patient believes the skin problem is related to the reason for consulting.",
+          "E_53: the pain is described, but the text omits that it is related to the reason for consulting.",
+          "E_82: the source says 'lightheaded and dizzy OR feel like about to faint'. The text says 'lightheaded and dizzy, like I am about to faint', which merges the alternatives and changes the OR scope."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_12",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_151",
+          "E_152",
+          "E_159",
+          "E_204",
+          "E_214",
+          "E_226",
+          "E_42",
+          "E_51",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_82"
+        ],
+        "changed_ids": [
+          "E_129"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_129: the text says 'linked to reason for visit' and drops the patient-belief qualifier ('believe are related'), so an uncertain attribution is stated as fact.",
+          "E_159 is rendered as 'Syncope (passed out)'. The parenthetical matches the source's loss of consciousness, but 'syncope' is a clinical label.",
+          "E_131 (no peeling) is listed under both present findings and absent findings. This is redundant, not contradictory."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4056,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2995,
+    "output_tokens_details": {
+      "thinking_tokens": 1803
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4056,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2995,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 4056,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4056
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.092356,
+  "seconds": 27.13060254199081
+}

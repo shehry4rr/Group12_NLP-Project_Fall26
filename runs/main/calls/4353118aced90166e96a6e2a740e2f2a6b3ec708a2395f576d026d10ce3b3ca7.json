@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "4353118aced90166e96a6e2a740e2f2a6b3ec708a2395f576d026d10ce3b3ca7",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 51 years old. My eyes water too much, and my nose is blocked up or has a clear runny discharge. For the question 'Have you traveled out of the country in the last 4 weeks?', the answer on record is 'N'. Someone in my family has been diagnosed with cluster headaches (a headache condition). I have pain connected to why I came in. The pain feels haunting, like a knife stroke, tugging, and sharp. It is in my left cheek, on the right side of my head by the eye (right temple), and on the left side of my head by the eye (left temple). On 'How intense is the pain?' I answered 9. When asked if the pain moves to another place, the answer was nowhere. On 'How precisely is the pain located?' I answered 6. On 'How fast did the pain appear?' I answered 10. I either drink too much alcohol or I have an addiction to alcohol.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906439.496285,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2878,\"stop_reason\":\"end_turn\",\"session_id\":\"8963167c-a866-4ca3-8e8c-704d899680b9\",\"total_cost_usd\":0.0069960000000000005,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":978,\"cache_read_input_tokens\":0,\"output_tokens\":308,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":978,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":308,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":978,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":978},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":308,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":978,\"webSearchRequests\":0,\"costUSD\":0.0069960000000000005,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 51 years old.\\\\n\\\\nFindings (present):\\\\n- Excessive tearing (watery eyes).\\\\n- Nasal congestion or clear runny nose discharge.\\\\n- Pain related to the reason for visit. Character: haunting, knife-stroke-like, tugging, sharp. Locations: left cheek, right temple (side of head by the eye), left temple (side of head by the eye). Intensity: 9 (scale as reported). Radiation: none (pain does not move to another place). Precision of location: 6. Speed of onset: 10.\\\\n- Alcohol: drinks too much or has an addiction to alcohol.\\\\n- Family history: a family member diagnosed with cluster headaches.\\\\n\\\\nFindings (absent):\\\\n- Travel out of the country in the last 4 weeks: recorded answer 'N' (no).\\\\n\\\\nUnknown: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3131,\"type\":\"result\",\"duration_ms\":3153,\"uuid\":\"915a9471-1bf2-44fb-8495-e89b1dc5ae38\",\"ttft_stream_ms\":1254,\"time_to_request_ms\":334,\"first_content_frame_ms\":1255,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 51 years old.\n\nFindings (present):\n- Excessive tearing (watery eyes).\n- Nasal congestion or clear runny nose discharge.\n- Pain related to the reason for visit. Character: haunting, knife-stroke-like, tugging, sharp. Locations: left cheek, right temple (side of head by the eye), left temple (side of head by the eye). Intensity: 9 (scale as reported). Radiation: none (pain does not move to another place). Precision of location: 6. Speed of onset: 10.\n- Alcohol: drinks too much or has an addiction to alcohol.\n- Family history: a family member diagnosed with cluster headaches.\n\nFindings (absent):\n- Travel out of the country in the last 4 weeks: recorded answer 'N' (no).\n\nUnknown: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 978,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 308,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 978,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 308,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 978,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 978
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.0069960000000000005,
+  "seconds": 4.7630810830014525
+}

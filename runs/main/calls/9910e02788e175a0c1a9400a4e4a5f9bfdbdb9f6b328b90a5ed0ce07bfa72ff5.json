@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "9910e02788e175a0c1a9400a4e4a5f9bfdbdb9f6b328b90a5ed0ce07bfa72ff5",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 43 years old. I've had a viral infection recently. I notice my heart racing, or beating unevenly, or missing a beat, or I feel palpitations (awareness of my heartbeat). Asked whether I traveled outside the country in the past 4 weeks, my answer was recorded as 'N'. I feel worse lying flat and better sitting up. Taking a deep breath in makes my pain worse. I have had pericarditis (swelling or irritation of the lining around the heart) before. I have pain connected to why I'm seeking care. It is sharp, like a knife stroke. The pain is in my lower chest, my upper chest, my right breast, and the upper middle part of my belly. On the question of how intense the pain is, I answered 9. It travels to the spine in my upper/middle back, to the back of my right chest wall, and to the back of my left chest wall. On the question of how precisely the pain is located, I answered 5. On the question of how fast the pain appeared, I answered 5. I am having significant shortness of breath or trouble breathing.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906371.9810188,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3500,\"stop_reason\":\"end_turn\",\"session_id\":\"83ac8a4e-08b8-4ef3-8a60-8a324d9fca06\",\"total_cost_usd\":0.008265999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1033,\"cache_read_input_tokens\":0,\"output_tokens\":413,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1033,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":413,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1033,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1033},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":413,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1033,\"webSearchRequests\":0,\"costUSD\":0.008265999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 43 years old.\\\\n\\\\nPresent findings:\\\\n- Recent viral infection: present.\\\\n- Palpitations (heart racing, beating unevenly, missing a beat, or awareness of heartbeat): present.\\\\n- Pain related to reason for seeking care: present.\\\\n  - Character: sharp, like a knife stroke.\\\\n  - Location: lower chest, upper chest, right breast, upper middle part of the belly.\\\\n  - Intensity: 9.\\\\n  - Radiation: to the spine in the upper/middle back, to the back of the right chest wall, and to the back of the left chest wall.\\\\n  - Precision of location: 5.\\\\n  - Speed of onset: 5.\\\\n  - Aggravating factors: lying flat makes it worse; taking a deep breath in makes it worse.\\\\n  - Relieving factors: sitting up makes it better.\\\\n- Significant shortness of breath or trouble breathing: present.\\\\n- Past history of pericarditis (swelling or irritation of the lining around the heart): present.\\\\n\\\\nAbsent findings:\\\\n- Travel outside the country in the past 4 weeks: absent (answer recorded as 'N').\\\\n\\\\nUnknown: All other findings not mentioned are unknown.\\\"}\",\"ttft_ms\":3577,\"type\":\"result\",\"duration_ms\":3591,\"uuid\":\"40b81d46-4422-482a-8468-e1ee5dcf3d97\",\"ttft_stream_ms\":1297,\"time_to_request_ms\":91,\"first_content_frame_ms\":1297,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 43 years old.\n\nPresent findings:\n- Recent viral infection: present.\n- Palpitations (heart racing, beating unevenly, missing a beat, or awareness of heartbeat): present.\n- Pain related to reason for seeking care: present.\n  - Character: sharp, like a knife stroke.\n  - Location: lower chest, upper chest, right breast, upper middle part of the belly.\n  - Intensity: 9.\n  - Radiation: to the spine in the upper/middle back, to the back of the right chest wall, and to the back of the left chest wall.\n  - Precision of location: 5.\n  - Speed of onset: 5.\n  - Aggravating factors: lying flat makes it worse; taking a deep breath in makes it worse.\n  - Relieving factors: sitting up makes it better.\n- Significant shortness of breath or trouble breathing: present.\n- Past history of pericarditis (swelling or irritation of the lining around the heart): present.\n\nAbsent findings:\n- Travel outside the country in the past 4 weeks: absent (answer recorded as 'N').\n\nUnknown: All other findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1033,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 413,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1033,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 413,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1033,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1033
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008265999999999999,
+  "seconds": 4.868865791999269
+}

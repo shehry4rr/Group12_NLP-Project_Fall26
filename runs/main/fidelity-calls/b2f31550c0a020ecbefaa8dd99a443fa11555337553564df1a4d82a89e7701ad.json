@@ -1,0 +1,141 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "b2f31550c0a020ecbefaa8dd99a443fa11555337553564df1a4d82a89e7701ad",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:64619\", \"age\": 43, \"sex\": \"F\", \"facts\": [{\"id\": \"E_156\", \"question\": \"Have you had weakness or paralysis on one side of the face, which may still be present or completely resolved?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_157\", \"question\": \"Have you recently had numbness, loss of sensation or tingling, in both arms and legs and around your mouth?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_176\", \"question\": \"Did you previously, or do you currently, have any weakness/paralysis in one or more of your limbs or in your face?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_83\", \"question\": \"Have you noticed weakness in your facial muscles and/or eyes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_84\", \"question\": \"Do you feel weakness in both arms and/or both legs?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 43-year-old woman. I have had weakness or paralysis (inability to move) on one side of my face, and it may still be present or may have gone away completely. Recently, I have had numbness, loss of feeling, or tingling in both arms, both legs, and around my mouth. At some point, either in the past or currently, I have had weakness or paralysis in one or more of my arms or legs, or in my face. I have also noticed weakness in the muscles of my face and/or my eyes, and I feel weakness in both arms and/or both legs. When asked whether I had traveled outside the country in the last 4 weeks, the recorded answer was 'No.'\", \"normalized1\": \"Demographics: 43-year-old woman.\\n\\nFindings:\\n- Unilateral facial weakness/paralysis (inability to move one side of face): present (past or current); may still be present or may have resolved completely (current status uncertain).\\n- Numbness, loss of feeling, or tingling in both arms, both legs, and around the mouth: present (recent).\\n- Weakness or paralysis in one or more arms or legs, or face: present (past or current).\\n- Weakness of facial and/or eye muscles: present.\\n- Weakness in both arms and/or both legs: present.\\n- Travel outside the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nAll other findings: unknown.\", \"rewrite2\": \"I am a 43-year-old woman. One side of my face has been weak or unable to move. This may still be happening, or it may have cleared up completely. Recently I have also felt numbness, a loss of sensation, or pins and needles in both of my arms, both of my legs, and around my mouth. At some point, either in the past or now, one or more of my arms, legs, or my face has been weak or paralyzed, meaning unable to move. The muscles in my face and/or my eyes feel weak, and both of my arms and/or both of my legs feel weak. When asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was 'N' (no).\", \"normalized2\": \"Demographics: Female, 43 years old.\\n\\nFindings:\\n- Facial weakness/paralysis on one side of the face (unable to move): status uncertain as to whether currently ongoing or fully resolved; reported as present at some point (past or present).\\n- Numbness, loss of sensation, or pins and needles in both arms and both legs and around the mouth: present (recent, 'lately').\\n- Weakness or paralysis (unable to move) of one or more arms, legs, or the face: present at some point before or at present (timing unspecified).\\n- Weakness of the facial muscles and/or eye muscles: present.\\n- Weakness of both arms and/or both legs: present.\\n- Travel out of the country in the last 4 weeks: absent (answer recorded as 'N').\\n\\nAll other findings not mentioned: unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909149.4633012,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":10615,\"stop_reason\":\"end_turn\",\"session_id\":\"88408323-c401-4116-bca6-da065d3b61b6\",\"total_cost_usd\":0.03714,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2129,\"cache_read_input_tokens\":0,\"output_tokens\":1005,\"output_tokens_details\":{\"thinking_tokens\":537},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2129,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1005,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2129,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2129},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1005,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2129,\"webSearchRequests\":0,\"costUSD\":0.03714,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":537,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_156\\\", \\\"E_157\\\", \\\"E_176\\\", \\\"E_204\\\", \\\"E_83\\\", \\\"E_84\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the raw source value 'N' is rendered only as 'No'. This is a reasonable reading for a yes/no travel question, but the original code is not retained.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_156\\\", \\\"E_157\\\", \\\"E_176\\\", \\\"E_204\\\", \\\"E_83\\\", \\\"E_84\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_156\\\", \\\"E_157\\\", \\\"E_176\\\", \\\"E_204\\\", \\\"E_83\\\", \\\"E_84\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_156\\\", \\\"E_157\\\", \\\"E_176\\\", \\\"E_204\\\", \\\"E_83\\\", \\\"E_84\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_176: 'timing unspecified' sits slightly awkwardly beside 'at some point before or at present', but both are consistent with the source's past-or-current scope.\\\"]}}}\",\"ttft_ms\":7479,\"type\":\"result\",\"duration_ms\":10738,\"uuid\":\"b2fbb708-b199-46c9-9caa-68d0e7b4cadb\",\"ttft_stream_ms\":2342,\"time_to_request_ms\":89,\"first_content_frame_ms\":2343,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_156",
+          "E_157",
+          "E_176",
+          "E_204",
+          "E_83",
+          "E_84"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the raw source value 'N' is rendered only as 'No'. This is a reasonable reading for a yes/no travel question, but the original code is not retained."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_156",
+          "E_157",
+          "E_176",
+          "E_204",
+          "E_83",
+          "E_84"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_156",
+          "E_157",
+          "E_176",
+          "E_204",
+          "E_83",
+          "E_84"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_156",
+          "E_157",
+          "E_176",
+          "E_204",
+          "E_83",
+          "E_84"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_176: 'timing unspecified' sits slightly awkwardly beside 'at some point before or at present', but both are consistent with the source's past-or-current scope."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2129,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1005,
+    "output_tokens_details": {
+      "thinking_tokens": 537
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2129,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1005,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2129,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2129
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.03714,
+  "seconds": 12.22221599999466
+}

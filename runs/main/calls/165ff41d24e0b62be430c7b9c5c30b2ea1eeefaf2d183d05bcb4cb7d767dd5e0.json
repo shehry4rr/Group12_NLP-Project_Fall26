@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "165ff41d24e0b62be430c7b9c5c30b2ea1eeefaf2d183d05bcb4cb7d767dd5e0",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 2-year-old girl. I have had a cold in the last 2 weeks. I have noticed a high pitched sound when I breathe in. I am around other people's cigarette smoke every day. I smoke cigarettes. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was the letter 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906248.026416,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2650,\"stop_reason\":\"end_turn\",\"session_id\":\"f245786e-eda8-43fe-ad34-62acc36673d0\",\"total_cost_usd\":0.005656,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":808,\"cache_read_input_tokens\":0,\"output_tokens\":242,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":808,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":242,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":808,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":808},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":242,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":808,\"webSearchRequests\":0,\"costUSD\":0.005656,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 2-year-old female.\\\\n\\\\nFindings:\\\\n- Cold (upper respiratory symptoms as described by patient): present, within the last 2 weeks.\\\\n- High-pitched sound when breathing in: present (noticed by patient; no further characterization supplied).\\\\n- Exposure to other people's cigarette smoke (secondhand smoke): present, every day.\\\\n- Cigarette smoking: present (patient states 'I smoke cigarettes'; quantity and duration not supplied).\\\\n- Travel out of the country in the last 4 weeks: absent (answer recorded as 'N').\\\\n\\\\nUnknown/not reported: all other findings, including fever, cough, and other symptoms, remain unknown.\\\"}\",\"ttft_ms\":2666,\"type\":\"result\",\"duration_ms\":2681,\"uuid\":\"8a9fbe6a-f5ce-4c4a-be33-e6e7cf6cf24c\",\"ttft_stream_ms\":734,\"time_to_request_ms\":33,\"first_content_frame_ms\":735,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 2-year-old female.\n\nFindings:\n- Cold (upper respiratory symptoms as described by patient): present, within the last 2 weeks.\n- High-pitched sound when breathing in: present (noticed by patient; no further characterization supplied).\n- Exposure to other people's cigarette smoke (secondhand smoke): present, every day.\n- Cigarette smoking: present (patient states 'I smoke cigarettes'; quantity and duration not supplied).\n- Travel out of the country in the last 4 weeks: absent (answer recorded as 'N').\n\nUnknown/not reported: all other findings, including fever, cough, and other symptoms, remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 808,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 242,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 808,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 242,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 808,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 808
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.005656,
+  "seconds": 4.083225665992359
+}

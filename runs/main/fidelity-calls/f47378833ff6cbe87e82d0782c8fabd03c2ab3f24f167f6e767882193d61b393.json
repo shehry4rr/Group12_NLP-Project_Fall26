@@ -1,0 +1,176 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "f47378833ff6cbe87e82d0782c8fabd03c2ab3f24f167f6e767882193d61b393",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:21472\", \"age\": 11, \"sex\": \"M\", \"facts\": [{\"id\": \"E_129\", \"question\": \"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"pink\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"back of the neck\", \"biceps(R)\", \"biceps(L)\", \"ankle(R)\", \"cervical spine\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"Y\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"9\"]}, {\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_155\", \"question\": \"Do you feel your heart is beating fast (racing), irregularly (missing a beat) or do you feel palpitations?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_187\", \"question\": \"Did you eat dark-fleshed fish (such as tuna) or Swiss cheese before the reaction occurred?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_92\", \"question\": \"Did your cheeks suddenly turn red?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am an 11-year-old boy. I have sores, redness, or other skin problems that I think are connected to the reason I am seeing the doctor. The rash is pink. When asked whether my lesions (the spots or sore areas on my skin) peel off, the answer recorded was no. When asked whether the rash is swollen, the answer recorded was 3. The rash is on the back of my neck, the front of my right upper arm (the biceps), the front of my left upper arm (the biceps), my right ankle, and the part of my spine in my neck (the cervical spine). When asked how intense the pain from the rash is, the answer recorded was 3. When asked whether the lesions are larger than 1 cm, the answer recorded was yes. When asked how severe the itching is, the answer recorded was 9. I feel sick to my stomach, as if I might throw up. I also feel my heart beating fast, beating irregularly (as if it misses a beat), or fluttering or pounding noticeably. Before the reaction happened, I ate dark-fleshed fish (such as tuna) or Swiss cheese. When asked whether I have traveled out of the country in the last 4 weeks, the answer recorded was no. I have significant shortness of breath or trouble breathing. My cheeks suddenly turned red.\", \"rewrite2\": \"I am an 11-year-old boy. I have skin problems, such as sores or redness, that I believe are the reason I am here. My rash looks pink. When asked whether my lesions (the skin spots or sore areas) peel off, the answer recorded was no. When asked whether the rash is swollen, the answer was 3. The affected areas are the back of my neck, the front of my right upper arm (biceps), the front of my left upper arm (biceps), my right ankle, and the neck part of my spine (cervical spine). When asked how intense the pain from the rash is, the answer was 3. When asked whether the lesion or lesions are larger than 1 cm, the answer was yes. When asked how severe the itching is, the answer was 9. I also feel nauseated, as if I could vomit. My heart feels like it is racing, beating unevenly with a missed beat, or I am aware of my heartbeat as fluttering or thumping in my chest (palpitations). Before the reaction began, I ate dark-fleshed fish, such as tuna, or Swiss cheese. When asked whether I have traveled out of the country in the last 4 weeks, the answer was no. I have a significant problem with shortness of breath or difficulty breathing. My cheeks suddenly turned red.\", \"normalized1\": \"Demographics: 11-year-old male.\\n\\nChief concern: Skin problems (sores, redness, or other skin problems) that the patient believes are related to the reason for the visit.\\n\\nSkin findings (present):\\n- Rash: present; color pink.\\n- Lesions peel off: absent (recorded answer N).\\n- Rash swelling: recorded answer 3 (scale not specified).\\n- Rash pain intensity: recorded answer 3 (scale not specified).\\n- Lesion(s) larger than 1 cm: present (recorded answer Y).\\n- Itching severity: recorded answer 9 (scale not specified).\\n- Sudden cheek redness: present (cheeks suddenly turned red).\\n- Rash locations: back of neck; front of right upper arm (biceps); front of left upper arm (biceps); right ankle; cervical spine region (neck).\\n\\nOther symptoms (present):\\n- Nausea (feels sick to stomach or like might throw up).\\n- Palpitations: heart racing, beating irregularly (missing beats), or noticeable fluttering/pounding.\\n- Significant shortness of breath or trouble breathing.\\n\\nExposures/history:\\n- Ate dark-fleshed fish (such as tuna) or Swiss cheese before the reaction: present.\\n- Travel out of the country in the last 4 weeks: absent (recorded answer N).\\n\\nUnknown/not reported: All other findings and attributes not mentioned above remain unknown.\", \"normalized2\": \"Demographics: 11-year-old male.\\n\\nChief complaint/context: Skin problems (sores or redness) that the patient believes are linked to the reason for the visit.\\n\\nPresent findings:\\n- Rash color: pink.\\n- Rash swelling ('Is the rash swollen?'): response 3.\\n- Lesion location: back of the neck, front of the right upper arm (biceps), front of the left upper arm (biceps), right ankle, and cervical spine area (neck part of the spine).\\n- Pain from the rash ('How intense is the pain caused by the rash?'): response 3.\\n- Lesion size: larger than 1 cm (response Y).\\n- Itching severity ('How severe is the itching?'): response 9.\\n- Nausea or feeling of possibly vomiting: present.\\n- Palpitations (racing heart, uneven beating with a missed beat, awareness of heartbeat such as fluttering or thumping): present.\\n- Shortness of breath or difficulty breathing: present, described as a significant problem.\\n- Sudden cheek redness: present.\\n- Dietary exposure before the reaction: dark-fleshed fish (such as tuna) or Swiss cheese.\\n\\nAbsent findings:\\n- Lesions peeling off: absent (response N).\\n- Travel out of the country in the last 4 weeks: absent (response N).\\n\\nUnknown: All other findings not mentioned remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909416.766485,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":16271,\"stop_reason\":\"end_turn\",\"session_id\":\"5d65e979-a78d-474b-b8d1-76d9fc938a71\",\"total_cost_usd\":0.061684,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3382,\"cache_read_input_tokens\":0,\"output_tokens\":1731,\"output_tokens_details\":{\"thinking_tokens\":1071},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3382,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1731,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3382,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3382},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1731,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3382,\"webSearchRequests\":0,\"costUSD\":0.061684,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1071,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_148\\\",\\\"E_155\\\",\\\"E_187\\\",\\\"E_204\\\",\\\"E_66\\\",\\\"E_92\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_148\\\",\\\"E_155\\\",\\\"E_187\\\",\\\"E_204\\\",\\\"E_66\\\",\\\"E_92\\\"],\\\"changed_ids\\\":[\\\"E_129\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_129: the source says the skin problems are 'related to the condition you are consulting for'. The rewrite says they 'are the reason I am here', which makes them the reason for the visit rather than related to it.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_148\\\",\\\"E_155\\\",\\\"E_187\\\",\\\"E_204\\\",\\\"E_66\\\",\\\"E_92\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"The section header 'Skin findings (present)' includes an absent item (peeling: N) and raw numeric answers (swelling 3, pain 3, itching 9). The header labels them as present, but each item correctly gives its own recorded value.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_148\\\",\\\"E_155\\\",\\\"E_187\\\",\\\"E_204\\\",\\\"E_66\\\",\\\"E_92\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"The raw numeric answers (swelling 3, pain 3, itching 9) are listed under 'Present findings', which may imply these attributes are present. The verbatim responses are kept, so the values are not changed.\\\"]}}}\",\"ttft_ms\":11552,\"type\":\"result\",\"duration_ms\":16361,\"uuid\":\"f926b716-5d64-413b-ae0e-4ddecff4926b\",\"ttft_stream_ms\":2072,\"time_to_request_ms\":82,\"first_content_frame_ms\":2072,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_155",
+          "E_187",
+          "E_204",
+          "E_66",
+          "E_92"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_155",
+          "E_187",
+          "E_204",
+          "E_66",
+          "E_92"
+        ],
+        "changed_ids": [
+          "E_129"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_129: the source says the skin problems are 'related to the condition you are consulting for'. The rewrite says they 'are the reason I am here', which makes them the reason for the visit rather than related to it."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_155",
+          "E_187",
+          "E_204",
+          "E_66",
+          "E_92"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "The section header 'Skin findings (present)' includes an absent item (peeling: N) and raw numeric answers (swelling 3, pain 3, itching 9). The header labels them as present, but each item correctly gives its own recorded value."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_155",
+          "E_187",
+          "E_204",
+          "E_66",
+          "E_92"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "The raw numeric answers (swelling 3, pain 3, itching 9) are listed under 'Present findings', which may imply these attributes are present. The verbatim responses are kept, so the values are not changed."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3382,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1731,
+    "output_tokens_details": {
+      "thinking_tokens": 1071
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3382,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1731,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3382,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3382
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.061684,
+  "seconds": 17.59730500000296
+}

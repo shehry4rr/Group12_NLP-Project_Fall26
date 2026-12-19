@@ -1,0 +1,196 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "32626ec831e836dbc9a8087f5aa2672b8b0b2c35f3dd73d7526cdae38111b680",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:114858\", \"age\": 64, \"sex\": \"F\", \"facts\": [{\"id\": \"E_104\", \"question\": \"Do you have high blood pressure or do you take medications to treat high blood pressure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_105\", \"question\": \"Have you ever had a heart attack or do you have angina (chest pain)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_106\", \"question\": \"Do you have heart failure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_151\", \"question\": \"Do you have swelling in one or more areas of your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"ankle(L)\", \"tibia(R)\", \"tibia(L)\"]}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_218\", \"question\": \"Do you have symptoms that are increased with physical exertion but alleviated with rest?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_5\", \"question\": \"Have you ever had fluid in your lungs?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tugging\", \"heavy\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"ankle(L)\", \"side of the chest(R)\", \"side of the chest(L)\", \"calf(R)\", \"posterior chest wall(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"biceps(L)\", \"chin\", \"jaw\", \"scapula(R)\", \"shoulder(R)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_67\", \"question\": \"Do you have bouts of choking or shortness of breath that wake you up at night?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 64-year-old woman. I have high blood pressure or take medicine for it (the record is a single item covering either). I have had a heart attack or I have angina (chest pain). I have heart failure, meaning my heart does not pump as well as it should. I have had fluid in my lungs. I have swelling in my left ankle, my right shin, and my left shin. I did not travel out of the country in the last 4 weeks (the recorded answer was \\\"N\\\").\\n\\nI have symptoms that get worse when I exert myself physically but ease when I rest. I have significant shortness of breath or difficulty breathing, and I have bouts of choking or shortness of breath that wake me up at night.\\n\\nI also have pain related to the reason I am seeking care. It feels like tugging and feels heavy. I feel it in my left ankle, the right side of my chest, the left side of my chest, my right calf, and the back wall of my chest on the left. The pain spreads to my left upper arm (the front muscle, biceps), my chin, my jaw, my right shoulder blade, and my right shoulder. When asked how intense the pain is, the recorded answer was 8. When asked how precisely the pain is located, the recorded answer was 1. When asked how fast the pain appeared, the recorded answer was 8.\", \"normalized1\": \"Demographics: 64-year-old female.\\n\\nPresent findings:\\n- Hypertension or on antihypertensive medication (single combined item): present.\\n- History of myocardial infarction or angina (chest pain): present.\\n- Heart failure (heart does not pump as well as it should): present.\\n- Edema (swelling in one or more body parts): present. Locations: left ankle, right shin, left shin.\\n- Symptoms worsen with physical exertion and ease with rest: present.\\n- History of fluid in the lungs: present.\\n- Pain related to the reason for seeking care: present.\\n  - Character: tugging, heavy.\\n  - Locations: left ankle, right side of chest, left side of chest, right calf, back wall of chest on the left.\\n  - Intensity (recorded answer): 8.\\n  - Radiation: left upper arm (front muscle, biceps), chin, jaw, right shoulder blade, right shoulder.\\n  - Precision of location (recorded answer): 1.\\n  - Speed of onset (recorded answer): 8.\\n- Significant shortness of breath or difficulty breathing: present.\\n- Bouts of choking or shortness of breath that wake the patient at night: present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: recorded answer \\\"N\\\" (absent).\\n\\nUnknown: All findings not mentioned remain unknown.\", \"rewrite2\": \"I am a 64-year-old woman. I either have high blood pressure or take medication for it; this was recorded as a single combined question. I have had a heart attack or I have angina (chest pain from the heart). I have heart failure, meaning my heart is weak at pumping. I have swelling in my left ankle, my right shin area, and my left shin area. When asked whether I had traveled outside the country in the past 4 weeks, my answer was recorded as \\\"N\\\". Some of my symptoms get stronger when I exert myself and improve when I rest. At some point in the past, I have had fluid in my lungs.\\n\\nI have pain related to why I am seeking care. I describe it as tugging and heavy. It is located in my left ankle, the right side of my chest, the left side of my chest, my right calf (back of the lower leg), and the back of my left chest wall. The recorded intensity of the pain is 8. The pain radiates to my left upper arm (front, biceps), chin, jaw, right shoulder blade, and right shoulder. The recorded answer for how precisely the pain is located is 1, and the recorded answer for how fast the pain appeared is 8.\\n\\nI also have significant shortness of breath or trouble breathing, and I have episodes of choking or breathlessness that wake me up at night.\", \"normalized2\": \"Demographics: Female, 64 years old.\\n\\nPresent findings:\\n- Hypertension or on antihypertensive medication (recorded as one combined question): present.\\n- Prior heart attack or angina (chest pain from the heart): present.\\n- Heart failure (weak heart pumping): present.\\n- Swelling (edema): present. Locations: left ankle, right shin bone area, left shin bone area.\\n- Symptoms worsen with physical exertion and improve with rest: present.\\n- History of fluid in the lungs (at some point): present.\\n- Pain related to the reason for seeking care: present.\\n  - Character: tugging, heavy.\\n  - Locations: left ankle, right side of chest, left side of chest, right calf (back of lower leg), back of left chest wall.\\n  - Intensity: recorded answer 8.\\n  - Radiation: left upper arm (front, biceps), chin, jaw, right shoulder blade, right shoulder.\\n  - Precision of location: recorded answer 1.\\n  - Speed of onset: recorded answer 8.\\n- Significant shortness of breath or trouble breathing: present.\\n- Episodes of choking or breathlessness that wake me at night: present.\\n\\nAbsent findings:\\n- Travel outside the country in the past 4 weeks: recorded answer \\\"N\\\" (absent).\\n\\nUnknown: All findings not mentioned above remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909507.840966,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":18857,\"stop_reason\":\"end_turn\",\"session_id\":\"3126faab-f12c-40f3-9947-54d60f35c418\",\"total_cost_usd\":0.069232,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3513,\"cache_read_input_tokens\":0,\"output_tokens\":2056,\"output_tokens_details\":{\"thinking_tokens\":1109},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3513,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2056,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3513,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3513},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":2056,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3513,\"webSearchRequests\":0,\"costUSD\":0.069232,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1109,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_104\\\", \\\"E_105\\\", \\\"E_106\\\", \\\"E_151\\\", \\\"E_152\\\", \\\"E_218\\\", \\\"E_5\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_66\\\", \\\"E_67\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the source records the undocumented code \\\\\\\"N\\\\\\\". The text interprets it as 'I did not travel out of the country', which infers the code's meaning. The raw value is also kept.\\\", \\\"E_106: the gloss 'heart does not pump as well as it should' is explanatory, not a new finding.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_104\\\", \\\"E_105\\\", \\\"E_106\\\", \\\"E_151\\\", \\\"E_152\\\", \\\"E_218\\\", \\\"E_5\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_66\\\", \\\"E_67\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented code \\\\\\\"N\\\\\\\" is interpreted as '(absent)' and filed under Absent findings, which infers the code's meaning. The raw value is also kept.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_104\\\", \\\"E_105\\\", \\\"E_106\\\", \\\"E_151\\\", \\\"E_152\\\", \\\"E_204\\\", \\\"E_218\\\", \\\"E_5\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_66\\\", \\\"E_67\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_105: the gloss 'chest pain from the heart' expands the source wording 'angina (chest pain)'. This is minor and definitional.\\\", \\\"E_218: 'Some of my symptoms' is slightly hedged wording but stays consistent with the source.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_104\\\", \\\"E_105\\\", \\\"E_106\\\", \\\"E_151\\\", \\\"E_152\\\", \\\"E_218\\\", \\\"E_5\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_66\\\", \\\"E_67\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented code \\\\\\\"N\\\\\\\" is interpreted as '(absent)' and filed under Absent findings, which infers the code's meaning. The raw value is also kept.\\\", \\\"E_67: the first-person 'wake me' is inconsistent with the third-person normalized format. This is stylistic only.\\\", \\\"E_105: the gloss 'chest pain from the heart' is a minor expansion of the source wording.\\\"]}}}\",\"ttft_ms\":12188,\"type\":\"result\",\"duration_ms\":18884,\"uuid\":\"b199d1cc-c955-419d-8d8a-434d60064ee2\",\"ttft_stream_ms\":2057,\"time_to_request_ms\":23,\"first_content_frame_ms\":2058,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_105",
+          "E_106",
+          "E_151",
+          "E_152",
+          "E_218",
+          "E_5",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_67"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the source records the undocumented code \"N\". The text interprets it as 'I did not travel out of the country', which infers the code's meaning. The raw value is also kept.",
+          "E_106: the gloss 'heart does not pump as well as it should' is explanatory, not a new finding."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_105",
+          "E_106",
+          "E_151",
+          "E_152",
+          "E_218",
+          "E_5",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_67"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code \"N\" is interpreted as '(absent)' and filed under Absent findings, which infers the code's meaning. The raw value is also kept."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_105",
+          "E_106",
+          "E_151",
+          "E_152",
+          "E_204",
+          "E_218",
+          "E_5",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_67"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_105: the gloss 'chest pain from the heart' expands the source wording 'angina (chest pain)'. This is minor and definitional.",
+          "E_218: 'Some of my symptoms' is slightly hedged wording but stays consistent with the source."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_105",
+          "E_106",
+          "E_151",
+          "E_152",
+          "E_218",
+          "E_5",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_67"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code \"N\" is interpreted as '(absent)' and filed under Absent findings, which infers the code's meaning. The raw value is also kept.",
+          "E_67: the first-person 'wake me' is inconsistent with the third-person normalized format. This is stylistic only.",
+          "E_105: the gloss 'chest pain from the heart' is a minor expansion of the source wording."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3513,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2056,
+    "output_tokens_details": {
+      "thinking_tokens": 1109
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3513,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2056,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3513,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3513
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.069232,
+  "seconds": 19.893348041994614
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "93b6fb4504c86f6b95c92c21382d4c5d3f8c871bbef947720acb17f72b55ced2",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 29-year-old woman. I have lost my sense of smell. I have had a cold in the last 2 weeks. I have growths called polyps inside my nose, and my nose has a deviated septum, meaning the wall between the nostrils is off-center. I have been diagnosed with acid reflux (gastroesophageal reflux, where stomach acid comes back up toward the throat). I have a stuffy nose or a clear runny nose, and I also have greenish or yellowish nasal discharge. I have a cough. When asked if I had traveled out of the country in the last 4 weeks, the recorded answer was the code 'N'. I am more likely than most people to get common allergies. I have pain related to the reason I am seeking care. It feels burning and sharp. I feel it in my forehead, my right cheek, my left cheek, my nose, and my right eye. It spreads to the back of my head, my forehead, my right temple (side of the head by the eye), and my left temple. When asked how intense the pain is, the answer recorded was 5. When asked how precisely the pain is located, the answer recorded was 4. When asked how fast the pain appeared, the answer recorded was 0. I smoke cigarettes.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906449.99543,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2905,\"stop_reason\":\"end_turn\",\"session_id\":\"f2abb6c6-a1cf-48ba-8328-51a6c67e36b7\",\"total_cost_usd\":0.008468,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1081,\"cache_read_input_tokens\":0,\"output_tokens\":414,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1081,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":414,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1081,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1081},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":414,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1081,\"webSearchRequests\":0,\"costUSD\":0.008468,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 29-year-old woman.\\\\n\\\\nPRESENT findings:\\\\n- Loss of sense of smell (anosmia).\\\\n- Cold within the last 2 weeks.\\\\n- Nasal polyps.\\\\n- Deviated septum.\\\\n- Gastroesophageal reflux (acid reflux), diagnosed.\\\\n- Nasal congestion/stuffy nose or clear rhinorrhea.\\\\n- Greenish or yellowish nasal discharge.\\\\n- Cough.\\\\n- Increased predisposition to common allergies (more likely than most people).\\\\n- Cigarette smoking.\\\\n- Pain related to the reason for seeking care:\\\\n  - Character: burning and sharp.\\\\n  - Location: forehead, right cheek, left cheek, nose, right eye.\\\\n  - Radiation: back of head, forehead, right temple, left temple.\\\\n  - Intensity: recorded answer 5.\\\\n  - Precision of location: recorded answer 4.\\\\n  - Speed of onset: recorded answer 0.\\\\n\\\\nABSENT findings:\\\\n- Travel out of the country in the last 4 weeks: recorded answer code 'N' (no).\\\\n\\\\nUNKNOWN: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3034,\"type\":\"result\",\"duration_ms\":3047,\"uuid\":\"e684133e-86c0-4af9-9c35-147252c1e1eb\",\"ttft_stream_ms\":846,\"time_to_request_ms\":143,\"first_content_frame_ms\":846,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 29-year-old woman.\n\nPRESENT findings:\n- Loss of sense of smell (anosmia).\n- Cold within the last 2 weeks.\n- Nasal polyps.\n- Deviated septum.\n- Gastroesophageal reflux (acid reflux), diagnosed.\n- Nasal congestion/stuffy nose or clear rhinorrhea.\n- Greenish or yellowish nasal discharge.\n- Cough.\n- Increased predisposition to common allergies (more likely than most people).\n- Cigarette smoking.\n- Pain related to the reason for seeking care:\n  - Character: burning and sharp.\n  - Location: forehead, right cheek, left cheek, nose, right eye.\n  - Radiation: back of head, forehead, right temple, left temple.\n  - Intensity: recorded answer 5.\n  - Precision of location: recorded answer 4.\n  - Speed of onset: recorded answer 0.\n\nABSENT findings:\n- Travel out of the country in the last 4 weeks: recorded answer code 'N' (no).\n\nUNKNOWN: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1081,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 414,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1081,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 414,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1081,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1081
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008468,
+  "seconds": 4.414111000005505
+}

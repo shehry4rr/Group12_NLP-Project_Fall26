@@ -1,0 +1,208 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "668c9df759444281a4b7e2d0f11343518bd067f096a7f4f68f20a5aebb9153a9",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:269\", \"age\": 58, \"sex\": \"F\", \"facts\": [{\"id\": \"E_104\", \"question\": \"Do you have high blood pressure or do you take medications to treat high blood pressure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_105\", \"question\": \"Have you ever had a heart attack or do you have angina (chest pain)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_13\", \"question\": \"Do you find that your symptoms have worsened over the last 2 weeks and that progressively less effort is required to cause the symptoms?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_14\", \"question\": \"Do you have chest pain even at rest?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_143\", \"question\": \"Do you exercise regularly, 4 times per week or more?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_218\", \"question\": \"Do you have symptoms that are increased with physical exertion but alleviated with rest?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_50\", \"question\": \"Have you had significantly increased sweating?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tedious\", \"heavy\", \"exhausting\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"lower chest\", \"biceps(R)\", \"breast(R)\", \"breast(L)\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"biceps(R)\", \"biceps(L)\", \"thyroid cartilage\", \"thoracic spine\", \"shoulder(R)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_69\", \"question\": \"Do you have diabetes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_71\", \"question\": \"Do you have high cholesterol or do you take medications to treat high cholesterol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_89\", \"question\": \"Do you constantly feel fatigued or do you have non-restful sleep?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 58-year-old woman. I have high blood pressure, or I take medicine for it. I have had a heart attack or I have angina (chest pain from the heart). I also have diabetes, I am significantly overweight for my height, I have high cholesterol or take medicine for it, and I smoke cigarettes. I exercise regularly, four times a week or more. I did not travel out of the country in the last 4 weeks (the recorded answer was 'N').\\n\\nMy symptoms have gotten worse over the last 2 weeks, and less and less effort is needed to bring them on. I have chest pain even when I am resting. My symptoms get worse when I exert myself physically but ease when I rest. I feel nauseous or like I might vomit, I have been sweating a lot more than usual, and I have a lot of trouble breathing or shortness of breath. I also constantly feel tired, or my sleep does not refresh me.\\n\\nI have pain related to the reason I am seeking care. I describe it as tedious, heavy and exhausting. I feel it in my lower chest, the front of my right upper arm (right biceps), my right breast, my left breast, and the upper middle belly. The pain spreads to the front of my right upper arm, the front of my left upper arm, the voice box area at the front of the neck (thyroid cartilage), the upper/middle spine of my back, and my right shoulder. When asked how intense the pain is, the recorded answer was 5. When asked how precisely the pain is located, the recorded answer was 2. When asked how fast the pain appeared, the recorded answer was 6.\", \"normalized1\": \"Demographics: 58-year-old woman.\\n\\nPresent findings:\\n- Hypertension or taking medicine for high blood pressure: present.\\n- History of heart attack or angina (chest pain from the heart): present.\\n- Symptoms worsened over the last 2 weeks, with less and less effort needed to bring them on: present.\\n- Chest pain at rest: present.\\n- Nausea or feeling like might vomit: present.\\n- Symptoms worsen with physical exertion and ease with rest: present.\\n- Sweating much more than usual: present.\\n- Pain related to the reason for seeking care: present.\\n- Marked difficulty breathing or shortness of breath: present.\\n- Diabetes: present.\\n- Significantly overweight for height: present.\\n- High cholesterol or taking medicine for high cholesterol: present.\\n- Cigarette smoking: present.\\n- Constant tiredness or unrefreshing sleep: present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nPain attributes:\\n- Character: tedious, heavy and exhausting.\\n- Location: lower chest, upper part of right arm at the front (right biceps), right breast, left breast, upper middle belly.\\n- Intensity: recorded answer 5.\\n- Radiation: front of right upper arm, front of left upper arm, voice box area at the front of the neck (thyroid cartilage), spine in the upper/middle back, right shoulder.\\n- Precision of location: recorded answer 2.\\n- Speed of onset: recorded answer 6.\\n\\nUncertain/conflicting information:\\n- Regular exercise 4 or more times a week is stated, which sits alongside the reported worsening of symptoms with exertion; recorded as stated: present.\\n\\nUnknown: all findings not mentioned remain unknown.\", \"rewrite2\": \"I am a 58-year-old woman. I have high blood pressure, or I take medication for it. I have also had a heart attack at some point, or I have angina (chest pain from the heart). I have diabetes, high cholesterol or I take medicine for high cholesterol, and I weigh a lot more than other people my height. I smoke cigarettes. I always feel worn out, or my sleep isn't restful. I work out regularly, at least 4 times a week. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'.\\n\\nOver the past 2 weeks my symptoms have been getting worse, and it takes less and less effort to bring them on. I now have chest pain even when I am at rest. My symptoms increase with physical effort and are relieved by rest. I feel sick to my stomach, as if I could throw up. I have been sweating a great deal more than normal. I have significant shortness of breath or trouble breathing. I also have pain connected to why I'm seeking care.\\n\\nThe pain feels tedious, heavy and exhausting. It is in my lower chest, the front of my right upper arm (right biceps), my right breast, my left breast, and the upper middle part of my belly. It spreads to the front of both upper arms (right and left biceps), the voice box area of my neck (thyroid cartilage), the spine in my upper or middle back, and my right shoulder. When asked how intense the pain is, the recorded answer was 5. When asked how precisely the pain can be located, the recorded answer was 2. When asked how fast the pain appeared, the recorded answer was 6.\", \"normalized2\": \"Demographics: Female, 58 years old.\\n\\nPresent findings:\\n- Hypertension or on antihypertensive medication.\\n- History of heart attack or angina (heart-related chest pain).\\n- Symptoms worsening over the past 2 weeks, with less and less effort needed to cause them.\\n- Chest pain at rest.\\n- Regular exercise, at least 4 times per week.\\n- Nausea or feeling like vomiting.\\n- Symptoms increased by physical effort and relieved by rest.\\n- Sweating much more than normal (diaphoresis).\\n- Pain related to the reason for seeking care.\\n- Significant shortness of breath or trouble breathing.\\n- Diabetes.\\n- Weighs a lot more than others of the same height (overweight).\\n- High cholesterol or on cholesterol medication.\\n- Current cigarette smoker.\\n- Constant fatigue or non-restful sleep.\\n\\nPain attributes:\\n- Character: tedious, heavy, and exhausting.\\n- Location: lower chest, front of right upper arm (right biceps), right breast, left breast, and upper middle abdomen.\\n- Intensity: recorded answer 5.\\n- Radiation: front of both upper arms (right and left biceps), voice box area of neck (thyroid cartilage), upper/middle back spine, and right shoulder.\\n- Precision of localization: recorded answer 2.\\n- Speed of onset: recorded answer 6.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: recorded answer 'N' (no).\\n\\nUnknown: All findings not mentioned above remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909329.036374,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":15803,\"stop_reason\":\"end_turn\",\"session_id\":\"b435873d-7712-4085-8dff-1856d1a68db5\",\"total_cost_usd\":0.06872800000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":4210,\"cache_read_input_tokens\":0,\"output_tokens\":1752,\"output_tokens_details\":{\"thinking_tokens\":865},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":4210,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1752,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":4210,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":4210},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1752,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":4210,\"webSearchRequests\":0,\"costUSD\":0.06872800000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":865,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_104\\\", \\\"E_105\\\", \\\"E_13\\\", \\\"E_14\\\", \\\"E_143\\\", \\\"E_148\\\", \\\"E_204\\\", \\\"E_218\\\", \\\"E_50\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_66\\\", \\\"E_69\\\", \\\"E_70\\\", \\\"E_71\\\", \\\"E_79\\\", \\\"E_89\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: 'did not travel' reads the code 'N' as No. This is plausible, and the raw answer 'N' is also kept.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_104\\\", \\\"E_105\\\", \\\"E_13\\\", \\\"E_14\\\", \\\"E_143\\\", \\\"E_148\\\", \\\"E_204\\\", \\\"E_218\\\", \\\"E_50\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_66\\\", \\\"E_69\\\", \\\"E_70\\\", \\\"E_71\\\", \\\"E_79\\\", \\\"E_89\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_143 is filed under 'Uncertain/conflicting information' with editorial commentary about a conflict with exertional symptoms. The source records it as plainly present with no uncertainty. The value 'present' is still kept.\\\", \\\"E_204: 'absent' reads the code 'N' as No. This is plausible, and the raw answer 'N' is also kept.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_104\\\", \\\"E_105\\\", \\\"E_13\\\", \\\"E_14\\\", \\\"E_143\\\", \\\"E_148\\\", \\\"E_204\\\", \\\"E_218\\\", \\\"E_50\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_66\\\", \\\"E_69\\\", \\\"E_70\\\", \\\"E_71\\\", \\\"E_79\\\", \\\"E_89\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_104\\\", \\\"E_105\\\", \\\"E_13\\\", \\\"E_14\\\", \\\"E_143\\\", \\\"E_148\\\", \\\"E_204\\\", \\\"E_218\\\", \\\"E_50\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_66\\\", \\\"E_69\\\", \\\"E_70\\\", \\\"E_71\\\", \\\"E_79\\\", \\\"E_89\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the gloss '(no)' reads the code 'N' as No. This is plausible, and the raw answer 'N' is also kept.\\\"]}}}\",\"ttft_ms\":9784,\"type\":\"result\",\"duration_ms\":15844,\"uuid\":\"885407a5-b936-44f1-b793-0b9eb566c15c\",\"ttft_stream_ms\":1806,\"time_to_request_ms\":40,\"first_content_frame_ms\":1806,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_105",
+          "E_13",
+          "E_14",
+          "E_143",
+          "E_148",
+          "E_204",
+          "E_218",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_69",
+          "E_70",
+          "E_71",
+          "E_79",
+          "E_89"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: 'did not travel' reads the code 'N' as No. This is plausible, and the raw answer 'N' is also kept."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_105",
+          "E_13",
+          "E_14",
+          "E_143",
+          "E_148",
+          "E_204",
+          "E_218",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_69",
+          "E_70",
+          "E_71",
+          "E_79",
+          "E_89"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_143 is filed under 'Uncertain/conflicting information' with editorial commentary about a conflict with exertional symptoms. The source records it as plainly present with no uncertainty. The value 'present' is still kept.",
+          "E_204: 'absent' reads the code 'N' as No. This is plausible, and the raw answer 'N' is also kept."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_105",
+          "E_13",
+          "E_14",
+          "E_143",
+          "E_148",
+          "E_204",
+          "E_218",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_69",
+          "E_70",
+          "E_71",
+          "E_79",
+          "E_89"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_105",
+          "E_13",
+          "E_14",
+          "E_143",
+          "E_148",
+          "E_204",
+          "E_218",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_69",
+          "E_70",
+          "E_71",
+          "E_79",
+          "E_89"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the gloss '(no)' reads the code 'N' as No. This is plausible, and the raw answer 'N' is also kept."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4210,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1752,
+    "output_tokens_details": {
+      "thinking_tokens": 865
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4210,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1752,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 4210,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4210
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.06872800000000001,
+  "seconds": 16.901781374996062
+}

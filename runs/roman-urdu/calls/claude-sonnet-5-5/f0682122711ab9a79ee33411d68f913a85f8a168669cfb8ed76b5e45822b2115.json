@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "f0682122711ab9a79ee33411d68f913a85f8a168669cfb8ed76b5e45822b2115",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Meri umar 31 saal hai aur main mard hoon. Mujhe dard hai jis ki wajah se main doctor ko dikhane aaya hoon. Ye dard mere seene ke nichle hisse mein, ulti taraf (left) pasliyon ke bilkul neeche wale pet mein, aur pet ke upar wale beech ke hisse mein mehsoos hota hai, aur ye mere seene ke upar wale hisse tak bhi jata hai. Dard ko main in lafzon mein bayan karoonga: haunting (yaani aisa dard jo pareshan karta hai aur peecha nahi chhorta), sensitive (yaani bohat nazuk ya hassas sa dard), chaaqu ke waar jaisa, aur jalan wala. Jab mujh se poocha gaya ke dard kitna shadeed hai to jawab 8 tha. Dard seene se aage kahin aur phailta hai? iska jawab upar wala seena tha. Dard ki jagah kitni sahi tarah maloom hoti hai? iska jawab 4 tha. Dard kitni tezi se shuru hua? iska jawab 6 tha. Mere pet mein se jalan shuru hoti hai aur upar gale tak jati hai, aur kabhi kabhi munh mein kadwa zaiqa bhi aa jata hai. Meri alamaten khane ke baad aur bigad jati hain. Mujhe khansi hai. Haal hi mein mujhe khoon ki ulti hui hai ya aisi ulti jo coffee ke daanon jaisi lagti hai. Mujhe asthma hai ya maazi mein mujhe saans kholne wali dawa ya inhaler (bronchodilator) istemal karna pada hai. Mera wazan apne qad ke doosre logon ke muqable mein kaafi zyada hai. Main bohat zyada sharaab peeta hoon ya mujhe sharaab ki lat hai. Main cigarette peeta hoon. Mujhe hiatal hernia hai (yaani pet ka kuch hissa saans ki jhilli ke raaste se seene ki taraf chadh jata hai). Jab mujh se poocha gaya ke kya aap pichle 4 hafton mein mulk se bahar safar kar ke gaye hain, to darj jawab 'N' tha.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797719552.6857731,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":1168,\"stop_reason\":\"end_turn\",\"session_id\":\"1352e200-9bbf-45ab-b1e0-1e038f9b7c8b\",\"total_cost_usd\":0.009244,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2205,\"cache_read_input_tokens\":0,\"output_tokens\":42,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2205,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":42,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2205,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2205},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":42,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2205,\"webSearchRequests\":0,\"costUSD\":0.009244,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"GERD\\\", \\\"Boerhaave\\\", \\\"Possible NSTEMI / STEMI\\\"]}\",\"ttft_ms\":1593,\"type\":\"result\",\"duration_ms\":3263,\"uuid\":\"6b1cd0ab-3026-495c-ac89-491369384101\",\"ttft_stream_ms\":1436,\"time_to_request_ms\":441,\"time_to_request_phases_ms\":{\"other\":6,\"system_prompt\":1,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":0,\"init_message\":1,\"engine_pickup\":0,\"message_prep\":1,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":407,\"tool_schema_build\":1,\"message_normalization\":7,\"client_creation\":1,\"request_build\":10},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":1,\"time_to_request_cpu_ms\":186,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":3,\"major_faults\":0},\"first_content_frame_ms\":1436,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "GERD",
+      "Boerhaave",
+      "Possible NSTEMI / STEMI"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2205,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 42,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2205,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 42,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2205,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2205
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009244,
+  "seconds": 4.520795291999093
+}

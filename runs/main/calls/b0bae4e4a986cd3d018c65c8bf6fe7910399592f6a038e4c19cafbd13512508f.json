@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "b0bae4e4a986cd3d018c65c8bf6fe7910399592f6a038e4c19cafbd13512508f",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a 17-year-old female. My heart feels like it is racing, or beating irregularly (skipping a beat), or I feel palpitations (a noticeable pounding or fluttering heartbeat). Asked 'Have you traveled out of the country in the last 4 weeks?', the response on record is 'N', written exactly like that. Lying down makes my symptoms worse, and sitting up eases them. Taking a deep breath in makes my pain worse. I have pain connected to why I came in. The pain is like a knife stroke and is sharp. It is in my left breast and in the upper middle belly (the epigastric area). Asked 'How intense is the pain?', my recorded answer is 4. The pain also spreads to the right side and the left side of the back part of my chest wall. Asked 'How precisely is the pain located?', my recorded answer is 4. Asked 'How fast did the pain appear?', my recorded answer is 4. I am having significant shortness of breath or difficulty breathing.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906199.831813,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3712,\"stop_reason\":\"end_turn\",\"session_id\":\"2b7e4e29-bf11-4237-acd5-8b89c4b25f40\",\"total_cost_usd\":0.008886,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1013,\"cache_read_input_tokens\":0,\"output_tokens\":483,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1013,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":483,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1013,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1013},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":483,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1013,\"webSearchRequests\":0,\"costUSD\":0.008886,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 17-year-old female.\\\\n\\\\nPresent findings:\\\\n- Palpitations/cardiac symptoms: heart feels like it is racing, beating irregularly (skipping a beat), with noticeable pounding or fluttering heartbeat. Status: present.\\\\n- Pain connected to reason for visit: present.\\\\n  - Character: knife-stroke-like, sharp.\\\\n  - Location: left breast and upper middle abdomen (epigastric area).\\\\n  - Radiation: to the right side and left side of the back part of the chest wall.\\\\n  - Intensity ('How intense is the pain?'): recorded answer 4.\\\\n  - Precision of location ('How precisely is the pain located?'): recorded answer 4.\\\\n  - Speed of onset ('How fast did the pain appear?'): recorded answer 4.\\\\n  - Aggravating factor: taking a deep breath in worsens the pain.\\\\n- Shortness of breath/difficulty breathing: present, significant.\\\\n- Positional symptoms: lying down worsens symptoms (present); sitting up eases symptoms (present).\\\\n\\\\nPertinent negatives:\\\\n- Travel out of the country in the last 4 weeks: asked 'Have you traveled out of the country in the last 4 weeks?'; response on record is 'N' (recorded exactly as written). Interpreted as absent/no travel.\\\\n\\\\nUnknown/not reported: all other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3721,\"type\":\"result\",\"duration_ms\":3737,\"uuid\":\"b99f5c2b-b8a3-4e62-8b8a-080a97da55e7\",\"ttft_stream_ms\":732,\"time_to_request_ms\":27,\"first_content_frame_ms\":732,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 17-year-old female.\n\nPresent findings:\n- Palpitations/cardiac symptoms: heart feels like it is racing, beating irregularly (skipping a beat), with noticeable pounding or fluttering heartbeat. Status: present.\n- Pain connected to reason for visit: present.\n  - Character: knife-stroke-like, sharp.\n  - Location: left breast and upper middle abdomen (epigastric area).\n  - Radiation: to the right side and left side of the back part of the chest wall.\n  - Intensity ('How intense is the pain?'): recorded answer 4.\n  - Precision of location ('How precisely is the pain located?'): recorded answer 4.\n  - Speed of onset ('How fast did the pain appear?'): recorded answer 4.\n  - Aggravating factor: taking a deep breath in worsens the pain.\n- Shortness of breath/difficulty breathing: present, significant.\n- Positional symptoms: lying down worsens symptoms (present); sitting up eases symptoms (present).\n\nPertinent negatives:\n- Travel out of the country in the last 4 weeks: asked 'Have you traveled out of the country in the last 4 weeks?'; response on record is 'N' (recorded exactly as written). Interpreted as absent/no travel.\n\nUnknown/not reported: all other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1013,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 483,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1013,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 483,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1013,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1013
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008886,
+  "seconds": 5.029328083008295
+}

@@ -1,0 +1,207 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "31fe807ffa4b3533372355cc1fe8d42c174c8e0e6e58d8b818337f4eea8208cc",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:28567\", \"age\": 61, \"sex\": \"M\", \"facts\": [{\"id\": \"E_129\", \"question\": \"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"pink\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"back of the neck\", \"forehead\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"Y\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_227\", \"question\": \"Are you immunosuppressed?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\", \"heavy\", \"exhausting\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"side of the neck(R)\", \"forehead\", \"pharynx\", \"temple(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_88\", \"question\": \"Do you feel so tired that you are unable to do your usual activities or are you stuck in your bed all day long?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_94\", \"question\": \"Have you had chills or shivers?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 61-year-old man with skin lesions, redness, or other skin problems that I believe are related to why I am seeking care. The rash is pink and is on the back of my neck and my forehead. The lesions do not peel off. The rash is swollen (recorded as 2), and the lesions are larger than 1 cm. The pain from the rash is recorded as 2, and the itching is recorded as 0.\\n\\nI also have a stuffy nose or a clear runny nose, and I have a cough. I have not traveled out of the country in the last 4 weeks. My immune system is suppressed. I smoke cigarettes. I feel so tired that I cannot do my usual activities, or I am stuck in bed all day. I have also had chills or shivers.\\n\\nI have pain related to my reason for seeking care. It feels sensitive, heavy, and exhausting. I feel it on the right side of my neck, my forehead, my throat (the pharynx, the area behind the mouth), and my right temple (the side of the head beside the eye). The pain intensity is recorded as 2. The pain does not spread anywhere else. How precisely the pain is located is recorded as 6, and how fast the pain appeared is recorded as 4.\", \"normalized1\": \"Demographics: 61-year-old man.\\n\\nSkin findings (present): Skin lesions/rash that the patient believes are related to the reason for seeking care. Rash is pink. Location: back of the neck and forehead. Lesions larger than 1 cm (answer: Y). Lesions do not peel off (answer: N). Swelling of the rash: recorded answer 2. Pain caused by the rash: intensity recorded as 2. Itching severity: recorded as 0.\\n\\nRespiratory/ENT findings (present): Stuffy nose or clear runny nose. Cough.\\n\\nPain (present): Pain related to the reason for seeking care. Character: sensitive, heavy, exhausting. Locations: right side of the neck, forehead, throat (pharynx), right temple. Intensity: recorded as 2. Radiation: pain does not spread elsewhere. Precision of location: recorded as 6. Speed of onset: recorded as 4.\\n\\nConstitutional symptoms (present): Fatigue so severe that usual activities cannot be done or patient is stuck in bed all day. Chills or shivers.\\n\\nRisk factors/history: Immunosuppressed (present). Cigarette smoker (present). Travel out of the country in the last 4 weeks: absent (answer: N).\\n\\nUnknown/not reported: All other findings not mentioned remain unknown.\", \"rewrite2\": \"I am a 61-year-old man with a skin problem, which I think is connected to why I am seeking care. The rash is pink and is on the back of my neck and on my forehead. The lesions do not peel off. When asked whether the rash is swollen, the recorded answer was 2. The lesions are larger than 1 cm. The pain from the rash was recorded as 2, and the itching was recorded as 0.\\n\\nI also have nasal congestion or a clear runny nose, and I have a cough. I have not traveled out of the country in the last 4 weeks. I am immunosuppressed, meaning my body's defenses against infection are weakened. I smoke cigarettes. I am so worn out that I cannot do my usual activities, or I am stuck in bed all day. I have also had chills or shivers.\\n\\nI have pain related to my reason for seeking care, which I describe as sensitive, heavy and exhausting. I feel it on the right side of my neck, on my forehead, in my throat (pharynx), and at my right temple (the side of the head near the eye). Its intensity was recorded as 2. The pain does not travel to any other place. How precisely it is located was recorded as 6, and how fast it appeared was recorded as 4.\", \"normalized2\": \"Demographics: Male, 61 years old.\\n\\nSkin findings (present): Skin lesions or redness related to the reason for seeking care. Rash color: pink. Rash location: back of the neck and forehead. Lesion(s) larger than 1 cm: yes (Y). Lesions peel off: no (N). Rash swelling: recorded reply '2'. Pain caused by the rash: intensity recorded as '2'. Itching severity: recorded as '0'.\\n\\nRespiratory/ENT findings: Nasal congestion or clear runny nose: present. Cough: present.\\n\\nPain (present, tied to reason for consultation): Character described as sensitive, heavy and exhausting. Locations: right side of the neck, forehead, throat (pharynx), right temple. Intensity: recorded as '2'. Radiation: does not travel to any other place. Precision of location: recorded as '6'. Speed of onset: recorded as '4'.\\n\\nConstitutional symptoms: Chills or shivers: present. Extreme fatigue, unable to do usual activities or stuck in bed all day: present.\\n\\nRisk factors/history: Immunosuppressed (weakened defenses against infection): present. Cigarette smoker: present. Travel out of the country in the last 4 weeks: no (N).\\n\\nUnknown/not reported: All other findings not mentioned.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909303.529974,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":14679,\"stop_reason\":\"end_turn\",\"session_id\":\"e64a960c-dc7e-4d19-8fb0-2927c069847c\",\"total_cost_usd\":0.059564,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3577,\"cache_read_input_tokens\":0,\"output_tokens\":1547,\"output_tokens_details\":{\"thinking_tokens\":835},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3577,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1547,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3577,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3577},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1547,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3577,\"webSearchRequests\":0,\"costUSD\":0.059564,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":835,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_181\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_227\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_79\\\",\\\"E_88\\\",\\\"E_94\\\"],\\\"changed_ids\\\":[\\\"E_132\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_132: 'The rash is swollen (recorded as 2)' states that swelling is present. The source records only the value '2' on an undocumented scale, so this goes beyond the source.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_181\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_227\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_79\\\",\\\"E_88\\\",\\\"E_94\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_181\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_227\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_79\\\",\\\"E_88\\\",\\\"E_94\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_181\\\",\\\"E_201\\\",\\\"E_204\\\",\\\"E_227\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_79\\\",\\\"E_88\\\",\\\"E_94\\\"],\\\"changed_ids\\\":[\\\"E_129\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_129: the patient's belief qualifier ('that you believe are related') is dropped, so the link to the reason for consulting is stated as fact. The 'or problems' option is also omitted, which narrows the OR scope.\\\"]}}}\",\"ttft_ms\":9784,\"type\":\"result\",\"duration_ms\":14733,\"uuid\":\"cd0c1b0f-19c5-44b4-91c9-c20463469d35\",\"ttft_stream_ms\":2211,\"time_to_request_ms\":52,\"first_content_frame_ms\":2211,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_181",
+          "E_201",
+          "E_204",
+          "E_227",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79",
+          "E_88",
+          "E_94"
+        ],
+        "changed_ids": [
+          "E_132"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_132: 'The rash is swollen (recorded as 2)' states that swelling is present. The source records only the value '2' on an undocumented scale, so this goes beyond the source."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_181",
+          "E_201",
+          "E_204",
+          "E_227",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79",
+          "E_88",
+          "E_94"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_181",
+          "E_201",
+          "E_204",
+          "E_227",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79",
+          "E_88",
+          "E_94"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_181",
+          "E_201",
+          "E_204",
+          "E_227",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79",
+          "E_88",
+          "E_94"
+        ],
+        "changed_ids": [
+          "E_129"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_129: the patient's belief qualifier ('that you believe are related') is dropped, so the link to the reason for consulting is stated as fact. The 'or problems' option is also omitted, which narrows the OR scope."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3577,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1547,
+    "output_tokens_details": {
+      "thinking_tokens": 835
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3577,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1547,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3577,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3577
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.059564,
+  "seconds": 15.885004667012254
+}

@@ -1,0 +1,139 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "47c798fa2485585264752ff2189ed657e56220b7092e838c5ea839fd50e2cd74",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:16437\", \"age\": 23, \"sex\": \"F\", \"facts\": [{\"id\": \"E_176\", \"question\": \"Did you previously, or do you currently, have any weakness/paralysis in one or more of your limbs or in your face?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_52\", \"question\": \"Do you have the perception of seeing two images of a single object seen overlapping or adjacent to each other (double vision)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_84\", \"question\": \"Do you feel weakness in both arms and/or both legs?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 23-year-old woman. I have, or have had in the past, weakness or paralysis (loss of movement) in one or more of my arms or legs, or in my face. I also see two images of a single object, either overlapping or side by side (double vision). I am having significant shortness of breath or trouble breathing. I feel weakness in both arms and/or both legs. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'.\", \"normalized1\": \"Demographics: 23-year-old female.\\n\\nFindings:\\n- Weakness or paralysis (loss of movement) in one or more arms or legs, or in the face: present (current or past history).\\n- Diplopia (double vision; two images of a single object, overlapping or side by side): present.\\n- Shortness of breath or trouble breathing: present; described as significant.\\n- Weakness in both arms and/or both legs: present.\\n- Travel outside the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown/not mentioned: all other findings remain unknown.\", \"rewrite2\": \"I am a 23-year-old woman. At present or at some earlier time, I have had weak or paralyzed muscles, meaning I was unable to move them, in at least one limb or in my face. I also see double when I look at a single object, with the two images overlapping or sitting side by side, which is double vision. I have significant shortness of breath, meaning I have difficulty breathing. Both of my arms and/or both of my legs feel weak. When asked whether I had traveled outside the country in the past 4 weeks, the response on record is 'N'.\", \"normalized2\": \"Demographics: Female, 23 years old.\\n\\nFindings:\\n- Muscle weakness or paralysis (unable to move) in at least one limb or in the face: present (now or at some earlier time).\\n- Double vision (seeing two of one object, overlapping or side by side): present.\\n- Shortness of breath (significant, difficulty breathing): present.\\n- Weakness in both arms and/or both legs: present.\\n- Travel outside the country in the past 4 weeks: absent (recorded response 'N').\\n\\nAll other findings: unknown (not mentioned).\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909411.471824,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":7704,\"stop_reason\":\"end_turn\",\"session_id\":\"1bac2c1b-9a69-4fe8-9507-bb4dd1d1c12e\",\"total_cost_usd\":0.031072000000000002,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1858,\"cache_read_input_tokens\":0,\"output_tokens\":810,\"output_tokens_details\":{\"thinking_tokens\":379},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1858,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":810,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1858,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1858},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":810,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1858,\"webSearchRequests\":0,\"costUSD\":0.031072000000000002,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":379,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_176\\\", \\\"E_204\\\", \\\"E_52\\\", \\\"E_66\\\", \\\"E_84\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_176\\\", \\\"E_52\\\", \\\"E_66\\\", \\\"E_84\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: source value is the undocumented code 'N'. The text interprets it as 'absent', which assigns a meaning the source does not define.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_176\\\", \\\"E_204\\\", \\\"E_52\\\", \\\"E_66\\\", \\\"E_84\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_176\\\", \\\"E_52\\\", \\\"E_66\\\", \\\"E_84\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: source value is the undocumented code 'N'. The text interprets it as 'absent', which assigns a meaning the source does not define.\\\"]}}}\",\"ttft_ms\":5097,\"type\":\"result\",\"duration_ms\":7734,\"uuid\":\"47e70ab1-f0f0-4d72-a099-117c314e683a\",\"ttft_stream_ms\":1770,\"time_to_request_ms\":22,\"first_content_frame_ms\":1770,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_176",
+          "E_204",
+          "E_52",
+          "E_66",
+          "E_84"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_176",
+          "E_52",
+          "E_66",
+          "E_84"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: source value is the undocumented code 'N'. The text interprets it as 'absent', which assigns a meaning the source does not define."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_176",
+          "E_204",
+          "E_52",
+          "E_66",
+          "E_84"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_176",
+          "E_52",
+          "E_66",
+          "E_84"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: source value is the undocumented code 'N'. The text interprets it as 'absent', which assigns a meaning the source does not define."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1858,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 810,
+    "output_tokens_details": {
+      "thinking_tokens": 379
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1858,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 810,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1858,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1858
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.031072000000000002,
+  "seconds": 8.790384249994531
+}

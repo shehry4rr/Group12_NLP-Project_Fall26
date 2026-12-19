@@ -1,0 +1,183 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "e8fbd81a6e2ef63662b09acc1efaa21affc8c70f23bb09fc326ac88f8e8cd878",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:27554\", \"age\": 18, \"sex\": \"M\", \"facts\": [{\"id\": \"E_10\", \"question\": \"Are you currently taking or have you recently taken anti-inflammatory drugs (NSAIDs)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_106\", \"question\": \"Do you have heart failure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_109\", \"question\": \"Have you ever had deep vein thrombosis (DVT)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_137\", \"question\": \"Have you ever had surgery to remove lymph nodes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_151\", \"question\": \"Do you have swelling in one or more areas of your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_152\", \"question\": \"Where is the swelling located?\", \"type\": \"M\", \"value\": [\"ankle(R)\", \"ankle(L)\", \"thigh(R)\", \"thigh(L)\", \"dorsal aspect of the foot(R)\"]}, {\"id\": \"E_186\", \"question\": \"Have you ever been diagnosed with obstructive sleep apnea (OSA)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_44\", \"question\": \"Do you take corticosteroids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tugging\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"lateral side of the foot(R)\", \"lateral side of the foot(L)\", \"thigh(R)\", \"thigh(L)\", \"sole(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_96\", \"question\": \"Have you gained weight recently?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am an 18-year-old male. I am currently taking, or have recently taken, anti-inflammatory pain medicines (NSAIDs), and I also take corticosteroids (steroid medicines). I have heart failure, meaning my heart does not pump blood well enough. I have had a deep vein thrombosis (DVT, a blood clot in a deep vein) in the past, and I have had surgery to remove lymph nodes. I have been diagnosed with obstructive sleep apnea (OSA), in which breathing is repeatedly blocked during sleep. I have also gained weight recently. I have swelling in both ankles, both thighs, and the top of my right foot. I have pain related to my reason for seeing the doctor. It feels tugging and sharp, and it is located on the outer side of my right foot, the outer side of my left foot, my right thigh, my left thigh, and the sole (bottom) of my right foot. When asked how intense the pain is, I answered 5. The pain does not radiate anywhere else. When asked how precisely the pain is located, I answered 8. When asked how fast the pain appeared, I answered 5. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was no.\", \"normalized1\": \"Demographics: 18-year-old male.\\n\\nPresent findings:\\n- Current or recent use of anti-inflammatory pain medicines (NSAIDs): present.\\n- Heart failure (heart does not pump blood well enough): present.\\n- Past deep vein thrombosis (DVT): present.\\n- Prior surgery to remove lymph nodes: present.\\n- Swelling (edema): present at both ankles, both thighs, and the top of the right foot.\\n- Obstructive sleep apnea (OSA): present (diagnosed).\\n- Corticosteroid use: present.\\n- Pain related to reason for visit: present.\\n  - Character: tugging and sharp.\\n  - Location: outer side of right foot, outer side of left foot, right thigh, left thigh, and sole of right foot.\\n  - Intensity: 5 (patient-reported answer).\\n  - Radiation: none (recorded answer: nowhere).\\n  - Precision of location: 8 (patient-reported answer).\\n  - Speed of onset: 5 (patient-reported answer).\\n- Recent weight gain: present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer N).\\n- Pain radiation to other areas: absent.\\n\\nUnknown: All findings not mentioned above are unknown.\", \"rewrite2\": \"I am an 18-year-old man. I take, or have recently taken, NSAIDs (anti-inflammatory medicines often used for pain). I also take corticosteroids (steroid medicines). I have heart failure, meaning my heart is weak at pumping blood. I have been diagnosed with obstructive sleep apnea, a sleep problem in which the airway repeatedly becomes blocked. I have had a deep vein thrombosis (DVT, a blood clot in a deep vein) in the past, and I have had an operation to remove lymph nodes. I have recently put on weight. I have not traveled out of the country in the last 4 weeks.\\n\\nI have swelling at both ankles, in both thighs, and on the upper surface of my right foot. I also have pain related to the reason I am seeking care. I would describe it as tugging and sharp. I feel it along the outer edge of both feet, in both thighs, and on the bottom of my right foot. The recorded intensity of the pain was 5. It does not spread anywhere else. The recorded answer for how precisely the pain is located was 8, and the recorded answer for how fast the pain appeared was 5.\", \"normalized2\": \"Demographics: 18-year-old male.\\n\\nPresent findings:\\n- NSAID use: present (currently or recently taking NSAIDs).\\n- Heart failure: present.\\n- Prior deep vein thrombosis (DVT): present (history).\\n- Prior lymph node removal surgery: present (history).\\n- Swelling: present at both ankles, both thighs, and the upper surface (dorsum) of the right foot.\\n- Obstructive sleep apnea (OSA): present (diagnosed).\\n- Corticosteroid use: present.\\n- Pain related to the reason for seeking care: present.\\n  - Character: tugging and sharp.\\n  - Location: outer edge of both feet, both thighs, and the sole (bottom) of the right foot.\\n  - Intensity: 5.\\n  - Radiation: none (does not spread anywhere).\\n  - Precision of localization: 8.\\n  - Speed of onset: 5.\\n- Recent weight gain: present.\\n\\nAbsent findings:\\n- Travel outside the country in the last 4 weeks: absent (recorded as N).\\n\\nUnknown: All findings not mentioned above remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909496.696887,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":9908,\"stop_reason\":\"end_turn\",\"session_id\":\"f865c416-ce71-4696-a650-70cbe5e56b92\",\"total_cost_usd\":0.0474,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3329,\"cache_read_input_tokens\":0,\"output_tokens\":1038,\"output_tokens_details\":{\"thinking_tokens\":414},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3329,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1038,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3329,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3329},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1038,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3329,\"webSearchRequests\":0,\"costUSD\":0.0474,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":414,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_10\\\", \\\"E_106\\\", \\\"E_109\\\", \\\"E_137\\\", \\\"E_151\\\", \\\"E_152\\\", \\\"E_186\\\", \\\"E_204\\\", \\\"E_44\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_96\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_10\\\", \\\"E_106\\\", \\\"E_109\\\", \\\"E_137\\\", \\\"E_151\\\", \\\"E_152\\\", \\\"E_186\\\", \\\"E_204\\\", \\\"E_44\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_96\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"Pain radiation (E_57) is stated twice, once under pain details and again under absent findings. The repetition is redundant but consistent.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_10\\\", \\\"E_106\\\", \\\"E_109\\\", \\\"E_137\\\", \\\"E_151\\\", \\\"E_152\\\", \\\"E_186\\\", \\\"E_204\\\", \\\"E_44\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_96\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_10\\\", \\\"E_106\\\", \\\"E_109\\\", \\\"E_137\\\", \\\"E_151\\\", \\\"E_152\\\", \\\"E_186\\\", \\\"E_204\\\", \\\"E_44\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_96\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}}}\",\"ttft_ms\":5882,\"type\":\"result\",\"duration_ms\":9997,\"uuid\":\"04ef7302-7c40-4558-a14d-0cba32a0b72e\",\"ttft_stream_ms\":2303,\"time_to_request_ms\":104,\"first_content_frame_ms\":2303,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_10",
+          "E_106",
+          "E_109",
+          "E_137",
+          "E_151",
+          "E_152",
+          "E_186",
+          "E_204",
+          "E_44",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_96"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_10",
+          "E_106",
+          "E_109",
+          "E_137",
+          "E_151",
+          "E_152",
+          "E_186",
+          "E_204",
+          "E_44",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_96"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "Pain radiation (E_57) is stated twice, once under pain details and again under absent findings. The repetition is redundant but consistent."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_10",
+          "E_106",
+          "E_109",
+          "E_137",
+          "E_151",
+          "E_152",
+          "E_186",
+          "E_204",
+          "E_44",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_96"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_10",
+          "E_106",
+          "E_109",
+          "E_137",
+          "E_151",
+          "E_152",
+          "E_186",
+          "E_204",
+          "E_44",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_96"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3329,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1038,
+    "output_tokens_details": {
+      "thinking_tokens": 414
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3329,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1038,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3329,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3329
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.0474,
+  "seconds": 11.142792167011066
+}

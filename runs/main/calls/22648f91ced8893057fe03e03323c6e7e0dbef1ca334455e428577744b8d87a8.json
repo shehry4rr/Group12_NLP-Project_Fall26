@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "22648f91ced8893057fe03e03323c6e7e0dbef1ca334455e428577744b8d87a8",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 23-year-old man. I have skin problems, such as sores or redness, that I believe are related to the reason I am seeing the doctor. The rash is pink. When asked 'Do your lesions peel off?' (lesions means skin sores or spots), the answer recorded was N. When asked 'Is the rash swollen?', the answer was 2. The rash is on the left side of my neck and on my forehead. When asked 'How intense is the pain caused by the rash?', the answer was 6. When asked 'Is the lesion (or are the lesions) larger than 1cm?', the answer recorded was Y. When asked 'How severe is the itching?', the answer was 3. I have muscle pain all over my body. I have a stuffy nose or a clear runny nose. I have a cough. When asked 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was N. My immune system is weakened (I am immunosuppressed). I have pain related to my reason for seeing the doctor. The pain feels heavy and exhausting. I feel it in the back of my head, the back of my neck, the right side of my neck, the top of my head, and my forehead. When asked 'How intense is the pain?', the answer was 3. When asked whether the pain spreads to another location, the answer was nowhere. When asked 'How precisely is the pain located?', the answer was 3. When asked 'How fast did the pain appear?', the answer was 0. I smoke cigarettes. I am so tired that I cannot do my usual activities or I am stuck in bed all day. I have a fever, either felt or measured with a thermometer. I have had chills or shivers.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906417.335295,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3745,\"stop_reason\":\"end_turn\",\"session_id\":\"af28b0bf-bc9b-447f-82c8-a43b7aa0c71b\",\"total_cost_usd\":0.010306,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1228,\"cache_read_input_tokens\":0,\"output_tokens\":539,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1228,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":539,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1228,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1228},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":539,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1228,\"webSearchRequests\":0,\"costUSD\":0.010306,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 23-year-old male.\\\\n\\\\nSkin findings (present; patient believes related to reason for visit): Rash/skin lesions present.\\\\n- Color: pink.\\\\n- Peeling of lesions: absent (answer N).\\\\n- Swelling of rash: answer recorded as 2 (scale not specified).\\\\n- Location: left side of neck and forehead.\\\\n- Pain intensity from rash: 6 (scale not specified).\\\\n- Lesion larger than 1 cm: present (answer Y).\\\\n- Itching severity: 3 (scale not specified).\\\\n\\\\nOther symptoms:\\\\n- Muscle pain all over the body: present.\\\\n- Nasal congestion or clear runny nose: present.\\\\n- Cough: present.\\\\n- Fever (felt or measured): present.\\\\n- Chills or shivers: present.\\\\n- Extreme fatigue (cannot do usual activities or stuck in bed all day): present.\\\\n\\\\nPain related to reason for visit: present.\\\\n- Character: heavy and exhausting.\\\\n- Locations: back of head, back of neck, right side of neck, top of head, forehead.\\\\n- Intensity: 3 (scale not specified).\\\\n- Radiation to another location: none (nowhere).\\\\n- Precision of pain location: 3 (scale not specified).\\\\n- Speed of onset: 0 (scale not specified).\\\\n\\\\nHistory and risk factors:\\\\n- Travel out of the country in the last 4 weeks: absent (answer N).\\\\n- Immunosuppression (weakened immune system): present.\\\\n- Cigarette smoking: present.\\\\n\\\\nAll other findings not mentioned: unknown.\\\"}\",\"ttft_ms\":4114,\"type\":\"result\",\"duration_ms\":4133,\"uuid\":\"50122972-a549-405f-a9f5-850a90fe2903\",\"ttft_stream_ms\":1142,\"time_to_request_ms\":387,\"first_content_frame_ms\":1142,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 23-year-old male.\n\nSkin findings (present; patient believes related to reason for visit): Rash/skin lesions present.\n- Color: pink.\n- Peeling of lesions: absent (answer N).\n- Swelling of rash: answer recorded as 2 (scale not specified).\n- Location: left side of neck and forehead.\n- Pain intensity from rash: 6 (scale not specified).\n- Lesion larger than 1 cm: present (answer Y).\n- Itching severity: 3 (scale not specified).\n\nOther symptoms:\n- Muscle pain all over the body: present.\n- Nasal congestion or clear runny nose: present.\n- Cough: present.\n- Fever (felt or measured): present.\n- Chills or shivers: present.\n- Extreme fatigue (cannot do usual activities or stuck in bed all day): present.\n\nPain related to reason for visit: present.\n- Character: heavy and exhausting.\n- Locations: back of head, back of neck, right side of neck, top of head, forehead.\n- Intensity: 3 (scale not specified).\n- Radiation to another location: none (nowhere).\n- Precision of pain location: 3 (scale not specified).\n- Speed of onset: 0 (scale not specified).\n\nHistory and risk factors:\n- Travel out of the country in the last 4 weeks: absent (answer N).\n- Immunosuppression (weakened immune system): present.\n- Cigarette smoking: present.\n\nAll other findings not mentioned: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1228,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 539,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1228,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 539,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1228,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1228
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.010306,
+  "seconds": 5.470509750011843
+}

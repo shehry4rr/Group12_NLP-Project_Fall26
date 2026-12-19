@@ -1,0 +1,154 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "fe11e2dbf61640daf9f064feec5a4fe376ac5e027036c085c062a0a9c0223ccc",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:65957\", \"age\": 37, \"sex\": \"F\", \"facts\": [{\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_169\", \"question\": \"Is your nose or the back of your throat itchy?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_207\", \"question\": \"Do you live in in a big city?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_226\", \"question\": \"Are you more likely to develop common allergies than the general population?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 37-year-old woman. I have asthma, or at least I have needed a rescue inhaler (a bronchodilator that opens the airways) at some point in the past. The inside of my nose or the back of my throat feels itchy. I have a stuffy nose or a clear runny nose, and I have a cough. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was 'N'. I live in a big city. I am more likely than most people to develop common allergies.\", \"normalized1\": \"Demographics: 37-year-old woman. Lives in a big city.\\n\\nFindings:\\n- Asthma, or past use of a bronchodilator (rescue inhaler that opens the airways) at some point: present (history).\\n- Itchy inside of nose or back of throat: present.\\n- Stuffy nose or clear runny nose: present.\\n- Cough: present.\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n- Increased likelihood relative to most people of developing common allergies: present.\\n\\nAll other findings: unknown.\", \"rewrite2\": \"I am a 37-year-old woman. I may have asthma, or I may have needed a bronchodilator (a medicine, usually taken through an inhaler, that opens the breathing tubes) at some point. The inside of my nose or the back of my throat itches. My nose is blocked or has a clear, runny discharge. I am also coughing. When asked whether I had been out of the country in the past 4 weeks, the answer on record is 'N'. I live in a big city. Compared with the general population, I am more prone to getting common allergies.\", \"normalized2\": \"Demographics: Female, 37 years old.\\n\\nFindings:\\n- Asthma or past need for a bronchodilator: present (stated as either has asthma or at some point needed a bronchodilator; uncertainty preserved).\\n- Itching of the nose or back of the throat: present.\\n- Nasal congestion or clear runny nasal discharge: present.\\n- Cough: present.\\n- Travel outside the country in the past 4 weeks: absent (recorded response 'N').\\n- Residence in a big city: present.\\n- Increased proneness to common allergies compared with the general population: present.\\n\\nAll other findings: unknown (not mentioned).\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909601.9694028,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":13133,\"stop_reason\":\"end_turn\",\"session_id\":\"81aa9dec-67da-4b62-acea-bcdbe1b0678c\",\"total_cost_usd\":0.042568,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1920,\"cache_read_input_tokens\":0,\"output_tokens\":1360,\"output_tokens_details\":{\"thinking_tokens\":726},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1920,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1360,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1920,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1920},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1360,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1920,\"webSearchRequests\":0,\"costUSD\":0.042568,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":726,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_169\\\", \\\"E_181\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_207\\\", \\\"E_226\\\"], \\\"changed_ids\\\": [\\\"E_124\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_124: the source asks about any bronchodilator use. Calling it a 'rescue inhaler' narrows this to one specific type and delivery form, which the source does not state.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_169\\\", \\\"E_181\\\", \\\"E_201\\\", \\\"E_207\\\", \\\"E_226\\\"], \\\"changed_ids\\\": [\\\"E_124\\\", \\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_124: the 'rescue inhaler' gloss narrows a generic bronchodilator. Labelling the whole finding 'history' also changes the timing of 'do you have asthma', which is asked in the present tense.\\\", \\\"E_204: the source value 'N' is an undocumented code. The text interprets it as 'absent', which infers its meaning.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_169\\\", \\\"E_181\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_207\\\", \\\"E_226\\\"], \\\"changed_ids\\\": [\\\"E_124\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_124: the source records this finding as present. 'I may have asthma, or I may have needed' adds hedging that changes its certainty.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_124\\\", \\\"E_169\\\", \\\"E_181\\\", \\\"E_201\\\", \\\"E_207\\\", \\\"E_226\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the source value 'N' is an undocumented code. The text interprets it as 'absent', which infers its meaning.\\\"]}}}\",\"ttft_ms\":8532,\"type\":\"result\",\"duration_ms\":13232,\"uuid\":\"9351fe00-41bc-48d8-8bba-2e7e62c2b4f7\",\"ttft_stream_ms\":2283,\"time_to_request_ms\":101,\"first_content_frame_ms\":2284,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_169",
+          "E_181",
+          "E_201",
+          "E_204",
+          "E_207",
+          "E_226"
+        ],
+        "changed_ids": [
+          "E_124"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_124: the source asks about any bronchodilator use. Calling it a 'rescue inhaler' narrows this to one specific type and delivery form, which the source does not state."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_169",
+          "E_181",
+          "E_201",
+          "E_207",
+          "E_226"
+        ],
+        "changed_ids": [
+          "E_124",
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_124: the 'rescue inhaler' gloss narrows a generic bronchodilator. Labelling the whole finding 'history' also changes the timing of 'do you have asthma', which is asked in the present tense.",
+          "E_204: the source value 'N' is an undocumented code. The text interprets it as 'absent', which infers its meaning."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_169",
+          "E_181",
+          "E_201",
+          "E_204",
+          "E_207",
+          "E_226"
+        ],
+        "changed_ids": [
+          "E_124"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_124: the source records this finding as present. 'I may have asthma, or I may have needed' adds hedging that changes its certainty."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_124",
+          "E_169",
+          "E_181",
+          "E_201",
+          "E_207",
+          "E_226"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the source value 'N' is an undocumented code. The text interprets it as 'absent', which infers its meaning."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1920,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1360,
+    "output_tokens_details": {
+      "thinking_tokens": 726
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1920,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1360,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1920,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1920
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.042568,
+  "seconds": 14.364968875001068
+}

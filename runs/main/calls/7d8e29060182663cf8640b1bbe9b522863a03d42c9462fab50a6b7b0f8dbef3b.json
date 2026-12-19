@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "7d8e29060182663cf8640b1bbe9b522863a03d42c9462fab50a6b7b0f8dbef3b",
+  "prompt": "Render the supplied synthetic fact record in three English descriptions. Return JSON with exactly string fields clinical, patient1, patient2. Clinical uses medical wording; patient1 and patient2 use different everyday first-person descriptions. Every recorded fact and demographic must appear in each description. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:82156\", \"age\": 58, \"sex\": \"M\", \"facts\": [{\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_166\", \"question\": \"Did you vomit after coughing?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_209\", \"question\": \"Are your vaccinations up to date?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_40\", \"question\": \"Have you been in contact with someone who has had pertussis (whoooping cough)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}]}\nCorrect these failed descriptions while preserving the complete source record. {\"clinical\": \"58-year-old male. Recorded history: asthma present, or having previously had to use a bronchodilator (alternatives, as recorded in a single question). Vomiting after coughing is present. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded value is the literal code 'N' (undocumented code, not interpreted). Vaccinations up to date: present. Contact with someone who has had pertussis (whooping cough): present. Significantly overweight compared to people of the same height: present.\", \"patient1\": \"I am a 58-year-old man. I have asthma (a long-term lung condition that causes wheezing and breathing trouble), or I have had to use a bronchodilator (a rescue inhaler that opens the airways) in the past. I throw up after I cough. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N', and I am not sure what that code means. My vaccinations are up to date. I have been in contact with someone who has had pertussis (whooping cough, a contagious infection that causes severe coughing). I am significantly overweight compared to other people my height.\", \"patient2\": \"I'm a man, 58 years old. I either have asthma (a lung problem with wheezing and tight breathing) or at some point in the past I had to use a bronchodilator (a medicine, often an inhaler, that opens up the breathing tubes). Coughing makes me vomit. For the question 'Have you traveled out of the country in the last 4 weeks?', my recorded response was 'N', which is just a code whose meaning isn't given. I'm current on my vaccinations. I've been around someone who has had pertussis, also called whooping cough, a contagious illness with bad coughing fits. Compared with other people of my height, I weigh significantly more.\"}\nAudit feedback: {\"clinical\": {\"equivalent\": true, \"lay_style\": false, \"issues\": [], \"style_issues\": []}, \"patient1\": {\"equivalent\": true, \"lay_style\": true, \"issues\": [], \"style_issues\": []}, \"patient2\": {\"equivalent\": false, \"lay_style\": true, \"issues\": [\"E_166: the source asks 'Did you vomit after coughing?', which records vomiting following coughing. 'Coughing makes me vomit' adds a causal link and implies it happens every time.\"], \"style_issues\": []}}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905058.1386461,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3765,\"stop_reason\":\"end_turn\",\"session_id\":\"17dea369-fdd8-4cda-8b84-ff295c638b94\",\"total_cost_usd\":0.016052,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2522,\"cache_read_input_tokens\":0,\"output_tokens\":596,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2522,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":596,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2522,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2522},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":596,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2522,\"webSearchRequests\":0,\"costUSD\":0.016052,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"58-year-old male. Recorded history: asthma present OR having previously had to use a bronchodilator (alternatives, as recorded in a single question). Vomiting after coughing is present. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded value is the literal code 'N' (undocumented code, not interpreted). Vaccinations up to date: present. Contact with someone who has had pertussis (whooping cough): present. Significantly overweight compared to people of the same height: present.\\\",\\\"patient1\\\":\\\"I am a 58-year-old man. I have asthma (a long-term lung condition that causes wheezing and breathing trouble), or I have had to use a bronchodilator (a rescue inhaler that opens the airways) in the past. I vomit after coughing. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N', and I am not sure what that code means. My vaccinations are up to date. I have been in contact with someone who has had pertussis (whooping cough, a contagious infection that causes severe coughing). I am significantly overweight compared to other people my height.\\\",\\\"patient2\\\":\\\"I'm a man, 58 years old. I either have asthma (a lung problem with wheezing and tight breathing) or at some point in the past I had to use a bronchodilator (a medicine, often an inhaler, that opens up the breathing tubes). I vomited after coughing. For the question 'Have you traveled out of the country in the last 4 weeks?', my recorded response was 'N', which is just a code whose meaning isn't given. I'm current on my vaccinations. I've been in contact with someone who has had pertussis, also called whooping cough, a contagious illness with bad coughing fits. Compared with other people of my height, I am significantly overweight.\\\"}\",\"ttft_ms\":3772,\"type\":\"result\",\"duration_ms\":3788,\"uuid\":\"ba736cae-9985-42bd-bf78-9772645fbcd7\",\"ttft_stream_ms\":1137,\"time_to_request_ms\":25,\"first_content_frame_ms\":1138,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "58-year-old male. Recorded history: asthma present OR having previously had to use a bronchodilator (alternatives, as recorded in a single question). Vomiting after coughing is present. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded value is the literal code 'N' (undocumented code, not interpreted). Vaccinations up to date: present. Contact with someone who has had pertussis (whooping cough): present. Significantly overweight compared to people of the same height: present.",
+    "patient1": "I am a 58-year-old man. I have asthma (a long-term lung condition that causes wheezing and breathing trouble), or I have had to use a bronchodilator (a rescue inhaler that opens the airways) in the past. I vomit after coughing. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N', and I am not sure what that code means. My vaccinations are up to date. I have been in contact with someone who has had pertussis (whooping cough, a contagious infection that causes severe coughing). I am significantly overweight compared to other people my height.",
+    "patient2": "I'm a man, 58 years old. I either have asthma (a lung problem with wheezing and tight breathing) or at some point in the past I had to use a bronchodilator (a medicine, often an inhaler, that opens up the breathing tubes). I vomited after coughing. For the question 'Have you traveled out of the country in the last 4 weeks?', my recorded response was 'N', which is just a code whose meaning isn't given. I'm current on my vaccinations. I've been in contact with someone who has had pertussis, also called whooping cough, a contagious illness with bad coughing fits. Compared with other people of my height, I am significantly overweight."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2522,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 596,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2522,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 596,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2522,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2522
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.016052,
+  "seconds": 5.052653167003882
+}

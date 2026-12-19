@@ -1,0 +1,175 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "b298a7e1a8e282f1fac50b305b389af6f070c013e39707c23b113ac4f87c7de0",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:57\", \"age\": 17, \"sex\": \"F\", \"facts\": [{\"id\": \"E_155\", \"question\": \"Do you feel your heart is beating fast (racing), irregularly (missing a beat) or do you feel palpitations?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_217\", \"question\": \"Are your symptoms worse when lying down and alleviated while sitting up?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_220\", \"question\": \"Do you have pain that is increased when you breathe in deeply?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"a knife stroke\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"breast(L)\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"posterior chest wall(R)\", \"posterior chest wall(L)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 17-year-old girl. I notice my heart beating fast, as if it is racing, or irregularly, as if it skips a beat, and I am aware of my heartbeat (palpitations). When I was asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'. My symptoms are worse when I lie down and improve when I sit up. I have pain that gets worse when I breathe in deeply, and this pain is the reason I am seeking care. It feels sharp, like a knife stroke. I feel it in my left breast and in the upper middle part of my belly (the epigastric area). It spreads to the back of my chest wall on both the right and left sides. When I was asked how intense the pain is, the recorded answer was 4. When asked how precisely the pain is located, the recorded answer was 4. When asked how fast the pain appeared, the recorded answer was 4. I also have significant shortness of breath or difficulty breathing.\", \"rewrite2\": \"I am a 17-year-old female. My heart feels like it is racing or beating irregularly, as if it is skipping a beat, and I notice palpitations, meaning a pounding or fluttering heartbeat. When asked whether I had traveled out of the country in the last 4 weeks, the response on record is 'N'. My symptoms get worse when I lie down and ease when I sit up. Taking a deep breath in makes my pain worse. I have pain related to the reason I came in. It feels sharp, like a knife stroke, and is located in my left breast and the upper middle part of my belly (the epigastric area). The pain also spreads to both the right and left sides of the back part of my chest wall. When asked how intense the pain is, my recorded answer is 4. When asked how precisely the pain is located, my recorded answer is 4. When asked how fast the pain appeared, my recorded answer is 4. I am also having significant shortness of breath or difficulty breathing.\", \"normalized1\": \"Demographics: 17-year-old female.\\n\\nPRESENT findings:\\n- Palpitations: heart beating fast (racing), irregularly (feels like a missed beat), or noticeable heartbeat.\\n- Positional symptoms: symptoms worse when lying down and better when sitting up.\\n- Pain (related to reason for seeking care):\\n  - Character: knife-stroke-like, sharp.\\n  - Aggravating factor: worsens with deep inspiration.\\n  - Location: left breast and upper middle belly (epigastric area).\\n  - Radiation: to the back of the chest wall on the right side and on the left side.\\n  - Intensity: recorded answer 4 (scale not specified).\\n  - Precision of location: recorded answer 4 (scale not specified).\\n  - Speed of onset: recorded answer 4 (scale not specified).\\n- Shortness of breath/difficulty breathing: significant.\\n\\nABSENT findings:\\n- Travel out of the country in the last 4 weeks: recorded answer 'N' (no).\\n\\nUNKNOWN: All other findings not mentioned remain unknown.\", \"normalized2\": \"Demographics: 17-year-old female.\\n\\nPresent findings:\\n- Palpitations/cardiac symptoms: heart feels like it is racing, beating irregularly (skipping a beat), with noticeable pounding or fluttering heartbeat. Status: present.\\n- Pain connected to reason for visit: present.\\n  - Character: knife-stroke-like, sharp.\\n  - Location: left breast and upper middle abdomen (epigastric area).\\n  - Radiation: to the right side and left side of the back part of the chest wall.\\n  - Intensity ('How intense is the pain?'): recorded answer 4.\\n  - Precision of location ('How precisely is the pain located?'): recorded answer 4.\\n  - Speed of onset ('How fast did the pain appear?'): recorded answer 4.\\n  - Aggravating factor: taking a deep breath in worsens the pain.\\n- Shortness of breath/difficulty breathing: present, significant.\\n- Positional symptoms: lying down worsens symptoms (present); sitting up eases symptoms (present).\\n\\nPertinent negatives:\\n- Travel out of the country in the last 4 weeks: asked 'Have you traveled out of the country in the last 4 weeks?'; response on record is 'N' (recorded exactly as written). Interpreted as absent/no travel.\\n\\nUnknown/not reported: all other findings not mentioned remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909390.924083,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":18099,\"stop_reason\":\"end_turn\",\"session_id\":\"da9ef04b-2eb3-445e-a492-f61daa3711ef\",\"total_cost_usd\":0.061792,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2943,\"cache_read_input_tokens\":0,\"output_tokens\":1912,\"output_tokens_details\":{\"thinking_tokens\":1098},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2943,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1912,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2943,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2943},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1912,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2943,\"webSearchRequests\":0,\"costUSD\":0.061792,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1098,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_204\\\",\\\"E_217\\\",\\\"E_220\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\"],\\\"changed_ids\\\":[\\\"E_155\\\",\\\"E_53\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_155: the source has OR scope across racing, irregular beat and palpitations. The rewrite says 'racing or irregular ... and I am aware of my heartbeat', which turns part of the OR into AND.\\\",\\\"E_53: the source says the pain is 'related to' the reason for consulting. The rewrite says 'this pain is the reason I am seeking care', which overstates the source.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_204\\\",\\\"E_217\\\",\\\"E_220\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\"],\\\"changed_ids\\\":[\\\"E_155\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_155: the source has OR scope. The rewrite says 'racing or beating irregularly ... and I notice palpitations', which turns part of the OR into AND. The gloss 'pounding or fluttering' is elaboration, not a new finding.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_155\\\",\\\"E_217\\\",\\\"E_220\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is interpreted as 'no' and the finding is placed under ABSENT findings. That meaning is inferred, not given in the source.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_217\\\",\\\"E_220\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\"],\\\"changed_ids\\\":[\\\"E_155\\\",\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_155: the source has OR scope. The text says 'racing, beating irregularly ..., with noticeable pounding or fluttering heartbeat', which turns the OR into AND. 'Pounding or fluttering' is added elaboration.\\\",\\\"E_204: the undocumented code 'N' is explicitly interpreted as absent/no travel and listed as a pertinent negative. That meaning is inferred, not given in the source.\\\"]}}}\",\"ttft_ms\":12453,\"type\":\"result\",\"duration_ms\":18119,\"uuid\":\"fb346867-9f91-4e14-affa-98c272febbff\",\"ttft_stream_ms\":2824,\"time_to_request_ms\":21,\"first_content_frame_ms\":2824,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_204",
+          "E_217",
+          "E_220",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66"
+        ],
+        "changed_ids": [
+          "E_155",
+          "E_53"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_155: the source has OR scope across racing, irregular beat and palpitations. The rewrite says 'racing or irregular ... and I am aware of my heartbeat', which turns part of the OR into AND.",
+          "E_53: the source says the pain is 'related to' the reason for consulting. The rewrite says 'this pain is the reason I am seeking care', which overstates the source."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_204",
+          "E_217",
+          "E_220",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66"
+        ],
+        "changed_ids": [
+          "E_155"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_155: the source has OR scope. The rewrite says 'racing or beating irregularly ... and I notice palpitations', which turns part of the OR into AND. The gloss 'pounding or fluttering' is elaboration, not a new finding."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_155",
+          "E_217",
+          "E_220",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as 'no' and the finding is placed under ABSENT findings. That meaning is inferred, not given in the source."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_217",
+          "E_220",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66"
+        ],
+        "changed_ids": [
+          "E_155",
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_155: the source has OR scope. The text says 'racing, beating irregularly ..., with noticeable pounding or fluttering heartbeat', which turns the OR into AND. 'Pounding or fluttering' is added elaboration.",
+          "E_204: the undocumented code 'N' is explicitly interpreted as absent/no travel and listed as a pertinent negative. That meaning is inferred, not given in the source."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2943,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1912,
+    "output_tokens_details": {
+      "thinking_tokens": 1098
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2943,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1912,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2943,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2943
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.061792,
+  "seconds": 19.301037500001257
+}

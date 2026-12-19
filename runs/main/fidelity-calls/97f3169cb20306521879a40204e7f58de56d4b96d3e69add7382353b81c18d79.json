@@ -1,0 +1,163 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "97f3169cb20306521879a40204e7f58de56d4b96d3e69add7382353b81c18d79",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:7593\", \"age\": 1, \"sex\": \"M\", \"facts\": [{\"id\": \"E_142\", \"question\": \"Does your mother suffer from asthma?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_183\", \"question\": \"Do you live in a rural area?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_209\", \"question\": \"Are your vaccinations up to date?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_214\", \"question\": \"Have you noticed a wheezing sound when you exhale?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_23\", \"question\": \"Do you ever temporarily stop breathing while you\\u2019re asleep?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_32\", \"question\": \"Do you have a decrease in appetite?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_48\", \"question\": \"Do you live with 4 or more people?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 1-year-old boy. My mother has asthma, a long-term condition of the airways in the lungs. I live in the countryside with 4 or more people in my household, and my vaccinations are up to date. I have a stuffy nose or a clear runny nose, and I have a fever, whether felt by touch or measured with a thermometer. I make a wheezing sound when I breathe out, and I have significant shortness of breath or trouble breathing. I sometimes stop breathing for a short time while I sleep. My appetite has decreased. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'.\", \"normalized1\": \"Demographics: 1-year-old male. Lives in a rural area (countryside). Lives with 4 or more people in household. Vaccinations up to date.\\n\\nPresent findings: Nasal congestion or clear rhinorrhea (stuffy nose or clear runny nose). Wheezing on exhalation (wheezing sound when breathing out). Sleep-related apnea, sometimes, brief pauses in breathing during sleep. Decreased appetite. Significant shortness of breath or difficulty breathing. Fever, felt or measured by thermometer.\\n\\nAbsent findings: Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nFamily history: Mother has asthma (long-term airway condition of the lungs).\\n\\nUnknown: All findings not mentioned are unknown.\", \"rewrite2\": \"I am a 1-year-old boy. My mother has asthma, a lung condition that affects breathing. I have a blocked nose or a clear runny nose. I have a fever, either felt by touch or measured with a thermometer. People can hear a whistling wheeze when I breathe out. I am also having significant shortness of breath or difficulty breathing. At times I stop breathing for a moment while I sleep. I am not eating as much as usual. All my vaccinations are up to date. We live in a rural area, away from the city, and four or more people live in my home. When asked whether I had traveled out of the country in the last 4 weeks, the answer on record is just 'N'.\", \"normalized2\": \"Demographics: Male toddler, 1 year old. Residence: rural area, away from the city. Household: 4 or more people living in the home.\\n\\nFindings present: Nasal congestion or clear rhinorrhea (blocked nose or clear runny nose). Audible expiratory wheeze (whistling sound when breathing out). Episodes of brief apnea during sleep (stops breathing for a moment at times). Decreased appetite (eating less than usual). Significant shortness of breath or difficulty breathing. Fever (felt or measured by thermometer).\\n\\nFamily history: Mother has asthma (lung condition affecting breathing).\\n\\nImmunization: Vaccinations up to date.\\n\\nTravel: Answer on record to 'Have you traveled out of the country in the last 4 weeks?' is 'N' (no recorded international travel in the last 4 weeks).\\n\\nUnknown/not mentioned: All other findings and attributes not stated above remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909595.0566862,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":10154,\"stop_reason\":\"end_turn\",\"session_id\":\"3235c563-527f-4f87-b65a-939896557df6\",\"total_cost_usd\":0.03748,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2389,\"cache_read_input_tokens\":0,\"output_tokens\":918,\"output_tokens_details\":{\"thinking_tokens\":362},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2389,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":918,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2389,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2389},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":918,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2389,\"webSearchRequests\":0,\"costUSD\":0.03748,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":362,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_142\\\", \\\"E_181\\\", \\\"E_183\\\", \\\"E_204\\\", \\\"E_209\\\", \\\"E_214\\\", \\\"E_23\\\", \\\"E_32\\\", \\\"E_48\\\", \\\"E_66\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_142\\\", \\\"E_181\\\", \\\"E_183\\\", \\\"E_209\\\", \\\"E_214\\\", \\\"E_23\\\", \\\"E_32\\\", \\\"E_48\\\", \\\"E_66\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the source value is the undocumented code 'N', but the text labels travel as 'absent', which infers the code's meaning.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_142\\\", \\\"E_181\\\", \\\"E_183\\\", \\\"E_204\\\", \\\"E_209\\\", \\\"E_214\\\", \\\"E_23\\\", \\\"E_32\\\", \\\"E_48\\\", \\\"E_66\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_142\\\", \\\"E_181\\\", \\\"E_183\\\", \\\"E_209\\\", \\\"E_214\\\", \\\"E_23\\\", \\\"E_32\\\", \\\"E_48\\\", \\\"E_66\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the text adds the interpretation '(no recorded international travel in the last 4 weeks)', which infers the meaning of the undocumented code 'N'.\\\"]}}}\",\"ttft_ms\":6471,\"type\":\"result\",\"duration_ms\":10248,\"uuid\":\"3d4d5a5e-c2a2-4ea6-95f8-62dbb12368c2\",\"ttft_stream_ms\":3256,\"time_to_request_ms\":83,\"first_content_frame_ms\":3257,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_142",
+          "E_181",
+          "E_183",
+          "E_204",
+          "E_209",
+          "E_214",
+          "E_23",
+          "E_32",
+          "E_48",
+          "E_66",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_142",
+          "E_181",
+          "E_183",
+          "E_209",
+          "E_214",
+          "E_23",
+          "E_32",
+          "E_48",
+          "E_66",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the source value is the undocumented code 'N', but the text labels travel as 'absent', which infers the code's meaning."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_142",
+          "E_181",
+          "E_183",
+          "E_204",
+          "E_209",
+          "E_214",
+          "E_23",
+          "E_32",
+          "E_48",
+          "E_66",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_142",
+          "E_181",
+          "E_183",
+          "E_209",
+          "E_214",
+          "E_23",
+          "E_32",
+          "E_48",
+          "E_66",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the text adds the interpretation '(no recorded international travel in the last 4 weeks)', which infers the meaning of the undocumented code 'N'."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2389,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 918,
+    "output_tokens_details": {
+      "thinking_tokens": 362
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2389,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 918,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2389,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2389
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.03748,
+  "seconds": 11.331908917010878
+}

@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "d564296145a21145b3ae40727293d656367d3abdb5621b779365cb3f8a34119e",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Demographics: 4-year-old female.\n\nPast history / comorbidities (present): stroke (timing unspecified); pneumonia; COPD; Parkinson's disease.\n\nSkin findings (present, patient believes related to reason for visit): skin lesions/rash with redness. Rash color: pink. Lesions peel off: yes ('Y'). Rash swollen: recorded answer '5'. Locations: back of neck, cervical spine area, right side of neck, right buttock, abdomen. Rash pain intensity: '5'. Lesion larger than 1 cm: no ('N'). Itching severity: '2'.\n\nOther symptoms (present): widespread muscle pain; recent loss of appetite or early satiety; new fatigue, malaise, diffuse myalgias or change in overall well-being related to today's visit; symptoms worse at night; pain worse on deep inspiration; fever (felt or measured); chills/shivers.\n\nChest pain (present, related to reason for visit): sharp character; location right side of chest and left side of chest. Intensity: '1'. Radiation: nowhere. Precision of location: '7'. Speed of onset: '0'.\n\nRisk factors / history: surgery within the last month (present); BMI under 18.5 or underweight (present); current cigarette smoker (present). Travel outside the country in the last 4 weeks: no ('N').\n\nUnknown / not stated: all other findings not mentioned.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793907677.584577,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5423,\"stop_reason\":\"end_turn\",\"session_id\":\"d0d94ae5-eb31-4060-a13a-370d692abb06\",\"total_cost_usd\":0.021084,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1652,\"cache_read_input_tokens\":0,\"output_tokens\":393,\"output_tokens_details\":{\"thinking_tokens\":356},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1652,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":393,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1652,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1652},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":393,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1652,\"webSearchRequests\":0,\"costUSD\":0.021084,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":356,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"SLE\\\", \\\"HIV (initial infection)\\\", \\\"Pneumonia\\\"]}\",\"ttft_ms\":5243,\"type\":\"result\",\"duration_ms\":5447,\"uuid\":\"900c4c4c-3365-4439-aa15-13003e3b3cc9\",\"ttft_stream_ms\":1867,\"time_to_request_ms\":26,\"first_content_frame_ms\":1867,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "SLE",
+      "HIV (initial infection)",
+      "Pneumonia"
+    ]
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1652,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 393,
+    "output_tokens_details": {
+      "thinking_tokens": 356
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1652,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 393,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1652,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1652
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.021084,
+  "seconds": 6.483086041989736
+}

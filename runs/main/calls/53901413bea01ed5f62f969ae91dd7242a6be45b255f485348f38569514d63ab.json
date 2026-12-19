@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "53901413bea01ed5f62f969ae91dd7242a6be45b255f485348f38569514d63ab",
+  "prompt": "Rewrite for clarity in ordinary prose, without a structured medical schema. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 46-year-old woman. I have chest pain even when I am resting. I have had a spontaneous pneumothorax before, which means my lung collapsed on its own without an injury. A member of my family has also had a pneumothorax (collapsed lung). My symptoms get worse when I am physically active and get better when I rest. I have pain that gets worse when I breathe in deeply. I have pain related to the reason I am seeking care. I describe the pain as \"heartbreaking\". I feel it in the lower chest, the right side of the chest, and the upper chest. When asked how intense the pain is, my answer was 6. When asked if the pain spreads to another location, my answer was nowhere. When asked how precisely the pain is located, my answer was 4. When asked how fast the pain appeared, my answer was 7. I smoke cigarettes. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was \"N\".",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906266.384133,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2649,\"stop_reason\":\"end_turn\",\"session_id\":\"9d15b66e-891e-481d-81b9-833333dc1ff8\",\"total_cost_usd\":0.006772,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":972,\"cache_read_input_tokens\":0,\"output_tokens\":288,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":972,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":288,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":972,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":972},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":288,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":972,\"webSearchRequests\":0,\"costUSD\":0.006772,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"I am a 46-year-old woman with chest pain that occurs even when I am resting. I have had a spontaneous pneumothorax before, meaning my lung collapsed on its own without an injury, and a member of my family has also had a pneumothorax. My symptoms get worse when I am physically active and improve when I rest. The pain also gets worse when I breathe in deeply. This pain is the reason I am seeking care. I describe it as \\\\\\\"heartbreaking.\\\\\\\" I feel it in the lower chest, the right side of the chest, and the upper chest. I rated its intensity as 6, and I said it does not spread anywhere else. I rated how precisely the pain can be located as 4, and how quickly it appeared as 7. I smoke cigarettes. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was \\\\\\\"N\\\\\\\" (no).\\\"}\",\"ttft_ms\":2670,\"type\":\"result\",\"duration_ms\":2685,\"uuid\":\"094dfcf8-a0e6-4700-9589-16f06aa3c191\",\"ttft_stream_ms\":711,\"time_to_request_ms\":40,\"first_content_frame_ms\":712,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "I am a 46-year-old woman with chest pain that occurs even when I am resting. I have had a spontaneous pneumothorax before, meaning my lung collapsed on its own without an injury, and a member of my family has also had a pneumothorax. My symptoms get worse when I am physically active and improve when I rest. The pain also gets worse when I breathe in deeply. This pain is the reason I am seeking care. I describe it as \"heartbreaking.\" I feel it in the lower chest, the right side of the chest, and the upper chest. I rated its intensity as 6, and I said it does not spread anywhere else. I rated how precisely the pain can be located as 4, and how quickly it appeared as 7. I smoke cigarettes. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was \"N\" (no)."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 972,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 288,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 972,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 288,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 972,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 972
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006772,
+  "seconds": 3.957103125008871
+}

@@ -1,0 +1,134 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "1f3563682bf8276d6f30cf890ba5825c9ca96ae37875a4a110898a80623d3cf1",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:197\", \"age\": 3, \"sex\": \"F\", \"facts\": [{\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_194\", \"question\": \"Have you noticed a high pitched sound when breathing in?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}]}\nTexts: {\"rewrite2\": \"The patient is a 3-year-old girl. She has either a blocked nose or a clear, runny nose, and she makes a high-pitched noise when she breathes in. When asked whether she had traveled outside the country in the past 4 weeks, the recorded answer was simply \\\"N.\\\"\", \"normalized2\": \"Demographics: Female, 3 years old.\\n\\nFindings:\\n- Nasal congestion or clear rhinorrhea (blocked nose or clear, runny nose): present.\\n- High-pitched noise on inspiration (inspiratory high-pitched sound when breathing in): present.\\n- International travel (out of the country) in the past 4 weeks: absent (recorded as 'N').\\n\\nAll other findings: unknown (not mentioned).\", \"rewrite1\": \"I am a 3-year-old girl. My nose is stuffed up, or I have a clear runny nose. I have also made a high-pitched sound when I breathe in. When I was asked, \\\"Have you traveled out of the country in the last 4 weeks?\\\", the answer recorded was \\\"N\\\".\", \"normalized1\": \"Demographics: 3-year-old female. Findings: Nasal congestion or clear rhinorrhea (nasal stuffiness or clear runny nose): present. High-pitched sound on inspiration (stridor-like, as described by patient: 'high-pitched sound when I breathe in'): present. Travel outside the country in the last 4 weeks: absent (answer recorded as 'N'). All other findings: unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909235.689963,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":11427,\"stop_reason\":\"end_turn\",\"session_id\":\"d28cf7cf-9f98-4800-aef9-dfef56c789d2\",\"total_cost_usd\":0.032684000000000005,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1482,\"cache_read_input_tokens\":0,\"output_tokens\":1041,\"output_tokens_details\":{\"thinking_tokens\":548},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1482,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1041,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1482,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1482},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1041,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1482,\"webSearchRequests\":0,\"costUSD\":0.032684000000000005,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":548,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_181\\\", \\\"E_194\\\", \\\"E_204\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_181\\\", \\\"E_194\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented code 'N' is interpreted as 'absent'. The source does not define what 'N' means, so the text should keep the raw value only.\\\"]}, \\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_181\\\", \\\"E_194\\\", \\\"E_204\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_194: 'have made' shifts the tense slightly. The fact itself is unchanged.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_181\\\"], \\\"changed_ids\\\": [\\\"E_194\\\", \\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_194: adds the clinical label 'stridor-like', which the source does not support. It also attributes a quote to the patient ('when I breathe in') that does not appear in the source.\\\", \\\"E_204: the undocumented code 'N' is interpreted as 'absent'. The source does not define what 'N' means, so the text should keep the raw value only.\\\"]}}}\",\"ttft_ms\":7934,\"type\":\"result\",\"duration_ms\":11455,\"uuid\":\"efecec35-6f96-4528-9948-c66942865a8e\",\"ttft_stream_ms\":2035,\"time_to_request_ms\":30,\"first_content_frame_ms\":2035,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_181",
+          "E_194",
+          "E_204"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_181",
+          "E_194"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as 'absent'. The source does not define what 'N' means, so the text should keep the raw value only."
+        ]
+      },
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_181",
+          "E_194",
+          "E_204"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_194: 'have made' shifts the tense slightly. The fact itself is unchanged."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_181"
+        ],
+        "changed_ids": [
+          "E_194",
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_194: adds the clinical label 'stridor-like', which the source does not support. It also attributes a quote to the patient ('when I breathe in') that does not appear in the source.",
+          "E_204: the undocumented code 'N' is interpreted as 'absent'. The source does not define what 'N' means, so the text should keep the raw value only."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1482,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1041,
+    "output_tokens_details": {
+      "thinking_tokens": 548
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1482,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1041,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1482,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1482
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.032684000000000005,
+  "seconds": 12.608183666001423
+}

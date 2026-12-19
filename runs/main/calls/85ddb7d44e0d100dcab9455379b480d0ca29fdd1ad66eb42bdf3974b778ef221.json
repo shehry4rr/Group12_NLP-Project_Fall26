@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "85ddb7d44e0d100dcab9455379b480d0ca29fdd1ad66eb42bdf3974b778ef221",
+  "prompt": "Render the supplied synthetic fact record in three English descriptions. Return JSON with exactly string fields clinical, patient1, patient2. Clinical uses medical wording; patient1 and patient2 use different everyday first-person descriptions. Every recorded fact and demographic must appear in each description. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:98217\", \"age\": 54, \"sex\": \"M\", \"facts\": [{\"id\": \"E_104\", \"question\": \"Do you have high blood pressure or do you take medications to treat high blood pressure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_139\", \"question\": \"Do you have a known heart defect?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_164\", \"question\": \"Do you feel your heart is beating very irregularly or in a disorganized pattern?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_19\", \"question\": \"Have you been diagnosed with hyperthyroidism?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_218\", \"question\": \"Do you have symptoms that are increased with physical exertion but alleviated with rest?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_76\", \"question\": \"Do you feel slightly dizzy or lightheaded?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793903969.376769,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":6892,\"stop_reason\":\"end_turn\",\"session_id\":\"4f79e5a8-3780-415a-9a4b-69512259f1fd\",\"total_cost_usd\":0.015125999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1888,\"cache_read_input_tokens\":0,\"output_tokens\":757,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1888,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":757,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1888,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1888},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":757,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1888,\"webSearchRequests\":0,\"costUSD\":0.015125999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"54-year-old male. Recorded as present: hypertension or use of antihypertensive medication (either); known congenital or structural heart defect (recorded as 'known heart defect'); sensation of a very irregular or disorganized heartbeat; hyperthyroidism (recorded as a diagnosis in response to 'Have you been diagnosed with hyperthyroidism?'); symptoms that increase with physical exertion and are alleviated by rest; significant shortness of breath or difficulty breathing; being significantly overweight compared with people of the same height; slight dizziness or lightheadedness. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded value was the literal code 'N' (undocumented meaning, not interpreted).\\\",\\\"patient1\\\":\\\"I am a 54-year-old man. I have high blood pressure or I take medicine for high blood pressure (one or the other, or both). I have a known heart defect. I feel like my heart is beating very irregularly or in a disorganized way. I have been diagnosed with hyperthyroidism, which means an overactive thyroid gland in the neck. I have symptoms that get worse when I exert myself physically but get better when I rest. I have significant shortness of breath or difficulty breathing. I am significantly overweight compared with other people of my height. I feel slightly dizzy or lightheaded. When asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N', and I am not sure what that code means.\\\",\\\"patient2\\\":\\\"I'm a man, 54 years old. My blood pressure is high or I'm on medication to treat high blood pressure. I know I have a heart defect, a problem in how my heart is built. My heartbeat feels very uneven and disorganized. I've been diagnosed with hyperthyroidism, meaning my thyroid gland (in the front of the neck) is overactive. My symptoms get stronger when I'm physically active and ease up when I rest. I have a lot of trouble with shortness of breath or hard breathing. Compared with other people my height, I weigh a great deal more. I feel a little dizzy and lightheaded. On the question about whether I'd traveled outside the country in the past 4 weeks, my recorded response was 'N', a code whose meaning isn't given.\\\"}\",\"ttft_ms\":6900,\"type\":\"result\",\"duration_ms\":6916,\"uuid\":\"712e2bdc-493c-4872-ac82-c53b4bed57fe\",\"ttft_stream_ms\":1403,\"time_to_request_ms\":25,\"first_content_frame_ms\":1404,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "54-year-old male. Recorded as present: hypertension or use of antihypertensive medication (either); known congenital or structural heart defect (recorded as 'known heart defect'); sensation of a very irregular or disorganized heartbeat; hyperthyroidism (recorded as a diagnosis in response to 'Have you been diagnosed with hyperthyroidism?'); symptoms that increase with physical exertion and are alleviated by rest; significant shortness of breath or difficulty breathing; being significantly overweight compared with people of the same height; slight dizziness or lightheadedness. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded value was the literal code 'N' (undocumented meaning, not interpreted).",
+    "patient1": "I am a 54-year-old man. I have high blood pressure or I take medicine for high blood pressure (one or the other, or both). I have a known heart defect. I feel like my heart is beating very irregularly or in a disorganized way. I have been diagnosed with hyperthyroidism, which means an overactive thyroid gland in the neck. I have symptoms that get worse when I exert myself physically but get better when I rest. I have significant shortness of breath or difficulty breathing. I am significantly overweight compared with other people of my height. I feel slightly dizzy or lightheaded. When asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N', and I am not sure what that code means.",
+    "patient2": "I'm a man, 54 years old. My blood pressure is high or I'm on medication to treat high blood pressure. I know I have a heart defect, a problem in how my heart is built. My heartbeat feels very uneven and disorganized. I've been diagnosed with hyperthyroidism, meaning my thyroid gland (in the front of the neck) is overactive. My symptoms get stronger when I'm physically active and ease up when I rest. I have a lot of trouble with shortness of breath or hard breathing. Compared with other people my height, I weigh a great deal more. I feel a little dizzy and lightheaded. On the question about whether I'd traveled outside the country in the past 4 weeks, my recorded response was 'N', a code whose meaning isn't given."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1888,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 757,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1888,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 757,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1888,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1888
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.015125999999999999,
+  "seconds": 7.946973042009631
+}

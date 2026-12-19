@@ -1,0 +1,163 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "a68d581c5a0cffc8e7275d43fd3d6bc340ab64f21b15c3efffca685dcc428180",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:55016\", \"age\": 57, \"sex\": \"M\", \"facts\": [{\"id\": \"E_162\", \"question\": \"Have you had an involuntary weight loss over the last 3 months?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_44\", \"question\": \"Do you take corticosteroids?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_45\", \"question\": \"Have you been coughing up blood?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_61\", \"question\": \"Are you currently using intravenous drugs?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_69\", \"question\": \"Do you have diabetes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 57-year-old man. Over the last 3 months I have lost weight without trying to. I have a cough and have been coughing up blood. I have a fever, which I either felt or measured with a thermometer. I take corticosteroids (steroid medicines), and I currently use drugs by injection into a vein. I have diabetes, and I drink alcohol excessively or have an addiction to alcohol. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was no.\", \"rewrite2\": \"I am a 57-year-old man. Over the past 3 months I have been losing weight without trying to. I have a cough, and I am coughing up blood. I take corticosteroids (steroid medication). I currently use intravenous drugs, meaning drugs injected into a vein. I have diabetes, a condition involving high blood sugar. I either drink too much alcohol or am addicted to alcohol. I have a fever, whether I felt it or measured it with a thermometer. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N' (no).\", \"normalized1\": \"Demographics: 57-year-old male.\\n\\nPresent findings:\\n- Unintentional weight loss: present; duration over the last 3 months.\\n- Cough: present.\\n- Hemoptysis (coughing up blood): present.\\n- Corticosteroid (steroid medicine) use: present.\\n- Current intravenous drug use (injection into a vein): present.\\n- Diabetes: present.\\n- Excessive alcohol use or alcohol addiction: present.\\n- Fever (felt or measured with a thermometer): present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer to 'Have you traveled out of the country in the last 4 weeks?' was 'N').\\n\\nUnknown: All other findings not mentioned remain unknown.\", \"normalized2\": \"Demographics: male, 57 years old.\\n\\nFindings:\\n- Unintentional weight loss: present; duration over the past 3 months.\\n- Cough: present.\\n- Hemoptysis (coughing up blood): present.\\n- Corticosteroid (steroid medication) use: present.\\n- Intravenous drug use: present; current use.\\n- Diabetes (high blood sugar condition): present.\\n- Excessive alcohol use or alcohol addiction: present (either excessive drinking or alcohol addiction, as stated).\\n- Fever: present (felt or measured by thermometer).\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nAll other findings: unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909271.989047,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":13474,\"stop_reason\":\"end_turn\",\"session_id\":\"bb15a864-3529-4041-a37d-8ebffa9addbf\",\"total_cost_usd\":0.04338,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2124,\"cache_read_input_tokens\":0,\"output_tokens\":1319,\"output_tokens_details\":{\"thinking_tokens\":697},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2124,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1319,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2124,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2124},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1319,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2124,\"webSearchRequests\":0,\"costUSD\":0.04338,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":697,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_162\\\",\\\"E_201\\\",\\\"E_44\\\",\\\"E_45\\\",\\\"E_61\\\",\\\"E_69\\\",\\\"E_78\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the source value is the code ['N'], which the source does not define. The text drops the code and states the answer as 'no', which infers its meaning.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_162\\\",\\\"E_201\\\",\\\"E_44\\\",\\\"E_45\\\",\\\"E_61\\\",\\\"E_69\\\",\\\"E_78\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the raw code 'N' is kept, but the gloss '(no)' infers the meaning of a code the source does not define.\\\",\\\"E_69: the gloss 'a condition involving high blood sugar' is explanatory only and adds no finding.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_162\\\",\\\"E_201\\\",\\\"E_44\\\",\\\"E_45\\\",\\\"E_61\\\",\\\"E_69\\\",\\\"E_78\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the raw code 'N' is kept, but the finding is labeled 'absent', which infers the meaning of a code the source does not define.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_162\\\",\\\"E_201\\\",\\\"E_44\\\",\\\"E_45\\\",\\\"E_61\\\",\\\"E_69\\\",\\\"E_78\\\",\\\"E_91\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the raw code 'N' is kept, but the finding is labeled 'absent', which infers the meaning of a code the source does not define.\\\",\\\"E_69: the gloss 'high blood sugar condition' is explanatory only and adds no finding.\\\"]}}}\",\"ttft_ms\":9233,\"type\":\"result\",\"duration_ms\":13511,\"uuid\":\"e84e2473-95d3-431b-8102-8ee3832e2747\",\"ttft_stream_ms\":2459,\"time_to_request_ms\":33,\"first_content_frame_ms\":2459,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_162",
+          "E_201",
+          "E_44",
+          "E_45",
+          "E_61",
+          "E_69",
+          "E_78",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the source value is the code ['N'], which the source does not define. The text drops the code and states the answer as 'no', which infers its meaning."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_162",
+          "E_201",
+          "E_44",
+          "E_45",
+          "E_61",
+          "E_69",
+          "E_78",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the raw code 'N' is kept, but the gloss '(no)' infers the meaning of a code the source does not define.",
+          "E_69: the gloss 'a condition involving high blood sugar' is explanatory only and adds no finding."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_162",
+          "E_201",
+          "E_44",
+          "E_45",
+          "E_61",
+          "E_69",
+          "E_78",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the raw code 'N' is kept, but the finding is labeled 'absent', which infers the meaning of a code the source does not define."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_162",
+          "E_201",
+          "E_44",
+          "E_45",
+          "E_61",
+          "E_69",
+          "E_78",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the raw code 'N' is kept, but the finding is labeled 'absent', which infers the meaning of a code the source does not define.",
+          "E_69: the gloss 'high blood sugar condition' is explanatory only and adds no finding."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2124,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1319,
+    "output_tokens_details": {
+      "thinking_tokens": 697
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2124,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1319,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2124,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2124
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.04338,
+  "seconds": 14.624348750003264
+}

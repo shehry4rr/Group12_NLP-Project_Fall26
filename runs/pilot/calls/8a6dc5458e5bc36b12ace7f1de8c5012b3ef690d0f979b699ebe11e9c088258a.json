@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "8a6dc5458e5bc36b12ace7f1de8c5012b3ef690d0f979b699ebe11e9c088258a",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:122474\", \"age\": 47, \"sex\": \"M\", \"facts\": [{\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_210\", \"question\": \"Have you recently thrown up blood or something resembling coffee beans?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"haunting\", \"violent\", \"sickening\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"flank(L)\", \"upper chest\", \"hypochondrium(R)\", \"belly\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"thoracic spine\", \"scapula(L)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793882026.713197,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5543,\"stop_reason\":\"end_turn\",\"session_id\":\"6eea38db-a85e-4cbc-bbc0-bb8d43825e7e\",\"total_cost_usd\":0.013228,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1431,\"cache_read_input_tokens\":0,\"output_tokens\":750,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1431,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":750,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1431,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1431},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":750,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1431,\"webSearchRequests\":0,\"costUSD\":0.013228,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"47-year-old male presenting with nausea or an urge to vomit, and recent hematemesis (vomiting blood or material resembling coffee grounds/beans). He reports pain related to his reason for consulting. Pain character: haunting, violent, sickening. Pain locations: left flank, upper chest, right hypochondrium, abdomen, and epigastrium. Pain intensity is 8 on the stated intensity question. Radiation: thoracic spine and left scapula. Pain localization precision is 3 and speed of onset is 6 (raw values on unspecified scales). He reports significant shortness of breath or difficulty breathing, and excessive alcohol use or alcohol addiction. He has not traveled out of the country in the last 4 weeks.\\\",\\\"patient1\\\":\\\"I'm a 47-year-old man. I feel sick to my stomach and like I might throw up, and I recently threw up blood or something that looked like coffee beans. I have pain related to why I'm seeking care. I'd describe it as haunting, violent and sickening. I feel it in my left flank, upper chest, right hypochondrium, belly and epigastric area. On the pain intensity question I answered 8. It spreads to my thoracic spine and my left scapula. For how precisely the pain is located, I answered 3, and for how fast the pain appeared, I answered 6. I have significant shortness of breath or trouble breathing. I drink alcohol excessively or have an addiction to alcohol. I have not traveled out of the country in the last 4 weeks.\\\",\\\"patient2\\\":\\\"This is a 47-year-old male. He feels nauseous and feels like vomiting, and he has recently thrown up blood or something resembling coffee beans. He has pain connected to the reason he is consulting. The pain is haunting, violent and sickening, and it is felt in the left flank, upper chest, right hypochondrium, belly and epigastric region. His answer for pain intensity is 8. The pain radiates to the thoracic spine and left scapula. His answer for how precisely the pain is located is 3, and for how fast the pain appeared it is 6. He has significant shortness of breath or difficulty breathing. He drinks alcohol excessively or has an alcohol addiction. He did not travel out of the country in the last 4 weeks.\\\"}\",\"ttft_ms\":5551,\"type\":\"result\",\"duration_ms\":5576,\"uuid\":\"a913d5ee-cfb3-4ee5-9f61-54f185dfd437\",\"ttft_stream_ms\":728,\"time_to_request_ms\":30,\"first_content_frame_ms\":728,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "47-year-old male presenting with nausea or an urge to vomit, and recent hematemesis (vomiting blood or material resembling coffee grounds/beans). He reports pain related to his reason for consulting. Pain character: haunting, violent, sickening. Pain locations: left flank, upper chest, right hypochondrium, abdomen, and epigastrium. Pain intensity is 8 on the stated intensity question. Radiation: thoracic spine and left scapula. Pain localization precision is 3 and speed of onset is 6 (raw values on unspecified scales). He reports significant shortness of breath or difficulty breathing, and excessive alcohol use or alcohol addiction. He has not traveled out of the country in the last 4 weeks.",
+    "patient1": "I'm a 47-year-old man. I feel sick to my stomach and like I might throw up, and I recently threw up blood or something that looked like coffee beans. I have pain related to why I'm seeking care. I'd describe it as haunting, violent and sickening. I feel it in my left flank, upper chest, right hypochondrium, belly and epigastric area. On the pain intensity question I answered 8. It spreads to my thoracic spine and my left scapula. For how precisely the pain is located, I answered 3, and for how fast the pain appeared, I answered 6. I have significant shortness of breath or trouble breathing. I drink alcohol excessively or have an addiction to alcohol. I have not traveled out of the country in the last 4 weeks.",
+    "patient2": "This is a 47-year-old male. He feels nauseous and feels like vomiting, and he has recently thrown up blood or something resembling coffee beans. He has pain connected to the reason he is consulting. The pain is haunting, violent and sickening, and it is felt in the left flank, upper chest, right hypochondrium, belly and epigastric region. His answer for pain intensity is 8. The pain radiates to the thoracic spine and left scapula. His answer for how precisely the pain is located is 3, and for how fast the pain appeared it is 6. He has significant shortness of breath or difficulty breathing. He drinks alcohol excessively or has an alcohol addiction. He did not travel out of the country in the last 4 weeks."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1431,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 750,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1431,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 750,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1431,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1431
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.013228,
+  "seconds": 6.640911499998765
+}

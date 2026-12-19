@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "54e881fbd246fe8e842d3711d9d844bbf23894b1d4e8e32ec5736fb1fccdaaa3",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 37-year-old woman. My heart feels like it is beating fast (racing), or beating irregularly (missing a beat), or I feel palpitations, which means I am aware of my heartbeat. I have pain related to the reason I am seeking care. The pain is like a knife stroke, burning, and sharp. It is in my forehead. When asked how intense the pain is, the answer recorded was 3. When asked whether the pain spreads to another location, the answer was nowhere. When asked how precisely the pain is located, the answer was 6. When asked how fast the pain appeared, the answer was 4. I have recently taken decongestants (medicines for a stuffy nose) or other substances that may have stimulant effects (things that can speed up the body). I regularly drink energy drinks. I feel slightly dizzy or lightheaded. I also feel lightheaded and dizzy, or like I am about to faint. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was N, and its meaning is not given.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906213.648242,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3098,\"stop_reason\":\"end_turn\",\"session_id\":\"edfb69b4-abcb-4265-a248-580ee0107d09\",\"total_cost_usd\":0.007924,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1025,\"cache_read_input_tokens\":0,\"output_tokens\":382,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1025,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":382,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1025,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1025},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":382,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1025,\"webSearchRequests\":0,\"costUSD\":0.007924,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 37-year-old female.\\\\n\\\\nFindings present:\\\\n- Palpitations: heart feels like it is beating fast (racing), beating irregularly (missing a beat), or awareness of heartbeat.\\\\n- Pain related to the reason for seeking care. Characteristics: knife-stroke-like, burning, sharp. Location: forehead. Intensity: 3 (scale not specified). Radiation: does not spread to another location (nowhere). Precision of location: 6 (scale not specified). Speed of onset: 4 (scale not specified).\\\\n- Recent use of decongestants (medicines for a stuffy nose) or other substances that may have stimulant effects.\\\\n- Regular consumption of energy drinks.\\\\n- Slight dizziness or lightheadedness.\\\\n- Lightheadedness and dizziness, or feeling about to faint.\\\\n\\\\nFindings absent:\\\\n- Travel outside the country in the last 4 weeks (recorded answer \\\\\\\"N\\\\\\\"; the meaning of the code was not given, so this is interpreted cautiously as likely no travel).\\\\n\\\\nUnknown: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3184,\"type\":\"result\",\"duration_ms\":3201,\"uuid\":\"43147bba-5162-434e-bfaf-72291f58ff83\",\"ttft_stream_ms\":791,\"time_to_request_ms\":102,\"first_content_frame_ms\":791,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 37-year-old female.\n\nFindings present:\n- Palpitations: heart feels like it is beating fast (racing), beating irregularly (missing a beat), or awareness of heartbeat.\n- Pain related to the reason for seeking care. Characteristics: knife-stroke-like, burning, sharp. Location: forehead. Intensity: 3 (scale not specified). Radiation: does not spread to another location (nowhere). Precision of location: 6 (scale not specified). Speed of onset: 4 (scale not specified).\n- Recent use of decongestants (medicines for a stuffy nose) or other substances that may have stimulant effects.\n- Regular consumption of energy drinks.\n- Slight dizziness or lightheadedness.\n- Lightheadedness and dizziness, or feeling about to faint.\n\nFindings absent:\n- Travel outside the country in the last 4 weeks (recorded answer \"N\"; the meaning of the code was not given, so this is interpreted cautiously as likely no travel).\n\nUnknown: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1025,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 382,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1025,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 382,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1025,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1025
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007924,
+  "seconds": 4.4953297920001205
+}

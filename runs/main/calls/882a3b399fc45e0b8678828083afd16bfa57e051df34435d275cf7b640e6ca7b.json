@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "882a3b399fc45e0b8678828083afd16bfa57e051df34435d275cf7b640e6ca7b",
+  "prompt": "Rewrite for clarity in ordinary prose, without a structured medical schema. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 42-year-old man. I have a hard time opening or lifting one or both of my eyelids. I see two images of a single object, either overlapping or side by side (double vision). I have difficulty with pronouncing words or speaking (either one). I have trouble swallowing, or I feel discomfort or a blockage when I swallow. I am having shortness of breath or trouble breathing in a significant way. I feel weakness in both arms and/or both legs. My muscle weakness symptoms get worse with tiredness and/or stress. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906394.511632,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2110,\"stop_reason\":\"end_turn\",\"session_id\":\"59ff7db2-52ed-4ff1-9e72-230bd7a666fb\",\"total_cost_usd\":0.005654,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":880,\"cache_read_input_tokens\":0,\"output_tokens\":213,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":880,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":213,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":880,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":880},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":213,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":880,\"webSearchRequests\":0,\"costUSD\":0.005654,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"I am a 42-year-old man. I have trouble opening or lifting one or both of my eyelids. I see two images of a single object, either overlapping or side by side. I also have difficulty pronouncing words or speaking. Swallowing is a problem for me: I either have trouble swallowing, or I feel discomfort or a blockage when I do. I am significantly short of breath or have real trouble breathing. I feel weakness in both arms and/or both legs, and this muscle weakness gets worse when I am tired or stressed. When I was asked whether I had traveled outside the country in the last 4 weeks, the recorded answer was 'N'.\\\"}\",\"ttft_ms\":2169,\"type\":\"result\",\"duration_ms\":2188,\"uuid\":\"12d69e9a-5b1b-4100-98df-445f3d4035e4\",\"ttft_stream_ms\":785,\"time_to_request_ms\":79,\"first_content_frame_ms\":785,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "I am a 42-year-old man. I have trouble opening or lifting one or both of my eyelids. I see two images of a single object, either overlapping or side by side. I also have difficulty pronouncing words or speaking. Swallowing is a problem for me: I either have trouble swallowing, or I feel discomfort or a blockage when I do. I am significantly short of breath or have real trouble breathing. I feel weakness in both arms and/or both legs, and this muscle weakness gets worse when I am tired or stressed. When I was asked whether I had traveled outside the country in the last 4 weeks, the recorded answer was 'N'."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 880,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 213,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 880,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 213,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 880,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 880
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.005654,
+  "seconds": 3.605007582998951
+}

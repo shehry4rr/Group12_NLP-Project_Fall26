@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "24a1c075dca785b716ceb1058a25116981511535bf027432b97b6e7da800d2c9",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nA previous version had these problems; fix them: [\"E_148: The source asks 'nauseous OR feel like vomiting', but the description says 'Mujhe matli ho rahi hai aur ulti jaisa lag raha hai'. This turns OR into AND and asserts both symptoms. It should use 'ya'.\", \"E_129: The source lists 'lesions, redness or problems' as alternatives, but the description says 'daane ya laali aur masle'. The 'aur' turns part of the OR list into AND. It should read 'daane, laali ya masle'.\", \"Some English words remain, such as 'skin', 'Reaction', 'muscle', 'upper arm' and 'Swiss cheese'. Everyday Urdu equivalents like 'jild', 'radd-e-amal' and 'pattha' would read more naturally. These are minor because most of them are commonly understood.\"]\nRecord: {\"case_id\": \"test:47084\", \"age\": 10, \"sex\": \"M\", \"facts\": [{\"id\": \"E_129\", \"question\": \"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"pink\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"biceps(R)\", \"mouth\", \"thyroid cartilage\", \"cervical spine\", \"thoracic spine\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"Y\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_155\", \"question\": \"Do you feel your heart is beating fast (racing), irregularly (missing a beat) or do you feel palpitations?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_187\", \"question\": \"Did you eat dark-fleshed fish (such as tuna) or Swiss cheese before the reaction occurred?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_82\", \"question\": \"Do you feel lightheaded and dizzy or do you feel like you are about to faint?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_92\", \"question\": \"Did your cheeks suddenly turn red?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797718491.968632,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":18171,\"stop_reason\":\"end_turn\",\"session_id\":\"6106da82-96a5-46a4-b19f-905f8ef503b9\",\"total_cost_usd\":0.030222,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2807,\"cache_read_input_tokens\":0,\"output_tokens\":1899,\"output_tokens_details\":{\"thinking_tokens\":1151},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2807,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1899,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2807,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2807},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1899,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2807,\"webSearchRequests\":0,\"costUSD\":0.030222,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1151,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Main 10 saal ka larka hoon. Meri jild par daane, laali ya masle hain, jo mere khayal mein usi takleef se jure hue hain jiske liye main dikha raha hoon. In daano ya laali ka rang gulabi hai. Poochha gaya ke kya mere nishan (zakhm ya daane) utarte ya chhilte hain, to recorded jawab 'N' hai. Poochha gaya ke kya daane ya laali sujay hue hain, to recorded jawab '0' hai. Jis jagah asar hai woh yeh hain: dayen bazu ke upar wale hisse ka agla hissa (biceps), munh, gale ke samne ubhri hui narm haddi wali jagah (thyroid cartilage), gardan ki reerh ki haddi, aur peeth ke upri aur beech wale hisse ki reerh ki haddi. In daano ki wajah se dard kitna tez hai, is sawal ka recorded jawab 2 hai. Poochha gaya ke kya nishan ya daane 1 cm se bade hain, to recorded jawab 'Y' hai. Khujli kitni shadeed hai, is sawal ka recorded jawab 8 hai. Mujhe matli ho rahi hai ya ulti jaisa lag raha hai. Mujhe lagta hai mera dil tezi se dhadak raha hai, ya beech beech mein ek dhadkan chhoot rahi hai, ya dil ki dhadkan mehsoos ho rahi hai (palpitations). Daane ya laali shuru hone se pehle maine gehre rang ke gosht wali machli (jaise tuna) ya Swiss paneer khaya tha. Poochha gaya ke kya pichle 4 hafton mein aap mulk se bahar gaye, to recorded jawab 'N' hai. Mujhe saans phoolne ya saans lene mein kaafi dushwari ho rahi hai. Mujhe sar halka sa lagta hai aur chakkar aa rahe hain, ya aisa lagta hai ke main behosh hone wala hoon. Mere gaal achanak laal ho gaye the.\\\"}\",\"ttft_ms\":12187,\"type\":\"result\",\"duration_ms\":20825,\"uuid\":\"dc243b74-29b8-44a5-8575-3ac0eb2634b0\",\"ttft_stream_ms\":1333,\"time_to_request_ms\":425,\"time_to_request_phases_ms\":{\"other\":7,\"system_prompt\":2,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":0,\"init_message\":1,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":1,\"autocompact\":1,\"query_setup\":0,\"model_gates\":401,\"tool_schema_build\":0,\"message_normalization\":2,\"client_creation\":1,\"request_build\":3},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":11,\"time_to_request_cpu_ms\":226,\"time_to_request_major_faults\":1,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":4,\"major_faults\":0},\"first_content_frame_ms\":1333,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Main 10 saal ka larka hoon. Meri jild par daane, laali ya masle hain, jo mere khayal mein usi takleef se jure hue hain jiske liye main dikha raha hoon. In daano ya laali ka rang gulabi hai. Poochha gaya ke kya mere nishan (zakhm ya daane) utarte ya chhilte hain, to recorded jawab 'N' hai. Poochha gaya ke kya daane ya laali sujay hue hain, to recorded jawab '0' hai. Jis jagah asar hai woh yeh hain: dayen bazu ke upar wale hisse ka agla hissa (biceps), munh, gale ke samne ubhri hui narm haddi wali jagah (thyroid cartilage), gardan ki reerh ki haddi, aur peeth ke upri aur beech wale hisse ki reerh ki haddi. In daano ki wajah se dard kitna tez hai, is sawal ka recorded jawab 2 hai. Poochha gaya ke kya nishan ya daane 1 cm se bade hain, to recorded jawab 'Y' hai. Khujli kitni shadeed hai, is sawal ka recorded jawab 8 hai. Mujhe matli ho rahi hai ya ulti jaisa lag raha hai. Mujhe lagta hai mera dil tezi se dhadak raha hai, ya beech beech mein ek dhadkan chhoot rahi hai, ya dil ki dhadkan mehsoos ho rahi hai (palpitations). Daane ya laali shuru hone se pehle maine gehre rang ke gosht wali machli (jaise tuna) ya Swiss paneer khaya tha. Poochha gaya ke kya pichle 4 hafton mein aap mulk se bahar gaye, to recorded jawab 'N' hai. Mujhe saans phoolne ya saans lene mein kaafi dushwari ho rahi hai. Mujhe sar halka sa lagta hai aur chakkar aa rahe hain, ya aisa lagta hai ke main behosh hone wala hoon. Mere gaal achanak laal ho gaye the."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2807,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1899,
+    "output_tokens_details": {
+      "thinking_tokens": 1151
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2807,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1899,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2807,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2807
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.030222,
+  "seconds": 21.77069287500126
+}

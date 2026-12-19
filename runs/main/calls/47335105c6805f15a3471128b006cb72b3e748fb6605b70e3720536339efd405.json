@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "47335105c6805f15a3471128b006cb72b3e748fb6605b70e3720536339efd405",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 14-year-old girl. I currently take hormones. I have had a blood clot in a deep vein, called deep vein thrombosis or DVT. In the last 4 weeks I was unable to move or get up for more than 3 days in a row. I have swelling in one or more areas of my body, at the back of my left ankle and in my left calf. I had surgery within the last month. When asked if I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'. I have pain that gets worse when I breathe in deeply. I have an active cancer. I have pain related to the reason I am seeking care. The pain is described as sensitive, a knife stroke, and sharp. I feel it on the right side of my chest, in my right shoulder blade, in my left shoulder blade, in my right breast, and in the back of my right chest wall. When asked 'How intense is the pain?', the answer recorded was 4. When asked whether the pain spreads to another location, the places recorded were the right side of my chest, the left side of my chest, my right shoulder blade, my left shoulder blade, and the back of my right chest wall. When asked 'How precisely is the pain located?', the answer recorded was 3. When asked 'How fast did the pain appear?', the answer recorded was 9. I have shortness of breath or difficulty breathing in a significant way.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906318.560986,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3843,\"stop_reason\":\"end_turn\",\"session_id\":\"1fcbb35c-29d4-463d-a856-67168a27aea0\",\"total_cost_usd\":0.009888000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1131,\"cache_read_input_tokens\":0,\"output_tokens\":536,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1131,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":536,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1131,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1131},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":536,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1131,\"webSearchRequests\":0,\"costUSD\":0.009888000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 14-year-old female.\\\\n\\\\nPresent findings:\\\\n- Current hormone therapy: present.\\\\n- History of deep vein thrombosis (blood clot in a deep vein): present.\\\\n- Immobilization (unable to move or get up) for more than 3 consecutive days within the last 4 weeks: present.\\\\n- Swelling in one or more areas of the body: present. Locations: back of the left ankle and left calf.\\\\n- Surgery within the last month: present.\\\\n- Pain that worsens with deep inspiration: present.\\\\n- Active cancer: present.\\\\n- Pain related to the reason for seeking care: present.\\\\n  - Character: sensitive, knife stroke, sharp.\\\\n  - Location: right side of chest, right shoulder blade, left shoulder blade, right breast, back of right chest wall.\\\\n  - Intensity ('How intense is the pain?'): 4.\\\\n  - Radiation (pain spreads to another location): right side of chest, left side of chest, right shoulder blade, left shoulder blade, back of right chest wall.\\\\n  - Precision of pain location ('How precisely is the pain located?'): 3.\\\\n  - Speed of onset ('How fast did the pain appear?'): 9.\\\\n- Shortness of breath or difficulty breathing: present, significant.\\\\n\\\\nUnknown/unclear:\\\\n- Travel out of the country in the last 4 weeks: the recorded answer was the letter 'N'; this is not clearly interpretable and the status is unknown (it may mean 'no', but this was not explicitly stated).\\\\n\\\\nAll other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3869,\"type\":\"result\",\"duration_ms\":3882,\"uuid\":\"b631add5-1413-4662-8004-30d7adadfa7c\",\"ttft_stream_ms\":822,\"time_to_request_ms\":41,\"first_content_frame_ms\":822,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 14-year-old female.\n\nPresent findings:\n- Current hormone therapy: present.\n- History of deep vein thrombosis (blood clot in a deep vein): present.\n- Immobilization (unable to move or get up) for more than 3 consecutive days within the last 4 weeks: present.\n- Swelling in one or more areas of the body: present. Locations: back of the left ankle and left calf.\n- Surgery within the last month: present.\n- Pain that worsens with deep inspiration: present.\n- Active cancer: present.\n- Pain related to the reason for seeking care: present.\n  - Character: sensitive, knife stroke, sharp.\n  - Location: right side of chest, right shoulder blade, left shoulder blade, right breast, back of right chest wall.\n  - Intensity ('How intense is the pain?'): 4.\n  - Radiation (pain spreads to another location): right side of chest, left side of chest, right shoulder blade, left shoulder blade, back of right chest wall.\n  - Precision of pain location ('How precisely is the pain located?'): 3.\n  - Speed of onset ('How fast did the pain appear?'): 9.\n- Shortness of breath or difficulty breathing: present, significant.\n\nUnknown/unclear:\n- Travel out of the country in the last 4 weeks: the recorded answer was the letter 'N'; this is not clearly interpretable and the status is unknown (it may mean 'no', but this was not explicitly stated).\n\nAll other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1131,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 536,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1131,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 536,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1131,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1131
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009888000000000001,
+  "seconds": 5.32255070800602
+}

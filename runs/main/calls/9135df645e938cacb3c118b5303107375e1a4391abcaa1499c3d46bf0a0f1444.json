@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "9135df645e938cacb3c118b5303107375e1a4391abcaa1499c3d46bf0a0f1444",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 66-year-old woman. I have high blood pressure or I take medicine for high blood pressure. I have had a heart attack at some point in the past, or I have angina now (chest pain from the heart), and I have heart failure (my heart does not pump as well as it should). I am currently on dialysis (a treatment that does the work of the kidneys). I have swelling in my right ankle, left ankle, right calf, left calf, and right shin bone. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was 'N'. My symptoms get worse when I lie down and get better when I sit up. I have been sweating a lot more than usual. I have pain related to why I am seeking care. It feels tedious, sensitive, tugging, and heavy. I feel it on the right side of my chest, the left side of my chest, my right calf, my right breast, and the left side of my back chest wall. When asked how intense the pain is, the answer was 8. The pain spreads to my right shoulder blade, my left shoulder blade, the back of my right upper arm, and my right shoulder. When asked how precisely the pain is located, the answer was 1. When asked how fast the pain appeared, the answer was 2. I have significant shortness of breath or trouble breathing, and I have bouts of choking or shortness of breath that wake me up at night.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906520.8723872,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3166,\"stop_reason\":\"end_turn\",\"session_id\":\"e65e64c4-d6bf-4b52-8610-be172b0ea4e8\",\"total_cost_usd\":0.008844,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1125,\"cache_read_input_tokens\":0,\"output_tokens\":434,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1125,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":434,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1125,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1125},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":434,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1125,\"webSearchRequests\":0,\"costUSD\":0.008844,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 66-year-old woman.\\\\n\\\\nPresent findings:\\\\n- Hypertension or taking medication for high blood pressure.\\\\n- History of heart attack in the past or current angina (cardiac chest pain).\\\\n- Heart failure (heart does not pump as well as it should).\\\\n- Currently on dialysis.\\\\n- Swelling (edema) in: right ankle, left ankle, right calf, left calf, right shin bone.\\\\n- Symptoms worsen when lying down and improve when sitting up.\\\\n- Excessive sweating, more than usual.\\\\n- Pain related to reason for seeking care. Character: tedious, sensitive, tugging, heavy. Locations: right side of chest, left side of chest, right calf, right breast, left side of back chest wall. Intensity: 8. Radiation to: right shoulder blade, left shoulder blade, back of right upper arm, right shoulder. Precision of location: 1. Speed of onset: 2.\\\\n- Significant shortness of breath or difficulty breathing.\\\\n- Bouts of choking or shortness of breath that wake the patient at night.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: recorded answer 'N' (no).\\\\n\\\\nUnknown: All other findings not mentioned are unknown.\\\"}\",\"ttft_ms\":3184,\"type\":\"result\",\"duration_ms\":3203,\"uuid\":\"81cfddfd-dadc-4c17-91db-fa5205466594\",\"ttft_stream_ms\":745,\"time_to_request_ms\":37,\"first_content_frame_ms\":745,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 66-year-old woman.\n\nPresent findings:\n- Hypertension or taking medication for high blood pressure.\n- History of heart attack in the past or current angina (cardiac chest pain).\n- Heart failure (heart does not pump as well as it should).\n- Currently on dialysis.\n- Swelling (edema) in: right ankle, left ankle, right calf, left calf, right shin bone.\n- Symptoms worsen when lying down and improve when sitting up.\n- Excessive sweating, more than usual.\n- Pain related to reason for seeking care. Character: tedious, sensitive, tugging, heavy. Locations: right side of chest, left side of chest, right calf, right breast, left side of back chest wall. Intensity: 8. Radiation to: right shoulder blade, left shoulder blade, back of right upper arm, right shoulder. Precision of location: 1. Speed of onset: 2.\n- Significant shortness of breath or difficulty breathing.\n- Bouts of choking or shortness of breath that wake the patient at night.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: recorded answer 'N' (no).\n\nUnknown: All other findings not mentioned are unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1125,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 434,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1125,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 434,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1125,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1125
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008844,
+  "seconds": 4.759226499998476
+}

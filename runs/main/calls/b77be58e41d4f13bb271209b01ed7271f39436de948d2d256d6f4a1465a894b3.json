@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "b77be58e41d4f13bb271209b01ed7271f39436de948d2d256d6f4a1465a894b3",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 31 years old. Either I have asthma or I've had to use a bronchodilator (a medicine that opens up the breathing tubes) in the past. I feel burning that begins in my stomach and travels up to my throat, and it may go along with a bitter taste in my mouth. I'm coughing. For the question 'Have you traveled out of the country in the last 4 weeks?', the recorded response was 'N'. Lately I vomited blood or something resembling coffee beans. Things feel worse after I eat. I have pain connected to the reason I'm consulting. The pain is described as haunting, sensitive, like a knife stroke, and burning. It is in the lower part of my chest, the left side under the ribs at the top of my belly, and the upper middle of my belly. My answer to 'How intense is the pain?' was 8. The pain moves out to my upper chest. My answer to 'How precisely is the pain located?' was 4. My answer to 'How fast did the pain appear?' was 6. I weigh a lot more than most people my height. I drink too much alcohol, or I am addicted to alcohol. I smoke cigarettes. I have a hiatal hernia, where part of the stomach bulges up through the opening in the diaphragm, the muscle separating chest from belly.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906315.922548,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3613,\"stop_reason\":\"end_turn\",\"session_id\":\"1a6e0132-8a7e-4645-abe2-7419f4c56324\",\"total_cost_usd\":0.009479999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1109,\"cache_read_input_tokens\":0,\"output_tokens\":504,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1109,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":504,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1109,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1109},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":504,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1109,\"webSearchRequests\":0,\"costUSD\":0.009479999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 31 years old.\\\\n\\\\nFindings present:\\\\n- Asthma, or past use of a bronchodilator (uncertain which; either is reported).\\\\n- Burning sensation starting in the stomach and traveling up to the throat; may be accompanied by a bitter taste in the mouth.\\\\n- Cough.\\\\n- Vomited blood or material resembling coffee beans (recent).\\\\n- Symptoms worse after eating.\\\\n- Pain related to the reason for consultation:\\\\n  - Character: haunting, sensitive, like a knife stroke, burning.\\\\n  - Location: lower part of chest, left side under the ribs at the top of the belly, upper middle of the belly.\\\\n  - Intensity: 8 (answer to 'How intense is the pain?').\\\\n  - Radiation: moves out to the upper chest.\\\\n  - Precision of location: 4 (answer to 'How precisely is the pain located?').\\\\n  - Speed of onset: 6 (answer to 'How fast did the pain appear?').\\\\n- Weighs a lot more than most people of the same height (overweight).\\\\n- Drinks too much alcohol, or is addicted to alcohol (uncertain which).\\\\n- Smokes cigarettes.\\\\n- Hiatal hernia (part of the stomach bulges up through the opening in the diaphragm).\\\\n\\\\nFindings absent:\\\\n- Travel out of the country in the last 4 weeks (answer recorded as 'N').\\\\n\\\\nUnknown: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3630,\"type\":\"result\",\"duration_ms\":3651,\"uuid\":\"404cc68f-b74b-40c9-95aa-a223b962fe34\",\"ttft_stream_ms\":731,\"time_to_request_ms\":38,\"first_content_frame_ms\":731,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 31 years old.\n\nFindings present:\n- Asthma, or past use of a bronchodilator (uncertain which; either is reported).\n- Burning sensation starting in the stomach and traveling up to the throat; may be accompanied by a bitter taste in the mouth.\n- Cough.\n- Vomited blood or material resembling coffee beans (recent).\n- Symptoms worse after eating.\n- Pain related to the reason for consultation:\n  - Character: haunting, sensitive, like a knife stroke, burning.\n  - Location: lower part of chest, left side under the ribs at the top of the belly, upper middle of the belly.\n  - Intensity: 8 (answer to 'How intense is the pain?').\n  - Radiation: moves out to the upper chest.\n  - Precision of location: 4 (answer to 'How precisely is the pain located?').\n  - Speed of onset: 6 (answer to 'How fast did the pain appear?').\n- Weighs a lot more than most people of the same height (overweight).\n- Drinks too much alcohol, or is addicted to alcohol (uncertain which).\n- Smokes cigarettes.\n- Hiatal hernia (part of the stomach bulges up through the opening in the diaphragm).\n\nFindings absent:\n- Travel out of the country in the last 4 weeks (answer recorded as 'N').\n\nUnknown: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1109,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 504,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1109,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 504,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1109,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1109
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009479999999999999,
+  "seconds": 5.09001291700406
+}

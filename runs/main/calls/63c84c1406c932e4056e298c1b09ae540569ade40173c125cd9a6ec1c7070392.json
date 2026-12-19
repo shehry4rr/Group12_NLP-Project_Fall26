@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "63c84c1406c932e4056e298c1b09ae540569ade40173c125cd9a6ec1c7070392",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 78-year-old woman. I have rheumatoid arthritis, a long-term condition where the immune system causes joint problems. I have a cough. My immune system is weakened (I am immunosuppressed). I am having shortness of breath or difficulty breathing in a significant way. My cough brings up colored sputum (mucus from the lungs) or more sputum than usual. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was the code 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906293.701281,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2405,\"stop_reason\":\"end_turn\",\"session_id\":\"5dde59b8-6c43-4592-aa6d-5ec0fb991ecf\",\"total_cost_usd\":0.005312000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":852,\"cache_read_input_tokens\":0,\"output_tokens\":190,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":852,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":190,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":852,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":852},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":190,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":852,\"webSearchRequests\":0,\"costUSD\":0.005312000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 78-year-old female.\\\\n\\\\nFindings:\\\\n- Rheumatoid arthritis (long-term autoimmune joint condition): present.\\\\n- Cough: present.\\\\n- Sputum: present; colored sputum or more sputum than usual.\\\\n- Immunosuppression (weakened immune system): present.\\\\n- Shortness of breath/difficulty breathing: present; significant.\\\\n- Travel outside the country in the last 4 weeks: absent (recorded answer code 'N').\\\\n\\\\nAll other findings: unknown (not mentioned).\\\"}\",\"ttft_ms\":2435,\"type\":\"result\",\"duration_ms\":2454,\"uuid\":\"0390899c-cae4-4ba4-8702-8e83b05f54d0\",\"ttft_stream_ms\":1170,\"time_to_request_ms\":54,\"first_content_frame_ms\":1170,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 78-year-old female.\n\nFindings:\n- Rheumatoid arthritis (long-term autoimmune joint condition): present.\n- Cough: present.\n- Sputum: present; colored sputum or more sputum than usual.\n- Immunosuppression (weakened immune system): present.\n- Shortness of breath/difficulty breathing: present; significant.\n- Travel outside the country in the last 4 weeks: absent (recorded answer code 'N').\n\nAll other findings: unknown (not mentioned)."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 852,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 190,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 852,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 190,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 852,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 852
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.005312000000000001,
+  "seconds": 4.023365667002508
+}

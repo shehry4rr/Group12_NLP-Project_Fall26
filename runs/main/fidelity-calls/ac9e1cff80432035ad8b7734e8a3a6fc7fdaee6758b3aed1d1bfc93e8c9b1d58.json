@@ -1,0 +1,178 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "ac9e1cff80432035ad8b7734e8a3a6fc7fdaee6758b3aed1d1bfc93e8c9b1d58",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:60634\", \"age\": 37, \"sex\": \"M\", \"facts\": [{\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_227\", \"question\": \"Are you immunosuppressed?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_41\", \"question\": \"Have you been in contact with a person with similar symptoms in the past 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_45\", \"question\": \"Have you been coughing up blood?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_49\", \"question\": \"Do you attend or work in a daycare?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"burning\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"tonsil(L)\", \"thyroid cartilage\", \"palace\", \"pharynx\", \"under the jaw\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 37-year-old man. I have a fever, either felt or measured with a thermometer, and I am coughing up blood. My immune system is weakened (I am immunosuppressed). I smoke cigarettes. I attend or work in a daycare, and in the past 2 weeks I have been in contact with a person who has similar symptoms. When I was asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was the letter 'N'.\\n\\nI have a burning pain related to the reason I am seeking care. It is located in the left tonsil (the lymph tissue at the left side of the back of the throat), the thyroid cartilage (the firm part of the voice box at the front of the neck, the Adam's apple area), the pharynx (the throat), and under the jaw. It is also recorded as being in a place called 'palace', and I don't know what that means. When asked how intense the pain is, the answer was 7. When asked whether the pain spreads to another place, the answer was nowhere. When asked how precisely the pain is located, the answer was 5. When asked how fast the pain appeared, the answer was 1.\", \"normalized1\": \"Demographics: 37-year-old male.\\n\\nPresent findings:\\n- Immunosuppressed (weakened immune system): present.\\n- Contact with a person with similar symptoms in the past 2 weeks: present.\\n- Hemoptysis (coughing up blood): present.\\n- Attends or works in a daycare: present.\\n- Pain related to the reason for seeking care: present. Character: burning. Locations: left tonsil, thyroid cartilage (Adam's apple area), a place recorded as 'palace' (meaning unclear to the patient), pharynx (throat), and under the jaw. Intensity: 7. Radiation: nowhere (does not spread to another place). Precision of location: 5. Speed of onset: 1.\\n- Smokes cigarettes: present.\\n- Fever (felt or measured by thermometer): present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: recorded answer was 'N' (no), so absent.\\n\\nUnknown: All other findings not mentioned are unknown.\", \"rewrite2\": \"I am a 37-year-old man. When asked whether I had traveled out of the country in the last 4 weeks, my answer was recorded as 'N'. I am immunosuppressed, meaning my body's defenses against infection are lowered. Within the last 2 weeks I was around someone with similar symptoms. I have been coughing up blood. I go to or work in a daycare. I smoke cigarettes. I have a fever, whether I only feel it or have measured it with a thermometer.\\n\\nI have a burning pain connected to the reason I am being seen. I feel it in my left tonsil (the gland at the left side of the back of the mouth), the thyroid cartilage (the hard bump at the front of the throat, around the voice box), 'palace' (that is the word written down, and its meaning is unclear), my pharynx (the throat behind the mouth), and under my jaw. I rated the pain's intensity as 7. When asked whether it radiates, or travels, to another location, the answer was nowhere. For how precisely the pain is located, the answer was 5, and for how fast the pain appeared, the answer was 1.\", \"normalized2\": \"Demographics: Male, 37 years old.\\n\\nPresent findings:\\n- Immunosuppressed (lowered body defenses against infection): present.\\n- Contact with someone with similar symptoms within the last 2 weeks: present.\\n- Hemoptysis (coughing up blood): present.\\n- Attends or works in a daycare: present.\\n- Pain related to the reason for the visit: present. Character: burning. Locations: left tonsil, thyroid cartilage, 'palace' (word as recorded; meaning unclear), pharynx, under the jaw. Intensity: 7. Radiation: nowhere (does not radiate). Precision of location: 5. Speed of onset: 1.\\n- Cigarette smoking: present.\\n- Fever (felt or measured by thermometer): present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (answer recorded as 'N').\\n\\nUnknown: All findings not mentioned are unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909476.924403,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":12752,\"stop_reason\":\"end_turn\",\"session_id\":\"77b2fa16-fcc0-4c0f-b1ec-0a5d4622f358\",\"total_cost_usd\":0.047292,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2908,\"cache_read_input_tokens\":0,\"output_tokens\":1201,\"output_tokens_details\":{\"thinking_tokens\":473},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2908,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1201,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2908,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2908},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1201,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2908,\"webSearchRequests\":0,\"costUSD\":0.047292,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":473,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_204\\\", \\\"E_227\\\", \\\"E_41\\\", \\\"E_45\\\", \\\"E_49\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_227\\\", \\\"E_41\\\", \\\"E_45\\\", \\\"E_49\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: The undocumented code 'N' is read as 'no' and the travel finding is classified as absent. The source does not define this code, so this is an inference.\\\", \\\"E_55: 'palace' is glossed as 'meaning unclear to the patient', which attributes uncertainty to the patient. This is minor and the recorded value is kept verbatim.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_204\\\", \\\"E_227\\\", \\\"E_41\\\", \\\"E_45\\\", \\\"E_49\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_41: 'was around someone' is a slight paraphrase of 'been in contact with a person'. The meaning is essentially preserved.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_227\\\", \\\"E_41\\\", \\\"E_45\\\", \\\"E_49\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: The travel finding is classified as absent based on the undocumented code 'N'. Interpreting the code as 'no' is an unsupported inference.\\\"]}}}\",\"ttft_ms\":7669,\"type\":\"result\",\"duration_ms\":12808,\"uuid\":\"bce2247d-0b94-4588-bf51-f1b541ebbcce\",\"ttft_stream_ms\":3654,\"time_to_request_ms\":53,\"first_content_frame_ms\":3655,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_204",
+          "E_227",
+          "E_41",
+          "E_45",
+          "E_49",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_227",
+          "E_41",
+          "E_45",
+          "E_49",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: The undocumented code 'N' is read as 'no' and the travel finding is classified as absent. The source does not define this code, so this is an inference.",
+          "E_55: 'palace' is glossed as 'meaning unclear to the patient', which attributes uncertainty to the patient. This is minor and the recorded value is kept verbatim."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_204",
+          "E_227",
+          "E_41",
+          "E_45",
+          "E_49",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_41: 'was around someone' is a slight paraphrase of 'been in contact with a person'. The meaning is essentially preserved."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_227",
+          "E_41",
+          "E_45",
+          "E_49",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: The travel finding is classified as absent based on the undocumented code 'N'. Interpreting the code as 'no' is an unsupported inference."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2908,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1201,
+    "output_tokens_details": {
+      "thinking_tokens": 473
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2908,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1201,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2908,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2908
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.047292,
+  "seconds": 13.93659050000133
+}

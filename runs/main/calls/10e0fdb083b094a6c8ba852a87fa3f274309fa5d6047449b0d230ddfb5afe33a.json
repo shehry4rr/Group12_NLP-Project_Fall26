@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "10e0fdb083b094a6c8ba852a87fa3f274309fa5d6047449b0d230ddfb5afe33a",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 38-year-old woman. I have skin problems such as lesions or redness that I believe are connected to the reason I am seeking care. When asked what color the rash is, I said yellow. When asked 'Do your lesions peel off?', my recorded answer was the letter N. When asked 'Is the rash swollen?', my answer was 2. The affected area is the upper middle belly. When asked 'How intense is the pain caused by the rash?', my answer was 1. When asked 'Is the lesion (or are the lesions) larger than 1cm?', my recorded answer was the letter Y. When asked 'How severe is the itching?', my answer was 3. I feel nauseous or like I might vomit. I have lost weight over the last 3 months without trying. I have pale stools and dark urine. When asked 'Have you traveled out of the country in the last 4 weeks?', my recorded answer was the letter N. Someone in my family has been diagnosed with pancreatic cancer (cancer of the pancreas, an organ behind the stomach). I have had diarrhea or more frequent bowel movements. I have pain related to why I am seeking care, and it feels like a cramp. I feel it in the upper left side of the belly just under the ribs and in the upper middle belly. When asked 'How intense is the pain?', my answer was 1. The pain spreads to the spine in the upper/middle back. When asked 'How precisely is the pain located?', my answer was 5. When asked 'How fast did the pain appear?', my answer was 2. I have diabetes. I am significantly overweight compared to people my height. I smoke cigarettes.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906337.381684,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3824,\"stop_reason\":\"end_turn\",\"session_id\":\"4bca9b75-9383-4546-bbd6-acb066029633\",\"total_cost_usd\":0.010124000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1220,\"cache_read_input_tokens\":0,\"output_tokens\":524,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1220,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":524,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1220,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1220},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":524,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1220,\"webSearchRequests\":0,\"costUSD\":0.010124000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 38-year-old female.\\\\n\\\\nPresent findings:\\\\n- Skin lesions/redness (rash), believed related to reason for seeking care. Rash color: yellow. Lesions peel off: no (recorded 'N'). Swelling of rash: recorded answer 2 (scale not specified). Location: upper middle abdomen. Rash pain intensity: 1 (scale not specified). Lesions larger than 1 cm: yes (recorded 'Y'). Itching severity: 3 (scale not specified).\\\\n- Nausea or feeling like vomiting: present.\\\\n- Unintentional weight loss over the last 3 months: present.\\\\n- Pale stools: present.\\\\n- Dark urine: present.\\\\n- Diarrhea or increased frequency of bowel movements: present.\\\\n- Pain related to reason for seeking care: present. Character: cramp-like. Location: upper left abdomen just under the ribs and upper middle abdomen. Intensity: 1 (scale not specified). Radiation: to the spine in the upper/middle back. Precision of location: 5 (scale not specified). Speed of onset: 2 (scale not specified).\\\\n- Diabetes: present.\\\\n- Significantly overweight for height: present.\\\\n- Cigarette smoking: present.\\\\n- Family history: a family member diagnosed with pancreatic cancer.\\\\n\\\\nAbsent findings:\\\\n- Travel outside the country in the last 4 weeks: no (recorded 'N').\\\\n\\\\nUnknown/not reported: all other findings, symptoms, history, and exam or test results.\\\"}\",\"ttft_ms\":3886,\"type\":\"result\",\"duration_ms\":3903,\"uuid\":\"c94b7098-7bee-48b2-8eb9-86c004893d4c\",\"ttft_stream_ms\":869,\"time_to_request_ms\":77,\"first_content_frame_ms\":869,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 38-year-old female.\n\nPresent findings:\n- Skin lesions/redness (rash), believed related to reason for seeking care. Rash color: yellow. Lesions peel off: no (recorded 'N'). Swelling of rash: recorded answer 2 (scale not specified). Location: upper middle abdomen. Rash pain intensity: 1 (scale not specified). Lesions larger than 1 cm: yes (recorded 'Y'). Itching severity: 3 (scale not specified).\n- Nausea or feeling like vomiting: present.\n- Unintentional weight loss over the last 3 months: present.\n- Pale stools: present.\n- Dark urine: present.\n- Diarrhea or increased frequency of bowel movements: present.\n- Pain related to reason for seeking care: present. Character: cramp-like. Location: upper left abdomen just under the ribs and upper middle abdomen. Intensity: 1 (scale not specified). Radiation: to the spine in the upper/middle back. Precision of location: 5 (scale not specified). Speed of onset: 2 (scale not specified).\n- Diabetes: present.\n- Significantly overweight for height: present.\n- Cigarette smoking: present.\n- Family history: a family member diagnosed with pancreatic cancer.\n\nAbsent findings:\n- Travel outside the country in the last 4 weeks: no (recorded 'N').\n\nUnknown/not reported: all other findings, symptoms, history, and exam or test results."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1220,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 524,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1220,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 524,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1220,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1220
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.010124000000000001,
+  "seconds": 5.1830524999968475
+}

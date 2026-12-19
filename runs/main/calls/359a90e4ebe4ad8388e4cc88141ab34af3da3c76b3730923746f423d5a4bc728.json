@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "359a90e4ebe4ad8388e4cc88141ab34af3da3c76b3730923746f423d5a4bc728",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a girl, 12 years old. There was a time I felt like I was suffocating (not able to get air) for a very short moment, and I couldn't breathe or talk. Not long ago I was treated in a hospital for feeling sick to my stomach (nausea), being agitated (very restless and upset), intoxication (being under the influence of something like alcohol or drugs), or aggressive behavior, and I got medication either by IV (into a vein) or by injection into a muscle. It is hard for me to open or lift one or both of my eyelids. All of a sudden, I find it hard or impossible to open my mouth, or my jaw hurts when I try to open it. When I was asked whether I had traveled out of the country in the last 4 weeks, my recorded answer was 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906204.268825,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2720,\"stop_reason\":\"end_turn\",\"session_id\":\"38ba6c00-20e9-41c8-9357-a1cd46653675\",\"total_cost_usd\":0.006555999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":938,\"cache_read_input_tokens\":0,\"output_tokens\":280,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":938,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":280,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":938,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":938},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":280,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":938,\"webSearchRequests\":0,\"costUSD\":0.006555999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 12-year-old female.\\\\n\\\\nFindings:\\\\n- Suffocation sensation (unable to get air, unable to breathe or talk): present; very brief episode, occurred at a past time.\\\\n- Recent hospital treatment for nausea, agitation (very restless and upset), intoxication (under the influence of alcohol or drugs), or aggressive behavior: present; treated with medication given by IV (into a vein) or intramuscular injection. Specific reason among those listed not specified.\\\\n- Difficulty opening or lifting one or both eyelids: present.\\\\n- Sudden difficulty or inability to open mouth, or jaw pain when trying to open it: present.\\\\n- Travel outside the country in the last 4 weeks: absent (recorded answer 'N').\\\\n\\\\nAll other findings: unknown (not mentioned).\\\"}\",\"ttft_ms\":2724,\"type\":\"result\",\"duration_ms\":2746,\"uuid\":\"ca379c38-9b46-41b5-af13-107bf8b33f6b\",\"ttft_stream_ms\":718,\"time_to_request_ms\":26,\"first_content_frame_ms\":718,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 12-year-old female.\n\nFindings:\n- Suffocation sensation (unable to get air, unable to breathe or talk): present; very brief episode, occurred at a past time.\n- Recent hospital treatment for nausea, agitation (very restless and upset), intoxication (under the influence of alcohol or drugs), or aggressive behavior: present; treated with medication given by IV (into a vein) or intramuscular injection. Specific reason among those listed not specified.\n- Difficulty opening or lifting one or both eyelids: present.\n- Sudden difficulty or inability to open mouth, or jaw pain when trying to open it: present.\n- Travel outside the country in the last 4 weeks: absent (recorded answer 'N').\n\nAll other findings: unknown (not mentioned)."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 938,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 280,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 938,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 280,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 938,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 938
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006555999999999999,
+  "seconds": 4.1148492909997
+}

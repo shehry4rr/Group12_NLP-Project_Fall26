@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "2756291a33021b68cd74490d1713bec8982c298e2a6acdd81af371d7914b9fc7",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 44-year-old woman. I am currently taking, or have recently taken, anti-inflammatory pain medicines (NSAIDs). I have had a blood clot in a deep vein (deep vein thrombosis, DVT) at some point. I have had surgery to remove lymph nodes. I take a calcium channel blocker, a type of medicine often used for the heart and blood pressure. I have swelling in one or more areas of my body: my right ankle, left ankle, right thigh, left thigh, and the top of my right foot. I was diagnosed with a hormone-related (endocrine) disease or hormone problem. I have been diagnosed with obstructive sleep apnea (OSA), a condition where breathing repeatedly pauses during sleep. I have a known kidney problem that makes me unable to hold on to proteins. I have a known problem with one of my heart valves. I have pain related to the reason I am seeking care, and I describe it as tedious and tugging. The pain is in my left ankle, left thigh, the top of my right foot, the top of my left foot, and the sole of my right foot. When asked how intense the pain is, my answer was 7. When asked whether the pain spreads to another location, the recorded answer was nowhere. When asked how precisely the pain is located, my answer was 6. When asked how fast the pain appeared, my answer was 5. I have gained weight recently. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was N.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906160.070349,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3087,\"stop_reason\":\"end_turn\",\"session_id\":\"792c2a3d-5f9b-439c-b95c-5789bd8f5bc2\",\"total_cost_usd\":0.009048,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1171,\"cache_read_input_tokens\":0,\"output_tokens\":436,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1171,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":436,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1171,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1171},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":436,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1171,\"webSearchRequests\":0,\"costUSD\":0.009048,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 44-year-old woman.\\\\n\\\\nPresent findings:\\\\n- Current or recent NSAID (anti-inflammatory pain medicine) use: present.\\\\n- History of deep vein thrombosis (DVT): present.\\\\n- Prior surgery to remove lymph nodes: present.\\\\n- Taking a calcium channel blocker: present.\\\\n- Swelling: present in right ankle, left ankle, right thigh, left thigh, and top of right foot.\\\\n- Endocrine (hormone-related) disease or hormone problem: diagnosed, present.\\\\n- Obstructive sleep apnea (OSA): diagnosed, present.\\\\n- Known kidney problem causing protein loss (inability to hold on to proteins): present.\\\\n- Known heart valve problem: present.\\\\n- Pain related to the reason for seeking care: present. Character: tedious and tugging. Locations: left ankle, left thigh, top of right foot, top of left foot, sole of right foot. Intensity: 7. Radiation: nowhere. Precision of location: 6. Speed of onset: 5.\\\\n- Recent weight gain: present.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded answer N).\\\\n\\\\nUnknown: all findings not mentioned above.\\\"}\",\"ttft_ms\":3106,\"type\":\"result\",\"duration_ms\":3121,\"uuid\":\"3aff3ac9-adbd-4182-8d88-eb784e237403\",\"ttft_stream_ms\":736,\"time_to_request_ms\":39,\"first_content_frame_ms\":736,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 44-year-old woman.\n\nPresent findings:\n- Current or recent NSAID (anti-inflammatory pain medicine) use: present.\n- History of deep vein thrombosis (DVT): present.\n- Prior surgery to remove lymph nodes: present.\n- Taking a calcium channel blocker: present.\n- Swelling: present in right ankle, left ankle, right thigh, left thigh, and top of right foot.\n- Endocrine (hormone-related) disease or hormone problem: diagnosed, present.\n- Obstructive sleep apnea (OSA): diagnosed, present.\n- Known kidney problem causing protein loss (inability to hold on to proteins): present.\n- Known heart valve problem: present.\n- Pain related to the reason for seeking care: present. Character: tedious and tugging. Locations: left ankle, left thigh, top of right foot, top of left foot, sole of right foot. Intensity: 7. Radiation: nowhere. Precision of location: 6. Speed of onset: 5.\n- Recent weight gain: present.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (recorded answer N).\n\nUnknown: all findings not mentioned above."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1171,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 436,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1171,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 436,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1171,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1171
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009048,
+  "seconds": 4.567523250007071
+}

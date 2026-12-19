@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "cfbcd1af1213b9c679bbddb0e3bdc90b197ee6f1776fe073b0ce08402859d6ad",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Demographics: 24-year-old woman. Occupation: farming (agriculture).\n\nPresent findings:\n- Vaginal discharge: present.\n- Pain: present. Character: sensitive and burning. Locations: right ring finger, left ring finger, right little finger, right middle finger, right shoulder. Intensity recorded as 1. Radiation: does not spread anywhere else (absent). Precision of location recorded as 3. Speed of onset recorded as 1.\n- Shortness of breath or difficulty breathing: present, significant.\n- Overweight compared with people of same height: present, significant.\n- Eye redness: present, widespread, in one or both eyes.\n- Swollen or painful lymph nodes (e.g. neck, armpit, groin): present.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (recorded answer N).\n- Pain spreading to other areas: absent.\n\nRash-related answers (rash presence itself unknown; these answers do not by themselves establish whether a rash is present): rash color NA; lesions peeling off N; rash swelling 0; affected region nowhere; rash pain intensity 0; lesions larger than 1 cm N; itching severity 0.\n\nUnknown: Rash presence and any findings not mentioned above remain unknown.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909025.237827,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":6933,\"stop_reason\":\"end_turn\",\"session_id\":\"de15c66e-97e0-4f8e-805c-54f7a292b99f\",\"total_cost_usd\":0.019132,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1608,\"cache_read_input_tokens\":0,\"output_tokens\":313,\"output_tokens_details\":{\"thinking_tokens\":274},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1608,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":313,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1608,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1608},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":313,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1608,\"webSearchRequests\":0,\"costUSD\":0.019132,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":274,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Sarcoidosis\\\", \\\"SLE\\\", \\\"HIV (initial infection)\\\"]}\",\"ttft_ms\":6715,\"type\":\"result\",\"duration_ms\":6972,\"uuid\":\"9d39f476-1193-4e49-a033-fbe3e570980c\",\"ttft_stream_ms\":4188,\"time_to_request_ms\":45,\"first_content_frame_ms\":4189,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Sarcoidosis",
+      "SLE",
+      "HIV (initial infection)"
+    ]
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1608,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 313,
+    "output_tokens_details": {
+      "thinking_tokens": 274
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1608,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 313,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1608,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1608
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.019132,
+  "seconds": 8.06039395800326
+}

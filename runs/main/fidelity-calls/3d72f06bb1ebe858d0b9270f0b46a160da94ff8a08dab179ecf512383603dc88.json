@@ -1,0 +1,177 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "3d72f06bb1ebe858d0b9270f0b46a160da94ff8a08dab179ecf512383603dc88",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:32285\", \"age\": 59, \"sex\": \"F\", \"facts\": [{\"id\": \"E_101\", \"question\": \"Have you been hospitalized for an asthma attack in the past year?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_116\", \"question\": \"Have you had a cold in the last 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_119\", \"question\": \"Have you been diagnosed with chronic sinusitis?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_124\", \"question\": \"Do you have asthma or have you ever had to use a bronchodilator in the past?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_207\", \"question\": \"Do you live in in a big city?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_214\", \"question\": \"Have you noticed a wheezing sound when you exhale?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_226\", \"question\": \"Are you more likely to develop common allergies than the general population?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_46\", \"question\": \"Have you had 2 or more asthma attacks in the past year?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_87\", \"question\": \"Do you have any family members who have asthma?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 59-year-old woman. In the past year I have had two or more asthma attacks, and I was hospitalized for one of them. I had a cold within the last 2 weeks. I have been diagnosed with chronic sinusitis, which is long-lasting sinus inflammation. I either have asthma or have used a bronchodilator, a breathing medicine that opens the airways, at some point in the past. I currently have a cough and a wheezing sound when I breathe out, and I am significantly short of breath or have trouble breathing. I live in a big city. I am more likely than most people to develop common allergies, and a family member has asthma. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'.\", \"rewrite2\": \"I am a 59-year-old woman. In the past year I was hospitalized for an asthma attack, and I have had two or more asthma attacks during that time. I had a cold within the last 2 weeks. I have been diagnosed with chronic sinusitis, which is a long-term sinus problem. Either I currently have asthma, or at some point in the past I have needed a bronchodilator, which is an inhaler-type medicine that opens the airways. I am coughing, and I make a wheezing noise when I breathe out. I have significant shortness of breath or difficulty breathing. I live in a big city. I am more likely than the general population to develop common allergies. Someone in my family has asthma. I have not traveled out of the country in the last 4 weeks.\", \"normalized2\": \"Demographics: Female, 59 years old. Lives in a big city.\\n\\nFindings (present):\\n- Hospitalized for an asthma attack within the last year.\\n- 2 or more asthma attacks within the last year.\\n- Cold within the last 2 weeks.\\n- Chronic sinusitis (long-term sinus problem): diagnosed, present.\\n- Asthma, or past need for a bronchodilator (inhaler-type medicine that opens the airways): present (either asthma currently or bronchodilator use at some point in the past).\\n- Cough: present.\\n- Wheezing noise when breathing out: present.\\n- Significant shortness of breath or difficulty breathing: present.\\n- Increased likelihood compared with the general population of developing common allergies: present.\\n- Family history of asthma (someone in the family has asthma): present.\\n\\nFindings (absent):\\n- Travel out of the country in the last 4 weeks: absent (answered 'N').\\n\\nUnknown: All findings not mentioned are unknown.\", \"normalized1\": \"Demographics: 59-year-old woman.\\n\\nFindings present:\\n- Hospitalization for asthma attack within the past year: present.\\n- Asthma attacks in the past year: 2 or more, present.\\n- Cold in the last 2 weeks: present.\\n- Chronic sinusitis (long-lasting sinus inflammation): diagnosed, present.\\n- Asthma or past bronchodilator use (at some point in the past): present.\\n- Cough: present.\\n- Wheezing on expiration (heard when breathing out): present.\\n- Shortness of breath or difficulty breathing, significant: present.\\n- Lives in a big city: present.\\n- Increased likelihood of developing common allergies (more likely than most people): present.\\n- Family member with asthma: present.\\n\\nFindings absent:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown: All findings not mentioned are unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909495.2317498,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":13002,\"stop_reason\":\"end_turn\",\"session_id\":\"7eff9ea4-07da-4cda-aa8b-231895312969\",\"total_cost_usd\":0.050004,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2557,\"cache_read_input_tokens\":0,\"output_tokens\":1477,\"output_tokens_details\":{\"thinking_tokens\":611},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2557,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1477,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2557,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2557},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1477,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2557,\"webSearchRequests\":0,\"costUSD\":0.050004,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":611,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_101\\\", \\\"E_116\\\", \\\"E_119\\\", \\\"E_124\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_207\\\", \\\"E_214\\\", \\\"E_226\\\", \\\"E_46\\\", \\\"E_66\\\", \\\"E_87\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_101 is phrased as 'hospitalized for one of them' (one of the 2+ attacks). This is a minor linkage, but it is consistent with the source because both findings refer to the past year.\\\", \\\"E_204 keeps the undocumented code 'N' verbatim and does not interpret it.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_101\\\", \\\"E_116\\\", \\\"E_119\\\", \\\"E_124\\\", \\\"E_201\\\", \\\"E_207\\\", \\\"E_214\\\", \\\"E_226\\\", \\\"E_46\\\", \\\"E_66\\\", \\\"E_87\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented categorical code 'N' is interpreted as 'I have not traveled out of the country'. The meaning of the code is not documented in the source.\\\", \\\"E_124: the gloss 'inhaler-type medicine' is an added explanation. It does not change the finding.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_101\\\", \\\"E_116\\\", \\\"E_119\\\", \\\"E_124\\\", \\\"E_201\\\", \\\"E_207\\\", \\\"E_214\\\", \\\"E_226\\\", \\\"E_46\\\", \\\"E_66\\\", \\\"E_87\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented code 'N' is interpreted as 'absent'. The raw code is shown, but it is still categorized as an absent finding.\\\", \\\"E_124: the gloss 'inhaler-type medicine' is an added explanation. It does not change the finding.\\\", \\\"The 'all findings not mentioned are unknown' statement is a framing note, not a source fact.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_101\\\", \\\"E_116\\\", \\\"E_119\\\", \\\"E_124\\\", \\\"E_201\\\", \\\"E_207\\\", \\\"E_214\\\", \\\"E_226\\\", \\\"E_46\\\", \\\"E_66\\\", \\\"E_87\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented code 'N' is interpreted as 'absent'. The raw code is shown, but it is still categorized as an absent finding.\\\", \\\"The 'all findings not mentioned are unknown' statement is a framing note, not a source fact.\\\"]}}}\",\"ttft_ms\":6970,\"type\":\"result\",\"duration_ms\":13041,\"uuid\":\"36e88e87-e575-44ad-89c9-cb246c70e750\",\"ttft_stream_ms\":1844,\"time_to_request_ms\":50,\"first_content_frame_ms\":1844,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_101",
+          "E_116",
+          "E_119",
+          "E_124",
+          "E_201",
+          "E_204",
+          "E_207",
+          "E_214",
+          "E_226",
+          "E_46",
+          "E_66",
+          "E_87"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_101 is phrased as 'hospitalized for one of them' (one of the 2+ attacks). This is a minor linkage, but it is consistent with the source because both findings refer to the past year.",
+          "E_204 keeps the undocumented code 'N' verbatim and does not interpret it."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_101",
+          "E_116",
+          "E_119",
+          "E_124",
+          "E_201",
+          "E_207",
+          "E_214",
+          "E_226",
+          "E_46",
+          "E_66",
+          "E_87"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented categorical code 'N' is interpreted as 'I have not traveled out of the country'. The meaning of the code is not documented in the source.",
+          "E_124: the gloss 'inhaler-type medicine' is an added explanation. It does not change the finding."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_101",
+          "E_116",
+          "E_119",
+          "E_124",
+          "E_201",
+          "E_207",
+          "E_214",
+          "E_226",
+          "E_46",
+          "E_66",
+          "E_87"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as 'absent'. The raw code is shown, but it is still categorized as an absent finding.",
+          "E_124: the gloss 'inhaler-type medicine' is an added explanation. It does not change the finding.",
+          "The 'all findings not mentioned are unknown' statement is a framing note, not a source fact."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_101",
+          "E_116",
+          "E_119",
+          "E_124",
+          "E_201",
+          "E_207",
+          "E_214",
+          "E_226",
+          "E_46",
+          "E_66",
+          "E_87"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as 'absent'. The raw code is shown, but it is still categorized as an absent finding.",
+          "The 'all findings not mentioned are unknown' statement is a framing note, not a source fact."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2557,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1477,
+    "output_tokens_details": {
+      "thinking_tokens": 611
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2557,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1477,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2557,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2557
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.050004,
+  "seconds": 14.214140416006558
+}

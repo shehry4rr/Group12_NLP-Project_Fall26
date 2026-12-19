@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "31f4511ff07f7b4854db8fdfb47f5274692d642abbb3d63d1c065c0a832c569b",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 62-year-old woman. I feel nauseous or like I want to vomit. I recently threw up blood or something that looked like coffee beans, and I have vomited several times or made several efforts to vomit. I have pain related to why I am seeking care. I would describe the pain as heartbreaking, haunting, violent, and sickening. I feel it in my right side below the ribs and around to the back (right flank), my left side below the ribs and around to the back (left flank), my upper chest, my belly, and the upper middle belly (epigastric area). When asked how intense the pain is, the answer recorded was 8. The pain spreads to the spine in my upper/middle back (thoracic spine). When asked how precisely the pain is located, the answer recorded was 7. When asked how fast the pain appeared, the answer recorded was 6. I drink alcohol excessively or have an addiction to alcohol. When asked if I traveled out of the country in the last 4 weeks, the recorded response was N.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906440.095243,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3489,\"stop_reason\":\"end_turn\",\"session_id\":\"c1a046be-5c5f-45cd-81cb-c487a2c00c7d\",\"total_cost_usd\":0.00822,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1009,\"cache_read_input_tokens\":0,\"output_tokens\":418,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1009,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":418,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1009,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1009},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":418,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1009,\"webSearchRequests\":0,\"costUSD\":0.00822,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 62-year-old woman.\\\\n\\\\nPresent findings:\\\\n- Nausea (feels nauseous / wants to vomit): present.\\\\n- Hematemesis: recently vomited blood or material resembling coffee beans: present.\\\\n- Repeated vomiting or vomiting efforts: present (vomited several times or made several efforts to vomit).\\\\n- Pain (the reason for seeking care): present.\\\\n  - Character: heartbreaking, haunting, violent, sickening.\\\\n  - Location: right flank (right side below the ribs and around to the back), left flank (left side below the ribs and around to the back), upper chest, belly, epigastric area (upper middle belly).\\\\n  - Intensity: 8 (recorded answer).\\\\n  - Radiation: spreads to the spine in the upper/middle back (thoracic spine).\\\\n  - Precision of location: 7 (recorded answer).\\\\n  - Speed of onset: 6 (recorded answer).\\\\n- Alcohol: drinks alcohol excessively or has an addiction to alcohol: present.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: absent (recorded response N).\\\\n\\\\nUnknown: All findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":3559,\"type\":\"result\",\"duration_ms\":3581,\"uuid\":\"aabcb3ea-936c-4e14-a4c7-a10ceac194cb\",\"ttft_stream_ms\":824,\"time_to_request_ms\":111,\"first_content_frame_ms\":825,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 62-year-old woman.\n\nPresent findings:\n- Nausea (feels nauseous / wants to vomit): present.\n- Hematemesis: recently vomited blood or material resembling coffee beans: present.\n- Repeated vomiting or vomiting efforts: present (vomited several times or made several efforts to vomit).\n- Pain (the reason for seeking care): present.\n  - Character: heartbreaking, haunting, violent, sickening.\n  - Location: right flank (right side below the ribs and around to the back), left flank (left side below the ribs and around to the back), upper chest, belly, epigastric area (upper middle belly).\n  - Intensity: 8 (recorded answer).\n  - Radiation: spreads to the spine in the upper/middle back (thoracic spine).\n  - Precision of location: 7 (recorded answer).\n  - Speed of onset: 6 (recorded answer).\n- Alcohol: drinks alcohol excessively or has an addiction to alcohol: present.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: absent (recorded response N).\n\nUnknown: All findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1009,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 418,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1009,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 418,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1009,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1009
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00822,
+  "seconds": 7.056844541992177
+}

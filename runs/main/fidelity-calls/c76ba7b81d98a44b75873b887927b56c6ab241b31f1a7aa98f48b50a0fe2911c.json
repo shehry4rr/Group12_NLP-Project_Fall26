@@ -1,0 +1,184 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "c76ba7b81d98a44b75873b887927b56c6ab241b31f1a7aa98f48b50a0fe2911c",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:82355\", \"age\": 45, \"sex\": \"M\", \"facts\": [{\"id\": \"E_108\", \"question\": \"Do you have a problem with poor circulation?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_191\", \"question\": \"Are you a former smoker?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_225\", \"question\": \"Do you have close family members who had a cardiovascular disease problem before the age of 50?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_50\", \"question\": \"Have you had significantly increased sweating?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tedious\", \"heavy\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"breast(R)\", \"under the jaw\", \"posterior chest wall(L)\", \"shoulder(R)\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"10\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"biceps(R)\", \"thyroid cartilage\", \"under the jaw\", \"trachea\", \"triceps(R)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"10\"]}, {\"id\": \"E_69\", \"question\": \"Do you have diabetes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_71\", \"question\": \"Do you have high cholesterol or do you take medications to treat high cholesterol?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_89\", \"question\": \"Do you constantly feel fatigued or do you have non-restful sleep?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 45-year-old man with poor circulation. I used to smoke, and I also smoke cigarettes now. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'. Close family members of mine had heart or blood vessel disease before age 50. I have been sweating much more than usual. I have diabetes, and I have high cholesterol or take medication for it. I constantly feel tired, or my sleep is not restful.\\n\\nI am seeking care because of pain, which feels tedious, heavy, and sharp. I feel it in my right breast, under my jaw, the left side of my back chest wall, my right shoulder, and my upper middle belly. When asked how intense the pain is, the answer was 10. The pain spreads to the front of my right upper arm, the voice box area (the thyroid cartilage, the firm part at the front of the neck), under my jaw, my windpipe, and the back of my right upper arm. When asked how precisely the pain is located, the answer was 4. When asked how fast the pain appeared, the answer was 10.\", \"rewrite2\": \"I am a 45-year-old man. My circulation is poor. I am an ex-smoker, and I also smoke cigarettes. When asked whether I had traveled abroad in the past 4 weeks, my answer was recorded as 'N'. Close relatives in my family had cardiovascular (heart and blood vessel) disease before they turned 50. I am sweating a lot more than before. I have diabetes, and I have high cholesterol or take medicine for it. I am constantly tired, or my sleep does not leave me rested.\\n\\nI have pain connected to the reason I am seeking care. It is tedious, heavy, and sharp. It is located in the right breast, below the jaw, the left side of the back of the chest, the right shoulder, and the upper middle belly. When asked how intense the pain is, my answer was 10. The pain also radiates to the front of the right upper arm, the thyroid cartilage (the cartilage at the front of the throat), under the jaw, the windpipe, and the back of the right upper arm. When asked how precisely the pain is located, my answer was 4. When asked how fast the pain appeared, my answer was 10.\", \"normalized1\": \"Demographics: 45-year-old male.\\n\\nPresent findings:\\n- Poor circulation (reported problem).\\n- Smoking: current cigarette smoker; also former smoker (history of smoking).\\n- Family history: close family members with heart or blood vessel disease before age 50.\\n- Excessive sweating: sweating a lot more than usual.\\n- Pain related to reason for seeking care: present.\\n  - Character: tedious (dull), heavy, and sharp.\\n  - Locations: right breast, under the jaw, left side of the back chest wall, right shoulder, upper middle belly.\\n  - Intensity: 10.\\n  - Radiation: front of right upper arm, voice box area (thyroid cartilage, firm part at front of neck), under the jaw, windpipe, back of right upper arm.\\n  - Precision of location: 4.\\n  - Speed of onset: 10.\\n- Diabetes: present.\\n- High cholesterol or taking medication for high cholesterol: present.\\n- Persistent tiredness or non-restful sleep: present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded response 'N').\\n\\nUnknown/not mentioned: All other findings are unknown (not stated).\", \"normalized2\": \"Demographics: Male, 45 years old.\\n\\nPresent findings:\\n- Poor circulation (reported).\\n- Smoking: ex-smoker; also reported as currently smoking cigarettes (both stated).\\n- Family history: close relatives had cardiovascular (heart and blood vessel) disease before age 50.\\n- Increased sweating: sweating a lot more than before.\\n- Pain related to reason for seeking care. Character: tedious, heavy, and sharp. Locations: right breast, below the jaw, left side of the back of the chest, right shoulder, upper middle belly. Intensity ('How intense is the pain?'): 10. Radiation: front of the right upper arm, thyroid cartilage (front of the throat), under the jaw, windpipe, back of the right upper arm. Precision of location ('How precisely is the pain located?'): 4. Speed of onset ('How fast did the pain appear?'): 10.\\n- Diabetes.\\n- High cholesterol or taking medicine for high cholesterol.\\n- Constant tiredness or non-restful sleep.\\n\\nAbsent findings:\\n- Travel abroad in the past 4 weeks: answer recorded as 'N' (no).\\n\\nUnknown: All other findings not mentioned are unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909331.053272,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":11632,\"stop_reason\":\"end_turn\",\"session_id\":\"06d807d0-52d4-43f3-9612-f34b2bfccc81\",\"total_cost_usd\":0.051516000000000006,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3216,\"cache_read_input_tokens\":0,\"output_tokens\":1289,\"output_tokens_details\":{\"thinking_tokens\":677},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3216,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1289,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3216,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3216},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1289,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3216,\"webSearchRequests\":0,\"costUSD\":0.051516000000000006,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":677,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_108\\\",\\\"E_191\\\",\\\"E_204\\\",\\\"E_225\\\",\\\"E_50\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_69\\\",\\\"E_71\\\",\\\"E_79\\\",\\\"E_89\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_108\\\",\\\"E_191\\\",\\\"E_204\\\",\\\"E_225\\\",\\\"E_50\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_69\\\",\\\"E_71\\\",\\\"E_79\\\",\\\"E_89\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_108\\\",\\\"E_191\\\",\\\"E_225\\\",\\\"E_50\\\",\\\"E_53\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_69\\\",\\\"E_71\\\",\\\"E_79\\\",\\\"E_89\\\"],\\\"changed_ids\\\":[\\\"E_204\\\",\\\"E_54\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is treated as a negative answer and listed under Absent findings. The source does not define what 'N' means.\\\",\\\"E_54: 'tedious' is glossed as '(dull)'. This changes or corrects the source wording.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_108\\\",\\\"E_191\\\",\\\"E_225\\\",\\\"E_50\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_69\\\",\\\"E_71\\\",\\\"E_79\\\",\\\"E_89\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is read as '(no)' and listed under Absent findings. The source does not define what 'N' means.\\\"]}}}\",\"ttft_ms\":7668,\"type\":\"result\",\"duration_ms\":11714,\"uuid\":\"1c683261-628f-4974-89c5-3106bbbe4780\",\"ttft_stream_ms\":1800,\"time_to_request_ms\":76,\"first_content_frame_ms\":1801,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_108",
+          "E_191",
+          "E_204",
+          "E_225",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_69",
+          "E_71",
+          "E_79",
+          "E_89"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_108",
+          "E_191",
+          "E_204",
+          "E_225",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_69",
+          "E_71",
+          "E_79",
+          "E_89"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_108",
+          "E_191",
+          "E_225",
+          "E_50",
+          "E_53",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_69",
+          "E_71",
+          "E_79",
+          "E_89"
+        ],
+        "changed_ids": [
+          "E_204",
+          "E_54"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is treated as a negative answer and listed under Absent findings. The source does not define what 'N' means.",
+          "E_54: 'tedious' is glossed as '(dull)'. This changes or corrects the source wording."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_108",
+          "E_191",
+          "E_225",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_69",
+          "E_71",
+          "E_79",
+          "E_89"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is read as '(no)' and listed under Absent findings. The source does not define what 'N' means."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3216,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1289,
+    "output_tokens_details": {
+      "thinking_tokens": 677
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3216,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1289,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3216,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3216
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.051516000000000006,
+  "seconds": 12.764446165994741
+}

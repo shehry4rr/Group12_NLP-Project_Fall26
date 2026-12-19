@@ -1,0 +1,171 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "0d131655f85c734fce7930ff50a96b8c82bbeb753f62caf299da72a9479c5f8c",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:129596\", \"age\": 33, \"sex\": \"F\", \"facts\": [{\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_41\", \"question\": \"Have you been in contact with a person with similar symptoms in the past 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_45\", \"question\": \"Have you been coughing up blood?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_49\", \"question\": \"Do you attend or work in a daycare?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\", \"burning\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"tonsil(R)\", \"tonsil(L)\", \"pharynx\", \"under the jaw\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"3\"]}]}\nTexts: {\"rewrite1\": \"I am a 33-year-old woman. I have a stuffy nose or a clear runny nose. In the past 2 weeks, I have been around someone with similar symptoms. I am coughing up blood. I attend or work in a daycare. I have pain related to the reason I am seeking care, which I describe as sensitive and burning. I feel it in my right tonsil, my left tonsil, my pharynx (the throat behind the mouth), and under my jaw. When asked how intense the pain is, the recorded answer was 7. When asked whether the pain radiates to another location, the recorded answer was nowhere. When asked how precisely the pain is located, the recorded answer was 4. When asked how fast the pain appeared, the recorded answer was 3. When asked whether I have traveled out of the country in the last 4 weeks, the recorded answer was the literal value 'N'.\", \"rewrite2\": \"I am a 33-year-old woman. My nose is blocked or has a clear runny discharge. In the last 2 weeks I was in contact with someone who has similar symptoms. I have been coughing up blood. I go to or work at a daycare. I am seeking medical help because of pain, which feels sensitive and burning. It is in my right tonsil, my left tonsil, my pharynx (throat), and the area under my jaw. I rated the pain's intensity as 7. The pain does not radiate anywhere else. I rated how precisely it can be located as 4, and how fast it appeared as 3. I have not traveled out of the country in the last 4 weeks.\", \"normalized1\": \"Demographics: 33-year-old woman.\\n\\nFindings present:\\n- Nasal symptoms: stuffy nose or clear runny nose (present).\\n- Sick contact: in the past 2 weeks, around someone with similar symptoms (present).\\n- Hemoptysis: coughing up blood (present).\\n- Daycare exposure: attends or works in a daycare (present).\\n- Pain related to the reason for seeking care (present):\\n  - Character: sensitive and burning.\\n  - Location: right tonsil, left tonsil, pharynx (throat behind the mouth), and under the jaw.\\n  - Intensity ('How intense is the pain?'): 7.\\n  - Radiation ('Does the pain radiate to another location?'): nowhere.\\n  - Precision of location ('How precisely is the pain located?'): 4.\\n  - Speed of onset ('How fast did the pain appear?'): 3.\\n\\nFindings absent:\\n- Recent international travel: in response to 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was the literal value 'N' (interpreted as no travel; recorded verbatim as 'N').\\n\\nUnknown: All findings not mentioned above remain unknown.\", \"normalized2\": \"Demographics: Female, age 33.\\n\\nPresent findings:\\n- Nasal symptoms: nose blocked or clear runny discharge (present).\\n- Sick contact: contact within the last 2 weeks with a person who has similar symptoms (present).\\n- Hemoptysis: bringing up blood when coughing (present).\\n- Daycare exposure: goes to or works at a daycare (present).\\n- Pain: present, connected to the reason for seeking medical care.\\n  - Character: sensitive and burning.\\n  - Locations: right tonsil, left tonsil, pharynx (throat), area under the jaw.\\n  - Intensity: 7 (answer to 'How intense is the pain?').\\n  - Radiation: nowhere (does not radiate to another location).\\n  - Precision of location: 4 (answer to 'How precisely is the pain located?').\\n  - Speed of onset: 3 (answer to 'How fast did the pain appear?').\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: recorded response 'N' (absent).\\n\\nUnknown: All other findings not mentioned remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909343.818429,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":11582,\"stop_reason\":\"end_turn\",\"session_id\":\"fbeeedce-917c-4c96-9b59-a75490224495\",\"total_cost_usd\":0.046560000000000004,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2714,\"cache_read_input_tokens\":0,\"output_tokens\":1242,\"output_tokens_details\":{\"thinking_tokens\":610},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2714,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1242,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2714,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2714},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1242,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2714,\"webSearchRequests\":0,\"costUSD\":0.046560000000000004,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":610,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_181\\\",\\\"E_204\\\",\\\"E_41\\\",\\\"E_45\\\",\\\"E_49\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_181\\\",\\\"E_41\\\",\\\"E_45\\\",\\\"E_49\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\"],\\\"changed_ids\\\":[\\\"E_204\\\",\\\"E_53\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is interpreted as a definite 'have not traveled' statement. That meaning is inferred and not documented.\\\",\\\"E_53: 'pain related to the reason for consulting' is changed to 'seeking medical help because of pain'. This turns a related pain into the reason for the visit.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_181\\\",\\\"E_41\\\",\\\"E_45\\\",\\\"E_49\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the literal 'N' is recorded verbatim, but it is placed under 'Findings absent' and explicitly 'interpreted as no travel'. This infers the meaning of an undocumented code.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_181\\\",\\\"E_41\\\",\\\"E_45\\\",\\\"E_49\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is classified as an absent finding and labeled '(absent)'. This infers its meaning.\\\"]}}}\",\"ttft_ms\":7054,\"type\":\"result\",\"duration_ms\":11603,\"uuid\":\"b6569628-c94c-4dad-9a6f-b7a25d5ff244\",\"ttft_stream_ms\":1927,\"time_to_request_ms\":22,\"first_content_frame_ms\":1927,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_181",
+          "E_204",
+          "E_41",
+          "E_45",
+          "E_49",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_181",
+          "E_41",
+          "E_45",
+          "E_49",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [
+          "E_204",
+          "E_53"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as a definite 'have not traveled' statement. That meaning is inferred and not documented.",
+          "E_53: 'pain related to the reason for consulting' is changed to 'seeking medical help because of pain'. This turns a related pain into the reason for the visit."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_181",
+          "E_41",
+          "E_45",
+          "E_49",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the literal 'N' is recorded verbatim, but it is placed under 'Findings absent' and explicitly 'interpreted as no travel'. This infers the meaning of an undocumented code."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_181",
+          "E_41",
+          "E_45",
+          "E_49",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is classified as an absent finding and labeled '(absent)'. This infers its meaning."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2714,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1242,
+    "output_tokens_details": {
+      "thinking_tokens": 610
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2714,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1242,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2714,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2714
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.046560000000000004,
+  "seconds": 12.916849542001728
+}

@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "6a839b8a332e81283bbc57e5b26e2a92777fac1f3d2ebda4868cd04e44f761af",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:130744\", \"age\": 41, \"sex\": \"F\", \"facts\": [{\"id\": \"E_156\", \"question\": \"Have you had weakness or paralysis on one side of the face, which may still be present or completely resolved?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_157\", \"question\": \"Have you recently had numbness, loss of sensation or tingling, in both arms and legs and around your mouth?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_176\", \"question\": \"Did you previously, or do you currently, have any weakness/paralysis in one or more of your limbs or in your face?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_177\", \"question\": \"Do you currently, or did you ever, have numbness, loss of sensitivity or tingling anywhere on your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_83\", \"question\": \"Have you noticed weakness in your facial muscles and/or eyes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_84\", \"question\": \"Do you feel weakness in both arms and/or both legs?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793882020.309244,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5100,\"stop_reason\":\"end_turn\",\"session_id\":\"b67928a0-82bd-4784-911d-3d8ec4a45bf2\",\"total_cost_usd\":0.012001999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1282,\"cache_read_input_tokens\":0,\"output_tokens\":687,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1282,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":687,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1282,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1282},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":687,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1282,\"webSearchRequests\":0,\"costUSD\":0.012001999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"41-year-old female patient. Reports weakness or paralysis on one side of the face, which may be ongoing or fully resolved. Reports recent numbness, loss of sensation or tingling in both arms and legs and around the mouth. Reports current or past weakness/paralysis in one or more limbs or in the face. Reports current or past numbness, loss of sensitivity or tingling anywhere on the body. Reports significant shortness of breath or difficulty breathing. Reports weakness of the facial muscles and/or eyes. Reports weakness in both arms and/or both legs. Travel out of the country in the last 4 weeks: answered N.\\\",\\\"patient1\\\":\\\"I'm a 41-year-old woman. One side of my face has been weak or paralyzed, and that could still be happening or could have fully gone away. Lately I've had numbness, lost feeling, or tingling in both my arms and legs and around my mouth. I have had weakness or paralysis at some point, or still have it, in one or more limbs or in my face. I have also had numbness, reduced feeling, or tingling somewhere on my body, now or in the past. I'm having significant trouble with shortness of breath or breathing. My face muscles and/or eyes feel weak, and both my arms and/or both my legs feel weak. I have not traveled out of the country in the last 4 weeks.\\\",\\\"patient2\\\":\\\"I am a woman, 41 years old. I noticed weakness or paralysis affecting one side of my face, whether it's still there or has completely cleared up. Recently I've had tingling, numbness, or a loss of sensation in both arms and legs as well as around my mouth. At some time, before or now, I've had weakness or paralysis in a limb or more, or in my face. I also have, or once had, numbness, tingling, or reduced sensitivity somewhere on my body. Breathing has been hard for me, with notable shortness of breath. I've noticed weakness in my facial muscles and/or eyes, and I feel weak in both arms and/or both legs. When asked if I'd gone abroad in the past 4 weeks, my answer was no.\\\"}\",\"ttft_ms\":5107,\"type\":\"result\",\"duration_ms\":5122,\"uuid\":\"f9801759-24b3-459c-a7f3-e8cc379f4041\",\"ttft_stream_ms\":680,\"time_to_request_ms\":24,\"first_content_frame_ms\":680,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "41-year-old female patient. Reports weakness or paralysis on one side of the face, which may be ongoing or fully resolved. Reports recent numbness, loss of sensation or tingling in both arms and legs and around the mouth. Reports current or past weakness/paralysis in one or more limbs or in the face. Reports current or past numbness, loss of sensitivity or tingling anywhere on the body. Reports significant shortness of breath or difficulty breathing. Reports weakness of the facial muscles and/or eyes. Reports weakness in both arms and/or both legs. Travel out of the country in the last 4 weeks: answered N.",
+    "patient1": "I'm a 41-year-old woman. One side of my face has been weak or paralyzed, and that could still be happening or could have fully gone away. Lately I've had numbness, lost feeling, or tingling in both my arms and legs and around my mouth. I have had weakness or paralysis at some point, or still have it, in one or more limbs or in my face. I have also had numbness, reduced feeling, or tingling somewhere on my body, now or in the past. I'm having significant trouble with shortness of breath or breathing. My face muscles and/or eyes feel weak, and both my arms and/or both my legs feel weak. I have not traveled out of the country in the last 4 weeks.",
+    "patient2": "I am a woman, 41 years old. I noticed weakness or paralysis affecting one side of my face, whether it's still there or has completely cleared up. Recently I've had tingling, numbness, or a loss of sensation in both arms and legs as well as around my mouth. At some time, before or now, I've had weakness or paralysis in a limb or more, or in my face. I also have, or once had, numbness, tingling, or reduced sensitivity somewhere on my body. Breathing has been hard for me, with notable shortness of breath. I've noticed weakness in my facial muscles and/or eyes, and I feel weak in both arms and/or both legs. When asked if I'd gone abroad in the past 4 weeks, my answer was no."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1282,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 687,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1282,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 687,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1282,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1282
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.012001999999999999,
+  "seconds": 6.403295792006247
+}

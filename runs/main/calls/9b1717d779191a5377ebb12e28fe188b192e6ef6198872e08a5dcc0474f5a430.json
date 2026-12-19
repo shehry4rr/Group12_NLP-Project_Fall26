@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "9b1717d779191a5377ebb12e28fe188b192e6ef6198872e08a5dcc0474f5a430",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: As a 78-year-old male patient, I have skin problems (lesions or redness) that I think are connected to why I am consulting. The rash looks pink and sits on the back of my neck. When asked whether my lesions peel off, the recorded response is 'N'. When asked whether the rash is swollen, the response is 3. When asked how intense the pain from the rash is, the response is 3. When asked whether the lesions are larger than 1cm, the recorded response is 'Y'. When asked how severe the itching is, the response is 0. I have muscle pain spread widely through my body. Lately I have had a loss of appetite or I fill up faster than normal. I have a cough. To the question about traveling out of the country in the last 4 weeks, the recorded response is 'N'. I have had much more sweating than usual. I have pain linked to my reason for consulting, and it is exhausting. I feel pain in the back of my neck, the right side of my neck, the top of my head, my throat (pharynx), and my right temple (the right side of the head beside the eye). My answer to how intense the pain is: 8. My answer to whether the pain radiates to another location: nowhere. My answer to how precisely the pain is located: 3. My answer to how fast the pain appeared: 3. I smoke cigarettes. I have a fever, whether felt or measured with a thermometer. I have had chills or shivers.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905773.9566631,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":6127,\"stop_reason\":\"end_turn\",\"session_id\":\"56db2cc8-6272-401b-a5fa-2115542b5e88\",\"total_cost_usd\":0.009012,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1137,\"cache_read_input_tokens\":0,\"output_tokens\":446,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1137,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":446,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1137,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1137},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":446,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1137,\"webSearchRequests\":0,\"costUSD\":0.009012,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 78-year-old male.\\\\n\\\\nReason for consultation: skin problems (lesions or redness) believed by the patient to be connected to the consultation; pain linked to the reason for consultation, described as exhausting.\\\\n\\\\nSkin findings (PRESENT): Rash is pink and located on the back of the neck. Lesions peel off: no (N). Rash swelling: 3. Rash pain intensity: 3. Lesions larger than 1 cm: yes (Y). Itching severity: 0.\\\\n\\\\nPain findings (PRESENT): Pain locations: back of the neck, right side of the neck, top of the head, throat (pharynx), right temple. Pain intensity: 8. Radiation: does not radiate anywhere. Precision of pain location: 3. Speed of pain onset: 3. Pain described as exhausting.\\\\n\\\\nOther symptoms PRESENT: Diffuse muscle pain throughout the body. Recent loss of appetite or early satiety (filling up faster than normal). Cough. Much more sweating than usual. Fever (felt or measured by thermometer). Chills or shivers.\\\\n\\\\nSocial/risk factors: Smokes cigarettes (PRESENT). Travel outside the country in the last 4 weeks: absent (N).\\\\n\\\\nAll findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":6144,\"type\":\"result\",\"duration_ms\":6160,\"uuid\":\"ba25cbc6-79f8-4ac2-9b93-4ee90acea337\",\"ttft_stream_ms\":3140,\"time_to_request_ms\":33,\"first_content_frame_ms\":3140,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 78-year-old male.\n\nReason for consultation: skin problems (lesions or redness) believed by the patient to be connected to the consultation; pain linked to the reason for consultation, described as exhausting.\n\nSkin findings (PRESENT): Rash is pink and located on the back of the neck. Lesions peel off: no (N). Rash swelling: 3. Rash pain intensity: 3. Lesions larger than 1 cm: yes (Y). Itching severity: 0.\n\nPain findings (PRESENT): Pain locations: back of the neck, right side of the neck, top of the head, throat (pharynx), right temple. Pain intensity: 8. Radiation: does not radiate anywhere. Precision of pain location: 3. Speed of pain onset: 3. Pain described as exhausting.\n\nOther symptoms PRESENT: Diffuse muscle pain throughout the body. Recent loss of appetite or early satiety (filling up faster than normal). Cough. Much more sweating than usual. Fever (felt or measured by thermometer). Chills or shivers.\n\nSocial/risk factors: Smokes cigarettes (PRESENT). Travel outside the country in the last 4 weeks: absent (N).\n\nAll findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1137,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 446,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1137,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 446,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1137,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1137
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009012,
+  "seconds": 7.3624680420034565
+}

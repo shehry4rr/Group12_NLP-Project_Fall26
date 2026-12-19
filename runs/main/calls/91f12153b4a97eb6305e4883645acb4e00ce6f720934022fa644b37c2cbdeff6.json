@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "91f12153b4a97eb6305e4883645acb4e00ce6f720934022fa644b37c2cbdeff6",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a woman, 37 years old. I feel that my heart is beating fast (racing), or beating irregularly (missing a beat), or I have palpitations (noticing my heartbeat). I have pain connected to why I came in. I would describe it as a knife stroke, burning, and sharp, and I feel it in my forehead. For the question 'How intense is the pain?' my answer was 3. For 'Does the pain radiate to another location?' my answer was nowhere. For 'How precisely is the pain located?' my answer was 6. For 'How fast did the pain appear?' my answer was 4. Lately I have taken decongestants (stuffy-nose medicines) or other substances that may have stimulant effects (substances that can make the body more active). I drink energy drinks regularly. I feel slightly dizzy or lightheaded, and I feel lightheaded and dizzy or like I am about to faint. For the question 'Have you traveled out of the country in the last 4 weeks?' my answer was N, a code whose meaning isn't given.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906215.72309,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3294,\"stop_reason\":\"end_turn\",\"session_id\":\"e3dd089e-31fb-4f5b-abe0-cb57090d4c56\",\"total_cost_usd\":0.008386000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1028,\"cache_read_input_tokens\":0,\"output_tokens\":427,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1028,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":427,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1028,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1028},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":427,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1028,\"webSearchRequests\":0,\"costUSD\":0.008386000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, 37 years old.\\\\n\\\\nFindings:\\\\n- Palpitations/heart rhythm sensations: PRESENT. Patient reports heart beating fast (racing), beating irregularly (missing a beat), or noticing the heartbeat.\\\\n- Pain: PRESENT. Pain is connected to the reason for the visit.\\\\n  - Character: knife stroke, burning, sharp.\\\\n  - Location: forehead.\\\\n  - Intensity (scale 0-10 not specified): 3.\\\\n  - Radiation: nowhere (does not radiate).\\\\n  - Precision of location: 6 (scale not specified).\\\\n  - Speed of onset: 4 (scale not specified).\\\\n- Recent decongestant use or other substances with possible stimulant effects: PRESENT (taken lately).\\\\n- Regular energy drink consumption: PRESENT.\\\\n- Dizziness/lightheadedness: PRESENT. Described as slightly dizzy or lightheaded, and as feeling lightheaded and dizzy or like about to faint.\\\\n- Travel out of the country in the last 4 weeks: UNKNOWN. Answer recorded as 'N', a code whose meaning is not given.\\\\n\\\\nAll other findings not mentioned: UNKNOWN.\\\"}\",\"ttft_ms\":3350,\"type\":\"result\",\"duration_ms\":3379,\"uuid\":\"a968bcbe-784d-4e9d-86ee-3c11e3f089b8\",\"ttft_stream_ms\":768,\"time_to_request_ms\":79,\"first_content_frame_ms\":768,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, 37 years old.\n\nFindings:\n- Palpitations/heart rhythm sensations: PRESENT. Patient reports heart beating fast (racing), beating irregularly (missing a beat), or noticing the heartbeat.\n- Pain: PRESENT. Pain is connected to the reason for the visit.\n  - Character: knife stroke, burning, sharp.\n  - Location: forehead.\n  - Intensity (scale 0-10 not specified): 3.\n  - Radiation: nowhere (does not radiate).\n  - Precision of location: 6 (scale not specified).\n  - Speed of onset: 4 (scale not specified).\n- Recent decongestant use or other substances with possible stimulant effects: PRESENT (taken lately).\n- Regular energy drink consumption: PRESENT.\n- Dizziness/lightheadedness: PRESENT. Described as slightly dizzy or lightheaded, and as feeling lightheaded and dizzy or like about to faint.\n- Travel out of the country in the last 4 weeks: UNKNOWN. Answer recorded as 'N', a code whose meaning is not given.\n\nAll other findings not mentioned: UNKNOWN."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1028,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 427,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1028,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 427,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1028,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1028
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008386000000000001,
+  "seconds": 4.703319041989744
+}

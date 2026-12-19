@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "0dbeeae7072a2fd1e0fba8049b2daa1bca7cc0c6a29e9b661bbce5a585c44863",
+  "prompt": "Render the supplied synthetic fact record in three English descriptions. Return JSON with exactly string fields clinical, patient1, patient2. Clinical uses medical wording; patient1 and patient2 use different everyday first-person descriptions. Every recorded fact and demographic must appear in each description. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:118527\", \"age\": 35, \"sex\": \"M\", \"facts\": [{\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_212\", \"question\": \"Have you noticed that the tone of your voice has become deeper, softer or hoarse?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_48\", \"question\": \"Do you live with 4 or more people?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"thyroid cartilage\", \"pharynx\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793903855.2457018,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":8929,\"stop_reason\":\"end_turn\",\"session_id\":\"fc7c9f02-79b8-4bb0-a2cb-e3e495b79894\",\"total_cost_usd\":0.016926000000000004,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1978,\"cache_read_input_tokens\":0,\"output_tokens\":901,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1978,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":901,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1978,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1978},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":901,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1978,\"webSearchRequests\":0,\"costUSD\":0.016926000000000004,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"35-year-old male. Cough is present. Fever (felt or measured with a thermometer) is present. Reports that the tone of his voice has become deeper, softer or hoarse: present. Lives with 4 or more people: present. Pain related to the reason for consulting is present. Pain character (\\\\\\\"Characterize your pain:\\\\\\\"): sensitive. Pain location: thyroid cartilage and pharynx. Pain intensity (\\\\\\\"How intense is the pain?\\\\\\\"): recorded answer 7. Radiation (\\\\\\\"Does the pain radiate to another location?\\\\\\\"): nowhere. Pain localization precision (\\\\\\\"How precisely is the pain located?\\\\\\\"): recorded answer 8. Speed of pain onset (\\\\\\\"How fast did the pain appear?\\\\\\\"): recorded answer 5. Travel out of the country in the last 4 weeks (\\\\\\\"Have you traveled out of the country in the last 4 weeks?\\\\\\\"): the recorded response was the literal code \\\\\\\"N\\\\\\\", with no decoded meaning provided.\\\",\\\"patient1\\\":\\\"I am a 35-year-old man. I have a cough and a fever, whether felt or measured with a thermometer. My voice has become deeper, softer or hoarse. I live with 4 or more people. I have pain related to the reason I am seeking care. I describe the pain as \\\\\\\"sensitive\\\\\\\". It is in my thyroid cartilage (the firm part of the front of the neck, around the voice box) and my pharynx (the throat behind the mouth). When asked how intense the pain is, my answer was 7. The pain does not spread anywhere else (the answer to whether it radiates to another location was \\\\\\\"nowhere\\\\\\\"). When asked how precisely the pain is located, my answer was 8. When asked how fast the pain appeared, my answer was 5. When asked whether I had traveled out of the country in the last 4 weeks, the recorded response was the literal code \\\\\\\"N\\\\\\\".\\\",\\\"patient2\\\":\\\"Male, age 35. Cough: yes. Fever, felt or measured with a thermometer: yes. The tone of my voice has become deeper, softer or hoarse. I share my home with 4 or more people. I have pain connected to why I am consulting. I would characterize the pain as \\\\\\\"sensitive\\\\\\\", and I feel it in the cartilage at the front of the neck that surrounds the voice box (thyroid cartilage) and in the throat just behind the mouth (pharynx). On the question \\\\\\\"How intense is the pain?\\\\\\\" I answered 7. On \\\\\\\"Does the pain radiate to another location?\\\\\\\" the answer was \\\\\\\"nowhere\\\\\\\". On \\\\\\\"How precisely is the pain located?\\\\\\\" I answered 8. On \\\\\\\"How fast did the pain appear?\\\\\\\" I answered 5. On \\\\\\\"Have you traveled out of the country in the last 4 weeks?\\\\\\\" the response recorded was \\\\\\\"N\\\\\\\", a code with no stated meaning.\\\"}\",\"ttft_ms\":8962,\"type\":\"result\",\"duration_ms\":8977,\"uuid\":\"fb91c5c3-0120-4352-81ec-eb30e79a2c19\",\"ttft_stream_ms\":3144,\"time_to_request_ms\":45,\"first_content_frame_ms\":3144,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "35-year-old male. Cough is present. Fever (felt or measured with a thermometer) is present. Reports that the tone of his voice has become deeper, softer or hoarse: present. Lives with 4 or more people: present. Pain related to the reason for consulting is present. Pain character (\"Characterize your pain:\"): sensitive. Pain location: thyroid cartilage and pharynx. Pain intensity (\"How intense is the pain?\"): recorded answer 7. Radiation (\"Does the pain radiate to another location?\"): nowhere. Pain localization precision (\"How precisely is the pain located?\"): recorded answer 8. Speed of pain onset (\"How fast did the pain appear?\"): recorded answer 5. Travel out of the country in the last 4 weeks (\"Have you traveled out of the country in the last 4 weeks?\"): the recorded response was the literal code \"N\", with no decoded meaning provided.",
+    "patient1": "I am a 35-year-old man. I have a cough and a fever, whether felt or measured with a thermometer. My voice has become deeper, softer or hoarse. I live with 4 or more people. I have pain related to the reason I am seeking care. I describe the pain as \"sensitive\". It is in my thyroid cartilage (the firm part of the front of the neck, around the voice box) and my pharynx (the throat behind the mouth). When asked how intense the pain is, my answer was 7. The pain does not spread anywhere else (the answer to whether it radiates to another location was \"nowhere\"). When asked how precisely the pain is located, my answer was 8. When asked how fast the pain appeared, my answer was 5. When asked whether I had traveled out of the country in the last 4 weeks, the recorded response was the literal code \"N\".",
+    "patient2": "Male, age 35. Cough: yes. Fever, felt or measured with a thermometer: yes. The tone of my voice has become deeper, softer or hoarse. I share my home with 4 or more people. I have pain connected to why I am consulting. I would characterize the pain as \"sensitive\", and I feel it in the cartilage at the front of the neck that surrounds the voice box (thyroid cartilage) and in the throat just behind the mouth (pharynx). On the question \"How intense is the pain?\" I answered 7. On \"Does the pain radiate to another location?\" the answer was \"nowhere\". On \"How precisely is the pain located?\" I answered 8. On \"How fast did the pain appear?\" I answered 5. On \"Have you traveled out of the country in the last 4 weeks?\" the response recorded was \"N\", a code with no stated meaning."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1978,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 901,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1978,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 901,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1978,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1978
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.016926000000000004,
+  "seconds": 10.061376375000691
+}

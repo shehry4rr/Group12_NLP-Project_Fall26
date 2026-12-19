@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "c31e712546d5e60e58021737b3fe7c776dfaa3446cda9b11e62347d5128bc649",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: A 7-year-old female says she has nausea or feels like vomiting, a cough, a sore throat, and a fever that she felt or that was measured with a thermometer. She also has diarrhea or more frequent stools, and significant shortness of breath or difficulty breathing. Lately she has been confused or disoriented. She went abroad to West Africa within the last 4 weeks, has been in contact with a person with similar symptoms in the past 2 weeks, and has been in contact with someone infected with the Ebola virus in the last month.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793881601.453779,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2815,\"stop_reason\":\"end_turn\",\"session_id\":\"7789d16b-f197-4c2d-b9e3-695e442923df\",\"total_cost_usd\":0.006118,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":861,\"cache_read_input_tokens\":0,\"output_tokens\":267,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":861,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":267,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":861,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":861},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":267,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":861,\"webSearchRequests\":0,\"costUSD\":0.006118,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 7-year-old female.\\\\n\\\\nFindings present:\\\\n- Nausea or feeling like vomiting: present\\\\n- Cough: present\\\\n- Sore throat: present\\\\n- Fever (felt or measured with a thermometer): present\\\\n- Diarrhea or more frequent stools: present\\\\n- Significant shortness of breath or difficulty breathing: present\\\\n- Confusion or disorientation (lately): present\\\\n\\\\nExposure/travel history:\\\\n- Travel abroad to West Africa within the last 4 weeks: present\\\\n- Contact with a person with similar symptoms within the past 2 weeks: present\\\\n- Contact with someone infected with the Ebola virus in the last month: present\\\\n\\\\nFindings not mentioned (status unknown): all other symptoms, signs, and history not listed above.\\\"}\",\"ttft_ms\":2835,\"type\":\"result\",\"duration_ms\":2867,\"uuid\":\"81b9ac7c-6818-494b-ad32-e57f5e7ae56b\",\"ttft_stream_ms\":1177,\"time_to_request_ms\":45,\"first_content_frame_ms\":1178,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 7-year-old female.\n\nFindings present:\n- Nausea or feeling like vomiting: present\n- Cough: present\n- Sore throat: present\n- Fever (felt or measured with a thermometer): present\n- Diarrhea or more frequent stools: present\n- Significant shortness of breath or difficulty breathing: present\n- Confusion or disorientation (lately): present\n\nExposure/travel history:\n- Travel abroad to West Africa within the last 4 weeks: present\n- Contact with a person with similar symptoms within the past 2 weeks: present\n- Contact with someone infected with the Ebola virus in the last month: present\n\nFindings not mentioned (status unknown): all other symptoms, signs, and history not listed above."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 861,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 267,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 861,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 267,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 861,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 861
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006118,
+  "seconds": 4.186415583004418
+}

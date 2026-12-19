@@ -1,0 +1,152 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "4adefb536466f63330676952f7d385c0581ec1afa7c05d79777311d72880c8b9",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:50467\", \"age\": 21, \"sex\": \"M\", \"facts\": [{\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"ear(R)\", \"ear(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"10\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"6\"]}]}\nTexts: {\"normalized1\": \"Demographics: 21-year-old male.\\n\\nFindings:\\n- Cough: present.\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n- Pain related to the reason for seeking care: present.\\n  - Character: sensitive, sharp.\\n  - Location: right ear and left ear.\\n  - Intensity ('How intense is the pain?'): 7.\\n  - Radiation ('Does the pain radiate to another location?'): nowhere (no radiation).\\n  - Precision of location ('How precisely is the pain located?'): 10.\\n  - Speed of onset ('How fast did the pain appear?'): 6.\\n\\nAll other findings: unknown (not mentioned).\", \"rewrite2\": \"I'm a 21-year-old man with a cough. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'. I'm also having pain connected to the reason I came in. It feels sensitive and sharp, and it is in both my right ear and my left ear. I rated the pain's intensity as 7. The pain does not radiate anywhere else. For how precisely the pain is located, the recorded answer is 10, and for how fast the pain appeared, the recorded answer is 6.\", \"rewrite1\": \"I am a 21-year-old man with a cough. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was \\\"N.\\\" I also have pain related to the reason I am seeking care. I would describe it as sensitive and sharp, and I feel it in both my right ear and my left ear. When asked how intense the pain is, I answered 7. When asked whether the pain radiates to another location, the answer was nowhere. When asked how precisely the pain is located, I answered 10. When asked how fast the pain appeared, I answered 6.\", \"normalized2\": \"Demographics: Male, 21 years old.\\n\\nFindings:\\n- Cough: present.\\n- Travel out of the country in the last 4 weeks: answered with code 'N' (recorded exactly as 'N').\\n- Pain related to the reason for the visit: present.\\n  - Character: sensitive and sharp.\\n  - Location: right ear and left ear (both ears).\\n  - Intensity ('How intense is the pain?'): 7.\\n  - Radiation ('Does the pain radiate to another location?'): nowhere.\\n  - Precision of location ('How precisely is the pain located?'): 10.\\n  - Speed of onset ('How fast did the pain appear?'): 6.\\n\\nUnknown: All other findings not mentioned remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909184.1036952,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":6910,\"stop_reason\":\"end_turn\",\"session_id\":\"80d9207c-6019-43c0-9109-e37eaff9849d\",\"total_cost_usd\":0.031272,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2108,\"cache_read_input_tokens\":0,\"output_tokens\":720,\"output_tokens_details\":{\"thinking_tokens\":232},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2108,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":720,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2108,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2108},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":720,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2108,\"webSearchRequests\":0,\"costUSD\":0.031272,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":232,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_201\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the text reads the undocumented code 'N' as 'absent' (no travel). The meaning of 'N' is not documented in the source, so this is an inference, even though the raw 'N' is also kept.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}}}\",\"ttft_ms\":3583,\"type\":\"result\",\"duration_ms\":6942,\"uuid\":\"a11c020d-23cd-4169-86c1-4d5207b8ede1\",\"ttft_stream_ms\":1769,\"time_to_request_ms\":29,\"first_content_frame_ms\":1770,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_201",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the text reads the undocumented code 'N' as 'absent' (no travel). The meaning of 'N' is not documented in the source, so this is an inference, even though the raw 'N' is also kept."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_201",
+          "E_204",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_201",
+          "E_204",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_201",
+          "E_204",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2108,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 720,
+    "output_tokens_details": {
+      "thinking_tokens": 232
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2108,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 720,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2108,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2108
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.031272,
+  "seconds": 8.203754833011772
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "c5d51da3432bbbf4db63626b10d3986059c00bd6cd3ed50ff9fe0130fbb27065",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 24-year-old man. I have a spot, sore or other damaged area on my skin, or redness or another skin problem, that I believe is related to the reason I am seeing the doctor. The rash is yellow. When asked 'Do your lesions peel off?', the recorded answer was N. When asked 'Is the rash swollen?', the answer was 0. The affected area is the upper middle belly. When asked 'How intense is the pain caused by the rash?', the answer was 1. When asked 'Is the lesion (or are the lesions) larger than 1cm?', the answer was Y. (Here 'lesion' means a spot, sore or damaged area on the skin.) When asked 'How severe is the itching?', the answer was 1. I feel sick to my stomach or like I might vomit. I have lost weight without trying over the last 3 months. I have pale stools and dark urine. I have a cough. When asked 'Have you traveled out of the country in the last 4 weeks?', the answer was N. Members of my family have been diagnosed with pancreatic cancer. I have pain related to why I am consulting. The pain feels sensitive and like a cramp. I feel it on the left side of my body between the ribs and hip (left flank), in the left upper belly just under the ribs (left hypochondrium), and in my belly. When asked 'How intense is the pain?', the answer was 1. The pain does not spread to anywhere else. When asked 'How precisely is the pain located?', the answer was 3. When asked 'How fast did the pain appear?', the answer was 0. I have long-lasting inflammation of the pancreas (chronic pancreatitis). I am significantly overweight compared with people my height. I smoke cigarettes.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905949.8226728,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3613,\"stop_reason\":\"end_turn\",\"session_id\":\"47e9383a-f99c-42ef-bea0-19441422167b\",\"total_cost_usd\":0.010568,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1251,\"cache_read_input_tokens\":0,\"output_tokens\":556,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1251,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":556,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1251,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1251},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":556,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1251,\"webSearchRequests\":0,\"costUSD\":0.010568,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 24-year-old male.\\\\n\\\\nPresent findings:\\\\n- Skin problem (spot, sore, damaged area, or redness) that the patient believes is related to the reason for the visit: present.\\\\n  - Rash color: yellow.\\\\n  - Location: upper middle belly (epigastric region).\\\\n  - Lesions peel off: no (N).\\\\n  - Rash swollen: 0.\\\\n  - Pain intensity from rash: 1.\\\\n  - Lesion(s) larger than 1 cm: yes (Y).\\\\n  - Itching severity: 1.\\\\n- Nausea or feeling like vomiting: present.\\\\n- Unintentional weight loss over the last 3 months: present.\\\\n- Pale stools: present.\\\\n- Dark urine: present.\\\\n- Cough: present.\\\\n- Pain related to the reason for consultation: present.\\\\n  - Character: sensitive, cramp-like.\\\\n  - Location: left flank (left side between ribs and hip), left hypochondrium (left upper belly just under the ribs), and belly.\\\\n  - Intensity: 1.\\\\n  - Radiation: does not spread elsewhere.\\\\n  - Precision of location: 3.\\\\n  - Speed of onset: 0.\\\\n- Chronic pancreatitis (long-lasting inflammation of the pancreas): present.\\\\n- Significantly overweight compared with people of the same height: present.\\\\n- Cigarette smoking: present.\\\\n- Family history: family members diagnosed with pancreatic cancer: present.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: no (N).\\\\n\\\\nUnknown: All findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":3650,\"type\":\"result\",\"duration_ms\":3679,\"uuid\":\"29234aa8-4a5b-4419-bae2-be98c11114c8\",\"ttft_stream_ms\":794,\"time_to_request_ms\":60,\"first_content_frame_ms\":794,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 24-year-old male.\n\nPresent findings:\n- Skin problem (spot, sore, damaged area, or redness) that the patient believes is related to the reason for the visit: present.\n  - Rash color: yellow.\n  - Location: upper middle belly (epigastric region).\n  - Lesions peel off: no (N).\n  - Rash swollen: 0.\n  - Pain intensity from rash: 1.\n  - Lesion(s) larger than 1 cm: yes (Y).\n  - Itching severity: 1.\n- Nausea or feeling like vomiting: present.\n- Unintentional weight loss over the last 3 months: present.\n- Pale stools: present.\n- Dark urine: present.\n- Cough: present.\n- Pain related to the reason for consultation: present.\n  - Character: sensitive, cramp-like.\n  - Location: left flank (left side between ribs and hip), left hypochondrium (left upper belly just under the ribs), and belly.\n  - Intensity: 1.\n  - Radiation: does not spread elsewhere.\n  - Precision of location: 3.\n  - Speed of onset: 0.\n- Chronic pancreatitis (long-lasting inflammation of the pancreas): present.\n- Significantly overweight compared with people of the same height: present.\n- Cigarette smoking: present.\n- Family history: family members diagnosed with pancreatic cancer: present.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: no (N).\n\nUnknown: All findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1251,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 556,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1251,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 556,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1251,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1251
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.010568,
+  "seconds": 5.059153916008654
+}

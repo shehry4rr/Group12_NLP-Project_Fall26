@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "6aeac2ecc7e8dbbbfd3434873b65df633d577ea5a710f259cbd212f84f6b077a",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 15-year-old boy. I have spots, redness or other problems on my skin that I think are connected to why I am seeing the doctor. The rash is pink. When I was asked 'Do your lesions peel off?' (lesions means skin spots or sore patches), the answer recorded was 'N'. When I was asked 'Is the rash swollen?', the answer recorded was '0'. The affected areas are the back of my neck, the front of my right upper arm, the front of my left upper arm, the voice-box area at the front of my neck (the thyroid cartilage), and my right ankle. When I was asked 'How intense is the pain caused by the rash?', the answer recorded was '1'. When I was asked 'Is the lesion (or are the lesions) larger than 1cm?', the answer recorded was 'Y'. When I was asked 'How severe is the itching?', the answer recorded was '6'. My heart feels like it is beating fast (racing), irregularly (missing a beat), or I feel palpitations (a pounding or fluttering heartbeat). I ate dark-fleshed fish (such as tuna) or Swiss cheese before the reaction happened. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was 'N'. I hear a wheezing sound when I breathe out. I have shortness of breath or difficulty breathing in a significant way. I feel lightheaded and dizzy, or like I am about to faint. My cheeks suddenly turned red.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906390.371647,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4353,\"stop_reason\":\"end_turn\",\"session_id\":\"eba0efdb-2f5f-47c5-8e5c-e09e5b09271d\",\"total_cost_usd\":0.010074,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1185,\"cache_read_input_tokens\":0,\"output_tokens\":533,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1185,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":533,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1185,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1185},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":533,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1185,\"webSearchRequests\":0,\"costUSD\":0.010074,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 15-year-old male.\\\\n\\\\nChief complaint: Skin problem (spots, redness or other skin issues) that the patient believes is related to the visit.\\\\n\\\\nSkin findings (rash/lesions):\\\\n- Present: rash, pink in color.\\\\n- Locations: back of neck; front of right upper arm; front of left upper arm; thyroid cartilage area at front of neck; right ankle.\\\\n- Lesions peel off: No (recorded 'N').\\\\n- Rash swollen: recorded '0' (swelling scale value 0, interpreted as not swollen per the recorded value).\\\\n- Pain intensity from rash: 1 (recorded '1').\\\\n- Lesion(s) larger than 1 cm: Yes (recorded 'Y').\\\\n- Itching severity: 6 (recorded '6').\\\\n- Cheeks suddenly turned red: Present.\\\\n\\\\nCardiovascular/respiratory/neurologic symptoms:\\\\n- Palpitations (racing, irregular/missed beat, pounding or fluttering heartbeat): Present.\\\\n- Wheezing on exhalation: Present.\\\\n- Shortness of breath or significant difficulty breathing: Present.\\\\n- Lightheadedness, dizziness, or feeling about to faint: Present.\\\\n\\\\nExposures/history:\\\\n- Ate dark-fleshed fish (such as tuna) or Swiss cheese before the reaction: Yes.\\\\n- Travel out of the country in the last 4 weeks: No (recorded 'N').\\\\n\\\\nUnknown/not reported: all other findings and attributes not mentioned.\\\"}\",\"ttft_ms\":4372,\"type\":\"result\",\"duration_ms\":4387,\"uuid\":\"fe02d1dc-55b6-4cd1-970a-786eb11cb2e6\",\"ttft_stream_ms\":1191,\"time_to_request_ms\":39,\"first_content_frame_ms\":1191,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 15-year-old male.\n\nChief complaint: Skin problem (spots, redness or other skin issues) that the patient believes is related to the visit.\n\nSkin findings (rash/lesions):\n- Present: rash, pink in color.\n- Locations: back of neck; front of right upper arm; front of left upper arm; thyroid cartilage area at front of neck; right ankle.\n- Lesions peel off: No (recorded 'N').\n- Rash swollen: recorded '0' (swelling scale value 0, interpreted as not swollen per the recorded value).\n- Pain intensity from rash: 1 (recorded '1').\n- Lesion(s) larger than 1 cm: Yes (recorded 'Y').\n- Itching severity: 6 (recorded '6').\n- Cheeks suddenly turned red: Present.\n\nCardiovascular/respiratory/neurologic symptoms:\n- Palpitations (racing, irregular/missed beat, pounding or fluttering heartbeat): Present.\n- Wheezing on exhalation: Present.\n- Shortness of breath or significant difficulty breathing: Present.\n- Lightheadedness, dizziness, or feeling about to faint: Present.\n\nExposures/history:\n- Ate dark-fleshed fish (such as tuna) or Swiss cheese before the reaction: Yes.\n- Travel out of the country in the last 4 weeks: No (recorded 'N').\n\nUnknown/not reported: all other findings and attributes not mentioned."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1185,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 533,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1185,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 533,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1185,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1185
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.010074,
+  "seconds": 5.748018625003169
+}

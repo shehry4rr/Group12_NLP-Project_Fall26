@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "0f8a185aaaff21a900d954fec121980e025684bde62423486d3c984476258fc4",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:69854\", \"age\": 58, \"sex\": \"F\", \"facts\": [{\"id\": \"E_129\", \"question\": \"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"pink\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"back of the neck\", \"biceps(R)\", \"biceps(L)\", \"thyroid cartilage\", \"ankle(R)\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"Y\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_155\", \"question\": \"Do you feel your heart is beating fast (racing), irregularly (missing a beat) or do you feel palpitations?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_187\", \"question\": \"Did you eat dark-fleshed fish (such as tuna) or Swiss cheese before the reaction occurred?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_92\", \"question\": \"Did your cheeks suddenly turn red?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793882035.765429,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5825,\"stop_reason\":\"end_turn\",\"session_id\":\"e94362f8-e5d7-40fe-afd0-88adebc4673c\",\"total_cost_usd\":0.014648000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1446,\"cache_read_input_tokens\":0,\"output_tokens\":886,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1446,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":886,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1446,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1446},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":886,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1446,\"webSearchRequests\":0,\"costUSD\":0.014648000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"58-year-old female presenting with skin lesions, redness or skin problems that she believes are related to the condition for which she is consulting. The rash is pink. Answer to whether the lesions peel off: N. Answer to whether the rash is swollen: 3. Affected regions: back of the neck, right biceps, left biceps, thyroid cartilage, and right ankle. Pain caused by the rash, intensity: 3. Answer to whether the lesions are larger than 1 cm: Y. Itching severity: 8. She reports palpitations, a racing or irregular heartbeat. She ate dark-fleshed fish (such as tuna) or Swiss cheese before the reaction occurred. Answer to whether she traveled out of the country in the last 4 weeks: N. Her cheeks suddenly turned red.\\\",\\\"patient1\\\":\\\"I'm a 58-year-old woman. I have skin problems, including lesions and redness, that I think are connected to why I'm seeing the doctor. The rash is pink. When asked if the lesions peel off, the answer is N. When asked how swollen the rash is, the answer is 3. It's on the back of my neck, my right upper arm (biceps), my left upper arm (biceps), the area of my thyroid cartilage, and my right ankle. When asked how intense the pain from the rash is, the answer is 3. When asked if the lesions are bigger than 1 cm, the answer is Y. When asked how bad the itching is, the answer is 8. My heart feels like it is racing or beating irregularly, or I feel palpitations. I ate dark-fleshed fish (like tuna) or Swiss cheese before the reaction happened. When asked if I traveled out of the country in the last 4 weeks, the answer is N. My cheeks suddenly turned red.\\\",\\\"patient2\\\":\\\"This is a 58-year-old female. She has some lesions or redness on her skin that she thinks are linked to the reason for her visit. The color of the rash is pink. Asked whether the lesions peel off, she answered N. Asked whether the rash is swollen, her answer was 3. The affected spots are the back of the neck, the right biceps, the left biceps, the thyroid cartilage, and the right ankle. Asked how intense the rash pain is, she answered 3. Asked whether the lesions are larger than 1 cm, she answered Y. Asked how severe the itching is, she answered 8. She notices her heart beating fast, skipping, or palpitating. Before the reaction, she had eaten dark-fleshed fish such as tuna or Swiss cheese. Asked whether she traveled out of the country in the last 4 weeks, she answered N. Her cheeks suddenly went red.\\\"}\",\"ttft_ms\":5827,\"type\":\"result\",\"duration_ms\":5851,\"uuid\":\"7cf6bdbb-2ce9-453c-a650-68919044bcd7\",\"ttft_stream_ms\":720,\"time_to_request_ms\":25,\"first_content_frame_ms\":721,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "58-year-old female presenting with skin lesions, redness or skin problems that she believes are related to the condition for which she is consulting. The rash is pink. Answer to whether the lesions peel off: N. Answer to whether the rash is swollen: 3. Affected regions: back of the neck, right biceps, left biceps, thyroid cartilage, and right ankle. Pain caused by the rash, intensity: 3. Answer to whether the lesions are larger than 1 cm: Y. Itching severity: 8. She reports palpitations, a racing or irregular heartbeat. She ate dark-fleshed fish (such as tuna) or Swiss cheese before the reaction occurred. Answer to whether she traveled out of the country in the last 4 weeks: N. Her cheeks suddenly turned red.",
+    "patient1": "I'm a 58-year-old woman. I have skin problems, including lesions and redness, that I think are connected to why I'm seeing the doctor. The rash is pink. When asked if the lesions peel off, the answer is N. When asked how swollen the rash is, the answer is 3. It's on the back of my neck, my right upper arm (biceps), my left upper arm (biceps), the area of my thyroid cartilage, and my right ankle. When asked how intense the pain from the rash is, the answer is 3. When asked if the lesions are bigger than 1 cm, the answer is Y. When asked how bad the itching is, the answer is 8. My heart feels like it is racing or beating irregularly, or I feel palpitations. I ate dark-fleshed fish (like tuna) or Swiss cheese before the reaction happened. When asked if I traveled out of the country in the last 4 weeks, the answer is N. My cheeks suddenly turned red.",
+    "patient2": "This is a 58-year-old female. She has some lesions or redness on her skin that she thinks are linked to the reason for her visit. The color of the rash is pink. Asked whether the lesions peel off, she answered N. Asked whether the rash is swollen, her answer was 3. The affected spots are the back of the neck, the right biceps, the left biceps, the thyroid cartilage, and the right ankle. Asked how intense the rash pain is, she answered 3. Asked whether the lesions are larger than 1 cm, she answered Y. Asked how severe the itching is, she answered 8. She notices her heart beating fast, skipping, or palpitating. Before the reaction, she had eaten dark-fleshed fish such as tuna or Swiss cheese. Asked whether she traveled out of the country in the last 4 weeks, she answered N. Her cheeks suddenly went red."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1446,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 886,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1446,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 886,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1446,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1446
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.014648000000000001,
+  "seconds": 6.909404500001983
+}

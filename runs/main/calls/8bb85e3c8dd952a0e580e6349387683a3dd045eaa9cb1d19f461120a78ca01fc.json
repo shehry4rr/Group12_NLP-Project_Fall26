@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "8bb85e3c8dd952a0e580e6349387683a3dd045eaa9cb1d19f461120a78ca01fc",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, and my age is listed as 0. Health problems I have: heart failure (the heart is weak at pumping blood), COPD (chronic obstructive pulmonary disease, a lasting lung problem that makes breathing difficult), and Parkinson's disease (a brain condition that affects movement). I have also had pneumonia (lung infection) before. I drink too much alcohol or am addicted to alcohol. I have lesions, redness or other skin problems that I think are connected to why I'm being seen. The rash is pink. For 'Do your lesions peel off?', my recorded response is 'Y'. For 'Is the rash swollen?', my answer is 5. The rash areas are my left buttock, the right back part of my chest wall, and my belly. For 'How intense is the pain caused by the rash?', my answer is 3. For 'Is the lesion (or are the lesions) larger than 1cm?', my recorded response is 'N'. For 'How severe is the itching?', my answer is 0. Recently I've had a loss of appetite or feel full faster than normal. I have new fatigue, a general vague feeling of discomfort, aches in muscles all over, or a change in my overall well-being related to today's visit. I have nasal congestion or a clear runny nose. I had surgery in the past month. I have a cough, and the cough produces colored sputum (mucus) or more sputum than usual. My vaccinations are current. My symptoms stand out more at night. I have pain that increases when I take a deep breath in. I have significant shortness of breath or trouble breathing. I have had chills or shivers. For 'Have you traveled out of the country in the last 4 weeks?', my recorded response is 'N'. I have pain related to my reason for consulting, which feels like 'a knife stroke'. I feel it on the right side of my chest and the right back part of my chest wall. For 'How intense is the pain?', my answer is 2. For whether the pain radiates to another location, my answer is nowhere. For 'How precisely is the pain located?', my answer is 3. For 'How fast did the pain appear?', my answer is 5.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906006.786734,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5072,\"stop_reason\":\"end_turn\",\"session_id\":\"e49492b1-eb9b-42c1-b9c4-b879fcee39a1\",\"total_cost_usd\":0.012632,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1382,\"cache_read_input_tokens\":0,\"output_tokens\":710,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1382,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":710,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1382,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1382},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":710,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1382,\"webSearchRequests\":0,\"costUSD\":0.012632,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"DEMOGRAPHICS: Sex: male. Age: listed as 0.\\\\n\\\\nPAST MEDICAL HISTORY / RISK FACTORS:\\\\n- Heart failure: present\\\\n- COPD (chronic obstructive pulmonary disease): present\\\\n- Parkinson's disease: present\\\\n- Prior pneumonia: present\\\\n- Excessive alcohol use or alcohol addiction: present\\\\n- Surgery in the past month: present\\\\n- Vaccinations current: present\\\\n- Travel out of the country in the last 4 weeks: absent (recorded 'N')\\\\n\\\\nSKIN FINDINGS (present; believed related to reason for visit):\\\\n- Lesions, redness or other skin problems: present\\\\n- Rash color: pink\\\\n- Lesions peel off: Y\\\\n- Rash swollen: answer 5\\\\n- Rash locations: left buttock, right posterior chest wall, abdomen (belly)\\\\n- Pain from rash intensity: 3\\\\n- Lesions larger than 1 cm: N (absent)\\\\n- Itching severity: 0\\\\n\\\\nCONSTITUTIONAL / GENERAL:\\\\n- Loss of appetite or early satiety (recent): present\\\\n- New fatigue, malaise, generalized myalgias, or change in overall well-being related to today's visit: present\\\\n- Chills or shivers: present\\\\n\\\\nRESPIRATORY / ENT:\\\\n- Nasal congestion or clear rhinorrhea: present\\\\n- Cough: present; produces colored sputum or more sputum than usual\\\\n- Significant shortness of breath or trouble breathing: present\\\\n- Pain increases with deep inspiration: present\\\\n- Symptoms stand out more at night: present\\\\n\\\\nPAIN RELATED TO REASON FOR CONSULTATION (present):\\\\n- Character: 'a knife stroke'\\\\n- Location: right side of chest and right posterior chest wall\\\\n- Intensity: 2\\\\n- Radiation to another location: none (nowhere)\\\\n- Precision of location: 3\\\\n- Speed of onset: 5\\\\n\\\\nUNKNOWN: All findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":5115,\"type\":\"result\",\"duration_ms\":5142,\"uuid\":\"9864d33f-31bb-4b4c-b4ed-35dcd3d9af54\",\"ttft_stream_ms\":1099,\"time_to_request_ms\":79,\"first_content_frame_ms\":1099,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "DEMOGRAPHICS: Sex: male. Age: listed as 0.\n\nPAST MEDICAL HISTORY / RISK FACTORS:\n- Heart failure: present\n- COPD (chronic obstructive pulmonary disease): present\n- Parkinson's disease: present\n- Prior pneumonia: present\n- Excessive alcohol use or alcohol addiction: present\n- Surgery in the past month: present\n- Vaccinations current: present\n- Travel out of the country in the last 4 weeks: absent (recorded 'N')\n\nSKIN FINDINGS (present; believed related to reason for visit):\n- Lesions, redness or other skin problems: present\n- Rash color: pink\n- Lesions peel off: Y\n- Rash swollen: answer 5\n- Rash locations: left buttock, right posterior chest wall, abdomen (belly)\n- Pain from rash intensity: 3\n- Lesions larger than 1 cm: N (absent)\n- Itching severity: 0\n\nCONSTITUTIONAL / GENERAL:\n- Loss of appetite or early satiety (recent): present\n- New fatigue, malaise, generalized myalgias, or change in overall well-being related to today's visit: present\n- Chills or shivers: present\n\nRESPIRATORY / ENT:\n- Nasal congestion or clear rhinorrhea: present\n- Cough: present; produces colored sputum or more sputum than usual\n- Significant shortness of breath or trouble breathing: present\n- Pain increases with deep inspiration: present\n- Symptoms stand out more at night: present\n\nPAIN RELATED TO REASON FOR CONSULTATION (present):\n- Character: 'a knife stroke'\n- Location: right side of chest and right posterior chest wall\n- Intensity: 2\n- Radiation to another location: none (nowhere)\n- Precision of location: 3\n- Speed of onset: 5\n\nUNKNOWN: All findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1382,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 710,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1382,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 710,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1382,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1382
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.012632,
+  "seconds": 6.414030041996739
+}

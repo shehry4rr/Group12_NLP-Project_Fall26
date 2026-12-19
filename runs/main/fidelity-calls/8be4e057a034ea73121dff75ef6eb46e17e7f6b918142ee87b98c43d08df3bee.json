@@ -1,0 +1,190 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "8be4e057a034ea73121dff75ef6eb46e17e7f6b918142ee87b98c43d08df3bee",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:119931\", \"age\": 51, \"sex\": \"F\", \"facts\": [{\"id\": \"E_103\", \"question\": \"Have you lost your sense of smell?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_116\", \"question\": \"Have you had a cold in the last 2 weeks?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_118\", \"question\": \"Have you ever had pneumonia?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_120\", \"question\": \"Do you have polyps in your nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_182\", \"question\": \"Do you have greenish or yellowish nasal discharge?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"burning\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"mouth\", \"cheek(R)\", \"cheek(L)\", \"nose\", \"eye(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"back of head\", \"forehead\", \"temple(R)\", \"temple(L)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 51-year-old woman who has lost my sense of smell. I had a cold within the last 2 weeks. At some point in my life I have had pneumonia, an infection of the lungs. I have polyps, which are small soft growths, in my nose. My nose is stuffy or has a clear runny discharge, and I also have greenish or yellowish discharge from my nose. I have a cough, and I smoke cigarettes.\\n\\nI have pain related to the reason I am seeking care, which I describe as burning and sharp. I feel it in my mouth, my right cheek, my left cheek, my nose, and my right eye. It spreads to the back of my head, my forehead, my right temple (the side of the forehead near the eye), and my left temple. When asked how intense the pain is, the recorded answer is 1. When asked how precisely the pain is located, the recorded answer is 5. When asked how fast the pain appeared, the recorded answer is 3. When asked whether I have traveled out of the country in the last 4 weeks, the recorded answer is the code 'N'.\", \"normalized1\": \"Demographics: 51-year-old woman.\\n\\nPresent findings:\\n- Loss of sense of smell: present.\\n- Cold within the last 2 weeks: present.\\n- Past pneumonia (lung infection) at some point in life: present.\\n- Nasal polyps (small soft growths in the nose): present.\\n- Nasal congestion/stuffy nose or clear runny nose: present.\\n- Greenish or yellowish nasal discharge: present.\\n- Cough: present.\\n- Cigarette smoking: present.\\n- Pain related to the reason for seeking care: present.\\n  - Character: burning and sharp.\\n  - Location: mouth, right cheek, left cheek, nose, right eye.\\n  - Intensity: recorded answer 1.\\n  - Radiation: back of head, forehead, right temple, left temple.\\n  - Precision of location: recorded answer 5.\\n  - Speed of onset: recorded answer 3.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: recorded as the literal code 'N' (as supplied; interpreted as not traveled would be an inference, so the code is preserved as given).\\n\\nUnknown: All findings not mentioned above remain unknown.\", \"rewrite2\": \"I am a 51-year-old woman who has lost my sense of smell. I had a cold within the last 2 weeks, and I have had pneumonia (a lung infection) in the past. I have polyps (small soft lumps) inside my nose. My nose is either blocked or has a clear runny discharge, and I also have green or yellow nasal discharge. I cough, and I smoke cigarettes. I am seeking care because of pain, which feels burning and sharp. It is in my mouth, both cheeks, my nose, and my right eye. When asked how intense the pain is, I answered 1. The pain also spreads to the back of my head, my forehead, and both temples (the areas at the sides of the head by the eyes). When asked how precisely the pain is located, I answered 5. When asked how fast the pain appeared, I answered 3. When asked whether I had traveled out of the country in the last 4 weeks, the recorded response was the literal code 'N'.\", \"normalized2\": \"Demographics: Female, 51 years old.\\n\\nPresent findings:\\n- Anosmia (loss of sense of smell): present.\\n- Recent cold within the last 2 weeks: present.\\n- Prior pneumonia (lung infection): present (history).\\n- Nasal polyps (small soft lumps inside the nose): present.\\n- Nasal congestion or clear rhinorrhea (blocked nose or clear runny discharge): present.\\n- Purulent nasal discharge (green or yellow): present.\\n- Cough: present.\\n- Smoking cigarettes: present.\\n- Pain related to the reason for seeking care: present.\\n  - Character: burning and sharp.\\n  - Locations: mouth, right cheek, left cheek, nose, right eye.\\n  - Intensity ('How intense is the pain?'): 1.\\n  - Radiation: back of the head, forehead, right temple, left temple.\\n  - Precision of location ('How precisely is the pain located?'): 5.\\n  - Speed of onset ('How fast did the pain appear?'): 3.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: recorded response was the literal code 'N' (likely meaning no, but recorded only as the code 'N').\\n\\nUnknown: All findings not mentioned above remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909326.2591202,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":16758,\"stop_reason\":\"end_turn\",\"session_id\":\"d4aa0a96-22fc-4f99-82a4-b57ddfe287b2\",\"total_cost_usd\":0.060968,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3105,\"cache_read_input_tokens\":0,\"output_tokens\":1806,\"output_tokens_details\":{\"thinking_tokens\":904},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3105,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1806,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3105,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3105},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1806,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3105,\"webSearchRequests\":0,\"costUSD\":0.060968,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":904,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_103\\\", \\\"E_116\\\", \\\"E_118\\\", \\\"E_120\\\", \\\"E_181\\\", \\\"E_182\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"Minor explanatory glosses ('small soft growths' for polyps; 'the side of the forehead near the eye' for right temple, applied to the right temple only) add no clinical finding.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_103\\\", \\\"E_116\\\", \\\"E_118\\\", \\\"E_120\\\", \\\"E_181\\\", \\\"E_182\\\", \\\"E_201\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the literal code 'N' is kept, but the item is listed under 'Absent findings'. That heading implies 'no travel', an undocumented interpretation of the code. It also contradicts the text's own statement that reading 'N' as 'not traveled' would be an inference.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_103\\\", \\\"E_116\\\", \\\"E_118\\\", \\\"E_120\\\", \\\"E_181\\\", \\\"E_182\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_53\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_53: 'I am seeking care because of pain' makes the pain the reason for consulting. The source says only that the pain is related to the reason for consulting.\\\", \\\"Collapsing to 'both cheeks' and 'both temples' is equivalent to the right/left listings and is acceptable.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_103\\\", \\\"E_116\\\", \\\"E_118\\\", \\\"E_120\\\", \\\"E_181\\\", \\\"E_182\\\", \\\"E_201\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: listed under 'Absent findings' and glossed as 'likely meaning no'. Both interpret an undocumented code.\\\", \\\"E_182: the label 'Purulent' adds an interpretive term (pus) beyond the source's 'greenish or yellowish'. The color itself is preserved.\\\"]}}}\",\"ttft_ms\":10132,\"type\":\"result\",\"duration_ms\":16784,\"uuid\":\"03ce0390-776d-4901-b5f7-0b2d5862af68\",\"ttft_stream_ms\":1859,\"time_to_request_ms\":29,\"first_content_frame_ms\":1859,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_103",
+          "E_116",
+          "E_118",
+          "E_120",
+          "E_181",
+          "E_182",
+          "E_201",
+          "E_204",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "Minor explanatory glosses ('small soft growths' for polyps; 'the side of the forehead near the eye' for right temple, applied to the right temple only) add no clinical finding."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_103",
+          "E_116",
+          "E_118",
+          "E_120",
+          "E_181",
+          "E_182",
+          "E_201",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the literal code 'N' is kept, but the item is listed under 'Absent findings'. That heading implies 'no travel', an undocumented interpretation of the code. It also contradicts the text's own statement that reading 'N' as 'not traveled' would be an inference."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_103",
+          "E_116",
+          "E_118",
+          "E_120",
+          "E_181",
+          "E_182",
+          "E_201",
+          "E_204",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_53"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_53: 'I am seeking care because of pain' makes the pain the reason for consulting. The source says only that the pain is related to the reason for consulting.",
+          "Collapsing to 'both cheeks' and 'both temples' is equivalent to the right/left listings and is acceptable."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_103",
+          "E_116",
+          "E_118",
+          "E_120",
+          "E_181",
+          "E_182",
+          "E_201",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: listed under 'Absent findings' and glossed as 'likely meaning no'. Both interpret an undocumented code.",
+          "E_182: the label 'Purulent' adds an interpretive term (pus) beyond the source's 'greenish or yellowish'. The color itself is preserved."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3105,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1806,
+    "output_tokens_details": {
+      "thinking_tokens": 904
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3105,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1806,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3105,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3105
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.060968,
+  "seconds": 17.787284749996616
+}

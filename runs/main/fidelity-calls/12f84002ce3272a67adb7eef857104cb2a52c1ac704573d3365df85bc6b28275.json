@@ -1,0 +1,150 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "12f84002ce3272a67adb7eef857104cb2a52c1ac704573d3365df85bc6b28275",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:192\", \"age\": 29, \"sex\": \"M\", \"facts\": [{\"id\": \"E_176\", \"question\": \"Did you previously, or do you currently, have any weakness/paralysis in one or more of your limbs or in your face?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_177\", \"question\": \"Do you currently, or did you ever, have numbness, loss of sensitivity or tingling anywhere on your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_83\", \"question\": \"Have you noticed weakness in your facial muscles and/or eyes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_84\", \"question\": \"Do you feel weakness in both arms and/or both legs?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_93\", \"question\": \"Do you have numbness, loss of sensation or tingling in the feet?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 29-year-old man. I have had weakness or paralysis, meaning I cannot move one or more of my arms, legs, or parts of my face, either at some point in the past or right now. I have also had numbness, loss of feeling, or tingling somewhere on my body, either now or in the past. I am having significant shortness of breath or trouble breathing. I have noticed weakness in the muscles of my face and/or my eyes. I feel weakness in both arms and/or both legs. I have numbness, loss of feeling, or tingling in my feet. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was 'N'.\", \"rewrite2\": \"I am a 29-year-old man. I have had, or may still have, weakness or paralysis in at least one arm or leg, or in my face. I have also had, or still have, numbness, loss of feeling, or tingling in some part of my body. Breathing is a significant problem for me, with shortness of breath or difficulty breathing. My face muscles and/or my eyes feel weak. Both of my arms and/or both of my legs feel weak. My feet have numbness, loss of feeling, or tingling. When asked, 'Have you traveled out of the country in the last 4 weeks?', the recorded response is 'N'.\", \"normalized2\": \"Demographics: Male, 29 years old.\\n\\nFindings:\\n- Weakness or paralysis in at least one arm or leg, or in the face: present (current or past; patient reports having had or still having it).\\n- Numbness, loss of feeling, or tingling in some part of the body: present (current or past; has or has had).\\n- Shortness of breath or difficulty breathing: present; described as a significant problem.\\n- Weakness of face muscles and/or eyes: present.\\n- Weakness in both arms and/or both legs: present.\\n- Numbness, loss of feeling, or tingling in the feet: present.\\n\\nTravel history: Question 'Have you traveled out of the country in the last 4 weeks?' recorded response 'N' (exact letter as recorded).\\n\\nAll other findings not mentioned: unknown.\", \"normalized1\": \"Demographics: 29-year-old male.\\n\\nFindings:\\n- Weakness or paralysis (inability to move) in one or more arms, legs, or face, present now or in the past: present.\\n- Numbness, loss of feeling, or tingling somewhere on the body, now or in the past: present.\\n- Shortness of breath or trouble breathing, significant: present (current).\\n- Weakness in the muscles of the face and/or eyes: present.\\n- Weakness in both arms and/or both legs: present.\\n- Numbness, loss of feeling, or tingling in the feet: present.\\n- Travel out of the country in the last 4 weeks: absent (recorded answer was 'N').\\n\\nAll other findings not mentioned: unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909286.835126,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":13093,\"stop_reason\":\"end_turn\",\"session_id\":\"083fc651-7bba-4b69-990f-1f2182534020\",\"total_cost_usd\":0.04240000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2174,\"cache_read_input_tokens\":0,\"output_tokens\":1250,\"output_tokens_details\":{\"thinking_tokens\":768},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2174,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1250,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2174,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2174},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1250,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2174,\"webSearchRequests\":0,\"costUSD\":0.04240000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":768,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_177\\\",\\\"E_204\\\",\\\"E_66\\\",\\\"E_83\\\",\\\"E_84\\\",\\\"E_93\\\"],\\\"changed_ids\\\":[\\\"E_176\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_176: the clause 'meaning I cannot move' applies to both weakness and paralysis. This turns weakness into complete inability to move, which the source does not say.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_177\\\",\\\"E_204\\\",\\\"E_66\\\",\\\"E_83\\\",\\\"E_84\\\",\\\"E_93\\\"],\\\"changed_ids\\\":[\\\"E_176\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_176: 'I have had, or may still have' adds uncertainty ('may') that is not in the source. The source states the finding is present, previously or currently.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_176\\\",\\\"E_177\\\",\\\"E_204\\\",\\\"E_66\\\",\\\"E_83\\\",\\\"E_84\\\",\\\"E_93\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_176\\\",\\\"E_177\\\",\\\"E_66\\\",\\\"E_83\\\",\\\"E_84\\\",\\\"E_93\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is interpreted as 'absent'. The source does not define what 'N' means.\\\"]}}}\",\"ttft_ms\":9904,\"type\":\"result\",\"duration_ms\":13181,\"uuid\":\"386c31ed-7b65-47c9-add5-351308df64ee\",\"ttft_stream_ms\":2435,\"time_to_request_ms\":84,\"first_content_frame_ms\":2436,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_177",
+          "E_204",
+          "E_66",
+          "E_83",
+          "E_84",
+          "E_93"
+        ],
+        "changed_ids": [
+          "E_176"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_176: the clause 'meaning I cannot move' applies to both weakness and paralysis. This turns weakness into complete inability to move, which the source does not say."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_177",
+          "E_204",
+          "E_66",
+          "E_83",
+          "E_84",
+          "E_93"
+        ],
+        "changed_ids": [
+          "E_176"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_176: 'I have had, or may still have' adds uncertainty ('may') that is not in the source. The source states the finding is present, previously or currently."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_176",
+          "E_177",
+          "E_204",
+          "E_66",
+          "E_83",
+          "E_84",
+          "E_93"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_176",
+          "E_177",
+          "E_66",
+          "E_83",
+          "E_84",
+          "E_93"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as 'absent'. The source does not define what 'N' means."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2174,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1250,
+    "output_tokens_details": {
+      "thinking_tokens": 768
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2174,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1250,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2174,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2174
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.04240000000000001,
+  "seconds": 14.222134750001715
+}

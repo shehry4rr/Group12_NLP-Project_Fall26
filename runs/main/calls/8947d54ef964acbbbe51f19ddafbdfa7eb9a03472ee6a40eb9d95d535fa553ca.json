@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "8947d54ef964acbbbe51f19ddafbdfa7eb9a03472ee6a40eb9d95d535fa553ca",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a 24-year-old female. I work in agriculture. I've noticed vaginal discharge, and I have pain connected to why I'm seeking care. It feels sensitive and burning, and it's in my right ring finger, left ring finger, right little finger, right middle finger, and right shoulder. For 'How intense is the pain?' the answer was 1, and the pain doesn't travel to any other place. For 'How precisely is the pain located?' the answer was 3, and for 'How fast did the pain appear?' the answer was 1. I'm having significant trouble breathing or shortness of breath. I'm significantly overweight for my height. Both eyes or one eye have a widespread red look. I have swollen or painful lymph nodes (small immune-system glands, such as in the neck, armpits or groin). To the question about traveling out of the country in the last 4 weeks, my answer was N. On the rash-related questions, my answers were: rash color NA; lesions peel off N; rash swollen 0; affected region located nowhere; pain from the rash 0; lesions larger than 1 cm N; itching severity 0. Those answers don't state that I actually have a rash.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906507.397303,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3517,\"stop_reason\":\"end_turn\",\"session_id\":\"eb082f8a-06f8-4862-b415-8788a6f27d16\",\"total_cost_usd\":0.008916,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1068,\"cache_read_input_tokens\":0,\"output_tokens\":464,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1068,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":464,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1068,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1068},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":464,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1068,\"webSearchRequests\":0,\"costUSD\":0.008916,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 24-year-old female; occupation: agriculture.\\\\n\\\\nPresenting complaints/findings:\\\\n- Vaginal discharge: present.\\\\n- Pain (reason for seeking care): present. Character: sensitive and burning. Locations: right ring finger, left ring finger, right little finger, right middle finger, right shoulder. Intensity: 1 (scale as given). Radiation: does not travel to any other place. Precision of location: 3. Speed of onset: 1.\\\\n- Dyspnea/shortness of breath: present, significant trouble breathing.\\\\n- Overweight: present, significantly overweight for height.\\\\n- Eye redness: present, widespread red appearance in both eyes or one eye.\\\\n- Swollen or painful lymph nodes: present.\\\\n\\\\nPertinent negatives:\\\\n- Travel outside the country in the last 4 weeks: absent (answer N).\\\\n\\\\nRash-related answers (rash presence not stated; status unknown):\\\\n- Rash color: NA.\\\\n- Lesions peel off: N.\\\\n- Rash swollen: 0.\\\\n- Affected region: located nowhere.\\\\n- Pain from rash: 0.\\\\n- Lesions larger than 1 cm: N.\\\\n- Itching severity: 0.\\\\n- The answers do not state that a rash is actually present; rash presence is unknown.\\\\n\\\\nAll other findings not mentioned: unknown.\\\"}\",\"ttft_ms\":3549,\"type\":\"result\",\"duration_ms\":3591,\"uuid\":\"53f9ea0c-ea03-4f88-b00b-7ba58d18a14b\",\"ttft_stream_ms\":807,\"time_to_request_ms\":61,\"first_content_frame_ms\":807,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 24-year-old female; occupation: agriculture.\n\nPresenting complaints/findings:\n- Vaginal discharge: present.\n- Pain (reason for seeking care): present. Character: sensitive and burning. Locations: right ring finger, left ring finger, right little finger, right middle finger, right shoulder. Intensity: 1 (scale as given). Radiation: does not travel to any other place. Precision of location: 3. Speed of onset: 1.\n- Dyspnea/shortness of breath: present, significant trouble breathing.\n- Overweight: present, significantly overweight for height.\n- Eye redness: present, widespread red appearance in both eyes or one eye.\n- Swollen or painful lymph nodes: present.\n\nPertinent negatives:\n- Travel outside the country in the last 4 weeks: absent (answer N).\n\nRash-related answers (rash presence not stated; status unknown):\n- Rash color: NA.\n- Lesions peel off: N.\n- Rash swollen: 0.\n- Affected region: located nowhere.\n- Pain from rash: 0.\n- Lesions larger than 1 cm: N.\n- Itching severity: 0.\n- The answers do not state that a rash is actually present; rash presence is unknown.\n\nAll other findings not mentioned: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1068,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 464,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1068,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 464,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1068,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1068
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008916,
+  "seconds": 4.911655874995631
+}

@@ -1,0 +1,182 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "dc5093ff6d5f25e99904971fff909dc8a803147b37c3a798d750cfd59537ffc0",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:124820\", \"age\": 16, \"sex\": \"M\", \"facts\": [{\"id\": \"E_155\", \"question\": \"Do you feel your heart is beating fast (racing), irregularly (missing a beat) or do you feel palpitations?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_16\", \"question\": \"Do you feel anxious?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_35\", \"question\": \"Do you regularly drink coffee or tea?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"burning\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"back of head\", \"temple(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_60\", \"question\": \"Do you consume energy drinks regularly?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_62\", \"question\": \"Do you regularly take stimulant drugs?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_82\", \"question\": \"Do you feel lightheaded and dizzy or do you feel like you are about to faint?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 16-year-old boy. My heart feels like it is racing or beating unevenly, as if it skips a beat, and I notice palpitations, meaning I am aware of my heartbeat. I feel anxious. I also feel lightheaded and dizzy, or as if I am about to faint. I have not traveled out of the country in the last 4 weeks (the recorded answer was 'N'). I regularly drink coffee or tea, I regularly drink energy drinks, and I regularly take stimulant drugs. I have pain related to the reason I came in. It feels burning and is located at the back of my head and at my right temple, the side of the forehead near the eye. On the pain questions, I rated its intensity as 3, its precise location as 2, and how fast it appeared as 4. The pain does not spread anywhere else.\", \"normalized1\": \"Demographics: 16-year-old male.\\n\\nPresent findings:\\n- Palpitations: heart feels like it is racing (beating fast) and beating unevenly (skipping a beat); patient is aware of heartbeat.\\n- Anxiety: present.\\n- Pain (related to reason for visit): present.\\n  - Character: burning.\\n  - Location: back of head and right temple (side of forehead near the eye, on the right).\\n  - Intensity: 3 (recorded answer to 'How intense is the pain?').\\n  - Radiation: does not spread; answer was 'nowhere'.\\n  - Precision of location: 2 (recorded answer to 'How precisely is the pain located?').\\n  - Speed of onset: 4 (recorded answer to 'How fast did the pain appear?').\\n- Lightheadedness/dizziness or feeling about to faint: present.\\n- Regular coffee or tea consumption: present.\\n- Regular energy drink consumption: present.\\n- Regular stimulant drug use: present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown: All other findings not mentioned are unknown.\", \"rewrite2\": \"I am a 16-year-old male. I notice my heart pounding, racing, or skipping a beat, and I feel palpitations, like a fluttering or thumping in my chest. I also feel anxious, lightheaded, and dizzy, or as though I might faint. I have some pain related to why I'm seeking care. It has a burning quality and is felt in the back of my head and in my right temple, the right side of my head beside the eye. On the pain questions, I rated its intensity as 3, it does not radiate anywhere else, its location precision is 2, and the speed at which it appeared is 4. I have not traveled out of the country in the last 4 weeks (the recorded answer is 'N'). I regularly drink coffee or tea and energy drinks, and I regularly use stimulant drugs.\", \"normalized2\": \"Demographics: Male, 16 years old.\\n\\nPresent findings:\\n- Palpitations: aware of heart pounding quickly, racing, or skipping a beat, or fluttering/thumping in the chest.\\n- Anxiety: present.\\n- Lightheadedness/dizziness, or feeling like might faint: present.\\n- Pain (related to reason for seeking care): present. Character: burning. Location: back of the head and right temple (right side of head beside the eye). Intensity: 3. Radiation: nowhere. Precision of location: 2. Speed of onset: 4.\\n\\nExposures/habits:\\n- Regular coffee or tea intake: present.\\n- Regular energy drink intake: present.\\n- Regular stimulant drug use: present.\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown/not mentioned: All other findings remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909286.614822,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":15915,\"stop_reason\":\"end_turn\",\"session_id\":\"1d6b5377-d9ad-4b36-b014-305443adcfa5\",\"total_cost_usd\":0.057876,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2736,\"cache_read_input_tokens\":0,\"output_tokens\":1799,\"output_tokens_details\":{\"thinking_tokens\":880},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2736,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1799,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2736,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2736},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1799,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2736,\"webSearchRequests\":0,\"costUSD\":0.057876,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":880,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_16\\\", \\\"E_204\\\", \\\"E_35\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_60\\\", \\\"E_62\\\", \\\"E_82\\\"], \\\"changed_ids\\\": [\\\"E_155\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_155: the source asks about fast OR irregular heartbeat OR palpitations. The text says 'racing or beating unevenly ... and I notice palpitations', which states palpitations alongside the racing/irregular beat. This changes the OR scope to an AND.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_16\\\", \\\"E_204\\\", \\\"E_35\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_60\\\", \\\"E_62\\\", \\\"E_82\\\"], \\\"changed_ids\\\": [\\\"E_155\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_155: the text says 'racing (beating fast) and beating unevenly (skipping a beat); patient is aware of heartbeat', which joins the source's OR alternatives with AND. This changes the OR scope to an AND.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_16\\\", \\\"E_204\\\", \\\"E_35\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_60\\\", \\\"E_62\\\", \\\"E_82\\\"], \\\"changed_ids\\\": [\\\"E_155\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_155: the text says 'pounding, racing, or skipping a beat, and I feel palpitations', which states palpitations in addition to the racing/irregular beat. This changes the OR scope to an AND.\\\", \\\"E_155: 'pounding' and 'fluttering or thumping in my chest' are elaborations that the source does not contain.\\\", \\\"Minor: the sentence 'I also feel anxious, lightheaded, and dizzy, or as though I might faint' merges E_16 and E_82 into one sentence. Both are still conveyed.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_155\\\", \\\"E_16\\\", \\\"E_204\\\", \\\"E_35\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_60\\\", \\\"E_62\\\", \\\"E_82\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_155: the OR scope is preserved. 'Pounding quickly' and 'fluttering/thumping in the chest' are minor elaborations of fast heartbeat and palpitations.\\\"]}}}\",\"ttft_ms\":9269,\"type\":\"result\",\"duration_ms\":15936,\"uuid\":\"3452f002-ea16-411a-ac17-d2c31991e3bc\",\"ttft_stream_ms\":1730,\"time_to_request_ms\":21,\"first_content_frame_ms\":1730,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_16",
+          "E_204",
+          "E_35",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_60",
+          "E_62",
+          "E_82"
+        ],
+        "changed_ids": [
+          "E_155"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_155: the source asks about fast OR irregular heartbeat OR palpitations. The text says 'racing or beating unevenly ... and I notice palpitations', which states palpitations alongside the racing/irregular beat. This changes the OR scope to an AND."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_16",
+          "E_204",
+          "E_35",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_60",
+          "E_62",
+          "E_82"
+        ],
+        "changed_ids": [
+          "E_155"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_155: the text says 'racing (beating fast) and beating unevenly (skipping a beat); patient is aware of heartbeat', which joins the source's OR alternatives with AND. This changes the OR scope to an AND."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_16",
+          "E_204",
+          "E_35",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_60",
+          "E_62",
+          "E_82"
+        ],
+        "changed_ids": [
+          "E_155"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_155: the text says 'pounding, racing, or skipping a beat, and I feel palpitations', which states palpitations in addition to the racing/irregular beat. This changes the OR scope to an AND.",
+          "E_155: 'pounding' and 'fluttering or thumping in my chest' are elaborations that the source does not contain.",
+          "Minor: the sentence 'I also feel anxious, lightheaded, and dizzy, or as though I might faint' merges E_16 and E_82 into one sentence. Both are still conveyed."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_155",
+          "E_16",
+          "E_204",
+          "E_35",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_60",
+          "E_62",
+          "E_82"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_155: the OR scope is preserved. 'Pounding quickly' and 'fluttering/thumping in the chest' are minor elaborations of fast heartbeat and palpitations."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2736,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1799,
+    "output_tokens_details": {
+      "thinking_tokens": 880
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2736,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1799,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2736,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2736
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.057876,
+  "seconds": 16.94820987500134
+}

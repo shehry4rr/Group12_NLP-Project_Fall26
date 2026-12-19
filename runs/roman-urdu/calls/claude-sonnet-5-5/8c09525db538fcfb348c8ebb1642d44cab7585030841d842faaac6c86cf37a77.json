@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "8c09525db538fcfb348c8ebb1642d44cab7585030841d842faaac6c86cf37a77",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:91007\", \"age\": 53, \"sex\": \"F\", \"facts\": [{\"id\": \"E_127\", \"question\": \"Do you feel that your eyes produce excessive tears?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_184\", \"question\": \"Do you take medication that dilates your blood vessels?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_25\", \"question\": \"Have any of your family members been diagnosed with cluster headaches?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"haunting\", \"a knife stroke\", \"tugging\", \"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"forehead\", \"cheek(R)\", \"cheek(L)\", \"eye(R)\", \"eye(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"9\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797717843.1873658,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":10175,\"stop_reason\":\"end_turn\",\"session_id\":\"107b227c-3f8a-45d9-8a60-9fd6b7a68f7a\",\"total_cost_usd\":0.018184,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2335,\"cache_read_input_tokens\":0,\"output_tokens\":884,\"output_tokens_details\":{\"thinking_tokens\":261},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2335,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":884,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2335,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2335},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":884,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2335,\"webSearchRequests\":0,\"costUSD\":0.018184,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":261,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 53 saal hai aur main aurat hoon. Meri aankhon se bohat zyada aansu aate hain. Main aisi dawai leti hoon jo khoon ki naliyon ko chaura (dilate) karti hai. Jab mujh se poocha gaya ke kya aap pichle 4 hafton mein mulk se bahar safar par gayi hain, to recorded jawab sirf 'N' likha hai; is 'N' ka matlab wazeh nahi hai, is liye main ise yahi likh rahi hoon. Mere khandan mein kisi na kisi ko cluster headache hai (cluster headache sar ka aisa dard hai jo aksar aankh ke gird hota hai aur ruk ruk kar aata hai). Mujhe apni wajah-e-mashwara se mutaliq kahin dard hai. Dard ko main in alfaaz mein bayan karti hoon: 'haunting', chaaqu ke waar jaisa (a knife stroke), khinchne wala (tugging) aur tez (sharp). Yeh dard meri peshani (forehead), dayen gaal, bayen gaal, dayen aankh aur bayen aankh mein hai. Jab poocha gaya ke dard kisi aur jagah tak phailta hai ya nahi, to jawab 'nowhere' (kahin nahi) hai. Jab poocha gaya ke dard ki intensity kitni hai, to jawab 9 hai. Jab poocha gaya ke dard ki jagah kitni sahi tarah maloom hoti hai, to jawab 5 hai. Jab poocha gaya ke dard kitni tezi se shuru hua, to jawab 8 hai. Main sharab zyada peeti hoon ya mujhe sharab ki lat hai.\\\"}\",\"ttft_ms\":3074,\"type\":\"result\",\"duration_ms\":12683,\"uuid\":\"d01dfeda-b67a-4def-89e3-71cf7fffe626\",\"ttft_stream_ms\":1345,\"time_to_request_ms\":401,\"time_to_request_phases_ms\":{\"other\":8,\"system_prompt\":2,\"resume_other\":0,\"process_user_input\":2,\"input_attachments\":3,\"input_hooks\":2,\"tool_pool_refresh\":0,\"init_message\":1,\"engine_pickup\":1,\"message_prep\":1,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":358,\"tool_schema_build\":1,\"message_normalization\":7,\"client_creation\":2,\"request_build\":12},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":12,\"time_to_request_cpu_ms\":230,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":4,\"major_faults\":0},\"first_content_frame_ms\":1345,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 53 saal hai aur main aurat hoon. Meri aankhon se bohat zyada aansu aate hain. Main aisi dawai leti hoon jo khoon ki naliyon ko chaura (dilate) karti hai. Jab mujh se poocha gaya ke kya aap pichle 4 hafton mein mulk se bahar safar par gayi hain, to recorded jawab sirf 'N' likha hai; is 'N' ka matlab wazeh nahi hai, is liye main ise yahi likh rahi hoon. Mere khandan mein kisi na kisi ko cluster headache hai (cluster headache sar ka aisa dard hai jo aksar aankh ke gird hota hai aur ruk ruk kar aata hai). Mujhe apni wajah-e-mashwara se mutaliq kahin dard hai. Dard ko main in alfaaz mein bayan karti hoon: 'haunting', chaaqu ke waar jaisa (a knife stroke), khinchne wala (tugging) aur tez (sharp). Yeh dard meri peshani (forehead), dayen gaal, bayen gaal, dayen aankh aur bayen aankh mein hai. Jab poocha gaya ke dard kisi aur jagah tak phailta hai ya nahi, to jawab 'nowhere' (kahin nahi) hai. Jab poocha gaya ke dard ki intensity kitni hai, to jawab 9 hai. Jab poocha gaya ke dard ki jagah kitni sahi tarah maloom hoti hai, to jawab 5 hai. Jab poocha gaya ke dard kitni tezi se shuru hua, to jawab 8 hai. Main sharab zyada peeti hoon ya mujhe sharab ki lat hai."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2335,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 884,
+    "output_tokens_details": {
+      "thinking_tokens": 261
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2335,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 884,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2335,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2335
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.018184,
+  "seconds": 13.614448707998235
+}

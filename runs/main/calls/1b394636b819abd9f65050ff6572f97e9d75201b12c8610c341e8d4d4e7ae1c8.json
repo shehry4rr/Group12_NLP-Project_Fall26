@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "1b394636b819abd9f65050ff6572f97e9d75201b12c8610c341e8d4d4e7ae1c8",
+  "prompt": "Rewrite for clarity in ordinary prose, without a structured medical schema. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 42-year-old man. My nose or the back of my throat is itchy. I have a stuffed-up nose or a clear runny nose. I have a cough. I live in a big city. I am more likely to get common allergies than most people. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was the letter 'N', and nothing explains what that letter means. Anything not mentioned here is unknown.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905838.4699771,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2913,\"stop_reason\":\"end_turn\",\"session_id\":\"20cd57a2-e904-4938-bf1e-3876cf699ee7\",\"total_cost_usd\":0.004988,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":811,\"cache_read_input_tokens\":0,\"output_tokens\":174,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":811,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":174,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":811,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":811},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":174,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":811,\"webSearchRequests\":0,\"costUSD\":0.004988,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"I am a 42-year-old man. My nose or the back of my throat is itchy. I have either a stuffed-up nose or a clear runny nose, and I also have a cough. I live in a big city, and I am more likely than most people to get common allergies. When I was asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was the letter \\\\\\\"N\\\\\\\". Nothing explains what that letter means, so it is unclear whether it stands for \\\\\\\"no\\\\\\\" or something else. Anything not mentioned here is unknown.\\\"}\",\"ttft_ms\":2957,\"type\":\"result\",\"duration_ms\":2973,\"uuid\":\"fcecea38-59f8-4328-8885-284317d5cde9\",\"ttft_stream_ms\":1522,\"time_to_request_ms\":60,\"first_content_frame_ms\":1522,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "I am a 42-year-old man. My nose or the back of my throat is itchy. I have either a stuffed-up nose or a clear runny nose, and I also have a cough. I live in a big city, and I am more likely than most people to get common allergies. When I was asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was the letter \"N\". Nothing explains what that letter means, so it is unclear whether it stands for \"no\" or something else. Anything not mentioned here is unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 811,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 174,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 811,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 174,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 811,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 811
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.004988,
+  "seconds": 4.430281459004618
+}

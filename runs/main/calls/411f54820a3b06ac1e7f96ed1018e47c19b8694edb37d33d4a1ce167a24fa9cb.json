@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "411f54820a3b06ac1e7f96ed1018e47c19b8694edb37d33d4a1ce167a24fa9cb",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 51-year-old woman. I have lost my sense of smell. I have had a cold in the last 2 weeks. I have had pneumonia (an infection of the lungs) at some point in my life. I have polyps (small soft growths) in my nose. I have a stuffy nose or a clear runny nose, and I also have greenish or yellowish discharge from my nose. I have a cough. I smoke cigarettes. I have pain related to the reason I am seeking care, and I describe it as burning and sharp. I feel the pain in my mouth, my right cheek, my left cheek, my nose, and my right eye. When asked how intense the pain is, the answer recorded is 1. The pain spreads to the back of my head, my forehead, my right temple (side of the forehead near the eye), and my left temple. When asked how precisely the pain is located, the answer recorded is 5. When asked how fast the pain appeared, the answer recorded is 3. When asked whether I have traveled out of the country in the last 4 weeks, the answer recorded is the literal code 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906082.609741,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3026,\"stop_reason\":\"end_turn\",\"session_id\":\"1353287d-2cb1-48d9-a52c-4fdd05669112\",\"total_cost_usd\":0.008362,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1037,\"cache_read_input_tokens\":0,\"output_tokens\":421,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1037,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":421,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1037,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1037},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":421,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1037,\"webSearchRequests\":0,\"costUSD\":0.008362,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 51-year-old woman.\\\\n\\\\nPresent findings:\\\\n- Loss of sense of smell: present.\\\\n- Cold within the last 2 weeks: present.\\\\n- Past pneumonia (lung infection) at some point in life: present.\\\\n- Nasal polyps (small soft growths in the nose): present.\\\\n- Nasal congestion/stuffy nose or clear runny nose: present.\\\\n- Greenish or yellowish nasal discharge: present.\\\\n- Cough: present.\\\\n- Cigarette smoking: present.\\\\n- Pain related to the reason for seeking care: present.\\\\n  - Character: burning and sharp.\\\\n  - Location: mouth, right cheek, left cheek, nose, right eye.\\\\n  - Intensity: recorded answer 1.\\\\n  - Radiation: back of head, forehead, right temple, left temple.\\\\n  - Precision of location: recorded answer 5.\\\\n  - Speed of onset: recorded answer 3.\\\\n\\\\nAbsent findings:\\\\n- Travel out of the country in the last 4 weeks: recorded as the literal code 'N' (as supplied; interpreted as not traveled would be an inference, so the code is preserved as given).\\\\n\\\\nUnknown: All findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":3066,\"type\":\"result\",\"duration_ms\":3081,\"uuid\":\"4dbb806e-79fc-4a5b-aa81-ebaee435a85a\",\"ttft_stream_ms\":747,\"time_to_request_ms\":55,\"first_content_frame_ms\":748,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 51-year-old woman.\n\nPresent findings:\n- Loss of sense of smell: present.\n- Cold within the last 2 weeks: present.\n- Past pneumonia (lung infection) at some point in life: present.\n- Nasal polyps (small soft growths in the nose): present.\n- Nasal congestion/stuffy nose or clear runny nose: present.\n- Greenish or yellowish nasal discharge: present.\n- Cough: present.\n- Cigarette smoking: present.\n- Pain related to the reason for seeking care: present.\n  - Character: burning and sharp.\n  - Location: mouth, right cheek, left cheek, nose, right eye.\n  - Intensity: recorded answer 1.\n  - Radiation: back of head, forehead, right temple, left temple.\n  - Precision of location: recorded answer 5.\n  - Speed of onset: recorded answer 3.\n\nAbsent findings:\n- Travel out of the country in the last 4 weeks: recorded as the literal code 'N' (as supplied; interpreted as not traveled would be an inference, so the code is preserved as given).\n\nUnknown: All findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1037,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 421,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1037,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 421,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1037,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1037
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008362,
+  "seconds": 4.392553375000716
+}

@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "6df2ca368468089c2cde9bbe48051d33dd28f3e945fadeb79fabf00e401c270f",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Meri umar 27 saal hai aur main aurat hoon. Mujhe dard hai jo meri is waqt ki shikayat se juda hai, aur woh dard jalan wala (burning) hai. Yeh dard mere seedhe (right) hath ki teen ungliyon mein hai: angothi wali ungli (anamika), shahadat ki ungli (index finger) aur beech ki ungli. Saath hi seedhe hath ki kalai ke upar wale, pusht (hath ke ulte) taraf ke hisse mein aur ulte (left) kandhe mein bhi hai. Jab mujh se poocha gaya ke dard kitna shadeed hai to jawab 5 likha gaya. Poocha gaya ke kya dard kisi aur jagah tak phailta hai, to jawab 'kahin nahi' (nowhere) hai. Poocha gaya ke dard ki jagah kitni sahi tarah maloom hoti hai, to jawab 2 hai. Poocha gaya ke dard kitni tezi se shuru hua, to jawab 4 hai. Mujhe aurat ke nijee hisse (vagina) se ikhraaj ya rasaav hota hai. Mujhe aisa hua hai ke ya to main behosh ho gayi jis ke saath jism ke patthe zor se aur der tak akar gaye, ya phir thori der ke liye bilkul khoi khoi si ho gayi aur aas paas ka hosh nahi raha (absence). Mujhe saans phoolne ya saans lene mein ahem tor par dushwari hone ka sawal poocha gaya aur jawab haan, maujood hai. Jild par daane ya surkhi (rash) ke baare mein poochhe gaye sawalon ke jawab yeh the, aur is se yeh nahi kaha ja raha ke daane maujood hain: daane ya surkhi ka rang kya hai to jawab 'NA' likha gaya; kya zakhm ya daane utarte (chhilte) hain to jawab 'N'; kya daane soje hue hain to jawab '0'; mutasira jagah kahan hai to jawab 'nowhere' (kahin nahi); daane ki wajah se dard kitna shadeed hai to jawab '0'; kya daana ya daane 1 cm se bade hain to jawab 'N'; khujli kitni shadeed hai to jawab '0'. Pichle 4 hafton mein mulk se bahar safar kiya ya nahi, is sawal ka jawab 'N' likha gaya hai.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797719550.671935,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2944,\"stop_reason\":\"end_turn\",\"session_id\":\"17a3cc59-37f0-4e7d-a37c-75336d61b5aa\",\"total_cost_usd\":0.022836000000000002,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2271,\"cache_read_input_tokens\":0,\"output_tokens\":233,\"output_tokens_details\":{\"thinking_tokens\":185},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2271,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":233,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2271,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2271},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":233,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2271,\"webSearchRequests\":0,\"costUSD\":0.022836000000000002,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":185,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"SLE\\\", \\\"Sarcoidosis\\\", \\\"Guillain-Barr\\\\u00e9 syndrome\\\"]}\",\"ttft_ms\":3049,\"type\":\"result\",\"duration_ms\":8418,\"uuid\":\"1232ed28-8db2-4027-a7ba-059ba783a84b\",\"ttft_stream_ms\":1385,\"time_to_request_ms\":438,\"time_to_request_phases_ms\":{\"other\":6,\"system_prompt\":1,\"resume_other\":1,\"process_user_input\":1,\"input_attachments\":2,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":1,\"engine_pickup\":0,\"message_prep\":0,\"model_config_wait\":1,\"autocompact\":0,\"query_setup\":1,\"model_gates\":404,\"tool_schema_build\":0,\"message_normalization\":3,\"client_creation\":12,\"request_build\":3},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":1,\"time_to_request_cpu_ms\":198,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":4,\"major_faults\":0},\"first_content_frame_ms\":1385,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "SLE",
+      "Sarcoidosis",
+      "Guillain-Barr\u00e9 syndrome"
+    ]
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2271,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 233,
+    "output_tokens_details": {
+      "thinking_tokens": 185
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2271,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 233,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2271,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2271
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.022836000000000002,
+  "seconds": 9.235997249998036
+}

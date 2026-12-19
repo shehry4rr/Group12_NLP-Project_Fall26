@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "661028c7612da26a07134300f236ed78bd4cbfcc27e6d414ff8c99652a5b245d",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: I'm a 19-year-old guy. I have sores, spots or marks on my skin (what doctors call lesions), redness or other skin problems that I think are linked to what I'm being seen for. The rash is a pale color. For the question 'Do your lesions peel off?', my recorded response was the letter N, which isn't explained. For 'Is the rash swollen?', my answer was 3, with no scale given. The rash area is in the lower right part of my abdomen, the hollow next to the right hip bone (right iliac fossa). For 'How intense is the pain caused by the rash?', my answer was 2. For 'Is the lesion (or are the lesions) larger than 1cm?', my recorded response was the letter Y, which isn't explained. For 'How severe is the itching?', my answer was 0. I get intense coughing fits. For 'Have you traveled out of the country in the last 4 weeks?', my recorded response was the letter N, which isn't explained. I have pain related to my reason for seeking care, and it feels heavy. It is in the lower right abdomen by the hip bone, my right hip, my left hip, my right testicle and my left testicle. For 'How intense is the pain?', my answer was 5. When asked whether the pain spreads to another location, the answer was nowhere. For 'How precisely is the pain located?', my answer was 5. For 'How fast did the pain appear?', my answer was 7. I weigh significantly more than other people my height.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793907311.053935,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2823,\"stop_reason\":\"end_turn\",\"session_id\":\"46aa42ec-1494-4657-84ec-157b0711448c\",\"total_cost_usd\":0.008110000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1659,\"cache_read_input_tokens\":0,\"output_tokens\":147,\"output_tokens_details\":{\"thinking_tokens\":109},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1659,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":147,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1659,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1659},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":147,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1659,\"webSearchRequests\":0,\"costUSD\":0.008110000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":109,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Inguinal hernia\\\", \\\"Localized edema\\\", \\\"Whooping cough\\\"]}\",\"ttft_ms\":2915,\"type\":\"result\",\"duration_ms\":2928,\"uuid\":\"1dcc3a0d-10de-4791-b6d6-5b6d3a0a0d21\",\"ttft_stream_ms\":1821,\"time_to_request_ms\":104,\"first_content_frame_ms\":1821,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Inguinal hernia",
+      "Localized edema",
+      "Whooping cough"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1659,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 147,
+    "output_tokens_details": {
+      "thinking_tokens": 109
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1659,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 147,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1659,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1659
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008110000000000001,
+  "seconds": 4.184888790987316
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "47f798f6ca888c191a3e8c8b3ab76e5e634e88ff8d1f0414f4f6ef072707e12c",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a woman, 38 years old. I have some skin trouble, like sores, spots or redness, that I think is linked to what I'm being seen for. The rash is yellow. If asked whether my lesions peel off, the answer on record is the letter N. If asked whether the rash is swollen, the answer on record is 2. The rash is in the upper middle part of my belly. If asked how intense the pain from the rash is, the answer is 1. If asked whether the lesion or lesions are larger than 1cm, the answer on record is the letter Y. If asked how severe the itching is, the answer is 3. I feel sick to my stomach or like throwing up. In the last 3 months I have lost weight without meaning to. My stools are pale and my urine is dark. If asked whether I traveled out of the country in the last 4 weeks, the answer on record is the letter N. A family member of mine has been diagnosed with pancreatic cancer (cancer of the pancreas, a gland behind the stomach). I have had diarrhea or have been going to the toilet for stools more often. I have pain connected to why I'm seeking care, a cramping kind of pain, in the upper left belly just below the ribs and the upper middle belly. If asked how intense the pain is, the answer is 1. It spreads to the spine in the upper/middle back. If asked how precisely the pain is located, the answer is 5. If asked how fast the pain appeared, the answer is 2. I have diabetes (a condition affecting blood sugar). I am much heavier than other people my height. I smoke cigarettes.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906339.90543,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4122,\"stop_reason\":\"end_turn\",\"session_id\":\"d7c89d41-116e-4485-a9df-b540069bebfc\",\"total_cost_usd\":0.009492,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1197,\"cache_read_input_tokens\":0,\"output_tokens\":470,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1197,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":470,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1197,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1197},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":470,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1197,\"webSearchRequests\":0,\"costUSD\":0.009492,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Female, 38 years old.\\\\n\\\\nPresent findings:\\\\n- Skin lesion(s) (sores, spots or redness), believed linked to the reason for visit: rash is yellow; located in the upper middle abdomen (epigastric region); lesions peel off: no (N); rash swelling: 2 (as recorded); rash pain intensity: 1; lesion(s) larger than 1 cm: yes (Y); itching severity: 3.\\\\n- Nausea (feeling sick to stomach or like vomiting): present.\\\\n- Unintentional weight loss in the last 3 months: present.\\\\n- Pale stools: present.\\\\n- Dark urine: present.\\\\n- Diarrhea or increased stool frequency: present.\\\\n- Pain related to reason for seeking care: present; character: cramping; location: upper left abdomen just below the ribs and upper middle abdomen; intensity: 1; radiation: to the spine in the upper/middle back; precision of location: 5; speed of onset: 2.\\\\n- Diabetes: present.\\\\n- Obesity (much heavier than others of same height): present.\\\\n- Smoker (cigarettes): present.\\\\n\\\\nPertinent history:\\\\n- Family member diagnosed with pancreatic cancer: present.\\\\n- Travel outside the country in the last 4 weeks: no (N).\\\\n\\\\nUnknown/not reported: all other findings, attributes, and history not listed above.\\\"}\",\"ttft_ms\":4125,\"type\":\"result\",\"duration_ms\":4153,\"uuid\":\"cb3d2181-5ca6-4641-8fe3-b4eab783d56e\",\"ttft_stream_ms\":1059,\"time_to_request_ms\":28,\"first_content_frame_ms\":1059,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Female, 38 years old.\n\nPresent findings:\n- Skin lesion(s) (sores, spots or redness), believed linked to the reason for visit: rash is yellow; located in the upper middle abdomen (epigastric region); lesions peel off: no (N); rash swelling: 2 (as recorded); rash pain intensity: 1; lesion(s) larger than 1 cm: yes (Y); itching severity: 3.\n- Nausea (feeling sick to stomach or like vomiting): present.\n- Unintentional weight loss in the last 3 months: present.\n- Pale stools: present.\n- Dark urine: present.\n- Diarrhea or increased stool frequency: present.\n- Pain related to reason for seeking care: present; character: cramping; location: upper left abdomen just below the ribs and upper middle abdomen; intensity: 1; radiation: to the spine in the upper/middle back; precision of location: 5; speed of onset: 2.\n- Diabetes: present.\n- Obesity (much heavier than others of same height): present.\n- Smoker (cigarettes): present.\n\nPertinent history:\n- Family member diagnosed with pancreatic cancer: present.\n- Travel outside the country in the last 4 weeks: no (N).\n\nUnknown/not reported: all other findings, attributes, and history not listed above."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1197,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 470,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1197,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 470,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1197,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1197
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009492,
+  "seconds": 5.472963833992253
+}

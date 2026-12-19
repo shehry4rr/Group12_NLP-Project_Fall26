@@ -1,0 +1,199 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "13b55ddb5ae7b7e6002ce28672821dac959bf16a18c10b9c33f613e04da42d96",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:18707\", \"age\": 56, \"sex\": \"M\", \"facts\": [{\"id\": \"E_105\", \"question\": \"Have you ever had a heart attack or do you have angina (chest pain)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_108\", \"question\": \"Do you have a problem with poor circulation?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_191\", \"question\": \"Are you a former smoker?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_2\", \"question\": \"Are you infected with the human immunodeficiency virus (HIV)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_50\", \"question\": \"Have you had significantly increased sweating?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tedious\", \"heavy\", \"sickening\", \"scary\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"lower chest\", \"side of the chest(R)\", \"upper chest\", \"breast(R)\", \"breast(L)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"10\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"biceps(R)\", \"biceps(L)\", \"thyroid cartilage\", \"under the jaw\", \"shoulder(L)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"8\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_69\", \"question\": \"Do you have diabetes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_89\", \"question\": \"Do you constantly feel fatigued or do you have non-restful sleep?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 56-year-old man seeking care for pain. When asked whether I have ever had a heart attack or have angina (chest pain from the heart), I answered yes, which means I have had a heart attack in the past, currently have angina, or both. I describe the pain as tedious, heavy, sickening, and scary. I feel it in my lower chest, right chest, upper chest, right breast, and left breast. I rated its intensity as 10. The pain spreads to the front of my right upper arm, the front of my left upper arm, the voice box area at the front of my neck (thyroid cartilage), under my jaw, and my left shoulder. When asked how precisely the pain is located, I answered 7, and when asked how fast it appeared, I answered 8. I also have significant shortness of breath or difficulty breathing, feel nauseous or like I might vomit, and have had significantly increased sweating. My other health issues include poor circulation, diabetes, and HIV infection. I am a former smoker and am significantly overweight compared with other people my height. I constantly feel tired, or my sleep does not leave me rested. When asked whether I had traveled out of the country in the last 4 weeks, the recorded response was 'N'.\", \"rewrite2\": \"I am a 56-year-old man. I have diabetes and HIV (the human immunodeficiency virus). I weigh much more than other people of my height. I used to smoke but no longer do. I have poor circulation. When asked whether I have ever had a heart attack or have angina (chest pain from the heart), I answered yes, so I may have had a heart attack, I may have angina, or I may have both. I feel nauseous, as if I might vomit. My sweating has increased significantly. I have significant shortness of breath or difficulty breathing, and I constantly feel worn out or my sleep is not restful. I have pain related to why I am here. It feels tedious, heavy, sickening, and scary. It is in my lower chest, the right side of my chest, my upper chest, my right breast, and my left breast. I rated its intensity as 10. It travels to the front of my right upper arm, the front of my left upper arm, the thyroid cartilage (the voice box area at the front of the neck), under my jaw, and my left shoulder. I rated how precisely the pain is located as 7, and how fast it appeared as 8. I did not travel out of the country in the last 4 weeks.\", \"normalized2\": \"Demographics: 56-year-old male.\\n\\nPresent findings:\\n- Diabetes: present.\\n- HIV infection: present.\\n- Overweight/excess weight relative to height: present (carries much more weight than others of the same height).\\n- Former smoker: present.\\n- Poor circulation: present.\\n- History of heart attack or angina: present (answered yes to 'Have you ever had a heart attack or do you have angina (chest pain)?'; may be prior heart attack, angina, or both).\\n- Nausea or feeling like vomiting: present.\\n- Significantly increased sweating: present.\\n- Significant shortness of breath or difficulty breathing: present.\\n- Constant fatigue or non-restful sleep: present.\\n- Pain related to reason for visit: present.\\n  - Character: tedious, heavy, sickening, scary.\\n  - Location: lower chest, right side of chest, upper chest, right breast, left breast.\\n  - Intensity: 10.\\n  - Radiation: front of right upper arm, front of left upper arm, thyroid cartilage (voice box area at front of neck), under the jaw, left shoulder.\\n  - Precision of location: 7.\\n  - Speed of onset: 8.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (response recorded as 'N').\\n\\nUnknown: All findings not mentioned above remain unknown.\", \"normalized1\": \"Demographics: 56-year-old male.\\n\\nPresent findings:\\n- History of heart attack and/or current angina (chest pain): present (answer yes to combined question; either past heart attack, current angina, or both).\\n- Poor circulation: present.\\n- Nausea or feeling of possibly vomiting: present.\\n- Former smoker: present.\\n- HIV infection: present.\\n- Significantly increased sweating: present.\\n- Pain related to reason for seeking care: present.\\n  - Character: tedious, heavy, sickening, scary.\\n  - Location: lower chest, right side of chest, upper chest, right breast, left breast.\\n  - Intensity: 10.\\n  - Radiation: front of right upper arm, front of left upper arm, voice box area at front of neck (thyroid cartilage), under the jaw, left shoulder.\\n  - Precision of location: 7.\\n  - Speed of onset: 8.\\n- Significant shortness of breath or difficulty breathing: present.\\n- Diabetes: present.\\n- Significantly overweight compared with others of the same height: present.\\n- Constant tiredness or non-restorative sleep: present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded response 'N').\\n\\nUnknown: All findings not mentioned are unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909588.598592,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":15291,\"stop_reason\":\"end_turn\",\"session_id\":\"07993d7a-d940-417d-93e3-3da8d285f38a\",\"total_cost_usd\":0.060104000000000005,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3442,\"cache_read_input_tokens\":0,\"output_tokens\":1628,\"output_tokens_details\":{\"thinking_tokens\":849},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3442,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1628,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3442,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3442},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1628,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3442,\"webSearchRequests\":0,\"costUSD\":0.060104000000000005,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":849,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_105\\\",\\\"E_108\\\",\\\"E_148\\\",\\\"E_191\\\",\\\"E_2\\\",\\\"E_204\\\",\\\"E_50\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_69\\\",\\\"E_70\\\",\\\"E_89\\\"],\\\"changed_ids\\\":[\\\"E_55\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_55: 'side of the chest(R)' rendered as 'right chest', which loses the lateral-side localization.\\\",\\\"E_53: 'seeking care for pain' slightly overstates the source, which says only that the pain is related to the reason for consulting. Counted as preserved, but the wording is loose.\\\",\\\"E_204: the uninterpreted code 'N' is correctly reported as recorded and not interpreted.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_105\\\",\\\"E_108\\\",\\\"E_148\\\",\\\"E_191\\\",\\\"E_2\\\",\\\"E_50\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_69\\\",\\\"E_70\\\",\\\"E_89\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is interpreted as a definite negative ('I did not travel out of the country'). The source gives only the code 'N'.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_105\\\",\\\"E_108\\\",\\\"E_148\\\",\\\"E_191\\\",\\\"E_2\\\",\\\"E_50\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_69\\\",\\\"E_70\\\",\\\"E_89\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is classified as 'absent'. Quoting the raw code does not remove this inference.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_105\\\",\\\"E_108\\\",\\\"E_148\\\",\\\"E_191\\\",\\\"E_2\\\",\\\"E_50\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\",\\\"E_66\\\",\\\"E_69\\\",\\\"E_70\\\",\\\"E_89\\\"],\\\"changed_ids\\\":[\\\"E_204\\\"],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_204: the undocumented code 'N' is classified as 'absent'. Quoting the raw code does not remove this inference.\\\"]}}}\",\"ttft_ms\":9667,\"type\":\"result\",\"duration_ms\":15313,\"uuid\":\"8aa29f94-ae04-4978-8991-8a1259a6fde0\",\"ttft_stream_ms\":1844,\"time_to_request_ms\":22,\"first_content_frame_ms\":1844,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_105",
+          "E_108",
+          "E_148",
+          "E_191",
+          "E_2",
+          "E_204",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_69",
+          "E_70",
+          "E_89"
+        ],
+        "changed_ids": [
+          "E_55"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_55: 'side of the chest(R)' rendered as 'right chest', which loses the lateral-side localization.",
+          "E_53: 'seeking care for pain' slightly overstates the source, which says only that the pain is related to the reason for consulting. Counted as preserved, but the wording is loose.",
+          "E_204: the uninterpreted code 'N' is correctly reported as recorded and not interpreted."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_105",
+          "E_108",
+          "E_148",
+          "E_191",
+          "E_2",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_69",
+          "E_70",
+          "E_89"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is interpreted as a definite negative ('I did not travel out of the country'). The source gives only the code 'N'."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_105",
+          "E_108",
+          "E_148",
+          "E_191",
+          "E_2",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_69",
+          "E_70",
+          "E_89"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is classified as 'absent'. Quoting the raw code does not remove this inference."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_105",
+          "E_108",
+          "E_148",
+          "E_191",
+          "E_2",
+          "E_50",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_66",
+          "E_69",
+          "E_70",
+          "E_89"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented code 'N' is classified as 'absent'. Quoting the raw code does not remove this inference."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3442,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1628,
+    "output_tokens_details": {
+      "thinking_tokens": 849
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3442,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1628,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3442,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3442
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.060104000000000005,
+  "seconds": 16.40155587499612
+}

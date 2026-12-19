@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "18b6c23cfe52a3817e4a8f5875d225b409d5efd599930c1299e39caa3e7bb39d",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 42-year-old man. I have at some point felt like I was suffocating for a very short time, along with not being able to breathe or speak. I was recently treated in a hospital for nausea, agitation, intoxication or aggressive behavior, and I was given medicine through a vein (intravenous) or through a shot into a muscle (intramuscular). I started or took an antipsychotic medicine (a drug used for serious mental health conditions) within the last 7 days. I have trouble keeping my tongue inside my mouth. I can't control which way my eyes point. Spasms or soreness in my neck muscles keep me from turning my head to one side. I suddenly have difficulty or can't open my mouth, or I have jaw pain when I open it. I regularly take stimulant drugs. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was the letter 'N', and I don't know what that code officially means.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906355.043864,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2989,\"stop_reason\":\"end_turn\",\"session_id\":\"46d46425-2c9a-4c43-9167-d7dc2fc72313\",\"total_cost_usd\":0.007398,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":996,\"cache_read_input_tokens\":0,\"output_tokens\":341,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":996,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":341,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":996,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":996},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":341,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":996,\"webSearchRequests\":0,\"costUSD\":0.007398,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 42-year-old man.\\\\n\\\\nFindings:\\\\n- Feeling of suffocating / unable to breathe or speak, very brief, at some point in the past: present.\\\\n- Recent hospital treatment for nausea, agitation, intoxication or aggressive behavior: present. Medicine given intravenously or by intramuscular injection: present.\\\\n- Started or took an antipsychotic medicine within the last 7 days: present.\\\\n- Trouble keeping tongue inside mouth: present.\\\\n- Unable to control direction of eyes: present.\\\\n- Neck muscle spasms or soreness preventing turning head to one side: present.\\\\n- Sudden difficulty or inability to open mouth, or jaw pain when opening it: present.\\\\n- Regularly takes stimulant drugs: present.\\\\n- Travel out of the country in the last 4 weeks: recorded answer is 'N'; the official meaning of this code is unknown to the patient, so status is unknown.\\\\n\\\\nAll other findings not mentioned: unknown.\\\"}\",\"ttft_ms\":3045,\"type\":\"result\",\"duration_ms\":3062,\"uuid\":\"5f8d87a6-a32b-4636-ac48-94ff7af87668\",\"ttft_stream_ms\":782,\"time_to_request_ms\":72,\"first_content_frame_ms\":782,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 42-year-old man.\n\nFindings:\n- Feeling of suffocating / unable to breathe or speak, very brief, at some point in the past: present.\n- Recent hospital treatment for nausea, agitation, intoxication or aggressive behavior: present. Medicine given intravenously or by intramuscular injection: present.\n- Started or took an antipsychotic medicine within the last 7 days: present.\n- Trouble keeping tongue inside mouth: present.\n- Unable to control direction of eyes: present.\n- Neck muscle spasms or soreness preventing turning head to one side: present.\n- Sudden difficulty or inability to open mouth, or jaw pain when opening it: present.\n- Regularly takes stimulant drugs: present.\n- Travel out of the country in the last 4 weeks: recorded answer is 'N'; the official meaning of this code is unknown to the patient, so status is unknown.\n\nAll other findings not mentioned: unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 996,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 341,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 996,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 341,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 996,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 996
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007398,
+  "seconds": 4.333358584000962
+}

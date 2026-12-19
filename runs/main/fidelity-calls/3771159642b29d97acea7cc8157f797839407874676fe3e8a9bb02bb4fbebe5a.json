@@ -1,0 +1,222 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "3771159642b29d97acea7cc8157f797839407874676fe3e8a9bb02bb4fbebe5a",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:14885\", \"age\": 24, \"sex\": \"M\", \"facts\": [{\"id\": \"E_129\", \"question\": \"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"yellow\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"epigastric\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"Y\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_148\", \"question\": \"Are you feeling nauseous or do you feel like vomiting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_162\", \"question\": \"Have you had an involuntary weight loss over the last 3 months?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_188\", \"question\": \"Do you have pale stools and dark urine?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_223\", \"question\": \"Are there members of your family who have been diagnosed with pancreatic cancer?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\", \"a cramp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"flank(L)\", \"hypochondrium(L)\", \"belly\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_6\", \"question\": \"Do you have chronic pancreatitis?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 24-year-old man with a skin problem that I think is related to why I am seeing the doctor. The rash is yellow and is on my upper middle belly. The lesions are larger than 1 cm. They do not peel off, and the rash is not swollen (recorded as 0). The pain from the rash is rated 1, and the itching is also rated 1.\\n\\nI feel sick to my stomach, as if I might vomit. Over the last 3 months I have lost weight without trying. My stools are pale and my urine is dark. I also have a cough. I have not traveled out of the country in the last 4 weeks.\\n\\nI also have pain related to the reason for my visit. It feels sensitive and cramp-like. I feel it on the left side of my body between the ribs and hip (left flank), in the left upper belly just under the ribs (left hypochondrium), and in my belly generally. I rated its intensity as 1. It does not spread anywhere else. Its precise location was rated 3, and the speed at which it appeared was rated 0.\\n\\nI have chronic pancreatitis (long-lasting inflammation of the pancreas). I am significantly overweight for my height, and I smoke cigarettes. Members of my family have been diagnosed with pancreatic cancer.\", \"normalized1\": \"Demographics: 24-year-old male.\\n\\nPresent findings:\\n- Skin problem (spot, sore, damaged area, or redness) that the patient believes is related to the reason for the visit: present.\\n  - Rash color: yellow.\\n  - Location: upper middle belly (epigastric region).\\n  - Lesions peel off: no (N).\\n  - Rash swollen: 0.\\n  - Pain intensity from rash: 1.\\n  - Lesion(s) larger than 1 cm: yes (Y).\\n  - Itching severity: 1.\\n- Nausea or feeling like vomiting: present.\\n- Unintentional weight loss over the last 3 months: present.\\n- Pale stools: present.\\n- Dark urine: present.\\n- Cough: present.\\n- Pain related to the reason for consultation: present.\\n  - Character: sensitive, cramp-like.\\n  - Location: left flank (left side between ribs and hip), left hypochondrium (left upper belly just under the ribs), and belly.\\n  - Intensity: 1.\\n  - Radiation: does not spread elsewhere.\\n  - Precision of location: 3.\\n  - Speed of onset: 0.\\n- Chronic pancreatitis (long-lasting inflammation of the pancreas): present.\\n- Significantly overweight compared with people of the same height: present.\\n- Cigarette smoking: present.\\n- Family history: family members diagnosed with pancreatic cancer: present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: no (N).\\n\\nUnknown: All findings not mentioned above remain unknown.\", \"rewrite2\": \"I am a 24-year-old man. I came in because of a skin problem, such as sores, redness, or something similar. The rash is yellow and is in the upper middle part of my belly. The lesions are larger than 1 cm. They do not peel off, and the rash is not swollen (I answered 0). The pain from the rash is a 1 in intensity, and the itching is also a 1.\\n\\nI also have pain that is tender and crampy. It is in my left side below the ribs toward the back (left flank), the left upper belly under the ribs (left hypochondrium), and the belly generally. The pain does not travel anywhere else. I rated its intensity as 1, how precisely it is located as 3, and how fast it appeared as 0.\\n\\nI feel nauseous, like I might throw up. Over the last 3 months I have lost weight without meaning to. My stools are pale and my urine is dark. I am also coughing. I have not traveled out of the country in the last 4 weeks.\\n\\nI have chronic pancreatitis, a long-term inflammation of the pancreas. Members of my family have been diagnosed with pancreatic cancer. I weigh significantly more than other people of my height, and I smoke cigarettes.\", \"normalized2\": \"Demographics: Male, 24 years old.\\n\\nPresent findings:\\n- Skin complaint (sores, redness or other skin problem) related to reason for visit. Rash is yellow; located in the upper middle part of the belly (epigastric region); lesion(s) larger than 1 cm (answer Y); swelling of rash rated 0; pain from rash intensity 1; itching severity 1.\\n- Nausea or feeling like vomiting: present.\\n- Unintentional weight loss over the last 3 months: present.\\n- Pale stools: present.\\n- Dark urine: present.\\n- Cough: present.\\n- Pain related to reason for seeking care: present. Character: tender (sensitive) and crampy. Location: left flank, left hypochondrium, and abdomen. Intensity 1; precision of location 3; speed of onset 0. Pain does not radiate elsewhere.\\n- Chronic pancreatitis (long-term inflammation of the pancreas): present.\\n- Weight significantly higher than others of the same height (overweight/obesity): present.\\n- Cigarette smoking: present.\\n- Family history: family members diagnosed with pancreatic cancer: present.\\n\\nAbsent findings:\\n- Lesions peeling off: absent (answer N).\\n- Travel out of the country in the last 4 weeks: absent (answer N).\\n\\nUnknown: All other findings not mentioned are unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909268.7893162,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":17032,\"stop_reason\":\"end_turn\",\"session_id\":\"c29d4712-fbce-4770-aaa7-db287d78b20b\",\"total_cost_usd\":0.067944,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3772,\"cache_read_input_tokens\":0,\"output_tokens\":1888,\"output_tokens_details\":{\"thinking_tokens\":795},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3772,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1888,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3772,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3772},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1888,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3772,\"webSearchRequests\":0,\"costUSD\":0.067944,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":795,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_129\\\", \\\"E_130\\\", \\\"E_131\\\", \\\"E_133\\\", \\\"E_134\\\", \\\"E_135\\\", \\\"E_136\\\", \\\"E_148\\\", \\\"E_162\\\", \\\"E_188\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_223\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_6\\\", \\\"E_70\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_132\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_132: the source value is '0' on an undocumented scale. The text reads it as 'the rash is not swollen', which infers what the scale means; it does keep 'recorded as 0'.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_129\\\", \\\"E_130\\\", \\\"E_131\\\", \\\"E_132\\\", \\\"E_133\\\", \\\"E_134\\\", \\\"E_135\\\", \\\"E_136\\\", \\\"E_148\\\", \\\"E_162\\\", \\\"E_188\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_223\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_6\\\", \\\"E_70\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_188 is split into two bullets, 'Pale stools' and 'Dark urine'. The source asks about both together, so the joint (AND) answer is preserved.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_130\\\", \\\"E_131\\\", \\\"E_133\\\", \\\"E_134\\\", \\\"E_135\\\", \\\"E_136\\\", \\\"E_148\\\", \\\"E_162\\\", \\\"E_188\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_223\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_6\\\", \\\"E_70\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [\\\"E_129\\\", \\\"E_132\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_129: the source says the skin problem is believed to be related to the condition being consulted for. The text says 'I came in because of a skin problem', which makes the skin problem the reason for the visit and drops the 'believed related' wording.\\\", \\\"E_132: the value '0' on an undocumented scale is read as 'not swollen', which infers what the scale means.\\\", \\\"E_55: 'left flank' is glossed as 'below the ribs toward the back'. This is an added anatomical paraphrase, but the term itself is kept.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_129\\\", \\\"E_130\\\", \\\"E_131\\\", \\\"E_132\\\", \\\"E_133\\\", \\\"E_134\\\", \\\"E_135\\\", \\\"E_136\\\", \\\"E_148\\\", \\\"E_162\\\", \\\"E_188\\\", \\\"E_201\\\", \\\"E_204\\\", \\\"E_223\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_6\\\", \\\"E_70\\\", \\\"E_79\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_70: the parenthetical '(overweight/obesity)' adds the term obesity, which the source does not state. The core finding is preserved.\\\", \\\"E_188 is split into separate 'Pale stools' and 'Dark urine' entries. The joint (AND) answer is preserved.\\\"]}}}\",\"ttft_ms\":9157,\"type\":\"result\",\"duration_ms\":17101,\"uuid\":\"329f0a86-ca95-4369-b34f-ad7ade621281\",\"ttft_stream_ms\":1878,\"time_to_request_ms\":67,\"first_content_frame_ms\":1879,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_162",
+          "E_188",
+          "E_201",
+          "E_204",
+          "E_223",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_6",
+          "E_70",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_132"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_132: the source value is '0' on an undocumented scale. The text reads it as 'the rash is not swollen', which infers what the scale means; it does keep 'recorded as 0'."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_162",
+          "E_188",
+          "E_201",
+          "E_204",
+          "E_223",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_6",
+          "E_70",
+          "E_79"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_188 is split into two bullets, 'Pale stools' and 'Dark urine'. The source asks about both together, so the joint (AND) answer is preserved."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_130",
+          "E_131",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_162",
+          "E_188",
+          "E_201",
+          "E_204",
+          "E_223",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_6",
+          "E_70",
+          "E_79"
+        ],
+        "changed_ids": [
+          "E_129",
+          "E_132"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_129: the source says the skin problem is believed to be related to the condition being consulted for. The text says 'I came in because of a skin problem', which makes the skin problem the reason for the visit and drops the 'believed related' wording.",
+          "E_132: the value '0' on an undocumented scale is read as 'not swollen', which infers what the scale means.",
+          "E_55: 'left flank' is glossed as 'below the ribs toward the back'. This is an added anatomical paraphrase, but the term itself is kept."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_148",
+          "E_162",
+          "E_188",
+          "E_201",
+          "E_204",
+          "E_223",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_6",
+          "E_70",
+          "E_79"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_70: the parenthetical '(overweight/obesity)' adds the term obesity, which the source does not state. The core finding is preserved.",
+          "E_188 is split into separate 'Pale stools' and 'Dark urine' entries. The joint (AND) answer is preserved."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3772,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1888,
+    "output_tokens_details": {
+      "thinking_tokens": 795
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3772,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1888,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3772,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3772
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.067944,
+  "seconds": 18.04510033300903
+}

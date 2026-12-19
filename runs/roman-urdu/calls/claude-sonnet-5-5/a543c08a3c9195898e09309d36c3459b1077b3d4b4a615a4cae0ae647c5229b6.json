@@ -1,0 +1,76 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "a543c08a3c9195898e09309d36c3459b1077b3d4b4a615a4cae0ae647c5229b6",
+  "prompt": "Given ONLY the supplied synthetic case, rank the three most likely diagnoses from the allowed labels. Return JSON {\"diagnoses\": [first, second, third]}. Use exact labels, distinct choices, and no explanation. Do not use tools. Unknown findings are not negative evidence.\nAllowed labels: [\"Acute COPD exacerbation / infection\", \"Acute dystonic reactions\", \"Acute laryngitis\", \"Acute otitis media\", \"Acute pulmonary edema\", \"Acute rhinosinusitis\", \"Allergic sinusitis\", \"Anaphylaxis\", \"Anemia\", \"Atrial fibrillation\", \"Boerhaave\", \"Bronchiectasis\", \"Bronchiolitis\", \"Bronchitis\", \"Bronchospasm / acute asthma exacerbation\", \"Chagas\", \"Chronic rhinosinusitis\", \"Cluster headache\", \"Croup\", \"Ebola\", \"Epiglottitis\", \"GERD\", \"Guillain-Barr\\u00e9 syndrome\", \"HIV (initial infection)\", \"Influenza\", \"Inguinal hernia\", \"Larygospasm\", \"Localized edema\", \"Myasthenia gravis\", \"Myocarditis\", \"PSVT\", \"Pancreatic neoplasm\", \"Panic attack\", \"Pericarditis\", \"Pneumonia\", \"Possible NSTEMI / STEMI\", \"Pulmonary embolism\", \"Pulmonary neoplasm\", \"SLE\", \"Sarcoidosis\", \"Scombroid food poisoning\", \"Spontaneous pneumothorax\", \"Spontaneous rib fracture\", \"Stable angina\", \"Tuberculosis\", \"URTI\", \"Unstable angina\", \"Viral pharyngitis\", \"Whooping cough\"]\nCase: Meri umar 47 saal hai aur main mard hoon. Pichle 2 hafton mein mujhe zukam hua tha. Mujhe pehle kabhi pneumonia (phephron ki sozish ka infection) bhi ho chuka hai. Meri naak mein polyps hain (naak ke andar chhoti naram raseliyan ya gilti jaisi baddhi hui cheezein). Mujhe asthma (dama) hai, ya maine pehle kabhi bronchodilator (saans kholne wali dawai ya inhaler) istemal ki hai. Mujhe gastroesophageal reflux (GERD, yaani meday ka acid ya khana wapas khane ki nali mein charhna) ki tashkhees pehle ho chuki hai. Meri naak se hara ya peela paani ya balgham nikalta hai. Mujhe khansi hai. Mujhe bukhar bhi hai, chahe mehsoos ho raha ho ya thermometer se naapa gaya ho. Sigaret peeta hoon. Jab mujhse poocha gaya ke kya pichle 4 hafton mein aap mulk se bahar gaye hain, to recorded jawab 'N' tha. Meri vaccinations (hifazati teeke) up to date hain. Mujhe aam logon ke muqable mein aam allergies hone ka khatra zyada hai. Mujhe apni is shikayat ke silsile mein kahin dard hai. Dard jalne jaisa aur tez chubhne wala hai. Ye dard mooh, mathe, dayein gaal, bayein gaal aur naak mein hai. Jab poocha gaya ke dard kitna shadeed hai, to jawab 8 tha. Dard doosri jagahon tak bhi phailta hai: sir ke peeche wale hisse, mathe, naak aur bayein kanpati (aankh aur kaan ke darmiyan bayein taraf) tak. Jab poocha gaya ke dard ki jagah kitni sahi tarah maloom hoti hai, to jawab 6 tha. Jab poocha gaya ke dard kitni jaldi shuru hua, to jawab 0 tha.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797719273.493182,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":1294,\"stop_reason\":\"end_turn\",\"session_id\":\"159bcf06-119a-4fa9-ace3-007c6e426198\",\"total_cost_usd\":0.009078000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2141,\"cache_read_input_tokens\":0,\"output_tokens\":51,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2141,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":51,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2141,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2141},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":51,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2141,\"webSearchRequests\":0,\"costUSD\":0.009078000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"diagnoses\\\": [\\\"Acute rhinosinusitis\\\", \\\"Chronic rhinosinusitis\\\", \\\"Allergic sinusitis\\\"]}\",\"ttft_ms\":1501,\"type\":\"result\",\"duration_ms\":3468,\"uuid\":\"6b70f118-17d1-43f2-b1d0-3270cbe27eca\",\"ttft_stream_ms\":1260,\"time_to_request_ms\":222,\"time_to_request_phases_ms\":{\"other\":6,\"system_prompt\":1,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":0,\"init_message\":1,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":200,\"tool_schema_build\":1,\"message_normalization\":1,\"client_creation\":2,\"request_build\":3},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":4,\"time_to_request_cpu_ms\":142,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"environment\",\"slowest_producer_ms\":1,\"cpu_ms\":3,\"major_faults\":0},\"first_content_frame_ms\":1261,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "diagnoses": [
+      "Acute rhinosinusitis",
+      "Chronic rhinosinusitis",
+      "Allergic sinusitis"
+    ]
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2141,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 51,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2141,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 51,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2141,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2141
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.009078000000000001,
+  "seconds": 4.565279416998237
+}

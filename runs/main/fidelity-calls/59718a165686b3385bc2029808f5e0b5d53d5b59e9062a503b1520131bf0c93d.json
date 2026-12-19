@@ -1,0 +1,165 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "59718a165686b3385bc2029808f5e0b5d53d5b59e9062a503b1520131bf0c93d",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:23907\", \"age\": 37, \"sex\": \"F\", \"facts\": [{\"id\": \"E_175\", \"question\": \"Have you noticed any new fatigue, generalized and vague discomfort, diffuse (widespread) muscle aches or a change in your general well-being related to your consultation today?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\", \"a knife stroke\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"side of the chest(R)\", \"side of the chest(L)\", \"upper chest\", \"breast(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"5\"]}, {\"id\": \"E_64\", \"question\": \"Do you feel out of breath with minimal physical effort?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am a 37-year-old woman. I have noticed new tiredness, a vague general feeling of being unwell, widespread muscle aches, or a change in how I feel overall, and this is part of why I am being seen today. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'. I am also in pain related to the reason for my visit. I describe the pain as sensitive and like a knife stroke. I feel it on the right side of my chest, the left side of my chest, the upper chest, and the right breast. When asked how intense the pain is, the recorded answer was '2'. When asked whether the pain spreads to another place, the answer was that it does not spread anywhere. When asked how precisely the pain can be located, the recorded answer was '5', and when asked how quickly the pain appeared, the recorded answer was also '5'. I get out of breath with even minimal physical effort, and I also have significant shortness of breath or difficulty breathing.\", \"normalized1\": \"Demographics: 37-year-old woman.\\n\\nFindings:\\n- New fatigue / tiredness, vague general malaise, widespread muscle aches, or change in overall feeling: present; related to the reason for today's visit.\\n- Travel out of the country in the last 4 weeks: absent (recorded answer code 'N').\\n- Pain related to the reason for visit: present.\\n  - Character: sensitive; knife stroke.\\n  - Location: right side of chest, left side of chest, upper chest, right breast.\\n  - Intensity: recorded answer '2'.\\n  - Radiation: does not spread; answer was nowhere.\\n  - Precision of location: recorded answer '5'.\\n  - Speed of onset: recorded answer '5'.\\n- Dyspnea on minimal exertion (gets out of breath with even minimal physical effort): present.\\n- Shortness of breath or difficulty breathing, significant: present.\\n\\nUnknown / not mentioned: all other findings remain unknown.\", \"rewrite2\": \"I am a 37-year-old woman. Lately I have felt new tiredness, a vague achy or unwell feeling, muscle aches all over, or some other change in my overall well-being, and this is related to why I am seeking care today. When asked whether I had traveled abroad in the past 4 weeks, my answer was recorded as 'N'. I also have pain related to the reason for my visit. It is a sensitive pain that feels like a knife stroke. It is located in the right side of my chest, the left side of my chest, the upper part of my chest, and my right breast. When asked how intense the pain is, my answer was 2. When asked whether the pain moves or spreads elsewhere, the answer was that it does not spread anywhere. When asked how precisely the pain is located, my answer was 5, and when asked how fast the pain appeared, my answer was also 5. Even small physical effort leaves me out of breath, and I am having significant shortness of breath or trouble breathing.\", \"normalized2\": \"Demographics: Female, 37 years old.\\n\\nFindings:\\n- Fatigue/malaise (new tiredness, vague achy or unwell feeling, diffuse muscle aches, or change in overall well-being): PRESENT; related to the reason for seeking care today.\\n- Travel abroad in the past 4 weeks: ABSENT (answer recorded as code 'N').\\n- Pain related to the reason for consultation: PRESENT.\\n  - Character: sensitive; knife-stroke-like.\\n  - Location: right side of chest, left side of chest, upper chest, right breast.\\n  - Intensity ('How intense is the pain?'): 2.\\n  - Radiation ('Does the pain move or spread elsewhere?'): nowhere (no radiation).\\n  - Precision of location ('How precisely is the pain located?'): 5.\\n  - Speed of onset ('How fast did the pain appear?'): 5.\\n- Exertional dyspnea (out of breath with even small physical effort): PRESENT.\\n- Shortness of breath/difficulty breathing, significant: PRESENT.\\n\\nAll other findings: UNKNOWN (not mentioned).\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909454.234541,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":12498,\"stop_reason\":\"end_turn\",\"session_id\":\"16ac6be9-ae50-4fa9-b5bc-5c5056164791\",\"total_cost_usd\":0.047108,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2785,\"cache_read_input_tokens\":0,\"output_tokens\":1241,\"output_tokens_details\":{\"thinking_tokens\":626},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2785,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1241,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2785,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2785},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1241,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2785,\"webSearchRequests\":0,\"costUSD\":0.047108,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":626,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_175\\\", \\\"E_204\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_64\\\", \\\"E_66\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": []}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_175\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_64\\\", \\\"E_66\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented answer code 'N' is interpreted as 'absent'. The code's meaning is not defined in the source, so this is an inferred meaning.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_175\\\", \\\"E_204\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_64\\\", \\\"E_66\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_175: 'Lately' is slightly looser timing wording than the source's 'new', but the meaning is substantially preserved.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_175\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_64\\\", \\\"E_66\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204: the undocumented answer code 'N' is interpreted as 'ABSENT'. The code's meaning is not defined in the source, so this is an inferred meaning.\\\"]}}}\",\"ttft_ms\":8333,\"type\":\"result\",\"duration_ms\":12521,\"uuid\":\"c07b857f-1893-4fc6-9386-aff98bc9336b\",\"ttft_stream_ms\":2414,\"time_to_request_ms\":24,\"first_content_frame_ms\":2414,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_175",
+          "E_204",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_64",
+          "E_66"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": []
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_175",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_64",
+          "E_66"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented answer code 'N' is interpreted as 'absent'. The code's meaning is not defined in the source, so this is an inferred meaning."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_175",
+          "E_204",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_64",
+          "E_66"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_175: 'Lately' is slightly looser timing wording than the source's 'new', but the meaning is substantially preserved."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_175",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_64",
+          "E_66"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204: the undocumented answer code 'N' is interpreted as 'ABSENT'. The code's meaning is not defined in the source, so this is an inferred meaning."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2785,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1241,
+    "output_tokens_details": {
+      "thinking_tokens": 626
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2785,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1241,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2785,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2785
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.047108,
+  "seconds": 13.61967408300552
+}

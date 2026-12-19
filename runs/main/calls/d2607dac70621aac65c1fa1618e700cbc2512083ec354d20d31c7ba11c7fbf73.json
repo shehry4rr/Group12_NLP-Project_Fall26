@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "d2607dac70621aac65c1fa1618e700cbc2512083ec354d20d31c7ba11c7fbf73",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 31-year-old man. I have asthma, or I have at some point had to use a bronchodilator (a rescue inhaler that opens the airways). I get a burning feeling that starts in my stomach and goes up into my throat, and it can come with a bitter taste in my mouth. I have a cough. When asked 'Have you traveled out of the country in the last 4 weeks?', the answer recorded was the letter 'N'. I recently threw up blood or something that looked like coffee beans. My symptoms get worse after I eat. I have pain related to why I am seeking care. I describe the pain as haunting, sensitive, a knife stroke, and burning. I feel it in my lower chest, the upper left side of my belly just under the ribs, and the upper middle belly. When asked how intense the pain is, the answer recorded was 8. The pain spreads to my upper chest. When asked how precisely the pain is located, the answer recorded was 4. When asked how fast the pain appeared, the answer recorded was 6. I am significantly overweight compared with other people my height. I drink alcohol excessively, or I have an addiction to alcohol. I smoke cigarettes. I have a hiatal hernia (part of the stomach pushes up through the diaphragm, the muscle between the chest and belly).",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906314.684643,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3438,\"stop_reason\":\"end_turn\",\"session_id\":\"879ad09e-b11d-47eb-83e2-acbe390ce026\",\"total_cost_usd\":0.008708,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1111,\"cache_read_input_tokens\":0,\"output_tokens\":426,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1111,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":426,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1111,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1111},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":426,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1111,\"webSearchRequests\":0,\"costUSD\":0.008708,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 31-year-old male.\\\\n\\\\nPRESENT findings:\\\\n- Asthma (or history of having needed a bronchodilator/rescue inhaler).\\\\n- Heartburn-type burning sensation starting in the stomach and rising to the throat; may be accompanied by a bitter taste in the mouth.\\\\n- Cough.\\\\n- Recent hematemesis: vomited blood or material resembling coffee beans.\\\\n- Symptoms worsen after eating.\\\\n- Pain related to the reason for seeking care. Character: haunting, sensitive, knife stroke, burning. Locations: lower chest, upper left abdomen just under the ribs (left hypochondrium), upper middle abdomen (epigastrium). Intensity: 8. Radiation: spreads to the upper chest. Precision of location: 4. Speed of onset: 6.\\\\n- Significantly overweight compared with others of the same height.\\\\n- Excessive alcohol use or alcohol addiction.\\\\n- Cigarette smoking.\\\\n- Hiatal hernia.\\\\n\\\\nABSENT findings:\\\\n- Travel outside the country in the last 4 weeks: answer recorded as 'N' (no).\\\\n\\\\nUNKNOWN: All findings not mentioned above are unknown/not reported.\\\"}\",\"ttft_ms\":3483,\"type\":\"result\",\"duration_ms\":3508,\"uuid\":\"bbe58bad-1961-423f-bff4-d508cc16c9b5\",\"ttft_stream_ms\":765,\"time_to_request_ms\":67,\"first_content_frame_ms\":765,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 31-year-old male.\n\nPRESENT findings:\n- Asthma (or history of having needed a bronchodilator/rescue inhaler).\n- Heartburn-type burning sensation starting in the stomach and rising to the throat; may be accompanied by a bitter taste in the mouth.\n- Cough.\n- Recent hematemesis: vomited blood or material resembling coffee beans.\n- Symptoms worsen after eating.\n- Pain related to the reason for seeking care. Character: haunting, sensitive, knife stroke, burning. Locations: lower chest, upper left abdomen just under the ribs (left hypochondrium), upper middle abdomen (epigastrium). Intensity: 8. Radiation: spreads to the upper chest. Precision of location: 4. Speed of onset: 6.\n- Significantly overweight compared with others of the same height.\n- Excessive alcohol use or alcohol addiction.\n- Cigarette smoking.\n- Hiatal hernia.\n\nABSENT findings:\n- Travel outside the country in the last 4 weeks: answer recorded as 'N' (no).\n\nUNKNOWN: All findings not mentioned above are unknown/not reported."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1111,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 426,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1111,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 426,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1111,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1111
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008708,
+  "seconds": 4.924578084013774
+}

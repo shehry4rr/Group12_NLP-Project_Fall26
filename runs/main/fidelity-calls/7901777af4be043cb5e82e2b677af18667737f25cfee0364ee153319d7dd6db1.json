@@ -1,0 +1,201 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "7901777af4be043cb5e82e2b677af18667737f25cfee0364ee153319d7dd6db1",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:71676\", \"age\": 51, \"sex\": \"F\", \"facts\": [{\"id\": \"E_129\", \"question\": \"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"pale\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"iliac fossa(R)\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"Y\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_150\", \"question\": \"Have you been able to pass stools or gas since your symptoms increased?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_160\", \"question\": \"Were you born prematurely or did you suffer any complication at birth?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_30\", \"question\": \"Do you feel your abdomen is bloated or distended (swollen due to pressure from inside)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"heavy\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"iliac fossa(R)\", \"iliac fossa(L)\", \"hip(R)\", \"hip(L)\", \"testicle(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"1\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"1\"]}]}\nTexts: {\"rewrite1\": \"I am a 51-year-old woman. I have a skin problem that I think is related to why I am seeking care. The rash is pale in color and is not peeling. Its swelling was recorded as 1. It is in the lower right side of my belly, in the hollow near the hip bone (the right iliac fossa). The pain from the rash was rated 4, and there is no itching (rated 0). The lesion or lesions are larger than 1 cm.\\n\\nI have also been able to pass stools or gas since my symptoms increased. I was born prematurely or had a complication at birth. I have not traveled out of the country in the last 4 weeks. My belly feels bloated or distended, meaning swollen from internal pressure.\\n\\nI am also having pain related to my reason for seeking care. It feels heavy and is rated 6 in intensity. I feel it in the lower right belly near the hip bone (right iliac fossa), the lower left belly near the hip bone (left iliac fossa), my right hip, my left hip, and my right testicle. The pain does not spread anywhere else. How precisely the pain is located was recorded as 1, and how fast it appeared was also recorded as 1.\", \"rewrite2\": \"I am a 51-year-old woman. I have skin changes, such as lesions or redness, that I think are connected to the reason I am seeing someone. The rash is pale in color. It does not peel off. When asked whether the rash is swollen, my answer was 1. The rash is on the right side of my lower belly, in the low spot beside the hip bone (the right iliac fossa). The pain from the rash is rated 4. The lesion or lesions are larger than 1 cm. My itching is rated 0, so there is no itching. \\n\\nSince my symptoms got worse, I have still been able to pass stools or gas. I was born early or had a problem at birth. I have not traveled out of the country in the last 4 weeks. My abdomen feels bloated or distended, as if swollen from pressure inside.\\n\\nI also have pain related to the reason I am consulting. The pain feels heavy. I feel it in the right lower belly beside the hip bone (right iliac fossa), the left lower belly beside the hip bone (left iliac fossa), my right hip, my left hip, and my right testicle. I rate the pain intensity as 6. It does not radiate anywhere. When asked how precisely the pain is located, my answer was 1. When asked how fast the pain appeared, my answer was 1.\", \"normalized1\": \"Demographics: 51-year-old woman.\\n\\nSkin findings (present): Patient reports skin lesions/redness/skin problems that she believes are related to the reason for seeking care.\\n- Color: pale.\\n- Peeling: absent (answer N).\\n- Swelling: recorded answer 1 (scale not specified).\\n- Location: lower right abdomen, right iliac fossa (hollow next to the hip bone, groin side).\\n- Pain from rash: intensity 4.\\n- Lesion size: larger than 1 cm (answer Y).\\n- Itching severity: 0.\\n\\nPain (present): Pain related to the reason for seeking care.\\n- Character: heavy.\\n- Locations: right iliac fossa, left iliac fossa, right hip, left hip, right testicle (as recorded; the patient is described as a woman).\\n- Intensity: 6.\\n- Radiation: nowhere.\\n- Precision of location: recorded answer 1 (scale not specified).\\n- Speed of onset: recorded answer 1 (scale not specified).\\n\\nOther findings:\\n- Abdominal bloating/distension (swollen from internal pressure): present.\\n- Able to pass stools or gas since symptoms increased: present.\\n- Born prematurely or had a birth complication: present.\\n- Travel outside the country in the last 4 weeks: absent (answer N).\\n\\nAll other findings not mentioned: unknown.\", \"normalized2\": \"Demographics: 51-year-old female.\\n\\nPresenting complaint: Skin lesions/redness/skin problems, which the patient believes are connected to the reason for the visit.\\n\\nSkin findings (present):\\n- Rash color: pale.\\n- Lesions peel off: No (N).\\n- Rash swollen: answer 1.\\n- Rash location: right side of lower abdomen, right iliac fossa.\\n- Pain from rash intensity: 4.\\n- Lesion(s) larger than 1 cm: Yes (Y).\\n- Itching severity: 0.\\n\\nAbdominal/GI findings:\\n- Abdomen feels bloated/distended (swollen from internal pressure): present.\\n- Since symptoms worsened, patient has been able to pass stools or gas: present.\\n\\nPain (present, related to reason for consultation):\\n- Character: heavy.\\n- Locations: right iliac fossa, left iliac fossa, right hip, left hip, right testicle.\\n- Intensity: 6.\\n- Radiation: nowhere.\\n- Precision of location: 1.\\n- Speed of onset: 1.\\n\\nHistory:\\n- Born prematurely or had a problem at birth: present.\\n- Travel outside the country in the last 4 weeks: No (N).\\n\\nUnknown/not reported: all other findings and attributes not mentioned.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909637.069987,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":16538,\"stop_reason\":\"end_turn\",\"session_id\":\"94305bd4-0907-41e7-aae5-743822249c90\",\"total_cost_usd\":0.06384000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3494,\"cache_read_input_tokens\":0,\"output_tokens\":1794,\"output_tokens_details\":{\"thinking_tokens\":874},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3494,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1794,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":3494,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3494},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1794,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":3494,\"webSearchRequests\":0,\"costUSD\":0.06384000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":874,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\":{\\\"rewrite1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_150\\\",\\\"E_160\\\",\\\"E_204\\\",\\\"E_30\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"The source lists right testicle pain (E_55) for a female patient. The text reproduces this without comment, which is faithful to the source.\\\",\\\"E_136 itching severity 0 is shown as 'no itching (rated 0)'. The raw value is kept, and reading 0 as none is a minimal interpretation.\\\"]},\\\"rewrite2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_150\\\",\\\"E_160\\\",\\\"E_204\\\",\\\"E_30\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"The source lists right testicle pain (E_55) for a female patient. The text reproduces this without comment, which is faithful to the source.\\\",\\\"E_136 itching severity 0 is shown as 'rated 0, so there is no itching'. The raw value is kept, and reading 0 as none is a minimal interpretation.\\\"]},\\\"normalized1\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_150\\\",\\\"E_160\\\",\\\"E_204\\\",\\\"E_30\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_133 adds the gloss 'groin side', which is not in the source. It is a minor anatomical elaboration and does not add a new finding.\\\",\\\"The text correctly flags that testicle pain conflicts with the female sex and keeps the value as recorded.\\\"]},\\\"normalized2\\\":{\\\"preserved_ids\\\":[\\\"age\\\",\\\"sex\\\",\\\"E_129\\\",\\\"E_130\\\",\\\"E_131\\\",\\\"E_132\\\",\\\"E_133\\\",\\\"E_134\\\",\\\"E_135\\\",\\\"E_136\\\",\\\"E_150\\\",\\\"E_160\\\",\\\"E_204\\\",\\\"E_30\\\",\\\"E_53\\\",\\\"E_54\\\",\\\"E_55\\\",\\\"E_56\\\",\\\"E_57\\\",\\\"E_58\\\",\\\"E_59\\\"],\\\"changed_ids\\\":[],\\\"missing_ids\\\":[],\\\"added_facts\\\":[],\\\"issues\\\":[\\\"E_129 is labeled 'Presenting complaint'. The source only says the skin problem is believed related to the reason for consulting, not that it is the chief complaint. This is a framing overstatement, although the content is kept.\\\",\\\"The source lists right testicle pain (E_55) for a female patient. The text reproduces this without comment, which is faithful to the source.\\\"]}}}\",\"ttft_ms\":9928,\"type\":\"result\",\"duration_ms\":16585,\"uuid\":\"16c0c59e-6138-4cb1-8ff1-fe28add3dcfa\",\"ttft_stream_ms\":2005,\"time_to_request_ms\":51,\"first_content_frame_ms\":2005,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_150",
+          "E_160",
+          "E_204",
+          "E_30",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "The source lists right testicle pain (E_55) for a female patient. The text reproduces this without comment, which is faithful to the source.",
+          "E_136 itching severity 0 is shown as 'no itching (rated 0)'. The raw value is kept, and reading 0 as none is a minimal interpretation."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_150",
+          "E_160",
+          "E_204",
+          "E_30",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "The source lists right testicle pain (E_55) for a female patient. The text reproduces this without comment, which is faithful to the source.",
+          "E_136 itching severity 0 is shown as 'rated 0, so there is no itching'. The raw value is kept, and reading 0 as none is a minimal interpretation."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_150",
+          "E_160",
+          "E_204",
+          "E_30",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_133 adds the gloss 'groin side', which is not in the source. It is a minor anatomical elaboration and does not add a new finding.",
+          "The text correctly flags that testicle pain conflicts with the female sex and keeps the value as recorded."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_129",
+          "E_130",
+          "E_131",
+          "E_132",
+          "E_133",
+          "E_134",
+          "E_135",
+          "E_136",
+          "E_150",
+          "E_160",
+          "E_204",
+          "E_30",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_129 is labeled 'Presenting complaint'. The source only says the skin problem is believed related to the reason for consulting, not that it is the chief complaint. This is a framing overstatement, although the content is kept.",
+          "The source lists right testicle pain (E_55) for a female patient. The text reproduces this without comment, which is faithful to the source."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3494,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1794,
+    "output_tokens_details": {
+      "thinking_tokens": 874
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3494,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1794,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 3494,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3494
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.06384000000000001,
+  "seconds": 17.601179000004777
+}

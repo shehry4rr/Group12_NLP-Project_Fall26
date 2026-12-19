@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "de7128f145b5a0d8c61e35a16889038d382f8aa3e7a2dce8e2289961d95abf24",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 74 years old. Either I have high blood pressure or I'm taking medication to treat it. I have either had a heart attack in the past or I have angina, which is chest pain. In the past 2 weeks my symptoms have been getting worse, and less and less effort is needed to set them off. I get chest pain even when I'm sitting or lying still. I'm nauseated, or I feel like I might vomit. The recorded response to the question about traveling outside the country in the last 4 weeks was N. My symptoms go up when I'm physically active and get better when I rest. Close relatives in my family had cardiovascular disease (heart or blood vessel problems) before the age of 50. I have pain connected to why I'm seeking care. I would describe the pain as heavy and exhausting. It is in my lower chest, on the right side of my chest, on the left side of my chest, in my upper chest, and in the upper middle part of my belly. For the question about how intense the pain is, the recorded answer was 6. The pain also travels to the front of my upper arm on the right, the front of my upper arm on the left, the front of my throat around the Adam's apple (thyroid cartilage), the spine in my upper and middle back, and my right shoulder. For the question about how precisely the pain is located, the recorded answer was 5. For the question about how fast the pain appeared, the recorded answer was 9. I have significant shortness of breath, or I have significant trouble breathing. I have diabetes. I am much heavier than other people of my height. I either drink too much alcohol or I am addicted to alcohol. I feel worn out all the time, or my sleep does not refresh me.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906271.038111,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4328,\"stop_reason\":\"end_turn\",\"session_id\":\"8c2fd6a8-f91d-4e07-a179-72db3c11156e\",\"total_cost_usd\":0.011161999999999998,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1222,\"cache_read_input_tokens\":0,\"output_tokens\":627,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1222,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":627,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1222,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1222},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":627,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1222,\"webSearchRequests\":0,\"costUSD\":0.011161999999999998,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 74 years old.\\\\n\\\\nFindings:\\\\n- Hypertension: uncertain; either has high blood pressure or is taking medication to treat it (present, either/or).\\\\n- Coronary history: uncertain; either prior heart attack or angina (chest pain) (present, either/or).\\\\n- Symptom progression: present; symptoms worsening over the past 2 weeks, with less and less effort needed to set them off.\\\\n- Chest pain at rest (sitting or lying still): present.\\\\n- Nausea or feeling like might vomit: present.\\\\n- Travel outside the country in the last 4 weeks: absent (recorded response N).\\\\n- Symptoms increase with physical activity and improve with rest: present.\\\\n- Family history of cardiovascular disease (heart or blood vessel problems) in close relatives before age 50: present.\\\\n- Pain connected to reason for seeking care: present.\\\\n  - Character: heavy and exhausting.\\\\n  - Location: lower chest, right chest, left chest, upper chest, and upper middle abdomen (epigastric region).\\\\n  - Intensity: recorded answer 6.\\\\n  - Radiation: front of upper arm on the right, front of upper arm on the left, front of throat around the Adam's apple (thyroid cartilage), spine in upper and middle back, and right shoulder.\\\\n  - Precision of location: recorded answer 5.\\\\n  - Speed of onset: recorded answer 9.\\\\n- Significant shortness of breath or significant trouble breathing: present.\\\\n- Diabetes: present.\\\\n- Much heavier than other people of the same height: present.\\\\n- Alcohol: uncertain; either drinks too much alcohol or is addicted to alcohol (present, either/or).\\\\n- Fatigue: present; feels worn out all the time, or sleep does not refresh (either/or).\\\\n\\\\nUnknown/not mentioned: all other findings.\\\"}\",\"ttft_ms\":4402,\"type\":\"result\",\"duration_ms\":4419,\"uuid\":\"b1bd95fa-a6ff-4353-bffd-730680a2e152\",\"ttft_stream_ms\":786,\"time_to_request_ms\":90,\"first_content_frame_ms\":787,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 74 years old.\n\nFindings:\n- Hypertension: uncertain; either has high blood pressure or is taking medication to treat it (present, either/or).\n- Coronary history: uncertain; either prior heart attack or angina (chest pain) (present, either/or).\n- Symptom progression: present; symptoms worsening over the past 2 weeks, with less and less effort needed to set them off.\n- Chest pain at rest (sitting or lying still): present.\n- Nausea or feeling like might vomit: present.\n- Travel outside the country in the last 4 weeks: absent (recorded response N).\n- Symptoms increase with physical activity and improve with rest: present.\n- Family history of cardiovascular disease (heart or blood vessel problems) in close relatives before age 50: present.\n- Pain connected to reason for seeking care: present.\n  - Character: heavy and exhausting.\n  - Location: lower chest, right chest, left chest, upper chest, and upper middle abdomen (epigastric region).\n  - Intensity: recorded answer 6.\n  - Radiation: front of upper arm on the right, front of upper arm on the left, front of throat around the Adam's apple (thyroid cartilage), spine in upper and middle back, and right shoulder.\n  - Precision of location: recorded answer 5.\n  - Speed of onset: recorded answer 9.\n- Significant shortness of breath or significant trouble breathing: present.\n- Diabetes: present.\n- Much heavier than other people of the same height: present.\n- Alcohol: uncertain; either drinks too much alcohol or is addicted to alcohol (present, either/or).\n- Fatigue: present; feels worn out all the time, or sleep does not refresh (either/or).\n\nUnknown/not mentioned: all other findings."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1222,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 627,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1222,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 627,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1222,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1222
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.011161999999999998,
+  "seconds": 5.724776959003066
+}

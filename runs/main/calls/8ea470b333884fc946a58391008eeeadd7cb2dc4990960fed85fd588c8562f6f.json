@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "8ea470b333884fc946a58391008eeeadd7cb2dc4990960fed85fd588c8562f6f",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a man, 55 years old. I feel that I have too much tearing in my eyes. I have a blocked nose or a clear runny nose. I use a medicine that opens up (dilates) my blood vessels. Asked if I had been outside the country during the past 4 weeks, my answer was recorded as 'N'. Someone in my family has been diagnosed with cluster headaches (a kind of headache condition). I have pain tied to why I came in. The pain is 'violent'. I feel it in my forehead, my right cheek and my right temple (the area of the head beside the right eye). For 'How intense is the pain?' my answer was 9. For 'Does the pain radiate to another location?' my answer was nowhere. For 'How precisely is the pain located?' my answer was 6. For 'How fast did the pain appear?' my answer was 7. I either drink too much alcohol or I have an addiction to alcohol.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793905791.8062332,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3957,\"stop_reason\":\"end_turn\",\"session_id\":\"6fed6874-648c-4cbd-8695-b50cbaee44fe\",\"total_cost_usd\":0.007935999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":988,\"cache_read_input_tokens\":0,\"output_tokens\":398,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":988,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":398,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":988,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":988},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":398,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":988,\"webSearchRequests\":0,\"costUSD\":0.007935999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male, 55 years old.\\\\n\\\\nPresent findings:\\\\n- Excessive tearing of the eyes (patient feels too much tearing): present.\\\\n- Nasal symptoms: blocked nose or clear runny nose: present.\\\\n- Use of a vasodilator medicine (opens up/dilates blood vessels): present.\\\\n- Family history of cluster headache (a family member diagnosed): present.\\\\n- Pain related to reason for visit: present.\\\\n  - Character: 'violent'.\\\\n  - Location: forehead, right cheek, right temple (area beside the right eye).\\\\n  - Intensity ('How intense is the pain?'): 9.\\\\n  - Radiation ('Does the pain radiate to another location?'): nowhere.\\\\n  - Precision of location ('How precisely is the pain located?'): 6.\\\\n  - Speed of onset ('How fast did the pain appear?'): 7.\\\\n- Alcohol: excessive drinking or alcohol addiction: present.\\\\n\\\\nAbsent findings:\\\\n- Travel outside the country in the past 4 weeks: absent (answer recorded as 'N').\\\\n\\\\nUnknown: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":3961,\"type\":\"result\",\"duration_ms\":3986,\"uuid\":\"945c181f-7c68-42fe-bd2a-11fe2d3773c6\",\"ttft_stream_ms\":1166,\"time_to_request_ms\":25,\"first_content_frame_ms\":1166,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male, 55 years old.\n\nPresent findings:\n- Excessive tearing of the eyes (patient feels too much tearing): present.\n- Nasal symptoms: blocked nose or clear runny nose: present.\n- Use of a vasodilator medicine (opens up/dilates blood vessels): present.\n- Family history of cluster headache (a family member diagnosed): present.\n- Pain related to reason for visit: present.\n  - Character: 'violent'.\n  - Location: forehead, right cheek, right temple (area beside the right eye).\n  - Intensity ('How intense is the pain?'): 9.\n  - Radiation ('Does the pain radiate to another location?'): nowhere.\n  - Precision of location ('How precisely is the pain located?'): 6.\n  - Speed of onset ('How fast did the pain appear?'): 7.\n- Alcohol: excessive drinking or alcohol addiction: present.\n\nAbsent findings:\n- Travel outside the country in the past 4 weeks: absent (answer recorded as 'N').\n\nUnknown: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 988,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 398,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 988,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 398,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 988,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 988
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007935999999999999,
+  "seconds": 5.3285397500003455
+}

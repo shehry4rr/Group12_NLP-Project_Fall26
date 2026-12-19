@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "5d7a608fb9af914ab2384e949af86f05fe698579617e88ccb21b9d9c61594bc6",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nA previous version had these problems; fix them: [\"E_155: The source asks about a fast/racing heartbeat OR an irregular/missed beat OR palpitations, so it shows only that at least one is present. The description states all three as facts joined by 'aur' ('Mera dil tez tez dhadakta hai, kabhi lagta hai ke dhadkan bay-tarteeb hai ya ek dhadkan chhoot jati hai, aur dil ki dhadkan mehsoos hoti hai'). This turns OR into AND.\", \"E_82: The source asks about feeling lightheaded and dizzy OR feeling about to faint. The description asserts both together ('Mujhe chakkar aate hain, sar halka sa lagta hai aur aisa lagta hai jaise main behosh hone wala hoon'). This turns OR into AND.\"]\nRecord: {\"case_id\": \"test:124820\", \"age\": 16, \"sex\": \"M\", \"facts\": [{\"id\": \"E_155\", \"question\": \"Do you feel your heart is beating fast (racing), irregularly (missing a beat) or do you feel palpitations?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_16\", \"question\": \"Do you feel anxious?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_35\", \"question\": \"Do you regularly drink coffee or tea?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"burning\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"back of head\", \"temple(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_60\", \"question\": \"Do you consume energy drinks regularly?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_62\", \"question\": \"Do you regularly take stimulant drugs?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_82\", \"question\": \"Do you feel lightheaded and dizzy or do you feel like you are about to faint?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797718549.308049,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":9812,\"stop_reason\":\"end_turn\",\"session_id\":\"fc266e83-f83f-4d37-b75e-695f52bbf2d9\",\"total_cost_usd\":0.019996,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2663,\"cache_read_input_tokens\":0,\"output_tokens\":934,\"output_tokens_details\":{\"thinking_tokens\":253},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2663,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":934,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2663,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2663},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":934,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2663,\"webSearchRequests\":0,\"costUSD\":0.019996,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":253,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 16 saal hai aur main larka hoon. Mujhe in teen cheezon mein se kam az kam koi ek mehsoos hoti hai: dil tez tez (bhaagta hua) dhadakna, ya dhadkan be-tarteeb hona (ek dhadkan chhoot jana), ya dil ki dhadkan ka khud mehsoos hona (palpitations). Main ghabrahat ya fikr (anxiety) mehsoos karta hoon. Mujhe aise ehsaas hain ke ya to sar halka sa lagta hai aur chakkar aate hain, ya lagta hai ke main behosh hone wala hoon. In mein se kam az kam ek baat mujhe hoti hai. Mujhe dard hai jo meri doctor ko dikhane ki wajah se juda hai. Dard jalan wala (burning) hai. Dard sar ke peeche wale hisse mein aur seedhi (right) kanpati par hota hai. Jab poocha gaya ke dard kitna tez hai, to jawab 3 likha gaya. Jab poocha gaya ke kya dard kisi aur jagah tak phailta hai, to jawab 'nowhere' (kahin nahi) likha gaya. Jab poocha gaya ke dard ki jagah kitni sahi tarah maloom hoti hai, to jawab 2 likha gaya. Jab poocha gaya ke dard kitni jaldi shuru hua, to jawab 4 likha gaya. Pichle 4 hafton mein mulk se bahar safar ke sawal ka jawab 'N' likha gaya hai; is 'N' ka matlab mujhe saaf nahi hai. Main aam taur par chai ya coffee peeta hoon. Main aam taur par energy drinks peeta hoon, aur main aam taur par stimulant dawaein (jo jism ko tez ya chust karne wali cheezein hoti hain) leta hoon.\\\"}\",\"ttft_ms\":3016,\"type\":\"result\",\"duration_ms\":14266,\"uuid\":\"bea3c313-31b6-4dbe-a41b-51638f5ebb1f\",\"ttft_stream_ms\":1387,\"time_to_request_ms\":486,\"time_to_request_phases_ms\":{\"other\":6,\"system_prompt\":1,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"model_gates\":451,\"tool_schema_build\":1,\"message_normalization\":5,\"client_creation\":2,\"request_build\":12},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":1,\"time_to_request_cpu_ms\":215,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":3,\"major_faults\":0},\"first_content_frame_ms\":1388,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 16 saal hai aur main larka hoon. Mujhe in teen cheezon mein se kam az kam koi ek mehsoos hoti hai: dil tez tez (bhaagta hua) dhadakna, ya dhadkan be-tarteeb hona (ek dhadkan chhoot jana), ya dil ki dhadkan ka khud mehsoos hona (palpitations). Main ghabrahat ya fikr (anxiety) mehsoos karta hoon. Mujhe aise ehsaas hain ke ya to sar halka sa lagta hai aur chakkar aate hain, ya lagta hai ke main behosh hone wala hoon. In mein se kam az kam ek baat mujhe hoti hai. Mujhe dard hai jo meri doctor ko dikhane ki wajah se juda hai. Dard jalan wala (burning) hai. Dard sar ke peeche wale hisse mein aur seedhi (right) kanpati par hota hai. Jab poocha gaya ke dard kitna tez hai, to jawab 3 likha gaya. Jab poocha gaya ke kya dard kisi aur jagah tak phailta hai, to jawab 'nowhere' (kahin nahi) likha gaya. Jab poocha gaya ke dard ki jagah kitni sahi tarah maloom hoti hai, to jawab 2 likha gaya. Jab poocha gaya ke dard kitni jaldi shuru hua, to jawab 4 likha gaya. Pichle 4 hafton mein mulk se bahar safar ke sawal ka jawab 'N' likha gaya hai; is 'N' ka matlab mujhe saaf nahi hai. Main aam taur par chai ya coffee peeta hoon. Main aam taur par energy drinks peeta hoon, aur main aam taur par stimulant dawaein (jo jism ko tez ya chust karne wali cheezein hoti hain) leta hoon."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2663,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 934,
+    "output_tokens_details": {
+      "thinking_tokens": 253
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2663,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 934,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2663,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2663
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.019996,
+  "seconds": 15.07659379100005
+}

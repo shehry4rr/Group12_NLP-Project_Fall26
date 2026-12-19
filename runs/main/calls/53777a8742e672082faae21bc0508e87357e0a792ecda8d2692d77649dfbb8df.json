@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "53777a8742e672082faae21bc0508e87357e0a792ecda8d2692d77649dfbb8df",
+  "prompt": "Rewrite for clarity in ordinary prose, without a structured medical schema. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 23-year-old woman. I have COPD, which stands for chronic obstructive pulmonary disease, a long-term lung condition. I have chest pain even when I am resting. A member of my family has had a pneumothorax, which is a collapsed lung from air leaking into the space around the lung. When I was asked 'Have you traveled out of the country in the last 4 weeks?', the recorded answer was 'N'. I have had a spontaneous pneumothorax, a collapsed lung that happened on its own. My symptoms get worse when I am physically active and get better when I rest. My pain gets worse when I breathe in deeply. I have pain related to the reason I am seeking care. I describe the pain as heartbreaking, like a knife stroke, and violent. I feel it in my lower chest, the left side of my chest, my right breast, and my left breast. When asked how intense the pain is, the answer was 9. When asked whether the pain spreads to another location, the answer was nowhere. When asked how precisely the pain is located, the answer was 3. When asked how fast the pain appeared, the answer was 7. I have significant shortness of breath or difficulty breathing. I smoke cigarettes.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906454.8635468,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2783,\"stop_reason\":\"end_turn\",\"session_id\":\"009f91e4-6f98-44be-ba31-67e096ec5d77\",\"total_cost_usd\":0.008092,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1057,\"cache_read_input_tokens\":0,\"output_tokens\":386,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1057,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":386,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1057,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1057},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":386,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1057,\"webSearchRequests\":0,\"costUSD\":0.008092,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"I am a 23-year-old woman with COPD (chronic obstructive pulmonary disease, a long-term lung condition). I smoke cigarettes. I have chest pain even when I am resting, and this pain is the reason I am seeking care. I have also had a spontaneous pneumothorax, which is a collapsed lung that happened on its own, and a member of my family has had a pneumothorax too (a collapsed lung caused by air leaking into the space around the lung). When I was asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'.\\\\n\\\\nI describe the pain as heartbreaking, like a knife stroke, and violent. I feel it in my lower chest, the left side of my chest, my right breast, and my left breast. Asked how intense it is, I answered 9. Asked whether it spreads to another location, I answered nowhere. For how precisely the pain is located, the answer was 3, and for how fast it appeared, the answer was 7. The pain gets worse when I breathe in deeply. My symptoms get worse when I am physically active and get better when I rest. I also have significant shortness of breath or difficulty breathing.\\\"}\",\"ttft_ms\":2852,\"type\":\"result\",\"duration_ms\":2887,\"uuid\":\"f676170e-7494-4f97-9a1e-71fd1909d70b\",\"ttft_stream_ms\":785,\"time_to_request_ms\":98,\"first_content_frame_ms\":785,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "I am a 23-year-old woman with COPD (chronic obstructive pulmonary disease, a long-term lung condition). I smoke cigarettes. I have chest pain even when I am resting, and this pain is the reason I am seeking care. I have also had a spontaneous pneumothorax, which is a collapsed lung that happened on its own, and a member of my family has had a pneumothorax too (a collapsed lung caused by air leaking into the space around the lung). When I was asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N'.\n\nI describe the pain as heartbreaking, like a knife stroke, and violent. I feel it in my lower chest, the left side of my chest, my right breast, and my left breast. Asked how intense it is, I answered 9. Asked whether it spreads to another location, I answered nowhere. For how precisely the pain is located, the answer was 3, and for how fast it appeared, the answer was 7. The pain gets worse when I breathe in deeply. My symptoms get worse when I am physically active and get better when I rest. I also have significant shortness of breath or difficulty breathing."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1057,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 386,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1057,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 386,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1057,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1057
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.008092,
+  "seconds": 4.2004415830015205
+}

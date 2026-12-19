@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "3c0ce74b278dd967554783b63b4dded1783daf0edc9ab8ee82d165b80ad38794",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: A boy aged 4. He has not been abroad in the past 4 weeks. For the rash, the color answer is NA, lesions don't peel, swelling is 0, the location is nowhere, rash pain is 0, lesions are not over 1cm, and itch is 0. He reports achy muscles throughout the body, less appetite or getting full more quickly than normal, congestion or a clear runny nose, a sore throat, much more sweating than usual, an immunosuppressed state, and cigarette smoking. He feels so exhausted that he cannot do usual activities or stays in bed all day. He has pain connected to the reason for the visit, which feels sensitive, heavy and exhausting, in the back of the head, back of the neck, left side of the neck, forehead and occiput. Pain intensity is 4, it does not radiate anywhere, precision of location is 4, and speed of onset is 1.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793881628.504406,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":13854,\"stop_reason\":\"end_turn\",\"session_id\":\"792a2edc-ac3d-4bcb-b4c0-78f684e5bae8\",\"total_cost_usd\":0.00814,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":979,\"cache_read_input_tokens\":0,\"output_tokens\":422,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":979,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":422,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":979,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":979},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":422,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":979,\"webSearchRequests\":0,\"costUSD\":0.00814,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: Male patient, aged 4 years.\\\\n\\\\nTravel: Has not been abroad in the past 4 weeks (travel abroad: absent).\\\\n\\\\nRash: Rash characteristics reported as follows. Color: NA. Lesions peeling: absent. Swelling: 0. Location: nowhere. Rash pain: 0. Lesions larger than 1 cm: absent. Itch: 0.\\\\n\\\\nSymptoms present: Achy muscles throughout the body; decreased appetite or early satiety (getting full more quickly than normal); nasal congestion or clear runny nose; sore throat; markedly increased sweating compared with usual; severe exhaustion such that he cannot do usual activities or stays in bed all day.\\\\n\\\\nRisk factors/history present: Immunosuppressed state; cigarette smoking.\\\\n\\\\nPain (connected to the reason for the visit): Present. Character: sensitive, heavy, and exhausting. Locations: back of the head, back of the neck, left side of the neck, forehead, and occiput. Intensity: 4. Radiation: does not radiate anywhere. Precision of location: 4. Speed of onset: 1.\\\\n\\\\nUnknown/not reported: All other findings not mentioned above remain unknown.\\\"}\",\"ttft_ms\":13891,\"type\":\"result\",\"duration_ms\":13923,\"uuid\":\"57070f34-8bd5-46f8-aca1-88d4abe2240b\",\"ttft_stream_ms\":11216,\"time_to_request_ms\":64,\"first_content_frame_ms\":11216,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: Male patient, aged 4 years.\n\nTravel: Has not been abroad in the past 4 weeks (travel abroad: absent).\n\nRash: Rash characteristics reported as follows. Color: NA. Lesions peeling: absent. Swelling: 0. Location: nowhere. Rash pain: 0. Lesions larger than 1 cm: absent. Itch: 0.\n\nSymptoms present: Achy muscles throughout the body; decreased appetite or early satiety (getting full more quickly than normal); nasal congestion or clear runny nose; sore throat; markedly increased sweating compared with usual; severe exhaustion such that he cannot do usual activities or stays in bed all day.\n\nRisk factors/history present: Immunosuppressed state; cigarette smoking.\n\nPain (connected to the reason for the visit): Present. Character: sensitive, heavy, and exhausting. Locations: back of the head, back of the neck, left side of the neck, forehead, and occiput. Intensity: 4. Radiation: does not radiate anywhere. Precision of location: 4. Speed of onset: 1.\n\nUnknown/not reported: All other findings not mentioned above remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 979,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 422,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 979,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 422,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 979,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 979
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00814,
+  "seconds": 15.009098084003199
+}

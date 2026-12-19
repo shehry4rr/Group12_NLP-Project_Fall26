@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "b7f328fdd3badf599b5ac0218719935d632e45a2c3042ae3397dcb2cece0ead1",
+  "prompt": "Create three equivalent English descriptions from this synthetic medical fact record. Return JSON with exactly the string fields clinical, patient1, patient2. Clinical uses medical wording; the other two use different natural everyday descriptions. Preserve EVERY finding, demographic, number and supplied attribute. Listed binary facts are present; unlisted facts are unknown, not absent. Do not add a diagnosis, cause, negative finding, measurement unit, timing or severity. Where a numeric scale is unspecified, preserve the raw value with its question, without interpreting it. Do not infer facts from combinations of symptoms. Record: {\"case_id\": \"validation:102876\", \"age\": 60, \"sex\": \"M\", \"facts\": [{\"id\": \"E_104\", \"question\": \"Do you have high blood pressure or do you take medications to treat high blood pressure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_105\", \"question\": \"Have you ever had a heart attack or do you have angina (chest pain)?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_218\", \"question\": \"Do you have symptoms that are increased with physical exertion but alleviated with rest?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_225\", \"question\": \"Do you have close family members who had a cardiovascular disease problem before the age of 50?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"tedious\", \"heavy\", \"exhausting\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"side of the chest(L)\", \"upper chest\", \"posterior chest wall(R)\", \"shoulder(L)\", \"epigastric\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"biceps(R)\", \"thoracic spine\", \"triceps(R)\", \"triceps(L)\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"3\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_69\", \"question\": \"Do you have diabetes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_70\", \"question\": \"Are you significantly overweight compared to people of the same height as you?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_78\", \"question\": \"Do you drink alcohol excessively or do you have an addiction to alcohol?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793881514.3708959,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":6719,\"stop_reason\":\"end_turn\",\"session_id\":\"e6b750a5-8909-419f-926f-eaa11f122897\",\"total_cost_usd\":0.017158,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1661,\"cache_read_input_tokens\":0,\"output_tokens\":1051,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1661,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1051,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1661,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1661},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1051,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1661,\"webSearchRequests\":0,\"costUSD\":0.017158,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"A 60-year-old male patient. Reports hypertension or use of antihypertensive medication. Reports history of myocardial infarction or angina (chest pain). Has not traveled out of the country in the last 4 weeks. Reports symptoms that increase with physical exertion and are relieved by rest. Reports close family members with cardiovascular disease before age 50. Reports pain related to the reason for consultation. Pain is characterized as tedious, heavy, and exhausting. Pain locations: left side of the chest, upper chest, right posterior chest wall, left shoulder, and epigastric region. Pain intensity value is 4 (scale not specified). Pain radiates to the right biceps, thoracic spine, right triceps, and left triceps. Pain localization precision value is 3 (scale not specified). Speed of pain onset value is 7 (scale not specified). Reports significant dyspnea or difficulty breathing. Reports diabetes. Reports being significantly overweight relative to people of the same height. Reports excessive alcohol consumption or alcohol addiction.\\\",\\\"patient1\\\":\\\"I am a 60-year-old man. I have high blood pressure or I take medication for it. I have had a heart attack or I have angina (chest pain). I have not traveled out of the country in the last 4 weeks. I have symptoms that get worse when I exert myself and get better when I rest. Close relatives of mine had cardiovascular disease before they turned 50. I have pain related to why I am seeking care. I would describe the pain as tedious, heavy, and exhausting. I feel it in the left side of my chest, my upper chest, the right side of my back chest wall, my left shoulder, and the epigastric area. When asked how intense the pain is, the answer is 4. The pain spreads to my right biceps, my thoracic spine, my right triceps, and my left triceps. When asked how precisely the pain is located, the answer is 3. When asked how fast the pain appeared, the answer is 7. I have significant shortness of breath or difficulty breathing. I have diabetes. I am significantly overweight compared to people my height. I drink alcohol excessively or have an addiction to alcohol.\\\",\\\"patient2\\\":\\\"Male, age 60. Yes to high blood pressure or taking medicine for it. Yes to having had a heart attack or having angina (chest pain). No international travel in the past 4 weeks. Yes, I get symptoms with physical exertion that ease with rest. Yes, close family members had cardiovascular disease problems before age 50. Yes, I have pain connected to my reason for consulting. The pain feels tedious, heavy, and exhausting. It is in the left side of the chest, the upper chest, the right posterior chest wall, the left shoulder, and the epigastric area. Pain intensity: 4. It radiates to the right biceps, the thoracic spine, the right triceps, and the left triceps. How precisely it is located: 3. How fast it appeared: 7. Yes, I have significant shortness of breath or difficulty breathing. Yes, I have diabetes. Yes, I am significantly overweight compared to others of my height. Yes, I drink alcohol excessively or have an alcohol addiction.\\\"}\",\"ttft_ms\":6725,\"type\":\"result\",\"duration_ms\":6752,\"uuid\":\"5f0a0566-2782-456a-9934-36a1170fb424\",\"ttft_stream_ms\":721,\"time_to_request_ms\":31,\"first_content_frame_ms\":721,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "A 60-year-old male patient. Reports hypertension or use of antihypertensive medication. Reports history of myocardial infarction or angina (chest pain). Has not traveled out of the country in the last 4 weeks. Reports symptoms that increase with physical exertion and are relieved by rest. Reports close family members with cardiovascular disease before age 50. Reports pain related to the reason for consultation. Pain is characterized as tedious, heavy, and exhausting. Pain locations: left side of the chest, upper chest, right posterior chest wall, left shoulder, and epigastric region. Pain intensity value is 4 (scale not specified). Pain radiates to the right biceps, thoracic spine, right triceps, and left triceps. Pain localization precision value is 3 (scale not specified). Speed of pain onset value is 7 (scale not specified). Reports significant dyspnea or difficulty breathing. Reports diabetes. Reports being significantly overweight relative to people of the same height. Reports excessive alcohol consumption or alcohol addiction.",
+    "patient1": "I am a 60-year-old man. I have high blood pressure or I take medication for it. I have had a heart attack or I have angina (chest pain). I have not traveled out of the country in the last 4 weeks. I have symptoms that get worse when I exert myself and get better when I rest. Close relatives of mine had cardiovascular disease before they turned 50. I have pain related to why I am seeking care. I would describe the pain as tedious, heavy, and exhausting. I feel it in the left side of my chest, my upper chest, the right side of my back chest wall, my left shoulder, and the epigastric area. When asked how intense the pain is, the answer is 4. The pain spreads to my right biceps, my thoracic spine, my right triceps, and my left triceps. When asked how precisely the pain is located, the answer is 3. When asked how fast the pain appeared, the answer is 7. I have significant shortness of breath or difficulty breathing. I have diabetes. I am significantly overweight compared to people my height. I drink alcohol excessively or have an addiction to alcohol.",
+    "patient2": "Male, age 60. Yes to high blood pressure or taking medicine for it. Yes to having had a heart attack or having angina (chest pain). No international travel in the past 4 weeks. Yes, I get symptoms with physical exertion that ease with rest. Yes, close family members had cardiovascular disease problems before age 50. Yes, I have pain connected to my reason for consulting. The pain feels tedious, heavy, and exhausting. It is in the left side of the chest, the upper chest, the right posterior chest wall, the left shoulder, and the epigastric area. Pain intensity: 4. It radiates to the right biceps, the thoracic spine, the right triceps, and the left triceps. How precisely it is located: 3. How fast it appeared: 7. Yes, I have significant shortness of breath or difficulty breathing. Yes, I have diabetes. Yes, I am significantly overweight compared to others of my height. Yes, I drink alcohol excessively or have an alcohol addiction."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1661,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1051,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1661,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1051,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1661,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1661
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.017158,
+  "seconds": 7.8696364580027875
+}

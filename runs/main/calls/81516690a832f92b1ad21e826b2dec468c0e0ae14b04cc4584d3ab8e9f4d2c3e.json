@@ -1,0 +1,74 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "81516690a832f92b1ad21e826b2dec468c0e0ae14b04cc4584d3ab8e9f4d2c3e",
+  "prompt": "Render the supplied synthetic fact record in three English descriptions. Return JSON with exactly string fields clinical, patient1, patient2. Clinical uses medical wording; patient1 and patient2 use different everyday first-person descriptions. Every recorded fact and demographic must appear in each description. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:192\", \"age\": 29, \"sex\": \"M\", \"facts\": [{\"id\": \"E_176\", \"question\": \"Did you previously, or do you currently, have any weakness/paralysis in one or more of your limbs or in your face?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_177\", \"question\": \"Do you currently, or did you ever, have numbness, loss of sensitivity or tingling anywhere on your body?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_66\", \"question\": \"Are you experiencing shortness of breath or difficulty breathing in a significant way?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_83\", \"question\": \"Have you noticed weakness in your facial muscles and/or eyes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_84\", \"question\": \"Do you feel weakness in both arms and/or both legs?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_93\", \"question\": \"Do you have numbness, loss of sensation or tingling in the feet?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793903941.786308,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":5415,\"stop_reason\":\"end_turn\",\"session_id\":\"6d2273e8-ba3f-4268-aa4a-97b94700036f\",\"total_cost_usd\":0.013458,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1821,\"cache_read_input_tokens\":0,\"output_tokens\":617,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1821,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":617,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1821,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1821},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":617,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1821,\"webSearchRequests\":0,\"costUSD\":0.013458,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"clinical\\\":\\\"29-year-old male. Reports present: previous or current weakness/paralysis in one or more limbs or in the face; current or past numbness, loss of sensitivity or tingling anywhere on the body; shortness of breath or difficulty breathing in a significant way; weakness in the facial muscles and/or eyes; weakness in both arms and/or both legs; numbness, loss of sensation or tingling in the feet. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded value was the literal code 'N'.\\\",\\\"patient1\\\":\\\"I am a 29-year-old man. At some point before now, or right now, I have had weakness or paralysis (not being able to move) in one or more of my arms or legs, or in my face. I have also had, either now or in the past, numbness, loss of feeling, or tingling somewhere on my body. I am having shortness of breath or trouble breathing in a significant way. I have noticed weakness in the muscles of my face and/or my eyes. I feel weakness in both arms and/or both legs. I have numbness, loss of feeling, or tingling in my feet. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'.\\\",\\\"patient2\\\":\\\"I'm a man, 29 years old. I have had, or still have, weakness or paralysis in at least one arm or leg, or in my face. I have, or have had, numbness, a loss of feeling, or tingling in some part of my body. Breathing is a significant problem for me, with shortness of breath or difficulty breathing. My face muscles and/or my eyes feel weak. Both of my arms and/or both of my legs feel weak. My feet have numbness, loss of feeling, or tingling. The question 'Have you traveled out of the country in the last 4 weeks?' has the recorded response 'N', written exactly as that letter.\\\"}\",\"ttft_ms\":5437,\"type\":\"result\",\"duration_ms\":5452,\"uuid\":\"c05eb6c4-f8b3-4f3b-871b-cf4b908e3d46\",\"ttft_stream_ms\":1284,\"time_to_request_ms\":36,\"first_content_frame_ms\":1284,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "clinical": "29-year-old male. Reports present: previous or current weakness/paralysis in one or more limbs or in the face; current or past numbness, loss of sensitivity or tingling anywhere on the body; shortness of breath or difficulty breathing in a significant way; weakness in the facial muscles and/or eyes; weakness in both arms and/or both legs; numbness, loss of sensation or tingling in the feet. In response to the question 'Have you traveled out of the country in the last 4 weeks?', the recorded value was the literal code 'N'.",
+    "patient1": "I am a 29-year-old man. At some point before now, or right now, I have had weakness or paralysis (not being able to move) in one or more of my arms or legs, or in my face. I have also had, either now or in the past, numbness, loss of feeling, or tingling somewhere on my body. I am having shortness of breath or trouble breathing in a significant way. I have noticed weakness in the muscles of my face and/or my eyes. I feel weakness in both arms and/or both legs. I have numbness, loss of feeling, or tingling in my feet. When I was asked whether I had traveled out of the country in the last 4 weeks, the answer recorded was the letter 'N'.",
+    "patient2": "I'm a man, 29 years old. I have had, or still have, weakness or paralysis in at least one arm or leg, or in my face. I have, or have had, numbness, a loss of feeling, or tingling in some part of my body. Breathing is a significant problem for me, with shortness of breath or difficulty breathing. My face muscles and/or my eyes feel weak. Both of my arms and/or both of my legs feel weak. My feet have numbness, loss of feeling, or tingling. The question 'Have you traveled out of the country in the last 4 weeks?' has the recorded response 'N', written exactly as that letter."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1821,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 617,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1821,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 617,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1821,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1821
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.013458,
+  "seconds": 6.65285225000116
+}

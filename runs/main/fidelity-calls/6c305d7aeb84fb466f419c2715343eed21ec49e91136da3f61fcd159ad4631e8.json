@@ -1,0 +1,187 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "prompt_hash": "6c305d7aeb84fb466f419c2715343eed21ec49e91136da3f61fcd159ad4631e8",
+  "prompt": "Post-processing factual audit, not diagnosis. Compare every text against the canonical source facts. Do not use tools, do not infer undocumented codes/units/scales, do not correct source mistranslations. Preserve OR/AND scope, timing, side and uncertainty. For each named text return an object with preserved_ids, changed_ids, missing_ids (lists partitioning ALL source finding IDs plus age and sex, exactly once); added_facts (list of genuinely unsupported new findings) and issues (list). A finding with any changed list member counts as changed, not preserved. Output JSON {\"texts\": {name: judgment,...}}. Source: {\"case_id\": \"test:18135\", \"age\": 18, \"sex\": \"M\", \"facts\": [{\"id\": \"E_104\", \"question\": \"Do you have high blood pressure or do you take medications to treat high blood pressure?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_190\", \"question\": \"Have you noticed that you produce more saliva than usual?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_212\", \"question\": \"Have you noticed that the tone of your voice has become deeper, softer or hoarse?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sharp\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"tonsil(R)\", \"tonsil(L)\", \"back of the neck\", \"side of the neck(R)\", \"palace\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"9\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"7\"]}, {\"id\": \"E_65\", \"question\": \"Do you have difficulty swallowing, or have a feeling of discomfort/blockage when swallowing?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_91\", \"question\": \"Do you have a fever (either felt or measured with a thermometer)?\", \"type\": \"B\", \"value\": \"present\"}]}\nTexts: {\"rewrite1\": \"I am an 18-year-old male. I have high blood pressure, or I take medication to treat it. I have more saliva in my mouth than usual, and my voice has changed: it has become deeper, softer, or hoarse and rough-sounding. I have a fever, either felt or measured with a thermometer. I also have difficulty swallowing, or a feeling of discomfort or blockage when I swallow.\\n\\nI have sharp pain related to the reason I am seeking care. I feel it in my right tonsil, my left tonsil (the lumps at the back of the throat on each side), the back of my neck, and the right side of my neck. It is also recorded in a place called 'palace', which I can't explain and whose meaning is unclear. When asked how intense the pain is, the answer recorded was 9. When asked whether the pain radiates to another location, the answer was nowhere. When asked how precisely the pain is located, the answer was 6, and when asked how fast the pain appeared, the answer was 7.\\n\\nWhen asked whether I have traveled out of the country in the last 4 weeks, the recorded answer was 'N'.\", \"normalized1\": \"Demographics: 18-year-old male.\\n\\nPresent findings:\\n- Hypertension: present (high blood pressure or taking medication to treat high blood pressure).\\n- Increased saliva in the mouth (more than usual): present.\\n- Voice change (deeper, softer or hoarse/rough-sounding): present.\\n- Pain related to the reason for seeking care: present. Character: sharp. Locations: right tonsil, left tonsil (lumps at the back of the throat on each side), back of the neck, right side of the neck, and a place recorded as 'palace' (meaning unclear, patient cannot explain it). Intensity (How intense is the pain?): 9. Radiation (Does the pain radiate to another location?): nowhere. Precision of location (How precisely is the pain located?): 6. Speed of onset (How fast did the pain appear?): 7.\\n- Difficulty swallowing, or feeling of discomfort or blockage when swallowing: present.\\n- Fever (felt or measured by thermometer): present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: absent (recorded answer 'N').\\n\\nUnknown: all findings not mentioned above remain unknown.\", \"rewrite2\": \"I am an 18-year-old male. I either have high blood pressure or take medicine for it. I am making more saliva than normal, and my voice sounds different (deeper, softer, or hoarse). I have sharp pain related to the reason for my visit. The pain is in my right tonsil, my left tonsil, the back of my neck, the right side of my neck, and a location recorded as 'palace', whose meaning is unclear. I rated the pain intensity as 9. The pain does not radiate anywhere else. The precision of its location was recorded as 6, and the speed of its onset was recorded as 7. Swallowing is difficult, uncomfortable, or feels blocked. I have a fever, whether I felt it or measured it with a thermometer. I have not traveled out of the country in the last 4 weeks.\", \"normalized2\": \"Demographics: Male, 18 years old.\\n\\nPresent findings:\\n- Hypertension: patient either has high blood pressure or takes medicine for high blood pressure (status present, exact basis unclear).\\n- Increased salivation (more saliva than normal): present.\\n- Voice change (deeper, softer, or hoarse/raspy): present.\\n- Pain related to the reason for visit: present. Character: sharp. Locations: right tonsil, left tonsil, back of neck, right side of neck, and 'palace' (word recorded; meaning unclear). Intensity: 9. Radiation: nowhere. Precision of location: 6. Speed of onset: 7.\\n- Difficulty swallowing (swallowing difficult, uncomfortable, or blocked sensation): present.\\n- Fever (felt or measured by thermometer): present.\\n\\nAbsent findings:\\n- Travel out of the country in the last 4 weeks: no (recorded response 'N').\\n\\nUnknown: All other findings not mentioned remain unknown.\"}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793909406.5723479,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":16893,\"stop_reason\":\"end_turn\",\"session_id\":\"ef181654-a14c-4622-986e-ed8dc57fdc84\",\"total_cost_usd\":0.060467999999999994,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2885,\"cache_read_input_tokens\":0,\"output_tokens\":1869,\"output_tokens_details\":{\"thinking_tokens\":680},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2885,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1869,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2885,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2885},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1869,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2885,\"webSearchRequests\":0,\"costUSD\":0.060467999999999994,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":680,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"texts\\\": {\\\"rewrite1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_104\\\", \\\"E_190\\\", \\\"E_204\\\", \\\"E_212\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_65\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"Adds minor glosses not in the source: 'rough-sounding' for the voice change and 'lumps at the back of the throat on each side' for the tonsils. Neither is a new finding.\\\", \\\"Adds that the patient 'can't explain' the 'palace' location. This frames the uncertainty as the patient's rather than as a recording ambiguity. 'Palace' itself is correctly kept uncorrected.\\\", \\\"E_204 is correctly kept as the verbatim recorded answer 'N', with no inference about what it means.\\\", \\\"The scale values for E_56, E_58 and E_59 are reported verbatim, with no units or scale inferred.\\\"]}, \\\"normalized1\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_104\\\", \\\"E_190\\\", \\\"E_212\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_65\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204 is classified as 'absent', which interprets the undocumented code 'N' as no. The verbatim answer is also given, but the classification itself is an inference.\\\", \\\"Adds that the patient 'cannot explain' 'palace', plus explanatory glosses ('rough-sounding' and the tonsil description). These are minor elaborations, not new findings.\\\", \\\"The label 'Hypertension: present' is kept with the OR scope (has the condition or takes medication), so the scope is preserved.\\\", \\\"Scale values are verbatim, with no inferred scale.\\\"]}, \\\"rewrite2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_104\\\", \\\"E_190\\\", \\\"E_212\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_65\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204 is rendered as 'I have not traveled out of the country', which interprets the undocumented code 'N' as no. The verbatim recorded answer is not retained.\\\", \\\"'I rated the pain intensity as 9' attributes the rating to the patient. The value itself is preserved and no scale is inferred.\\\", \\\"The OR scope is preserved for E_104 and E_65. 'Palace' is kept uncorrected and flagged as unclear.\\\"]}, \\\"normalized2\\\": {\\\"preserved_ids\\\": [\\\"age\\\", \\\"sex\\\", \\\"E_104\\\", \\\"E_190\\\", \\\"E_212\\\", \\\"E_53\\\", \\\"E_54\\\", \\\"E_55\\\", \\\"E_56\\\", \\\"E_57\\\", \\\"E_58\\\", \\\"E_59\\\", \\\"E_65\\\", \\\"E_91\\\"], \\\"changed_ids\\\": [\\\"E_204\\\"], \\\"missing_ids\\\": [], \\\"added_facts\\\": [], \\\"issues\\\": [\\\"E_204 is classified as an absent finding with the answer 'no', which interprets the undocumented code 'N'. The verbatim 'N' is also noted, but the classification is an inference.\\\", \\\"'hoarse/raspy' is a minor synonym gloss, not a new finding.\\\", \\\"The OR scope of E_104 is preserved, with the uncertainty noted. 'Palace' is kept uncorrected and flagged as unclear.\\\", \\\"Scale values are verbatim, with no inferred scale.\\\"]}}}\",\"ttft_ms\":7795,\"type\":\"result\",\"duration_ms\":16927,\"uuid\":\"4bac5b99-dd9b-4b39-b010-fdd8b496fb95\",\"ttft_stream_ms\":1697,\"time_to_request_ms\":28,\"first_content_frame_ms\":1697,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "texts": {
+      "rewrite1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_190",
+          "E_204",
+          "E_212",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_65",
+          "E_91"
+        ],
+        "changed_ids": [],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "Adds minor glosses not in the source: 'rough-sounding' for the voice change and 'lumps at the back of the throat on each side' for the tonsils. Neither is a new finding.",
+          "Adds that the patient 'can't explain' the 'palace' location. This frames the uncertainty as the patient's rather than as a recording ambiguity. 'Palace' itself is correctly kept uncorrected.",
+          "E_204 is correctly kept as the verbatim recorded answer 'N', with no inference about what it means.",
+          "The scale values for E_56, E_58 and E_59 are reported verbatim, with no units or scale inferred."
+        ]
+      },
+      "normalized1": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_190",
+          "E_212",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_65",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204 is classified as 'absent', which interprets the undocumented code 'N' as no. The verbatim answer is also given, but the classification itself is an inference.",
+          "Adds that the patient 'cannot explain' 'palace', plus explanatory glosses ('rough-sounding' and the tonsil description). These are minor elaborations, not new findings.",
+          "The label 'Hypertension: present' is kept with the OR scope (has the condition or takes medication), so the scope is preserved.",
+          "Scale values are verbatim, with no inferred scale."
+        ]
+      },
+      "rewrite2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_190",
+          "E_212",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_65",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204 is rendered as 'I have not traveled out of the country', which interprets the undocumented code 'N' as no. The verbatim recorded answer is not retained.",
+          "'I rated the pain intensity as 9' attributes the rating to the patient. The value itself is preserved and no scale is inferred.",
+          "The OR scope is preserved for E_104 and E_65. 'Palace' is kept uncorrected and flagged as unclear."
+        ]
+      },
+      "normalized2": {
+        "preserved_ids": [
+          "age",
+          "sex",
+          "E_104",
+          "E_190",
+          "E_212",
+          "E_53",
+          "E_54",
+          "E_55",
+          "E_56",
+          "E_57",
+          "E_58",
+          "E_59",
+          "E_65",
+          "E_91"
+        ],
+        "changed_ids": [
+          "E_204"
+        ],
+        "missing_ids": [],
+        "added_facts": [],
+        "issues": [
+          "E_204 is classified as an absent finding with the answer 'no', which interprets the undocumented code 'N'. The verbatim 'N' is also noted, but the classification is an inference.",
+          "'hoarse/raspy' is a minor synonym gloss, not a new finding.",
+          "The OR scope of E_104 is preserved, with the uncertainty noted. 'Palace' is kept uncorrected and flagged as unclear.",
+          "Scale values are verbatim, with no inferred scale."
+        ]
+      }
+    }
+  },
+  "model_actual": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2885,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1869,
+    "output_tokens_details": {
+      "thinking_tokens": 680
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2885,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1869,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2885,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2885
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.060467999999999994,
+  "seconds": 17.929884083001525
+}

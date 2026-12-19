@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "fd1cd466c0b41741153dc7929b33378c4897817c30c95acf9ebb39c5a310db0f",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a male toddler, 2 years old. Lately I've been feeling queasy or like I'll vomit, and I have a cough. My stool has been loose or more frequent than normal (diarrhea or more bowel movements). I'm having significant trouble getting my breath, or I feel out of breath. My throat is sore. Within the past 4 weeks I went abroad, to West Africa. During the past month I have been around a person who has the Ebola virus infection.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906180.657891,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":3072,\"stop_reason\":\"end_turn\",\"session_id\":\"cc803caa-d575-455c-8c30-6e62e7b48eec\",\"total_cost_usd\":0.00614,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":839,\"cache_read_input_tokens\":0,\"output_tokens\":278,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":839,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":278,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":839,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":839},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":278,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":839,\"webSearchRequests\":0,\"costUSD\":0.00614,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: male, 2 years old (toddler).\\\\n\\\\nFindings:\\\\n- Nausea or feeling like vomiting: present (recent onset, 'lately').\\\\n- Cough: present.\\\\n- Diarrhea or increased stool frequency (loose stool or more frequent than normal): present.\\\\n- Dyspnea (significant trouble getting breath / feeling out of breath): present; severity described as significant.\\\\n- Sore throat: present.\\\\n- Travel abroad to West Africa within the past 4 weeks: present.\\\\n- Contact with a person who has Ebola virus infection during the past month: present.\\\\n\\\\nUnknown (not mentioned): fever, vomiting (actual emesis, distinct from nausea), abdominal pain, bleeding, headache, rash, fatigue, myalgia, and any other findings not stated.\\\"}\",\"ttft_ms\":3079,\"type\":\"result\",\"duration_ms\":3099,\"uuid\":\"e334fc33-c3d9-423d-ac00-9108ac0ab9e1\",\"ttft_stream_ms\":1074,\"time_to_request_ms\":25,\"first_content_frame_ms\":1074,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: male, 2 years old (toddler).\n\nFindings:\n- Nausea or feeling like vomiting: present (recent onset, 'lately').\n- Cough: present.\n- Diarrhea or increased stool frequency (loose stool or more frequent than normal): present.\n- Dyspnea (significant trouble getting breath / feeling out of breath): present; severity described as significant.\n- Sore throat: present.\n- Travel abroad to West Africa within the past 4 weeks: present.\n- Contact with a person who has Ebola virus infection during the past month: present.\n\nUnknown (not mentioned): fever, vomiting (actual emesis, distinct from nausea), abdominal pain, bleeding, headache, rash, fatigue, myalgia, and any other findings not stated."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 839,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 278,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 839,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 278,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 839,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 839
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.00614,
+  "seconds": 4.480951624995214
+}

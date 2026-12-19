@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "8d504ac9d4e1dd0f720987a40c17c1e55709c4a4c24657b31f4c70ec1e7dbb5d",
+  "prompt": "Render the supplied synthetic fact record as ONE everyday first-person patient description in Roman Urdu: Urdu written in Latin letters, the way people in Pakistan type messages. Return JSON {\"roman_urdu\": string}. Use Urdu grammar and everyday Urdu words for symptoms, body parts and feelings. Keep an English word only where Pakistani speakers normally say it in English (for example HIV, BMI or a named disease) and explain it in Urdu. Do not use Urdu (Arabic) script. Every recorded fact and demographic must appear. Do not diagnose. IMPORTANT corrections learned from a validation audit:\n1. Preserve logical alternatives EXACTLY. Source A or B must stay A OR B, never A and B, never A as if B, A like B, or selecting one. Preserve nested AND/OR scope and past/current alternatives. Never merge separate facts into causal relationships or similes.\n2. Binary listed facts are present. Unlisted findings are unknown. A categorical follow-up about a rash/swelling/pain does NOT establish that the parent symptom is present. For example a rash location recorded as nowhere is just a field response, not proof of a rash.\n3. Preserve numeric answers verbatim with the ORIGINAL QUESTION. Do not invent units or scales or interpret values as mild/severe/fast. Never change a yes/no source question into a degree question just because the recorded answer is a number.\n4. Preserve undocumented codes such as N, Y, NA literally as quoted recorded values. Do not interpret them as no/yes/not applicable without an explicit decoded meaning. For ambiguous follow-ups say the response to the quoted question was the literal value; do not presuppose that the symptom exists.\n5. Do not correct apparent source mistranslations. If a location says palace, retain the literal recorded word palace and say its meaning is unclear; do not substitute palate. Retain unusual patient facts (including age and exposures) without correcting plausibility.\n6. Patient versions must replace technical anatomy/terms with precise everyday equivalents while preserving side/location. Examples: epigastric = upper middle belly, occiput = back of head, thoracic spine = spine in upper/middle back, triceps = back of upper arm. Explain abbreviations. Do not leave clinical jargon unexplained. Preserve named historical diagnoses with an explanation; these are supplied facts, not the target reference diagnosis.\n7. Keep all timing, uncertainty, immediate-family specificity and attribute lists. Do not add a diagnosis event (was diagnosed) when source only says has a condition. Ambiguous source fields may remain quoted; faithfulness takes priority over fluency.\nRecord: {\"case_id\": \"test:28567\", \"age\": 61, \"sex\": \"M\", \"facts\": [{\"id\": \"E_129\", \"question\": \"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_130\", \"question\": \"What color is the rash?\", \"type\": \"C\", \"value\": [\"pink\"]}, {\"id\": \"E_131\", \"question\": \"Do your lesions peel off?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_132\", \"question\": \"Is the rash swollen?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_133\", \"question\": \"Where is the affected region located?\", \"type\": \"M\", \"value\": [\"back of the neck\", \"forehead\"]}, {\"id\": \"E_134\", \"question\": \"How intense is the pain caused by the rash?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_135\", \"question\": \"Is the lesion (or are the lesions) larger than 1cm?\", \"type\": \"C\", \"value\": [\"Y\"]}, {\"id\": \"E_136\", \"question\": \"How severe is the itching?\", \"type\": \"C\", \"value\": [\"0\"]}, {\"id\": \"E_181\", \"question\": \"Do you have nasal congestion or a clear runny nose?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_201\", \"question\": \"Do you have a cough?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_204\", \"question\": \"Have you traveled out of the country in the last 4 weeks?\", \"type\": \"C\", \"value\": [\"N\"]}, {\"id\": \"E_227\", \"question\": \"Are you immunosuppressed?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_53\", \"question\": \"Do you have pain somewhere, related to your reason for consulting?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_54\", \"question\": \"Characterize your pain:\", \"type\": \"M\", \"value\": [\"sensitive\", \"heavy\", \"exhausting\"]}, {\"id\": \"E_55\", \"question\": \"Do you feel pain somewhere?\", \"type\": \"M\", \"value\": [\"side of the neck(R)\", \"forehead\", \"pharynx\", \"temple(R)\"]}, {\"id\": \"E_56\", \"question\": \"How intense is the pain?\", \"type\": \"C\", \"value\": [\"2\"]}, {\"id\": \"E_57\", \"question\": \"Does the pain radiate to another location?\", \"type\": \"M\", \"value\": [\"nowhere\"]}, {\"id\": \"E_58\", \"question\": \"How precisely is the pain located?\", \"type\": \"C\", \"value\": [\"6\"]}, {\"id\": \"E_59\", \"question\": \"How fast did the pain appear?\", \"type\": \"C\", \"value\": [\"4\"]}, {\"id\": \"E_79\", \"question\": \"Do you smoke cigarettes?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_88\", \"question\": \"Do you feel so tired that you are unable to do your usual activities or are you stuck in your bed all day long?\", \"type\": \"B\", \"value\": \"present\"}, {\"id\": \"E_94\", \"question\": \"Have you had chills or shivers?\", \"type\": \"B\", \"value\": \"present\"}]}",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1797717720.1644402,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":13141,\"stop_reason\":\"end_turn\",\"session_id\":\"7e105f24-f2cc-4d9e-a42f-57f30f955737\",\"total_cost_usd\":0.022618,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2751,\"cache_read_input_tokens\":0,\"output_tokens\":1161,\"output_tokens_details\":{\"thinking_tokens\":359},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2751,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1161,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":2751,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2751},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1161,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":2751,\"webSearchRequests\":0,\"costUSD\":0.022618,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":359,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"roman_urdu\\\": \\\"Meri umar 61 saal hai aur main mard hoon. Meri jild par daane ya laali ya koi masla hai jo meri is takleef se juda lagta hai jiske liye main doctor ko dikha raha hoon. Daane ka rang pink hai. Jab mujh se poocha gaya ke kya aapke daane utarte hain (peel off hote hain), to recorded jawab 'N' hai. Poocha gaya ke kya daane par soojan hai, to jawab 2 hai. Ye daane meri gardan ke peeche aur maathe par hain. Daane ki wajah se dard kitna tez hai, is sawal ka jawab 2 hai. Poocha gaya ke kya daane ya daano ka size 1 centimeter se bada hai, to recorded jawab 'Y' hai. Khujli kitni shadeed hai, is sawal ka jawab 0 hai. Meri naak band hai ya naak se saaf paani behta hai. Mujhe khansi hai. Pichle 4 hafton mein kya aap mulk se bahar gaye, is sawal ka recorded jawab 'N' hai. Meri immunity kamzor hai (immunosuppressed), yaani jism ki bimariyon se ladne ki taaqat dabi hui hai. Mujhe apni is takleef ki wajah se kisi jagah dard bhi hai. Dard chhoone par dukhta hai (sensitive), bhaari lagta hai aur thaka dene wala hai. Dard meri gardan ke seedhe (right) side, maathe, halq (gala) aur seedhe (right) kanpati mein hai. Dard ki shiddat poochi gayi to jawab 2 hai. Dard kisi aur jagah nahi phailta, jawab 'nowhere' yaani kahin nahi hai. Dard ki jagah kitni sahi tarah maloom hoti hai, is sawal ka jawab 6 hai. Dard kitni tezi se shuru hua, is sawal ka jawab 4 hai. Main cigarette peeta hoon. Mujhe itni thakan hai ke main apne rozmarra ke kaam nahi kar pata ya poora din bistar mein pada rehta hoon. Mujhe thand lagti hai aur kapkapi (chills) bhi hoti hai.\\\"}\",\"ttft_ms\":3829,\"type\":\"result\",\"duration_ms\":18148,\"uuid\":\"cc1d89ba-81b8-47e6-95ba-6a624c0697e0\",\"ttft_stream_ms\":1350,\"time_to_request_ms\":449,\"time_to_request_phases_ms\":{\"other\":9,\"system_prompt\":1,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":1,\"engine_pickup\":0,\"message_prep\":0,\"model_config_wait\":1,\"autocompact\":0,\"query_setup\":0,\"model_gates\":410,\"tool_schema_build\":2,\"message_normalization\":3,\"client_creation\":2,\"request_build\":14},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":4,\"time_to_request_cpu_ms\":225,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"queued_commands\",\"slowest_producer_ms\":1,\"cpu_ms\":3,\"major_faults\":0},\"first_content_frame_ms\":1351,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "roman_urdu": "Meri umar 61 saal hai aur main mard hoon. Meri jild par daane ya laali ya koi masla hai jo meri is takleef se juda lagta hai jiske liye main doctor ko dikha raha hoon. Daane ka rang pink hai. Jab mujh se poocha gaya ke kya aapke daane utarte hain (peel off hote hain), to recorded jawab 'N' hai. Poocha gaya ke kya daane par soojan hai, to jawab 2 hai. Ye daane meri gardan ke peeche aur maathe par hain. Daane ki wajah se dard kitna tez hai, is sawal ka jawab 2 hai. Poocha gaya ke kya daane ya daano ka size 1 centimeter se bada hai, to recorded jawab 'Y' hai. Khujli kitni shadeed hai, is sawal ka jawab 0 hai. Meri naak band hai ya naak se saaf paani behta hai. Mujhe khansi hai. Pichle 4 hafton mein kya aap mulk se bahar gaye, is sawal ka recorded jawab 'N' hai. Meri immunity kamzor hai (immunosuppressed), yaani jism ki bimariyon se ladne ki taaqat dabi hui hai. Mujhe apni is takleef ki wajah se kisi jagah dard bhi hai. Dard chhoone par dukhta hai (sensitive), bhaari lagta hai aur thaka dene wala hai. Dard meri gardan ke seedhe (right) side, maathe, halq (gala) aur seedhe (right) kanpati mein hai. Dard ki shiddat poochi gayi to jawab 2 hai. Dard kisi aur jagah nahi phailta, jawab 'nowhere' yaani kahin nahi hai. Dard ki jagah kitni sahi tarah maloom hoti hai, is sawal ka jawab 6 hai. Dard kitni tezi se shuru hua, is sawal ka jawab 4 hai. Main cigarette peeta hoon. Mujhe itni thakan hai ke main apne rozmarra ke kaam nahi kar pata ya poora din bistar mein pada rehta hoon. Mujhe thand lagti hai aur kapkapi (chills) bhi hoti hai."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2751,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1161,
+    "output_tokens_details": {
+      "thinking_tokens": 359
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2751,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1161,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2751,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2751
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.022618,
+  "seconds": 18.983882915999857
+}

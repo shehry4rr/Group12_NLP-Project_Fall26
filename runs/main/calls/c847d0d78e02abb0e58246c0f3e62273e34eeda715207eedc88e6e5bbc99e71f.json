@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "c847d0d78e02abb0e58246c0f3e62273e34eeda715207eedc88e6e5bbc99e71f",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 63-year-old man. I am taking, or have recently taken, an antibiotic by mouth for an ear infection. My nose is stuffed up or I have a clear runny nose. I have a cough. I have a fever, either one I felt or one measured with a thermometer. I have pain related to why I am seeking care, and I would describe it as \"sensitive\". The pain is in my right ear and my left ear, and it does not spread anywhere else. When asked how intense the pain is, my answer was 7. When asked how precisely the pain is located, my answer was 9. When asked how fast the pain appeared, my answer was 6. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was \"N\" (its meaning is not explained).",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906242.770468,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2842,\"stop_reason\":\"end_turn\",\"session_id\":\"fec54e93-a74c-4395-8359-fa910322f8b4\",\"total_cost_usd\":0.006716,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":933,\"cache_read_input_tokens\":0,\"output_tokens\":298,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":933,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":298,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":933,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":933},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":298,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":933,\"webSearchRequests\":0,\"costUSD\":0.006716,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 63-year-old male.\\\\n\\\\nFindings (present):\\\\n- Oral antibiotic use for ear infection: present (currently taking or recently taken).\\\\n- Nasal congestion or clear rhinorrhea: present.\\\\n- Cough: present.\\\\n- Fever: present (felt or measured by thermometer).\\\\n- Pain related to reason for seeking care: present.\\\\n  - Character: \\\\\\\"sensitive\\\\\\\".\\\\n  - Location: right ear and left ear.\\\\n  - Radiation: does not spread anywhere else.\\\\n  - Intensity: 7.\\\\n  - Precision of location: 9.\\\\n  - Speed of onset: 6.\\\\n\\\\nFindings (absent):\\\\n- Travel out of the country in the last 4 weeks: recorded answer \\\\\\\"N\\\\\\\" (meaning not explained; not interpreted).\\\\n\\\\nUnknown: All other findings not mentioned remain unknown.\\\"}\",\"ttft_ms\":2912,\"type\":\"result\",\"duration_ms\":2933,\"uuid\":\"bdea4cf9-c6f8-494a-86db-54a5248a41a2\",\"ttft_stream_ms\":901,\"time_to_request_ms\":90,\"first_content_frame_ms\":901,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 63-year-old male.\n\nFindings (present):\n- Oral antibiotic use for ear infection: present (currently taking or recently taken).\n- Nasal congestion or clear rhinorrhea: present.\n- Cough: present.\n- Fever: present (felt or measured by thermometer).\n- Pain related to reason for seeking care: present.\n  - Character: \"sensitive\".\n  - Location: right ear and left ear.\n  - Radiation: does not spread anywhere else.\n  - Intensity: 7.\n  - Precision of location: 9.\n  - Speed of onset: 6.\n\nFindings (absent):\n- Travel out of the country in the last 4 weeks: recorded answer \"N\" (meaning not explained; not interpreted).\n\nUnknown: All other findings not mentioned remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 933,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 298,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 933,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 298,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 933,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 933
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.006716,
+  "seconds": 4.208243000000948
+}

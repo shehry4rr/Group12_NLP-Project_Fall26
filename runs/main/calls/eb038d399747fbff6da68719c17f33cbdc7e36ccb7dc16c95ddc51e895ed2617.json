@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "eb038d399747fbff6da68719c17f33cbdc7e36ccb7dc16c95ddc51e895ed2617",
+  "prompt": "Extract structured clinical notes: demographics, findings, supported attributes, and presence/absence/unknown status. Omitted findings remain unknown. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I'm a 2-year-old male. I have a severe food allergy that is already known. I have sores or spots, redness or other problems on my skin that I think are connected to why I'm seeking care, and the rash is pink. For the question 'Do your lesions peel off?' my recorded response was 'N'. For 'Is the rash swollen?' my recorded response was '1'. The places affected are the back of my neck, my mouth, the cartilage at the front of my throat (thyroid cartilage), my right ankle, and the spine in my upper/middle back. For 'How intense is the pain caused by the rash?' the answer was 1. For 'Is the lesion (or are the lesions) larger than 1cm?' my recorded response was 'Y'. For 'How severe is the itching?' the answer was 7. I feel nauseous or like I want to throw up. I have swelling in one or more parts of my body: my forehead, my right cheek, my left cheek, and my nose. I lost consciousness. When I breathe in I make a high-pitched sound, and when I breathe out I make a wheezing sound. I am more likely than the general population to develop common allergies. I came into contact with, or ate, something I am allergic to. I have shortness of breath or trouble breathing in a significant way. I also have pain related to why I am being seen, and it is described as a knife stroke and sharp. It is in my right side and left side (the sides of the body between the ribs and hips) and in the lower left belly area near the hip bone (left iliac fossa). For 'How intense is the pain?' the answer was 6. For 'Does the pain radiate to another location?' the answer was nowhere. For 'How precisely is the pain located?' the answer was 2. For 'How fast did the pain appear?' the answer was 6. For 'Have you traveled out of the country in the last 4 weeks?' my recorded response was 'N'.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906349.383596,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":4548,\"stop_reason\":\"end_turn\",\"session_id\":\"66f7ad2d-b240-4d60-9200-3e864676e33d\",\"total_cost_usd\":0.010773999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1300,\"cache_read_input_tokens\":0,\"output_tokens\":557,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1300,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":557,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":1300,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1300},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":557,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":1300,\"webSearchRequests\":0,\"costUSD\":0.010773999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"Demographics: 2-year-old male.\\\\n\\\\nPresent findings:\\\\n- Known severe food allergy (pre-existing).\\\\n- Skin lesions/rash (sores, spots, redness or other skin problems) thought to be related to reason for seeking care. Rash is pink. Lesions do not peel (answer 'N'). Rash swelling answer: '1'. Lesions larger than 1 cm: 'Y'. Rash pain intensity: 1. Itching severity: 7.\\\\n- Rash locations: back of neck, mouth, thyroid cartilage (front of throat), right ankle, spine in upper/middle back.\\\\n- Nausea / feeling of wanting to vomit.\\\\n- Swelling in forehead, right cheek, left cheek, and nose.\\\\n- Loss of consciousness.\\\\n- Inspiratory high-pitched sound (when breathing in) and expiratory wheezing (when breathing out).\\\\n- More likely than general population to develop common allergies (atopic predisposition).\\\\n- Contact with or ingestion of something allergic to.\\\\n- Significant shortness of breath / trouble breathing.\\\\n- Pain related to reason for visit: character described as knife stroke and sharp. Locations: right flank and left flank (sides between ribs and hips), and left iliac fossa (lower left abdomen near hip bone). Pain intensity: 6. Radiation: nowhere. Precision of pain location: 2. Speed of pain onset: 6.\\\\n\\\\nPertinent negatives:\\\\n- No travel outside the country in the last 4 weeks ('N').\\\\n\\\\nUnknown/not reported: all other findings, including those not mentioned above, remain unknown.\\\"}\",\"ttft_ms\":4593,\"type\":\"result\",\"duration_ms\":4608,\"uuid\":\"e502e867-9772-4d87-adb9-611d53c3beac\",\"ttft_stream_ms\":1115,\"time_to_request_ms\":60,\"first_content_frame_ms\":1115,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "Demographics: 2-year-old male.\n\nPresent findings:\n- Known severe food allergy (pre-existing).\n- Skin lesions/rash (sores, spots, redness or other skin problems) thought to be related to reason for seeking care. Rash is pink. Lesions do not peel (answer 'N'). Rash swelling answer: '1'. Lesions larger than 1 cm: 'Y'. Rash pain intensity: 1. Itching severity: 7.\n- Rash locations: back of neck, mouth, thyroid cartilage (front of throat), right ankle, spine in upper/middle back.\n- Nausea / feeling of wanting to vomit.\n- Swelling in forehead, right cheek, left cheek, and nose.\n- Loss of consciousness.\n- Inspiratory high-pitched sound (when breathing in) and expiratory wheezing (when breathing out).\n- More likely than general population to develop common allergies (atopic predisposition).\n- Contact with or ingestion of something allergic to.\n- Significant shortness of breath / trouble breathing.\n- Pain related to reason for visit: character described as knife stroke and sharp. Locations: right flank and left flank (sides between ribs and hips), and left iliac fossa (lower left abdomen near hip bone). Pain intensity: 6. Radiation: nowhere. Precision of pain location: 2. Speed of pain onset: 6.\n\nPertinent negatives:\n- No travel outside the country in the last 4 weeks ('N').\n\nUnknown/not reported: all other findings, including those not mentioned above, remain unknown."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1300,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 557,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1300,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 557,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1300,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1300
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.010773999999999999,
+  "seconds": 5.928447250000318
+}

@@ -1,0 +1,72 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "prompt_hash": "c69e731b60cbef48a7fe335f398560fa20209ac0d35f1a0af89f9f33af761825",
+  "prompt": "Rewrite for clarity in ordinary prose, without a structured medical schema. Preserve the supplied facts, numbers, and uncertainty. Do not diagnose or infer additional clinical facts. Return {\"text\": string}. Description: I am a 43-year-old man. I have COPD, which is a long-term lung disease that makes breathing difficult. I have a cough, and it brings up sputum (phlegm) that is colored or more plentiful than usual. My symptoms are worse at night. I smoke cigarettes. I have a fever, either one I feel or one measured with a thermometer. I have pain related to the reason I am seeking care. It is burning. I feel it in my lower chest, in my left breast, and in my back at the right and left sides of my rib cage. When asked how intense the pain is, my answer was 4. When asked if the pain spreads to another place, my answer was nowhere. When asked how precisely the pain is located, my answer was 1. When asked how fast the pain appeared, my answer was 4. No units or scales were given for these numbers. When asked if I traveled out of the country in the last 4 weeks, the recorded answer was 'N', and I don't know what that code means.",
+  "system_prompt": "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown.",
+  "billing": "subscription; reported USD is list-price estimate",
+  "started_at": 1793906275.291162,
+  "command": [
+    "claude",
+    "--safe-mode",
+    "-p",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "You are a text-only research model. Use only the supplied information. Never use tools or access files. Return only the requested JSON, without markdown."
+  ],
+  "stdout": "{\"duration_api_ms\":2552,\"stop_reason\":\"end_turn\",\"session_id\":\"459fc0e8-2053-4e78-bbbf-39a0b3608d8a\",\"total_cost_usd\":0.007063999999999999,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":975,\"cache_read_input_tokens\":0,\"output_tokens\":316,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":975,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":316,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":975,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":975},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":316,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":975,\"webSearchRequests\":0,\"costUSD\":0.007063999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"text\\\": \\\"I am a 43-year-old man with COPD, a long-term lung disease that makes breathing difficult. I smoke cigarettes. I have a cough that brings up sputum (phlegm) that is colored or more plentiful than usual, and my symptoms are worse at night. I have a fever, either one I feel or one measured with a thermometer. I also have burning pain related to the reason I am seeking care. I feel it in my lower chest, in my left breast, and in my back on both the right and left sides of my rib cage. When asked how intense the pain is, I answered 4. When asked whether it spreads to another place, I answered nowhere. When asked how precisely the pain is located, I answered 1. When asked how fast the pain appeared, I answered 4. No units or scales were given for these numbers, so their meaning is unclear. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N', but I don't know what that code means.\\\"}\",\"ttft_ms\":2596,\"type\":\"result\",\"duration_ms\":2615,\"uuid\":\"7789d5e3-72a5-4583-bc7b-79cece03a944\",\"ttft_stream_ms\":747,\"time_to_request_ms\":58,\"first_content_frame_ms\":747,\"queued_turn_count\":0,\"result_index\":0}\n",
+  "stderr": "",
+  "returncode": 0,
+  "status": "ok",
+  "output": {
+    "text": "I am a 43-year-old man with COPD, a long-term lung disease that makes breathing difficult. I smoke cigarettes. I have a cough that brings up sputum (phlegm) that is colored or more plentiful than usual, and my symptoms are worse at night. I have a fever, either one I feel or one measured with a thermometer. I also have burning pain related to the reason I am seeking care. I feel it in my lower chest, in my left breast, and in my back on both the right and left sides of my rib cage. When asked how intense the pain is, I answered 4. When asked whether it spreads to another place, I answered nowhere. When asked how precisely the pain is located, I answered 1. When asked how fast the pain appeared, I answered 4. No units or scales were given for these numbers, so their meaning is unclear. When asked whether I had traveled out of the country in the last 4 weeks, the recorded answer was 'N', but I don't know what that code means."
+  },
+  "model_actual": [
+    "claude-sonnet-5-5"
+  ],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 975,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 316,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 975,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 316,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 975,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 975
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "estimated_list_price_usd": 0.007063999999999999,
+  "seconds": 3.964247791998787
+}
